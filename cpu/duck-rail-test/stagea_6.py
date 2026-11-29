@@ -1,4 +1,13 @@
-# A5-QSAVE (2026-11-29): quad-only + save-every-attempt in ask_c. Pre-reg scratch/a5-prereg.json Base scratch/staged-w.py M855-GO.
+# N4-WIDTH2 (2026-11-29): threshold-locate triple/double/quint on proven members + makedirs save-hole fix. Pre-reg scratch/n4-prereg.json Base scratch/staged-a5.py.
+# PEEK PROTOCOL (M70/M130/M145/M47-corollary/M139/M180) -- read before polling this bundle:
+# - Short peeks ONLY: each probe <5min wall (<=2min tool time), bank every peek,
+#   hops in separate turns. NO long blocking sleep-polls (M145: a 15-min sleep-poll
+#   died with zero data banked; M70/M130 same family -- incl. the 19-min poll 2026-11-29).
+# - Verdict collection only after completed/success; spacing >=15min hops for rail-length
+#   runs (M47-corollary: API reads 0/0 while running -- never death).
+# - Stall calls need PRE-DECLARED criteria (M139); every dispatched run must heartbeat
+#   within its first minutes (M180) -- check steps, not just status.
+# - Probe shape = run status + conclusion + steps ONLY; logs/artifacts only on completion.
 # AB-TONE 2x2 (prompt stock vs +MAKE-NO-MISTAKES) x (double vs quad). One variable: injunction block. t2=all
 # HOW THIS VEHICLE IS SUPPOSED TO BE WRITTEN (M724, durable just-in-case note).
 # MISTAKES-IN-FILE (this bundle): (1)-(5) below + WHERE IT FAILED: v1 run 46059975276 SUCCESS-harness 0/6 -- ALL slots empty T1+T2, zero blocks parsed. Cause M723: hand-assembled COMPOSITE_HEADER/TAIL paraphrase dropped the machine-readable FILE:/SEARCH/====== markers (proven CONTRACT not reused) so _parse_blocks (needs literal FILE:) voided all 12 replies; 0/6 measured the prompt bug, NOT difficulty (empirical hardness re-take owed on v2). (2) M725: bare marker line left as statement (NameError at import), caught pre-push by v2-vs-v1 diff gate. (3) Fleet deps per M722/M724: inline_snapshot+sqlalchemy+orjson+ujson in ensure_deps AND every F2P PIPPKGS. v2 run 46063319958 SUCCESS 6/6 (M732: C1-C6 collected, parse gate CONFIRMED). Hardness case C6-HARDNESS (M721) is constructional: conjunction + one-reply + cross-repo + same-budget + 12-in-one-run = harder per budget unit; anti-cheat = 4-pass apply + test reset + JUnit required-nodes, anti-luck = deterministic lengths + FI=2 + no singleton cites, anti-spam = scoped -k + max-3 + no-double.
@@ -842,9 +851,11 @@ async def main():
 # Repeats across slots deliberate (solo/double/quad dilution lens on 14786+13537).
 # Slot counts iff ALL its members hit testrc=0. Score /6.
 # W-WIDTH (M825 follow-up): proven-member width ladder x4 (triples W_T1/T2 + quads W_Q1/Q2). Pre-reg scratch/width-prereg.json.
+# N4 (M869 follow-up of W/A3/A5): EASYTRIPLE tests count-vs-difficulty (all-easy triple); EASYDOUBLE positive control (cap says <=2 converts); QUINT monotonicity (5-pack, predict empty). Pre-reg scratch/n4-prereg.json.
 COMPOSITE_GROUPS = {
-    "A5_Q1": ["fastapi_13537", "fastapi_14258", "fastapi_14786", "rich_3905"],
-    "A5_Q2": ["fastapi_13537", "fastapi_14258", "fastapi_14786", "rich_3905"],
+    "N4_EASYTRIPLE": ["fastapi_14258", "fastapi_14786", "rich_3905"],
+    "N4_EASYDOUBLE": ["fastapi_14258", "fastapi_14786"],
+    "N4_QUINT": ["fastapi_13537", "fastapi_14258", "fastapi_14786", "rich_3905", "fastapi_15589"],
     # retired W_T1 (a5: quad-only + save-all)
     # retired W_T2 (a5: quad-only + save-all)
 }
@@ -880,6 +891,7 @@ def serialize_blocks(blocks):
         out.append("FILE: " + p + chr(10) + "<<<< SEARCH" + chr(10) + s + chr(10) + "======" + chr(10) + r + chr(10) + ">>>>>>")
     return chr(10).join(out) + chr(10)
 async def ask_c(s, cid, prompt, ok):
+    os.makedirs("/tmp/duck6_out", exist_ok=True)
     full = "Emit FILE:/SEARCH/REPLACE triples in one reply (every listed task needs at least one FILE block)." + chr(10) + chr(10) + prompt
     last = ""
     for attempt in range(3):
