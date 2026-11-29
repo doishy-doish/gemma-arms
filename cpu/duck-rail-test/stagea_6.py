@@ -975,7 +975,7 @@ def basefail(h):
     sh("tar xzf " + work + "/src.tgz -C " + work + " --strip-components=1 && cd " + work + " && pip install -q -e . --no-deps 2>&1 | tail -1", timeout=300)
     ensure_deps()
     pyenv = "PYTHONPATH=" + work + ":" + work + "/src"
-    open(work + "/conftest.py", "w").write("import inspect as _i\n_i.getargspec = getattr(_i, "getargspec", _i.getfullargspec)\n")
+    open(work + "/conftest.py", "w").write("import inspect as _i\n_i.getargspec = getattr(_i, 'getargspec', _i.getfullargspec)\n")
     open(work + "/test_patch.diff", "w").write(t["test_patch"] if t["test_patch"].endswith("\n") else t["test_patch"] + "\n")
     sh("cd " + work + " && git apply test_patch.diff 2>&1 | head -3", timeout=60)
     allow0 = (ALLOW.get(h, [""])[0] or "")
@@ -1006,12 +1006,12 @@ async def main_c():
                 ok = ok + ALLOW.get(_h, [])
             print("=== COMPOSITE " + cid + " ===", flush=True)
             try:
-            _prompt = COMPOSITE_PROMPTS[cid]
-            if cid == "FB3" or cid == "FB4":
-                _prompt = "DEBUGGER REPORT (base tree WITH the failing tests applied, before any patch -- these failures are what you must fix; target ONLY these failing behaviors):" + chr(10) + BF7205_SHORT + chr(10) + chr(10) + _prompt
-            if cid == "FB8":
-                _prompt = "DEBUGGER REPORT FULL (base tree WITH the failing tests applied, before any patch) + base-compile + repo-top listing for orientation:" + chr(10) + BF7205_FULL + chr(10) + chr(10) + _prompt
-            reply = await ask_c(s, cid, _prompt, ok)
+                _prompt = COMPOSITE_PROMPTS[cid]
+                if cid == "FB3" or cid == "FB4":
+                    _prompt = "DEBUGGER REPORT (base tree WITH the failing tests applied, before any patch -- these failures are what you must fix; target ONLY these failing behaviors):" + chr(10) + BF7205_SHORT + chr(10) + chr(10) + _prompt
+                if cid == "FB8":
+                    _prompt = "DEBUGGER REPORT FULL (base tree WITH the failing tests applied, before any patch) + base-compile + repo-top listing for orientation:" + chr(10) + BF7205_FULL + chr(10) + chr(10) + _prompt
+                reply = await ask_c(s, cid, _prompt, ok)
             except Exception as e:
                 print("CHAT-FAIL " + cid + " " + str(e)[:300], flush=True)
                 results[cid] = "chat-fail"
