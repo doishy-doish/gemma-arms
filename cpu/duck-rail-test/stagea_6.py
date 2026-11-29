@@ -1,4 +1,4 @@
-# N3-CAUSE3894 (2026-11-29): CAUSE-first vs stock on rich_3894 (new task; data already in-vehicle via shared lineage). Pre-reg scratch/n3-prereg.json Base scratch/staged-c.py.
+# N5-CAUSE2T (2026-11-29): CAUSE-first vs stock on 14258 + 15589 (2 more new-task obs toward pooled test; N3 gave 1/3) + makedirs save-hole fix. Pre-reg scratch/n5-prereg.json Base scratch/staged-n3.py.
 # PEEK PROTOCOL (M70/M130/M145/M47-corollary/M139/M180) -- read before polling this bundle:
 # - Short peeks ONLY: each probe <5min wall (<=2min tool time), bank every peek,
 #   hops in separate turns. NO long blocking sleep-polls (M145: a 15-min sleep-poll
@@ -850,10 +850,12 @@ async def main():
 # is resolved by SLICES-containment, not ALLOW order); S6 hardest triple gauntlet (3 repos).
 # Repeats across slots deliberate (solo/double/quad dilution lens on 14786+13537).
 # Slot counts iff ALL its members hit testrc=0. Score /6.
-# N3 (M866 follow-up of C): CAUSE-first generality probe on rich_3894 (n=1/arm, accumulation-only; pooled with C/R2 after). Pre-reg scratch/n3-prereg.json.
+# N5 (M869 follow-up of N3/C): 2-task CAUSE generality extension (n=1/arm each; pooled Fisher at 3 CAUSE obs). Pre-reg scratch/n5-prereg.json.
 COMPOSITE_GROUPS = {
-    "N3_CAUSE3894": ["rich_3894"],
-    "N3_STOCK3894": ["rich_3894"],
+    "N5_CAUSE14258": ["fastapi_14258"],
+    "N5_STOCK14258": ["fastapi_14258"],
+    "N6_CAUSE15589": ["fastapi_15589"],
+    "N6_STOCK15589": ["fastapi_15589"],
 }
 BT = chr(96) + chr(96) + chr(96)
 COMPOSITE_HEADER = CONTRACT
@@ -881,7 +883,7 @@ for _cid, _members in COMPOSITE_GROUPS.items():
     else:
         COMPOSITE_PROMPTS[_cid] = build_h6_prompt(_members)
 EXPLAIN_REQ = chr(10) + "First line of your reply must be CAUSE: <one line stating the bug cause>. Then the FILE blocks."
-for _cid in ("N3_CAUSE3894",):
+for _cid in ("N5_CAUSE14258", "N6_CAUSE15589"):
     COMPOSITE_PROMPTS[_cid] = COMPOSITE_PROMPTS[_cid] + EXPLAIN_REQ
 def serialize_blocks(blocks):
     out = []
@@ -889,6 +891,7 @@ def serialize_blocks(blocks):
         out.append("FILE: " + p + chr(10) + "<<<< SEARCH" + chr(10) + s + chr(10) + "======" + chr(10) + r + chr(10) + ">>>>>>")
     return chr(10).join(out) + chr(10)
 async def ask_c(s, cid, prompt, ok):
+    os.makedirs("/tmp/duck6_out", exist_ok=True)
     full = "Emit FILE:/SEARCH/REPLACE triples in one reply (every listed task needs at least one FILE block)." + chr(10) + chr(10) + prompt
     last = ""
     for attempt in range(3):
