@@ -1,3 +1,4 @@
+# A3-SVST (2026-11-29): triple vs same-members-as-singles; zero prompt delta. Pre-reg scratch/a3-prereg.json Base scratch/staged-w.py M855-GO.
 # AB-TONE 2x2 (prompt stock vs +MAKE-NO-MISTAKES) x (double vs quad). One variable: injunction block. t2=all
 # HOW THIS VEHICLE IS SUPPOSED TO BE WRITTEN (M724, durable just-in-case note).
 # MISTAKES-IN-FILE (this bundle): (1)-(5) below + WHERE IT FAILED: v1 run 46059975276 SUCCESS-harness 0/6 -- ALL slots empty T1+T2, zero blocks parsed. Cause M723: hand-assembled COMPOSITE_HEADER/TAIL paraphrase dropped the machine-readable FILE:/SEARCH/====== markers (proven CONTRACT not reused) so _parse_blocks (needs literal FILE:) voided all 12 replies; 0/6 measured the prompt bug, NOT difficulty (empirical hardness re-take owed on v2). (2) M725: bare marker line left as statement (NameError at import), caught pre-push by v2-vs-v1 diff gate. (3) Fleet deps per M722/M724: inline_snapshot+sqlalchemy+orjson+ujson in ensure_deps AND every F2P PIPPKGS. v2 run 46063319958 SUCCESS 6/6 (M732: C1-C6 collected, parse gate CONFIRMED). Hardness case C6-HARDNESS (M721) is constructional: conjunction + one-reply + cross-repo + same-budget + 12-in-one-run = harder per budget unit; anti-cheat = 4-pass apply + test reset + JUnit required-nodes, anti-luck = deterministic lengths + FI=2 + no singleton cites, anti-spam = scoped -k + max-3 + no-double.
@@ -842,10 +843,10 @@ async def main():
 # Slot counts iff ALL its members hit testrc=0. Score /6.
 # W-WIDTH (M825 follow-up): proven-member width ladder x4 (triples W_T1/T2 + quads W_Q1/Q2). Pre-reg scratch/width-prereg.json.
 COMPOSITE_GROUPS = {
-    "W_T1": ["fastapi_13537", "fastapi_14258", "fastapi_14786"],
-    "W_T2": ["fastapi_13537", "fastapi_14258", "fastapi_14786"],
-    "W_Q1": ["fastapi_13537", "fastapi_14258", "fastapi_14786", "rich_3905"],
-    "W_Q2": ["fastapi_13537", "fastapi_14258", "fastapi_14786", "rich_3905"],
+    "A3_T": ["fastapi_13537", "fastapi_14258", "fastapi_14786"],
+    "A3_S13537": ["fastapi_13537"],
+    "A3_S14258": ["fastapi_14258"],
+    "A3_S14786": ["fastapi_14786"],
 }
 BT = chr(96) + chr(96) + chr(96)
 COMPOSITE_HEADER = CONTRACT
