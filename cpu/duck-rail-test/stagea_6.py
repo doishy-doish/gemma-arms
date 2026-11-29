@@ -1,3 +1,4 @@
+# C-CAUSE (2026-11-29): CAUSE-first x3 + stock control on 7205. Pre-reg scratch/c-prereg.json Base scratch/staged-r2.py M855-GO.
 # AB-TONE 2x2 (prompt stock vs +MAKE-NO-MISTAKES) x (double vs quad). One variable: injunction block. t2=all
 # HOW THIS VEHICLE IS SUPPOSED TO BE WRITTEN (M724, durable just-in-case note).
 # MISTAKES-IN-FILE (this bundle): (1)-(5) below + WHERE IT FAILED: v1 run 46059975276 SUCCESS-harness 0/6 -- ALL slots empty T1+T2, zero blocks parsed. Cause M723: hand-assembled COMPOSITE_HEADER/TAIL paraphrase dropped the machine-readable FILE:/SEARCH/====== markers (proven CONTRACT not reused) so _parse_blocks (needs literal FILE:) voided all 12 replies; 0/6 measured the prompt bug, NOT difficulty (empirical hardness re-take owed on v2). (2) M725: bare marker line left as statement (NameError at import), caught pre-push by v2-vs-v1 diff gate. (3) Fleet deps per M722/M724: inline_snapshot+sqlalchemy+orjson+ujson in ensure_deps AND every F2P PIPPKGS. v2 run 46063319958 SUCCESS 6/6 (M732: C1-C6 collected, parse gate CONFIRMED). Hardness case C6-HARDNESS (M721) is constructional: conjunction + one-reply + cross-repo + same-budget + 12-in-one-run = harder per budget unit; anti-cheat = 4-pass apply + test reset + JUnit required-nodes, anti-luck = deterministic lengths + FI=2 + no singleton cites, anti-spam = scoped -k + max-3 + no-double.
@@ -842,12 +843,12 @@ async def main():
 # Slot counts iff ALL its members hit testrc=0. Score /6.
 # R2-EXPLAIN-REP (M820 follow-up): 7205 x6, E_STx3 stock vs E_EXPx3 explain-back CAUSE-first-line (G2 treatment byte-identical). Pre-reg scratch/r2-prereg.json.
 COMPOSITE_GROUPS = {
-    "E_ST1": ["requests_7205"],
-    "E_ST2": ["requests_7205"],
-    "E_ST3": ["requests_7205"],
-    "E_EXP1": ["requests_7205"],
-    "E_EXP2": ["requests_7205"],
-    "E_EXP3": ["requests_7205"],
+    "C_ST1": ["requests_7205"],
+    "C_ST2": ["requests_7205"],
+    "C_ST3": ["requests_7205"],
+    "C_EX1": ["requests_7205"],
+    "C_EX2": ["requests_7205"],
+    "C_EX3": ["requests_7205"],
 }
 BT = chr(96) + chr(96) + chr(96)
 COMPOSITE_HEADER = CONTRACT
@@ -875,7 +876,7 @@ for _cid, _members in COMPOSITE_GROUPS.items():
     else:
         COMPOSITE_PROMPTS[_cid] = build_h6_prompt(_members)
 EXPLAIN_REQ = chr(10) + "First line of your reply must be CAUSE: <one line stating the bug cause>. Then the FILE blocks."
-for _cid in ("E_EXP1", "E_EXP2", "E_EXP3"):
+for _cid in ("C_EX1", "C_EX2", "C_EX3"):
     COMPOSITE_PROMPTS[_cid] = COMPOSITE_PROMPTS[_cid] + EXPLAIN_REQ
 def serialize_blocks(blocks):
     out = []
