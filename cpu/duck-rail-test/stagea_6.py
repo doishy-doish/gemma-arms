@@ -1,4 +1,13 @@
-# A1-PAD (2026-11-29): length-matched control; PAD_FILL auto-cut to len(GATE_WORDING)-1. Pre-reg scratch/a1-prereg.json Base scratch/staged-r1.py M855-GO.
+# N1-LEN2+N2-BEST (2026-11-29): 4-arm length-exact retest ST/PADN/PADB/GATE on 7205 + 2 best-of-3-vs-last slots (gate-wording 7205). Pre-reg scratch/n1-prereg.json Base scratch/staged-a1.py.
+# PEEK PROTOCOL (M70/M130/M145/M47-corollary/M139/M180) -- read before polling this bundle:
+# - Short peeks ONLY: each probe <5min wall (<=2min tool time), bank every peek,
+#   hops in separate turns. NO long blocking sleep-polls (M145: a 15-min sleep-poll
+#   died with zero data banked; M70/M130 same family -- incl. the 19-min poll 2026-11-29).
+# - Verdict collection only after completed/success; spacing >=15min hops for rail-length
+#   runs (M47-corollary: API reads 0/0 while running -- never death).
+# - Stall calls need PRE-DECLARED criteria (M139); every dispatched run must heartbeat
+#   within its first minutes (M180) -- check steps, not just status.
+# - Probe shape = run status + conclusion + steps ONLY; logs/artifacts only on completion.
 # AB-TONE 2x2 (prompt stock vs +MAKE-NO-MISTAKES) x (double vs quad). One variable: injunction block. t2=all
 # HOW THIS VEHICLE IS SUPPOSED TO BE WRITTEN (M724, durable just-in-case note).
 # MISTAKES-IN-FILE (this bundle): (1)-(5) below + WHERE IT FAILED: v1 run 46059975276 SUCCESS-harness 0/6 -- ALL slots empty T1+T2, zero blocks parsed. Cause M723: hand-assembled COMPOSITE_HEADER/TAIL paraphrase dropped the machine-readable FILE:/SEARCH/====== markers (proven CONTRACT not reused) so _parse_blocks (needs literal FILE:) voided all 12 replies; 0/6 measured the prompt bug, NOT difficulty (empirical hardness re-take owed on v2). (2) M725: bare marker line left as statement (NameError at import), caught pre-push by v2-vs-v1 diff gate. (3) Fleet deps per M722/M724: inline_snapshot+sqlalchemy+orjson+ujson in ensure_deps AND every F2P PIPPKGS. v2 run 46063319958 SUCCESS 6/6 (M732: C1-C6 collected, parse gate CONFIRMED). Hardness case C6-HARDNESS (M721) is constructional: conjunction + one-reply + cross-repo + same-budget + 12-in-one-run = harder per budget unit; anti-cheat = 4-pass apply + test reset + JUnit required-nodes, anti-luck = deterministic lengths + FI=2 + no singleton cites, anti-spam = scoped -k + max-3 + no-double.
@@ -841,11 +850,14 @@ async def main():
 # is resolved by SLICES-containment, not ALLOW order); S6 hardest triple gauntlet (3 repos).
 # Repeats across slots deliberate (solo/double/quad dilution lens on 14786+13537).
 # Slot counts iff ALL its members hit testrc=0. Score /6.
-# R1-GATE-REP (M820 follow-up): 7205 x6, W_STx3 stock vs W_GATEx3 gate-wording (FB2 treatment byte-identical). Pre-reg scratch/r1-prereg.json.
+# N1/N2 (M866 follow-up of A1+F+C): N1 4-arm length-exact (ST short control; PADN neutral-filler + PADB blank-filler both total-len == GATE); N2 best-of-3-vs-last scoring-policy pair on gate-wording 7205. Pre-reg scratch/n1-prereg.json.
 COMPOSITE_GROUPS = {
-    "A1_ST": ["requests_7205"],
-    "A1_PAD": ["requests_7205"],
-    "A1_GATE": ["requests_7205"],
+    "N1_ST": ["requests_7205"],
+    "N1_PADN": ["requests_7205"],
+    "N1_PADB": ["requests_7205"],
+    "N1_GATE": ["requests_7205"],
+    "N2_BESTa": ["requests_7205"],
+    "N2_BESTb": ["requests_7205"],
     # retired W_ST1 (a1: 3-arm design)
     # retired W_ST2 (a1: 3-arm design)
     # retired W_ST3 (a1: 3-arm design)
@@ -877,10 +889,14 @@ for _cid, _members in COMPOSITE_GROUPS.items():
         COMPOSITE_PROMPTS[_cid] = build_h6_prompt(_members)
 GATE_WORDING = chr(10) + "RETRY-AND-REVERT RULE: you get at most ONE retry, applied on a FRESH copy of the base tree. If the final patch fails any test it is REVERTED and scores zero -- a failing patch is never kept. Do not resubmit a failed approach unchanged; change the fix, not the formatting."
 GATE_T2 = chr(10) + "REMINDER: fresh tree, retry is last; failing final = reverted = zero. Change the approach, not the formatting."
-for _cid in ("A1_GATE",):
+for _cid in ("N1_GATE", "N2_BESTa", "N2_BESTb"):
     COMPOSITE_PROMPTS[_cid] = COMPOSITE_PROMPTS[_cid] + GATE_WORDING
-PAD_FILL = ("Follow the contract exactly. " * 60)[:len(GATE_WORDING) - 1]
-COMPOSITE_PROMPTS["A1_PAD"] = COMPOSITE_PROMPTS["A1_PAD"] + chr(10) + PAD_FILL
+PAD_FILL_N = ("Follow the contract exactly. " * 60)[:len(GATE_WORDING) - 1]
+COMPOSITE_PROMPTS["N1_PADN"] = COMPOSITE_PROMPTS["N1_PADN"] + chr(10) + PAD_FILL_N
+PAD_FILL_B = "~" * (len(GATE_WORDING) - 1)
+COMPOSITE_PROMPTS["N1_PADB"] = COMPOSITE_PROMPTS["N1_PADB"] + chr(10) + PAD_FILL_B
+print("LENS " + " ".join(_c + "=" + str(len(COMPOSITE_PROMPTS[_c])) for _c in ("N1_ST", "N1_PADN", "N1_PADB", "N1_GATE", "N2_BESTa", "N2_BESTb")), flush=True)
+print("LENMATCH " + str(len(COMPOSITE_PROMPTS["N1_PADN"]) == len(COMPOSITE_PROMPTS["N1_GATE"]) == len(COMPOSITE_PROMPTS["N1_PADB"]) == len(COMPOSITE_PROMPTS["N2_BESTa"]) == len(COMPOSITE_PROMPTS["N2_BESTb"])), flush=True)
 def serialize_blocks(blocks):
     out = []
     for (p, s, r) in blocks:
@@ -892,6 +908,10 @@ async def ask_c(s, cid, prompt, ok):
     for attempt in range(3):
         q = full if attempt == 0 else "INVALID prior output (unparseable, wrong FILE, or a task missing). Resubmit COMPLETE BLOCKS for every listed task, correct FILEs, SEARCH verbatim." + chr(10) + chr(10) + full
         reply = await s.send(q, rewrite=REWRITE_LOW_TERSE)
+        try:
+            open("/tmp/duck6_out/" + cid + ".att" + str(attempt + 1) + ".txt", "w").write(reply)
+        except Exception:
+            pass
         last = reply
         b = reply.strip()
         if b.startswith(BT):
@@ -958,6 +978,36 @@ def harness_c(cid, reply):
                 return res[h].replace(h, cid + ":" + h, 1)
         return "testrc=1 " + cid
     return "collected " + cid + " testrc=0/0"
+async def ask_bestof(s, cid, prompt, ok):
+    full = "Emit FILE:/SEARCH/REPLACE triples in one reply (every listed task needs at least one FILE block)." + chr(10) + chr(10) + prompt
+    atts = []
+    scores = []
+    for attempt in range(3):
+        q = full if attempt == 0 else "INVALID prior output (unparseable, wrong FILE, or a task missing). Resubmit COMPLETE BLOCKS for every listed task, correct FILEs, SEARCH verbatim." + chr(10) + chr(10) + full
+        r = await s.send(q, rewrite=REWRITE_LOW_TERSE)
+        try:
+            open("/tmp/duck6_out/" + cid + ".att" + str(attempt + 1) + ".txt", "w").write(r)
+        except Exception:
+            pass
+        print("RETRY-C " + cid + " attempt=" + str(attempt + 1) + " len=" + str(len(r)), flush=True)
+        atts.append(r)
+        sc = harness_c(cid, r)
+        scores.append(sc)
+        print("BESTOF-SCORE " + cid + " att=" + str(attempt + 1) + " " + sc, flush=True)
+    def _rank(sc):
+        if sc.startswith("collected"):
+            return 3
+        if "testrc=1" in sc:
+            return 2
+        if sc.startswith("wrong-file"):
+            return 1
+        return 0
+    best = 0
+    for i in range(1, 3):
+        if _rank(scores[i]) > _rank(scores[best]):
+            best = i
+    print("BESTOF-PICK " + cid + " att=" + str(best + 1) + " " + scores[best], flush=True)
+    return atts[best]
 async def main_c():
     s = DuckAISession(model="tinfoil/gemma4-31b", timeout=240.0)
     results = {}
@@ -969,12 +1019,20 @@ async def main_c():
             for _h in halves:
                 ok = ok + ALLOW.get(_h, [])
             print("=== COMPOSITE " + cid + " ===", flush=True)
-            try:
-                reply = await ask_c(s, cid, COMPOSITE_PROMPTS[cid], ok)
-            except Exception as e:
-                print("CHAT-FAIL " + cid + " " + str(e)[:300], flush=True)
-                results[cid] = "chat-fail"
-                continue
+            if cid in ("N2_BESTa", "N2_BESTb"):
+                try:
+                    reply = await ask_bestof(s, cid, COMPOSITE_PROMPTS[cid], ok)
+                except Exception as e:
+                    print("CHAT-FAIL " + cid + " " + str(e)[:300], flush=True)
+                    results[cid] = "chat-fail"
+                    continue
+            else:
+                try:
+                    reply = await ask_c(s, cid, COMPOSITE_PROMPTS[cid], ok)
+                except Exception as e:
+                    print("CHAT-FAIL " + cid + " " + str(e)[:300], flush=True)
+                    results[cid] = "chat-fail"
+                    continue
             print("REPLY-OK " + cid + " len=" + str(len(reply)), flush=True)
             replies[cid] = reply
             try:
