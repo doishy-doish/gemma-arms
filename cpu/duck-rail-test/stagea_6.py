@@ -1,3 +1,4 @@
+# F-FRICTION (2026-11-29): stock 7205 x3 (r1 base, GATE arms retired), first-attempt metric. Pre-reg scratch/f-prereg.json Base scratch/staged-r1.py M855-GO.
 # AB-TONE 2x2 (prompt stock vs +MAKE-NO-MISTAKES) x (double vs quad). One variable: injunction block. t2=all
 # HOW THIS VEHICLE IS SUPPOSED TO BE WRITTEN (M724, durable just-in-case note).
 # MISTAKES-IN-FILE (this bundle): (1)-(5) below + WHERE IT FAILED: v1 run 46059975276 SUCCESS-harness 0/6 -- ALL slots empty T1+T2, zero blocks parsed. Cause M723: hand-assembled COMPOSITE_HEADER/TAIL paraphrase dropped the machine-readable FILE:/SEARCH/====== markers (proven CONTRACT not reused) so _parse_blocks (needs literal FILE:) voided all 12 replies; 0/6 measured the prompt bug, NOT difficulty (empirical hardness re-take owed on v2). (2) M725: bare marker line left as statement (NameError at import), caught pre-push by v2-vs-v1 diff gate. (3) Fleet deps per M722/M724: inline_snapshot+sqlalchemy+orjson+ujson in ensure_deps AND every F2P PIPPKGS. v2 run 46063319958 SUCCESS 6/6 (M732: C1-C6 collected, parse gate CONFIRMED). Hardness case C6-HARDNESS (M721) is constructional: conjunction + one-reply + cross-repo + same-budget + 12-in-one-run = harder per budget unit; anti-cheat = 4-pass apply + test reset + JUnit required-nodes, anti-luck = deterministic lengths + FI=2 + no singleton cites, anti-spam = scoped -k + max-3 + no-double.
@@ -842,12 +843,12 @@ async def main():
 # Slot counts iff ALL its members hit testrc=0. Score /6.
 # R1-GATE-REP (M820 follow-up): 7205 x6, W_STx3 stock vs W_GATEx3 gate-wording (FB2 treatment byte-identical). Pre-reg scratch/r1-prereg.json.
 COMPOSITE_GROUPS = {
-    "W_ST1": ["requests_7205"],
-    "W_ST2": ["requests_7205"],
-    "W_ST3": ["requests_7205"],
-    "W_GATE1": ["requests_7205"],
-    "W_GATE2": ["requests_7205"],
-    "W_GATE3": ["requests_7205"],
+    "F_ST1": ["requests_7205"],
+    "F_ST2": ["requests_7205"],
+    "F_ST3": ["requests_7205"],
+    # retired W_ST1 (f: stock-only)
+    # retired W_GATE1 (f: stock-only)
+    # retired W_GATE2/3 (f: stock-only)
 }
 BT = chr(96) + chr(96) + chr(96)
 COMPOSITE_HEADER = CONTRACT
@@ -876,8 +877,8 @@ for _cid, _members in COMPOSITE_GROUPS.items():
         COMPOSITE_PROMPTS[_cid] = build_h6_prompt(_members)
 GATE_WORDING = chr(10) + "RETRY-AND-REVERT RULE: you get at most ONE retry, applied on a FRESH copy of the base tree. If the final patch fails any test it is REVERTED and scores zero -- a failing patch is never kept. Do not resubmit a failed approach unchanged; change the fix, not the formatting."
 GATE_T2 = chr(10) + "REMINDER: fresh tree, retry is last; failing final = reverted = zero. Change the approach, not the formatting."
-for _cid in ("W_GATE1", "W_GATE2", "W_GATE3"):
-    COMPOSITE_PROMPTS[_cid] = COMPOSITE_PROMPTS[_cid] + GATE_WORDING
+# retired GATE wording loop (f: stock-only design); neutered, never fires
+for _cid in ("W_GATE1", "W_GATE2", "W_GATE3"): pass
 def serialize_blocks(blocks):
     out = []
     for (p, s, r) in blocks:
