@@ -1044,6 +1044,10 @@ def harness_c(cid, reply):
         for h in halves:
             if res[h].startswith("search-miss") or res[h].startswith("empty") or res[h].startswith("wrong-file"):
                 return res[h].replace(h, cid + ":" + h, 1)
+        env = [h for h in halves if trcs[h] in ("2", "4", "5")]
+        real = [h for h in halves if trcs[h] not in ("0", "2", "4", "5", "?")]
+        if env and not real:
+            return "testrc=ENV(" + ",".join(h + "=" + trcs[h] for h in env) + ") " + cid
         return "testrc=1 " + cid
     return "collected " + cid + " testrc=0/0"
 async def main_c():
