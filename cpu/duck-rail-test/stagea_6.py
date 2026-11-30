@@ -630,7 +630,7 @@ async def ask(s, pid, prompt):
     full = CONTRACT + " Emit exactly ONE FILE:/SEARCH/REPLACE triple; SEARCH must be a verbatim copy of source lines (full signature, no truncation) or the reply voids.\n\n" + prompt
     last = ""
     for attempt in range(3):
-        q = full if attempt == 0 else "INVALID prior output (unparseable block, wrong FILE, or ambiguous SEARCH). Resubmit BLOCKS ONLY, correct FILE, SEARCH copied verbatim from LOCALIZED CODE.\n\n" + full
+        q = full if attempt == 0 else "INVALID prior output (unparseable block, wrong FILE, or ambiguous SEARCH). Resubmit BLOCKS ONLY, correct FILE, SEARCH copied verbatim from LOCALIZED CODE. On this retry, change approach instead of repeating the last edit.\n\n" + full
         reply = await s.send(q, rewrite=REWRITE_LOW_TERSE)
         last = reply
         b = reply.strip()
