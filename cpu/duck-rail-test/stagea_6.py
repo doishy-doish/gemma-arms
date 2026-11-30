@@ -671,7 +671,7 @@ def ensure_deps():
         # in fastapi src). Agent never emits it; eval image has it baked. Without it every
         # pytest dies at collection (0/6 verified). Harness-only line (runners are online);
         # the submission bundle itself must still assume offline (M495a).
-        sh("pip install -q fastapi pytest pytest-timeout requests python-multipart annotated-doc starlette==0.37.2 httpx==0.27.2 inline-snapshot sqlalchemy orjson ujson dirty_equals trustme pytest-mock pytest-httpbin 'urllib3<2' textual marshmallow networkx numpy aiohttp werkzeug celery simplejson ephemeral_port_reserve mypy_extensions 2>&1 | tail -1", timeout=300)
+        sh("pip install -q fastapi pytest pytest-timeout requests python-multipart annotated-doc starlette==0.37.2 httpx==0.27.2 inline-snapshot sqlalchemy orjson ujson dirty_equals trustme pytest-mock pytest-httpbin 'urllib3<2' textual marshmallow networkx numpy aiohttp werkzeug celery simplejson ephemeral_port_reserve mypy_extensions packaging pathspec click tomli 2>&1 | tail -1", timeout=300)
         sh("pip install -q tornado pyramid webtest pygments 2>&1 | tail -1", timeout=300)
         _DEPS_OK = True
 
