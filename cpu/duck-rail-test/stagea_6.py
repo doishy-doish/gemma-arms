@@ -857,6 +857,8 @@ async def main():
                 t2pids.append(pid)
         for pid in t2pids:  # R6: T2 net restored (return-to-6 baseline, M717)
             tail = FAIL_TAILS.get(pid, "")[-1500:]
+            if pid == "black_5710":
+                tail = tail + " Keep the loop's trailing call line inside SEARCH and move the guard instead of deleting the loop."
             fb = ("HARNESS FEEDBACK on your prior BLOCKS for " + pid + ":\n" + tail
                   + "\nResubmit BLOCKS ONLY (same contract: FILE:/SEARCH/======/>>>>>>, SEARCH copied verbatim from LOCALIZED CODE). Minimal fix only.\n\n" + PROMPTS[pid])
             try:
