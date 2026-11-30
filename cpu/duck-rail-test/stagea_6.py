@@ -266,7 +266,7 @@ ALLOW = {
 }
 PROMPTS = {}
 for _pid in ISSUES:
-    PROMPTS[_pid] = "You are an expert Python engineer. Minimal fix only.\n\n" + ISSUES[_pid] + "\n\nLOCALIZED CODE (verbatim from the base commit; SEARCH blocks must be copied from here byte-for-byte):\n" + SLICES[_pid] + "\n" + CONTRACT
+    PROMPTS[_pid] = "You are an expert Python engineer. Ship the smallest correct fix that passes hidden tests: locate the fault in LOCALIZED CODE, apply one minimal edit, then emit exactly one FILE block and stop. If two fixes seem viable, keep the cleanest single one and never stack variants.\n\n" + ISSUES[_pid] + "\n\nLOCALIZED CODE (verbatim from the base commit; SEARCH blocks must be copied from here byte-for-byte):\n" + SLICES[_pid] + "\n" + CONTRACT
 TASKS = {
     """fastapi_14786""": {"repo": """fastapi/fastapi""", "base": """eacbce24c9d299c6a28110d9fc8ac50f53cddb08""", "test_patch": """--- a/tests/test_security_http_base.py
 +++ b/tests/test_security_http_base.py
