@@ -719,7 +719,7 @@ def harness(pid, reply, t, tag=None):
     except Exception as e:
         print("FETCH-FAIL " + pid + " " + str(e)[:200], flush=True)
         return "fetch-fail len=" + str(len(reply))
-    if pid == "AX_S4":
+    if pid == "black_5710":
         sh("tar xzf " + work + "/src.tgz -C " + work + " --strip-components=1 && cd " + work + " && pip install -q -e . 2>&1 | tail -1", timeout=600)
     else:
         sh("tar xzf " + work + "/src.tgz -C " + work + " --strip-components=1 && cd " + work + " && pip install -q -e . --no-deps 2>&1 | tail -1", timeout=300)
