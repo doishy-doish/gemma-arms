@@ -1,3 +1,4 @@
+# H26-CONTAINERB (2026-11-30): H25 + grader-only delta (full TESTFILES + junit RESOLVED, no -k). Prompts/slices/allow/turns byte-identical to veh-h25-ds11.py.
 # APEX6-V1-STAGED (2026-11-29): 6 locked single-issue slots (F2P-green + CPU Goldilocks KEEP), vehicle built, HELD for fire GO. Vault V1/V2 sealed out-of-vehicle. Base scratch/staged-apex6.py.
 """APEX6 -- PERMANENT FORWARD BENCH (single-issue geometry). READ THIS FIRST.
 WHAT IT IS: 6 active single-issue slots (S1..S6) on 6 UNSEEN repos + 2 sealed vault
@@ -801,17 +802,38 @@ def harness(pid, reply, t, tag=None):
     open(work + "/test_patch.diff", "w").write(t["test_patch"] if t["test_patch"].endswith("\n") else t["test_patch"] + "\n")
     sh("cd " + work + " && git apply test_patch.diff 2>&1 | head -5; echo TEST_APPLIED_RC=$?", timeout=60)
     ensure_deps()
-    tf = PYTESTS.get(pid, "")
-    trc, tout = sh("cd " + work + " && " + pyenv + " python -m pytest " + tf + " -v --tb=short -W ignore::PendingDeprecationWarning -W ignore::DeprecationWarning -p no:cacheprovider -p no:unraisableexception > pytest_out.txt 2>&1; echo PYTEST_RC=$?; tail -15 pytest_out.txt", timeout=300)
+    # H26 CONTAINER-B MIRROR: grade FULL test files touched by test_patch (no -k).
+    # -k scoping let plausible-shape diffs collect while failing sibling/new
+    # assertions in the same files (6589/7205/7433 dark zone) and let 7328
+    # collect on its pre-existing node without running its added test.
+    # Protected-path reset is already structural: wrong-file voids any test edit
+    # via ALLOW before we get here. Binary RESOLVED iff exit 0 + tests>0 +
+    # failures==0 + errors==0 (A7). Return-string contract unchanged (testrc=0/1)
+    # so T2 triggers + verdict parsers keep working.
+    tfs = " ".join(TESTFILES.get(pid, []))
+    trc, tout = sh("cd " + work + " && " + pyenv + " python -m pytest " + tfs + " --junitxml=junit.xml -v --tb=short -W ignore::PendingDeprecationWarning -W ignore::DeprecationWarning -p no:cacheprovider -p no:unraisableexception > pytest_out.txt 2>&1; echo PYTEST_RC=$?; tail -15 pytest_out.txt", timeout=600)
     sh("cp " + work + "/pytest_out.txt " + OUT_DIR + "/" + tag + ".pytest.txt", timeout=30)
     import re as _re
     _m = _re.search(r"PYTEST_RC=(\d+)", tout)
     _ptr = _m.group(1) if _m else "?"
-    print("TEST-RESULT " + pid + " rc=" + str(trc) + " pytest_rc=" + _ptr + " " + tout[-800:], flush=True)
-    if str(_ptr) != "0":
-        FAIL_TAILS[pid] = "pytest failed (pytest_rc=" + str(_ptr) + " blocks " + str(len(applied)) + "/" + str(n_bl) + "):\n" + tout[-1500:]
+    _jx = ""
+    try:
+        _jx = open(work + "/junit.xml").read()
+    except Exception as e:
+        _jx = ""
+    _mt = _re.search(r'<testsuite[^>]*tests="(\d+)"', _jx)
+    _tests = int(_mt.group(1)) if _mt else 0
+    _mf = _re.search(r'<testsuite[^>]*failures="(\d+)"', _jx)
+    _mff = int(_mf.group(1)) if _mf else 999
+    _me = _re.search(r'<testsuite[^>]*errors="(\d+)"', _jx)
+    _mee = int(_me.group(1)) if _me else 999
+    _resolved = (str(_ptr) == "0" and _tests > 0 and _mff == 0 and _mee == 0)
+    print("GRADE " + pid + " resolved=" + str(int(_resolved)) + " tests=" + str(_tests) + " failures=" + str(_mff) + " errors=" + str(_mee) + " pytest_rc=" + _ptr, flush=True)
+    if not _resolved:
+        FAIL_TAILS[pid] = "containerB fail (resolved=0 tests=" + str(_tests) + " failures=" + str(_mff) + " errors=" + str(_mee) + " pytest_rc=" + str(_ptr) + " blocks " + str(len(applied)) + "/" + str(n_bl) + "):\n" + tout[-1500:]
     print("APPLIED " + pid + " " + str(len(applied)) + "/" + str(n_bl) + " blocks", flush=True)
-    return "collected len=" + str(len(reply)) + " testrc=" + _ptr + " blocks=" + str(len(applied)) + "/" + str(n_bl)
+    print("TEST-RESULT " + pid + " rc=" + str(trc) + " pytest_rc=" + ("0" if _resolved else "1") + " " + tout[-800:], flush=True)
+    return "collected len=" + str(len(reply)) + " testrc=" + ("0" if _resolved else "1") + " blocks=" + str(len(applied)) + "/" + str(n_bl)
 
 async def main():
     s = DuckAISession(model="tinfoil/gemma4-31b", timeout=240.0)
@@ -936,6 +958,22 @@ ISSUES["celery_11109"] = "ISSUE (celery_11109 in celery/celery): Signature.__ini
 ALLOW["celery_11109"] = ["celery/canvas.py"]
 TASKS["celery_11109"] = {"repo": "celery/celery", "base": "22be744ff2d8812a2e0538141b72ac04d5883dce", "test_patch": "--- a/t/unit/tasks/test_canvas.py\n+++ b/t/unit/tasks/test_canvas.py\n@@ -196,6 +196,13 @@ def test_getitem_property(self):\n         assert SIG.options == {'task_id': 'TASK_ID'}\n         assert SIG.subtask_type == ''\n \n+    def test_init_preserves_kwargs_when_caller_mutates_dict(self):\n+        kwargs = {'y': 1}\n+        sig = self.add.signature(args=(10,), kwargs=kwargs)\n+        kwargs['y'] = 2\n+\n+        assert sig() == 11\n+\n     def test_call(self):\n         x = Signature('foo', (1, 2), {'arg1': 33}, app=self.app)\n         x.type = Mock(name='type')\n"}
 PYTESTS["celery_11109"] = "t/unit/tasks/test_canvas.py -k test_init_preserves_kwargs_when_caller_mutates_dict"
+# H26-CONTAINERB DATA (grader-only delta vs H25; prompts/slices/allow/turns/prompts unchanged).
+# TESTFILES = full files touched by each task's test_patch (H25-data.json testFiles).
+# Grading runs these whole files with --junitxml, no -k filter.
+TESTFILES = {
+    "fastapi_5077": ["tests/forward_reference_type.py", "tests/test_wrapped_method_forward_reference.py"],
+    "fastapi_9425": ["tests/test_return_none_stringified_annotations.py"],
+    "fastapi_13920": ["tests/test_dependency_pep695.py"],
+    "fastapi_14258": ["tests/test_router_circular_import.py"],
+    "fastapi_14479": ["tests/test_invalid_sequence_param.py"],
+    "fastapi_14786": ["tests/test_security_http_base.py", "tests/test_security_oauth2_authorization_code_bearer.py"],
+    "requests_7328": ["tests/test_requests.py"],
+    "requests_7427": ["tests/test_utils.py"],
+    "requests_7433": ["tests/test_requests.py"],
+    "requests_6589": ["tests/test_requests.py"],
+    "requests_7205": ["tests/test_utils.py"],
+}
 # H25-DS11 DATA (M1024; 11 DS-11 tasks from dl-tasks.jsonl; SLICES=enclosing fn of first gold hunk at base; PYTESTS=-k scoped; ISSUES=problem_statement + H24 doctrine).
 SLICES["fastapi_5077"] = "        fields_to_extract = get_cached_model_fields(first_field.type_)\n        return fields_to_extract\n    return fields\n\n\ndef get_flat_params(dependant: Dependant) -> List[ModelField]:\n    flat_dependant = get_flat_dependant(dependant, skip_repeats=True)\n    path_params = _get_flat_fields_from_params(flat_dependant.path_params)\n    query_params = _get_flat_fields_from_params(flat_dependant.query_params)\n    header_params = _get_flat_fields_from_params(flat_dependant.header_params)\n    cookie_params = _get_flat_fields_from_params(flat_dependant.cookie_params)\n    return path_params + query_params + header_params + cookie_params\n\n\ndef get_typed_signature(call: Callable[..., Any]) -> inspect.Signature:\n    signature = inspect.signature(call)\n    globalns = getattr(call, \"__globals__\", {})\n    typed_params = [\n        inspect.Parameter(\n            name=param.name,\n            kind=param.kind,\n            default=param.default,\n            annotation=get_typed_annotation(param.annotation, globalns),\n        )\n        for param in signature.parameters.values()\n    ]\n    typed_signature = inspect.Signature(typed_params)\n    return typed_signature\n\n\ndef get_typed_annotation(annotation: Any, globalns: Dict[str, Any]) -> Any:\n    if isinstance(annotation, str):\n        annotation = ForwardRef(annotation)\n        annotation = evaluate_forwardref(annotation, globalns, globalns)\n        if annotation is type(None):\n            return None\n    return annotation\n\n\ndef get_typed_return_annotation(call: Callable[..., Any]) -> Any:\n    signature = inspect.signature(call)\n    annotation = signature.return_annotation\n\n    if annotation is inspect.Signature.empty:\n        return None\n\n    globalns = getattr(call, \"__globals__\", {})\n    return get_typed_annotation(annotation, globalns)\n\n\ndef get_dependant(\n    *,\n    path: str,\n    call: Callable[..., Any],\n    name: Optional[str] = None,\n    own_oauth_scopes: Optional[List[str]] = None,\n    parent_oauth_scopes: Optional[List[str]] = None,\n    use_cache: bool = True,\n    scope: Union[Literal[\"function\", \"request\"], None] = None,\n) -> Dependant:\n    dependant = Dependant(\n        call=call,\n        name=name,\n        path=path,\n        use_cache=use_cache,\n        scope=scope,\n        own_oauth_scopes=own_oauth_scopes,\n        parent_oauth_scopes=parent_oauth_scopes,\n    )\n    current_scopes = (parent_oauth_scopes or []) + (own_oauth_scopes or [])\n    path_param_names = get_path_param_names(path)\n    endpoint_signature = get_typed_signature(call)\n    signature_params = endpoint_signature.parameters\n    if isinstance(call, SecurityBase):\n        security_requirement = SecurityRequirement("
 ISSUES["fastapi_5077"] = "ISSUE (fastapi_5077 in fastapi/fastapi): ✨ Add support for wrapped functions (e.g. `@functools.wraps()`) used with forward references\n\nFixes #5065 where the `globalns` computation in `get_typed_signature` misses an edge case handled by `typing.get_type_hints`. This PR makes the logic similar to `get_type_hints`.\n\n## Background\n\n`functools.wraps` updates the annotations and type signature to match the wrapped function. However, it copies the `__annotations__` dict verbatim, including forward references (strings). `get_type_hints` handles this by [dereferencing the `__wrapped__` attribute](https://github.com/python/cpython/blob/576dd901170af30fc50b0a7f07a388b38fd724a9/Lib/typing.py#L2314-L2315) until it gets to the original function, then uses the `__globals__` of _that_ function.\n\n## Testing\n\nI added a test case which reproduced the `NameError` seen in #5065. The test passes after my commit updating the implementation of `get_typed_signature`:\n\n```\ntests/test_wrapped_method_forward_reference.py:24:\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nfastapi/routing.py:617: in decorator\n    self.add_api_route(\nfastapi/routing.py:556: in add_api_route\n    route = route_class(\nfastapi/routing.py:425: in __init__\n    self.dependant = get_dependant(path=self.path_format, call=self.endpoint)\nfastapi/dependencies/utils.py:279: in get_dependant\n    endpoint_signature = get_typed_signature(call)\nfastapi/dependencies/utils.py:249: in get_typed_signature\n    typed_params = [\nfastapi/dependencies/utils.py:254: in <listcomp>\n    annotation=get_typed_annotation(param, globalns),\nfastapi/dependencies/utils.py:266: in get_typed_annotation\n    annotation = evaluate_forwardref(annotation, globalns, globalns)\npydantic/typing.py:76: in pydantic.typing.evaluate_forwardref\n    ???\n../../.pyenv/versions/3.9.1/lib/python3.9/typing.py:533: in _evaluate\n    eval(self.__forward_code__, globalns, localns),\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\n>   ???\nE   NameError: name 'ForwardRef' is not defined\n\n<string>:1: NameError\n============================================================== short test summary info ===============================================================\nFAILED tests/test_wrapped_method_forward_reference.py::test_wrapped_method_type_inference - NameError: name 'ForwardRef' is not defined\n================================================================= 1 failed in 0.59s ==================================================================\n``` OPERATING ORDER (Kaggle stage2-max port): verify before submitting - reproduce the failure with the named test, re-run it after the edit, and submit only on green, never on zero collected tests. Ship the smallest source-only diff: one hypothesis, one minimal edit, no test files, no repro files, no reformat."
