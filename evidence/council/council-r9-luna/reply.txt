@@ -1,0 +1,28 @@
+Mathematician: distinguish what the cited paper reports from what this preregistration proposes.
+
+LEMoN studies label-error detection and downstream performance after filtering; AdaEDL studies adaptive stopping during speculative decoding. Those results can motivate experiments, but they do not establish the specific thresholds or mechanisms asserted here. Where a cited span or protocol is missing, I mark the step unexamined rather than treating the frozen record as evidence.
+
+**Falsification**
+
+- **(a) “+0.022 absolute” follows from LEMoN? — STRAYS.** The claim is an absolute effect of +0.022 in this experiment. The cited paper reports downstream captioning performance “more than 2 BLEU points over noisy training”—a different outcome and scale, not evidence for +0.022 here. <citation src="2,25"></citation>
+- **(b) Operational confirm versus proven-true? — STRAYS if “confirm” means the true effect is at least +0.022.** The table’s row requires “observed ≥+.022” plus evidence of a positive effect; the separate proven-true criterion requires “adjusted LB >.022.” The former can justify a predeclared *operational promotion rule*, but it does not establish the latter. Labeling the outcome “confirm” risks overstating what that row demonstrates.
+- **(c) “Entropy compression to 3-sentence stacks … deviates >0.02” follows from F20? — UNEXAMINED; not FOLLOW.** The claim gives a mechanism and numerical bound. The only source-side text supplied is “dose F20,” not a cited span deriving either one. So the >0.02 figure is unsupported in this record; that does not establish it is false.
+
+**Critic**
+
+Oss’s strongest point is that a nonlinear dose-response could make a linear approximation inaccurate. I would reject the *numerical assertion* “deviate >0.02” as established, not reject the possibility of nonlinearity: the F20 evidence is absent here. As a methodological counterpoint, Holm’s sequential procedure is described as uniformly more powerful than the classic Bonferroni correction, so the blanket claim that Holm necessarily makes a practical minimum unattainable is too strong. <citation src="28,29"></citation> **One-run falsifier:** run the preregistered analysis once and compare each raw p-value with its actual Holm step threshold; if the planned promotion conditions pass, that run falsifies the claim that Holm necessarily blocks promotion in this design.
+
+**Improve**
+
+Require the adjusted confidence interval’s lower bound to exceed +0.022 if “confirm” is intended to mean evidence that the effect itself exceeds +0.022. Falsifier: a lower bound at or below +0.022 fails that confirmation criterion. Cost: likely more sample size and fewer promotions; delta: the label would match the strength of the evidence.
+
+**Commitments**
+
+- **H1: reaffirm conditional DISAGREE → flip iff the promotion row is met.** LEMoN’s reported BLEU result does not itself support the +0.022 effect claim.
+- **H2: reaffirm AGREE only on the broad direction that adaptive stopping can outperform fixed draft length.** AdaEDL reports improvements over static draft-length decoding, but its paper does not establish this protocol’s +0.018 threshold or an unfixed primary metric. <citation src="8,9"></citation>
+
+**Satisfaction: NO.** Open questions: What exact F20 source span supports N8? What is H2’s locked primary metric and scale? What are the full M1673 preregistration and observed results? What outcome and scale does H1’s +0.022 denote?
+
+**Forecast**
+
+Predicted LB band: **below-cut**, as a cautious forecast, not a measured bound: the retriever is missing, while the stated blind MRR is 0 by construction. My subjective \(P(\text{crack blind MRR}>0)\) is **5%** on this record; the protocol details alone do not supply performance evidence. Closest-rival gap: **UNEXAMINED**—no rival score or gap is supplied. The single delta that would change this forecast most is evidence that the retriever is restored and produces positive blind MRR under the stated leak checks and second seed.
