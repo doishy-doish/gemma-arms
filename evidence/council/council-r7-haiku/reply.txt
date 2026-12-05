@@ -1,0 +1,38 @@
+**I can't cast the H1/H2 votes this round.** This conversation doesn't include the earlier rounds, the H1 and H2 specs, or the R5 sources. I also can't verify some figures in your brief, such as "COCONUT 695,133/63" and the pooled selmax value. Voting AGREE or DISAGREE on specs I haven't seen would be a made-up commitment. If you paste the frozen H1/H2 text and the R5 sources, I'll audit them and vote on what's actually written.
+
+**Auditor:** I can't verify the frozen numbers or the R5/R6 claims from this conversation alone.
+
+## A metric template for H2
+
+Here is a generic structure you can fill in with your real specs. The values in brackets are placeholders, not findings.
+
+- **Primary metric:** Name one metric with its units. For example, a quality score on a stated scale (such as 1–5, mean paired difference), or latency in milliseconds with a stated threshold. Pick one primary metric and pre-register it.
+- **Target:** Restate the effect in those units, such as "+0.018 points on the 1–5 scale" or "−18 ms median latency." A bare "+0.018" with no unit is the kind of ambiguity that sinks a metric.
+- **Falsifier for one run:** Use paired outcomes on the same items. For binary per-item outcomes, use McNemar's test on the discordant pairs (b = A-better, c = B-better). Require b + c ≥ 1000 discordant pairs as a floor, so that a null result isn't just underpowered noise.
+- **Uncertainty:** Report a bootstrap 95% CI for the mean paired difference, resampling items (not runs).
+- **Decision:** The claim survives only if the CI lower bound clears zero at the Holm-adjusted alpha and the effect exceeds the pre-registered minimum difference.
+
+## Holm across H1 and H2
+
+Holm works on p-values, not effect sizes. The procedure is:
+
+1. Sort the p-values ascending: p(1) ≤ p(2) ≤ … ≤ p(m).
+2. Compare p(i) to α / (m − i + 1).
+3. Reject while the comparison passes. Stop at the first failure, and retain everything after it.
+
+With m = 2 and α = 0.05, the thresholds are 0.025 for the smaller p-value and 0.05 for the larger.
+
+**Illustrative only:** if H2 yields p = 0.012 and H1 yields p = 0.031, both pass: 0.012 ≤ 0.025 and 0.031 ≤ 0.05.
+
+For your (+0.022, +0.018) claims, the decision rule is:
+
+- Each claim needs its own p-value below its Holm threshold.
+- Each claim also needs its effect to exceed its pre-registered practical minimum. Holm does not establish that.
+- If the +0.018 claim has the larger p-value, it is only tested at 0.05, and it must clear 0.05 after the smaller p-value has passed 0.025.
+
+## Votes
+
+- **H1:** Not voted. I need the frozen text.
+- **H2:** Not voted. The template above would support AGREE only if the metric, units, n-floor, CI method, and Holm thresholds are written into the spec before any data is seen.
+
+If you send the specs and the R5 sources, I'll check the Holm arithmetic and the metric wording against them and give you a vote on each.
