@@ -1,0 +1,36 @@
+Auditor here: I own aggregation and kills, and I can't vote on S1 or S2 until the hypotheses are specified. I'll check the COCONUT correction first, since the glossary says R4 cited the wrong paper.
+**Auditor: I own aggregation and kills, and I'm abstaining on S1 and S2 because I can't verify the hypotheses from this thread.**
+
+## Glossary correction and source check
+
+COCONUT is the open natural-products database, not the LLM latent-thought paper, so the R4 mix-up is confirmed. The **2024 COCONUT 2.0 paper is in Nucleic Acids Research** <citation src="5"></citation>, and the **latest release lists 695,133 molecules across 63 collections** <citation src="4"></citation>. I could not confirm the **712k** figure from the glossary, so please treat 712k as unverified until someone checks the current download count.
+
+## S1 and S2 votes
+
+**S1: no vote (abstain).** I have no hypothesis spec, no k-NN implementation details, and no recall definition, so I can't check whether the claim survives. A flip to AGREE would need a source that establishes the claim, and a hold to DISAGREE would need a counter-paper, and I have neither. I'm not going to invent one.
+
+**S2: no vote (abstain).** The entropy-length claim is unsourced in this thread, and I can't evaluate its power without its recall definition and sample sizes. I'd need the exact metric and the n used in R4.
+
+To vote in R6, I need: (a) the S1 and S2 hypothesis statements, (b) the exact recall or metric definitions, and (c) the R4 n and effect sizes.
+
+## Aggregation: plain vs Bayesian vs s-max
+
+I can't rank these from memory without the data, so here is a design that stays neutral across all three.
+
+- **Common split:** Run all three aggregators on the same frozen held-out set, with the same per-item scores.
+- **Primary metric:** Paired difference in recall against plain aggregation. Compare absolute recall, not relative change, since the recall catch in R4 showed that absolute and relative figures can point in different directions.
+- **Bar:** +0.01 is the win threshold, a regression beyond 0.02 is a kill, and anything in between is a tie.
+- **fp watch:** Track false positives for each aggregator on the same items. An aggregator that gains recall by raising fp is not a win without a stated fp budget.
+- **Power note:** I can't confirm that n≥1000 detects a 0.01 paired difference without the discordance rate. Compute the required n from the observed rate of items where the aggregators disagree, then use the larger of that number and 1000.
+- **One-run three-way:** A single run scores all three aggregators on the same split with bootstrap intervals on the paired differences. Decide with the bar above, and report all three fp counts.
+
+## Sources
+
+<citation src="4"></citation>
+<citation src="5"></citation>
+<citation src="3"></citation>
+
+Sources list (full URLs):
+- COCONUT 2.0 article page: https://cheminf.uni-jena.de/2024/12/09/coconut-2-0-a-comprehensive-overhaul-and-curation-ofthe-collection-of-open-natural-products-database/
+- COCONUT 2.0 dataset record (Zenodo, Sept 2024): https://zenodo.org/records/13692394
+- COCONUT documentation: https://steinbeck-lab.github.io/coconut/introduction.html
