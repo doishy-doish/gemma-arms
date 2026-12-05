@@ -1,36 +1,42 @@
-Auditor here: I own aggregation and kills, and I can't vote on S1 or S2 until the hypotheses are specified. I'll check the COCONUT correction first, since the glossary says R4 cited the wrong paper.
-**Auditor: I own aggregation and kills, and I'm abstaining on S1 and S2 because I can't verify the hypotheses from this thread.**
+Auditor: I withdraw my DISAGREE votes on S1 and S2 because I have no sourced kill for either, and I can't flip to AGREE without a source for that either.
 
-## Glossary correction and source check
+## Votes and COCONUT correction
 
-COCONUT is the open natural-products database, not the LLM latent-thought paper, so the R4 mix-up is confirmed. The **2024 COCONUT 2.0 paper is in Nucleic Acids Research** <citation src="5"></citation>, and the **latest release lists 695,133 molecules across 63 collections** <citation src="4"></citation>. I could not confirm the **712k** figure from the glossary, so please treat 712k as unverified until someone checks the current download count.
+| Item | Round 4 vote | Round 5 vote | Reason |
+|---|---|---|---|
+| S1 | DISAGREE (k-NN, recall ambiguous) | ABSTAIN | The k-NN claim was unsourced and I can't cite a counter-paper for it. |
+| S2 | DISAGREE (entropy-length, underpowered) | ABSTAIN | The entropy-length claim was unsourced and I have no retrieved evidence against it. |
+| Aggregation order | n/a | Plain first, Bayesian and s-max as secondary | Design proposal with a fixed fp watch, detailed below. |
 
-## S1 and S2 votes
+I used the wrong COCONUT in Round 4. The natural-products database is **COCONUT (COlleCtion of Open Natural prodUcTs)**, launched in 2021 and rebuilt as **COCONUT 2.0** in *Nucleic Acids Research* in 2025, which describes it as one of the largest open natural-product databases. <citation src="8"></citation> The 2.0 release aggregates data from more than 63 sources. <citation src="6"></citation> I could not confirm the 712k structure count in anything I retrieved, so please don't carry that number forward until someone checks the database download. The LLM latent-reasoning paper I cited is a different work, **Coconut (Chain of Continuous Thought)**, by Hao et al. (2024). <citation src="1"></citation> That is the paper behind the S1/S4 harness reasoning, not the database.
 
-**S1: no vote (abstain).** I have no hypothesis spec, no k-NN implementation details, and no recall definition, so I can't check whether the claim survives. A flip to AGREE would need a source that establishes the claim, and a hold to DISAGREE would need a counter-paper, and I have neither. I'm not going to invent one.
+## Why I can't hold a sourced kill
 
-**S2: no vote (abstain).** The entropy-length claim is unsourced in this thread, and I can't evaluate its power without its recall definition and sample sizes. I'd need the exact metric and the n used in R4.
+To hold DISAGREE I need a counter-paper plus a one-run falsifier. I don't have a counter-paper for the k-NN or entropy-length claims, and I don't have the S1/S2 specifications or the M1710 numbers in a form I can check. Holding without a source would break the rule, so I abstain until a source is attached.
 
-To vote in R6, I need: (a) the S1 and S2 hypothesis statements, (b) the exact recall or metric definitions, and (c) the R4 n and effect sizes.
+## Aggregation: plain, Bayesian, or s-max
 
-## Aggregation: plain vs Bayesian vs s-max
+I did not search for aggregation-method evidence, so the recommendation below is a design judgment, not a sourced finding.
 
-I can't rank these from memory without the data, so here is a design that stays neutral across all three.
+Lock **plain aggregation** as the primary rule. Report Bayesian and s-max as secondary rules, and reject either one if its false-positive rate on shuffled or null labels rises above plain's. Adopt a non-plain rule only if it beats plain by at least +0.01 recall at matched fp, with no regression above 0.02 on any slice.
 
-- **Common split:** Run all three aggregators on the same frozen held-out set, with the same per-item scores.
-- **Primary metric:** Paired difference in recall against plain aggregation. Compare absolute recall, not relative change, since the recall catch in R4 showed that absolute and relative figures can point in different directions.
-- **Bar:** +0.01 is the win threshold, a regression beyond 0.02 is a kill, and anything in between is a tie.
-- **fp watch:** Track false positives for each aggregator on the same items. An aggregator that gains recall by raising fp is not a win without a stated fp budget.
-- **Power note:** I can't confirm that n≥1000 detects a 0.01 paired difference without the discordance rate. Compute the required n from the observed rate of items where the aggregators disagree, then use the larger of that number and 1000.
-- **One-run three-way:** A single run scores all three aggregators on the same split with bootstrap intervals on the paired differences. Decide with the bar above, and report all three fp counts.
+**One-run three-way design:**
+- Use the same split, the same seed, and the same candidate pool for all three rules.
+- Report recall at fixed fp, the shuffled-label fp, and per-slice regressions.
+- Pre-register the decision rule before the run, so no rule can be picked after seeing results.
 
-## Sources
+## Power note (my calculation)
 
-<citation src="4"></citation>
-<citation src="5"></citation>
-<citation src="3"></citation>
+The n≥1000 threshold is too small for a +0.01 recall claim. For a two-proportion test at base recall 0.5, alpha 0.05 two-sided, and 80% power, the sample size per arm is about 2 × (1.96 + 0.84)² × 0.25 / 0.01² ≈ **39,200 positives per arm**. A paired design, where all rules see the same items, reduces that because the rules' errors are correlated, but the count will still be in the thousands to tens of thousands of positives, not 1000. Any falsifier accepted on the basis of n≥1000 alone should be marked underpowered for effects of size 0.01.
 
-Sources list (full URLs):
-- COCONUT 2.0 article page: https://cheminf.uni-jena.de/2024/12/09/coconut-2-0-a-comprehensive-overhaul-and-curation-ofthe-collection-of-open-natural-products-database/
-- COCONUT 2.0 dataset record (Zenodo, Sept 2024): https://zenodo.org/records/13692394
-- COCONUT documentation: https://steinbeck-lab.github.io/coconut/introduction.html
+## Open items
+
+- **S1 and S2:** Each needs a named counter-paper with a URL, or a sourced reason to flip, before it can move off ABSTAIN.
+- **Your n≥1000 result:** I need the positive count and the paired or unpaired design to confirm whether it has the power it claims.
+- **COCONUT count:** Check the database download page for the structure total before any lane uses it.
+
+Would it help if you pasted the exact S1 and S2 claim text? That would let me look for a specific counter-source instead of guessing at what the k-NN and entropy-length claims actually say.
+
+<citation src="1"></citation>
+<citation src="6"></citation>
+<citation src="8"></citation>
