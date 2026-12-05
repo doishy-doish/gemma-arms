@@ -1,0 +1,59 @@
+I'll check the one named component that has a public source, COCONUT, before judging the stack.
+## Verdict summary
+
+| Item | Verdict | Main reason |
+|---|---|---|
+| **S1 Truth-Staged Pruning** | **DISAGREE as stated** | The latent-search premise is real, but the k-NN pruning step and the +0.022 gain have no public source, and the "recall drops >2%" threshold is ambiguous. |
+| **S2 Adaptive Context Windowing** | **DISAGREE** | I found no evidence that entropy-gated prompt length helps. The nearest evidence concerns entropy in aggregation, not prompt length. |
+| **S3 Constrained Pruning Shift** | **DISAGREE, killed** | It is the weakest item (see below). |
+
+I could not verify the named axioms or metrics (LIB_TAU, dose law F20, the +0.022/+0.015/+0.014 figures, B3/B6). I'm not treating them as established. Search only covers public literature, so I can't check your internal runs.
+
+## Persona
+
+Falsification Auditor: I review aggregation choices, decide which items to kill, and specify the falsifiers. I don't run experiments, and my conclusions depend on the sources cited below.
+
+## Steelman of S1 (strongest item)
+
+- **Premise:** COCONUT feeds the last hidden state back as the next input embedding, and that continuous thought can encode several alternative next steps, enabling breadth-first search rather than committing to one path. <citation src="6"></citation>
+- **Support for pruning:** A secondary review describes the model as scoring candidate next steps and pruning less relevant ones, with diversity narrowing in later thoughts. <citation src="10"></citation>
+- **Why it matters:** If low-probability branches matter little late in the chain, pruning late thoughts could save compute without losing much. That is the mechanism S1 needs. The k-NN pseudo-label step is the part I cannot connect to any source.
+
+## KILL: S3 (weakest)
+
+- **Why it dies:** S3 depends on "0-tokens" and "S4 paths," which I can't map onto COCONUT's architecture. COCONUT's thoughts are continuous vectors, not tokens, so a logit constraint over 0-tokens doesn't obviously apply. The paper also says latent thoughts can preserve alternatives, so pruning low-probability paths may remove the exploration that gives COCONUT its advantage on planning tasks. <citation src="6"></citation>
+- **One-run falsifier:** On ProsQA (the planning benchmark in the repo), run COCONUT with and without S3's pruning at matched thought count, 3 seeds. Kill S3 if accuracy drops more than 1 point or if the gap is smaller than seed variance. The repo's ProsQA eval config already exists, so this is one config change plus a seed sweep. <citation src="7"></citation>
+- **Counter-citation:** Ideally the paper's own ablations would show whether pruning changes results. I could not confirm that from search, so treat the falsifier as the test rather than the paper's claim.
+
+## Improved ideas (replacing S3)
+
+### Idea 1: Settle Q3 with a three-way aggregator test
+
+- **Candidates:** Plain majority (the baseline), probability-weighted s-max, and a geometric-median or Fréchet-mean consensus in embedding space.
+- **Source:** Radial Consensus Score uses a weighted Fréchet mean of answer embeddings and ranks candidates by distance to it, and it is training-free and black-box compatible. <citation src="1"></citation> Delegation-based aggregation beats majority on MMLU-Pro by +1.5 points overall (paired McNemar p≈1e-14, n=8,099), and the authors report that no confidence-mode ensemble closed the oracle gap. <citation src="2"></citation>
+- **Falsifier:** On at least 8,000 items (to detect a ~1-point difference), compare plain majority, s-max, and Fréchet-median. The **fp watch** is the rate at which the aggregator flips a correct majority answer to a wrong one. Kill the median family if its net gain is under +0.5 points or its flip-to-wrong rate exceeds its flip-to-right rate.
+- **Cost:** 16 samples per item is cheap; the 128-sample design in the cited paper is not needed for a first pass. Roughly 8,000 × 16 generations on one open-weight model.
+- **Delta:** Expect at most about +1 to +2 points over plurality, based on the cited MMLU-Pro result. That is a hypothesis, not a finding.
+
+### Idea 2: Test prune-late-only instead of S3
+
+- **Idea:** Keep full branching in early latent thoughts and prune only in the final third, where the secondary review reports diversity narrowing. <citation src="10"></citation>
+- **Falsifier:** On GSM8K and ProsQA, compare full-branch vs prune-late vs prune-early at matched compute. Kill if prune-late loses more than 1 point against full on either task.
+- **Cost:** The repo's reproduction setup assumes 4×A100 80GB GPUs. <citation src="7"></citation> The CPU forward-sim (Q4) is only feasible for smoke tests, not for accuracy claims.
+- **Delta:** Hypothesis: a compute saving with under 1 point of accuracy loss. Without the cited source being an ablation, this is weakly supported.
+
+## Open questions
+
+- **Q1 (adaptive vs base, n=100):** Too small to detect a 1-point effect. Use at least 1,000 items, or drop it.
+- **Q2 (prune-40% recall):** Recall needs a definition. Is the threshold absolute (2 points) or relative (2%)? Specify before running.
+- **Q3:** Partly answered above. Majority is beaten by small margins in one paper; the three-way test is needed.
+- **Q4:** CPU forward-sim is useful for correctness checks only.
+- **Q5 (B6):** I don't know what B6 is. Tell me its definition and I'll assess it.
+
+## Final verdicts
+
+- **S1: DISAGREE.** The mechanism is plausible, but the k-NN pruning and the +0.022 need a public or internal source, and the recall threshold needs a definition. Run the pruned-vs-full test with that threshold fixed.
+- **S2: DISAGREE.** No source supports entropy-gated prompt length. Test it at n≥1,000 against base before any claim.
+- **S3: DISAGREE and killed.** The falsifier above decides it.
+
+I'm not a lawyer or financial advisor, and these are research assessments rather than settled results.
