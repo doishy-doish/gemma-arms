@@ -1,0 +1,56 @@
+FORECASTER: the H1 effect looks real but thin, the H2 threshold rests on a figure nobody has traced, and the blind-set zero can't yet be read as evidence of no crack.
+
+## Free-text forecast
+
+The record gives me no way to independently verify H1 or H2, so this forecast is conditioned on the frozen record. The most important number is the margin: H1's effect of +0.022 clears H2's >0.02 threshold by only 0.002 points, and N8 says that threshold figure has never been examined. Until someone produces the span behind the 0.02, the H2 decision rule is anchored to an unverified number. The blind M1673 result of 0 is also weak, because a zero count only means something if the blind n is known, and the record doesn't state it.
+
+## Forecast
+
+| Item | Value | Basis |
+|---|---|---|
+| Recall LB band (H1, 40% prune) | **0.94 to 0.97, conditioned** | Assumes the N9 value of about 0.962 is the recall lower bound. Its denominators (N12) are unresolved, so the band is wide. |
+| P(crack, blind MRR > 0), M1673 | **About 0.05 to 0.10, conditioned** | Observed 0 blind. With an unknown n, I can't apply a rule-of-three bound, so this is a judgment, not a calculation. |
+| Gap (effect vs. threshold) | **0.002 points** | 0.022 minus 0.020. |
+| Pool count discrepancy | **16,867 (about 2.4%)** | 712,000 minus 695,133, both as written in the record. |
+| False-positive reduction | **72.2% relative, 0.1154 absolute** | 0.1598 to 0.0444. |
+| Prior that a 40% prune keeps recall in an external corpus | **UNCONDITIONED** | Not derivable from the record. |
+
+**Single biggest delta:** The traceability of the >0.02 figure. If it cannot be tied to a source span, H2's 4-way decision loses its anchor and the H2 status moves from HOLD toward withdrawn.
+
+**Evidence that would move the forecast most:** (a) the span for the 0.02 figure, (b) the blind n for M1673, and (c) the resolved N12 denominators. The first two move the H2 and crack estimates; the third moves the recall band.
+
+## Critic
+
+**Steelman of the rival claim:** H1 holds. Two independent reviewers (Oss and local) agree, the effect is pre-specified with n ≥ 1000, McNemar is paired, and Holm correction is applied, so the +0.022 is a credible positive result.
+
+**Kill:** The claim that H2's threshold is established. The arithmetic is decisive here. A 0.002 margin on a pooled score of 0.4819 is about 0.4% relative, and the threshold itself is unexamined. One-run falsifier: bootstrap the H1 effect with 10k resamples. If the 95% CI lower bound falls below 0.020, the threshold claim fails. I can't cite a counter-paper for this, because I have not verified what the AdaEDL paper (https://arxiv.org/abs/2410.18351) or LEMoN (https://arxiv.org/abs/2407.18941) report beyond the record's summary.
+
+## Improve
+
+**Idea:** Gate H2 on the bootstrap CI lower bound of the effect rather than the point estimate. Require the 10k-resample 95% CI lower bound to exceed 0.020 before any H2 pass.
+
+- **Cost:** One bootstrap run on existing paired data. This is inexpensive compared with new experiments.
+- **Delta:** Converts a point-estimate pass into a conservative one, cutting false-positive H2 passes in a regime where the margin is 0.002.
+- **Falsifier:** If the CI lower bound is already above 0.020 on current data, the gate adds no information and the idea is dropped.
+
+## Votes (reason-based)
+
+- **H1: DISAGREE on sufficiency.** The effect is real, but the recall LB depends on denominators (N12) that are not resolved, and the pool count discrepancy (712k vs. 695,133) is unverified. I would change this to AGREE once N12 and the pool count are resolved.
+- **H2: HOLD, with no sign-off.** The 4-way decision and the threshold rest on the unexamined 0.02 figure. I would move to AGREE once that figure is traced to a span and the bootstrap gate passes.
+
+## Satisfaction
+
+**NO.** Open questions:
+
+1. Source span for the >0.02 threshold (N8).
+2. Resolution of N12 denominators, which affect the recall LB.
+3. Verification of the 712k pool count against 695,133.
+4. Blind n for M1673, needed for any crack estimate.
+5. Definition of the recall LB used in N9.
+6. User sign-off on the H2 amendment.
+
+## Forecast (final)
+
+The recall lower bound most likely sits between 0.94 and 0.97 on the record's assumption, and P(crack, blind MRR > 0) is roughly 0.05 to 0.10 pending the blind n. The gap is 0.002, and the single biggest delta is the traceability of the 0.02 figure.
+
+I'm not a statistician, so please have the bootstrap and McNemar analyses checked by someone who can see the raw paired data.
