@@ -1,0 +1,6 @@
+model=tinfoil/gpt-oss-120b
+reasoning=low
+tools=true
+prompt_file=scratch/duck-council-r11-oss-auditor.md
+prompt_bytes=2226
+reply_bytes=0
