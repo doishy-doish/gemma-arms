@@ -1,0 +1,14 @@
+Persona: Auditor—validating the mathematical viability of mechanisms against systemic failure modes.
+
+Steelman (Idea 1): The pseudo-labeling bridge solves the cold-start retrieval problem by treating the ranker as a teacher for the retriever, creating a self-correcting loop that extracts latent signal from the COCONUT pool.
+Kill (Idea 3): If LIB_TAU is systematically biased, s-max aggregation doesn't filter noise—it mathematically amplifies the most confident errors, turning systematic bias into catastrophic outliers. Falsifier: Test on a dataset where LIB_TAU correlates inversely with accuracy; failure if s-max delta is negative.
+
+Improved Idea A: Truth-Staged Pruning (Merge 1 + Haiku R1). Use k-NN pseudo-labels to identify redundant COCONUT clusters and prune the pool by 40% before retrieval to reduce noise.
+Falsifier: Comparison of pruned vs. full pool on M1710; failure if recall drops >2%.
+Cost: CPU free.
+Delta: +0.022 selmax (via higher signal-to-noise ratio).
+
+Improved Idea B: Constrained Pruning Shift (Merge 2 + Haiku R1). Apply logit-constraints to "0" tokens while simultaneously pruning low-probability transition paths in the S4 stack to force efficiency.
+Falsifier: S4 prompt set; failure if output entropy drops below baseline or S1 backfire occurs.
+Cost: CPU free.
+Delta: +0.014 selmax (via collapse prevention and path optimization).
