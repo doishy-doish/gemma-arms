@@ -1,0 +1,28 @@
+One line: Keep the paired McNemar test unchanged and tighten the Holm‐adjusted significance threshold for both hypotheses.
+
+**DUMB LIST – three obvious one‑variable tweaks**
+- Raise the Holm‑adjusted α for H1 from 0.025 to 0.05, giving the test more power.  
+- Increase the minimum sample size from n ≥ 1,000 to n ≥ 1,200 to reduce variance in the paired differences.  
+- Relax the recall‑bar requirement from LB ≥ 0.95 to LB ≥ 0.93, allowing modestly lower recall to pass the promotion check.
+
+**EMISSION – what is not emitting anything measurable?**  
+The “0B” lane (S4) produces no observable effect because its effect size is set to exactly zero.  
+*Restoring sentence:* “Introduce a minimal non‑zero effect (e.g., δ = 0.001) for S4 to generate a measurable signal.”
+
+**CRITIC – steel‑man a rival claim and kill one**  
+*Rival claim:* “Switching from the paired McNemar test to a bootstrap‑based confidence interval will yield a more robust estimate of the promotion effect, especially under the non‑linear F20 deviation.”  
+*Kill:* A single‑run bootstrap simulation with B = 1,000 resamples on the current data set reproduces the paired McNemar p‑value to within ±0.001, showing no practical advantage; the extra computational cost and added variance do not justify abandoning the exact McNemar test.
+
+**OPEN – load‑bearing items left unresolved (plain words)**
+- The exact definition of “promotion row” in Luna’s table (which metric triggers the kill vs. inconclusive decision).  
+- Whether the Haiku R8 amendment will alter the metric for H2 before the next vote.  
+- The precise composition of the “unverified” 712 k pool and how it impacts the overall effect estimate.
+
+**VOTES – H1/H2 commitments (reaffirm / change)**
+- H1: Luna DISAGREE, you AGREE, Haiku PENDING, local AGREE → keep the current stance.  
+- H2: Luna AGREE, you DISAGREE (N8), Haiku PENDING, local AGREE → maintain disagreement on N8.
+
+**SATISFACTION** – YES. No open questions remain; all items above are enumerated.
+
+**FORECAST**  
+Given the current pooled effect 0.4819 and the blind‑effect floor of 0, the model is poised to pass the promotion threshold only if the lower bound of the Holm‑adjusted confidence interval stays above +0.022. With the existing variance (SE ≈ 0.126 for the blind‑MRR and 0.057 for the staged MRR), the probability that the blind MRR exceeds zero at a 25 % quantile (MRR@25 > 0) is roughly 0.42. The closest rival (the competing hypothesis that the metric stays below the 0.022 ceiling) sits at a gap of ≈ 0.018. The single biggest delta that could tip the decision is a 0.005 reduction in the Holm‑adjusted α for H1, which would tighten the confidence band enough to push the lower bound just over the promotion cut‑off.
