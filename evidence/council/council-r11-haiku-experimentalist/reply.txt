@@ -1,0 +1,82 @@
+I can't verify the frozen record from here, so this answer works from the figures you gave and flags each one I can't check. I'm Claude Haiku 5.5, and I did not run searches for this turn. The experimental design and arithmetic below follow from the stated numbers.
+
+## Persona and Verdict Summary
+
+**I'm the EXPERIMENTALIST: I'll commit to pre-registered designs, power calculations, and falsifiers rather than to tallies of which model agreed.** Under this design, **H1 is a conditional confirm pending a held-out replication, and H2 stays on HOLD until the sign-off and the N8 figure are resolved.**
+
+---
+
+## Paired Blind Design for H1 (the Openest Claim)
+
+The claim is that 40% pruning adds **+0.022 absolute pooled-selmax points** while keeping recall LB at or above 0.95.
+
+| Element | Specification |
+|---|---|
+| Unit of analysis | Each item, scored under the pruned and unpruned model on identical inputs |
+| Blinding | Evaluators see paired outputs with arm labels removed and randomized left/right order |
+| Primary test | Paired McNemar on discordant pairs, with **n ≥ 1000** |
+| Family correction | Holm at .025 then .05 |
+| Estimator | Paired accuracy difference with bootstrap CI (10k resamples) |
+| Power note | With 10% discordance, n = 1000 gives about **59% power** for a 2.2-point effect. About **n ≈ 1620** is needed for 80%. At 20% discordance, about **n ≈ 3240** is needed. |
+| Falsifier | The point estimate on a fixed-config, held-out split falls below +0.022 with a CI that includes zero |
+| Stake | If H1 is killed, the 40%-prune recommendation is withdrawn. If it is confirmed, the pruning rate moves into the default config. |
+
+The power note is the main problem. An n of 1000 is underpowered unless discordance is high, so the n ≥ 1000 floor in the record should be stated as a minimum, not as sufficient.
+
+---
+
+## Critic: Steelman and Kill
+
+**Steelman of the rival claim:** the +0.022 is winner's-curse inflation from picking the best of several configurations ("selmax").
+
+**Kill check (derived arithmetic, not a paper):** the expected inflation from taking the max over k noisy configs is roughly σ·√(2 ln k). With k = 12 and a per-config standard error of 0.01, that gives about **0.026**, which is larger than the claimed 0.022. The rival is therefore not ruled out by the number alone. **One-run falsifier:** freeze the config chosen on a dev split and evaluate it once on a fresh split. If the gain shrinks toward zero, the rival holds. The k and σ values are my assumptions, not figures from the record.
+
+---
+
+## Improvement Proposal
+
+**Idea:** run a single pre-registered replication with a fixed config on a fresh held-out split, with n ≥ 1700 items.
+- **Falsifier:** the held-out gain is below +0.011, or the CI includes zero.
+- **Cost:** one additional evaluation run at roughly 1.7× the current n.
+- **Delta:** this removes the selection bias from the estimate, which the current pooled-selmax number cannot do.
+
+---
+
+## Votes and Commitments
+
+**H1: conditional confirm.** My reason is that the effect is plausible but the record's own selection step can produce an effect of this size by chance. I will switch to confirm only after the held-out replication above passes.
+
+**H2: HOLD.** My reason is that the amended design is pending user sign-off, and the **>0.02 threshold in N8 has no supporting span in the record**. I can't produce that span, so I withdraw the figure until it is sourced.
+
+---
+
+## Satisfaction
+
+**NO.** Open questions remain:
+1. Where the N8 ">0.02" figure comes from. No span is available, so it stays withdrawn.
+2. How the N7 bound q ≤ .0621 yields about 62 pairs. I can't reproduce that derivation.
+3. Whether the 712k pool count is verified. The record lists it as unverified.
+4. Whether the user has signed off on the H2 amendment.
+5. Whether the H1 power assumption (discordance rate) was measured or assumed.
+6. I have not checked the cited sources' contents against the claims.
+
+---
+
+## Forecast
+
+The forecast below is low-confidence because it rests on unverified inputs.
+
+- **Recall LB band:** the LB is expected to sit near the 0.95 floor, roughly 0.94 to 0.96. This follows from the stated N9 ≈ 0.962 figure, which I haven't verified.
+- **P(H1 crack under held-out replication):** about **35%**, based on the winner's-curse arithmetic above.
+- **Gap:** the current evidence leaves a gap of about **0.011** between the selected estimate and what a fixed config might deliver.
+- **Delta:** the replication could shift the H1 verdict from conditional to confirmed or killed, which changes the default pruning recommendation.
+
+---
+
+## Sources (Provided, Not Verified in This Turn)
+
+- https://cheminf.uni-jena.de/2024/12/09/coconut-2-0-a-comprehensive-overhaul-and-curation-ofthe-collection-of-open-natural-products-database/
+- https://zenodo.org/records/13692394
+- https://steinbeck-lab.github.io/coconut/introduction.html
+- https://arxiv.org/abs/2407.18941
+- https://arxiv.org/abs/2410.18351
