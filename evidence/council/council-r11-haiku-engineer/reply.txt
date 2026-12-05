@@ -1,0 +1,68 @@
+The record supports only partial verdicts. Several bank items depend on numbers I cannot trace to a run, and I have not run new searches because the frozen record already contains the sources I would need. Where a law fails on the record as written, I mark the claim down rather than strengthen it.
+
+**ENGINEER:** Gate every claim on a named run, and withdraw any figure that cannot be traced to one.
+
+---
+
+## Bank Table
+
+| Claim | Verdict | Law applied | Missing run |
+|---|---|---|---|
+| **H1-effect** (+0.022 absolute pooled-selmax points) | **HOLD** | The effect is stated as settled, but the pool it rests on is unreconciled: **695,133 / 63** in the record versus **712k** flagged as unverified. The n≥1000 paired McNemar and Holm .025/.05 requirements cannot be confirmed against an unverified denominator. | A reconciliation run that reports the pool count from source and recomputes the paired McNemar test with Holm correction on the verified pool. |
+| **H1-promotion** (40% prune with recall LB≥0.95) | **KILL as stated** | The recall lower bound is required, but the record gives only a point estimate of **~0.962** (N9). The N12 denominators are unresolved, so no lower bound can be computed. Haiku's review also flags a kill-rule as triggered, and the flip condition is not met. | A recall lower-bound computation on N9 using the N12 denominators, reported with its interval. Resubmission is possible after that run. |
+| **H2-amended** (AdaEDL median-latency primary, 1.8%, bootstrap 10k, N11 sequencing) | **HOLD** | The amendment is explicitly conditional on user sign-off, which is absent. Oss disagrees on N8, and the validation falsifier has not been run. | User sign-off on the amendment, plus the validation falsifier result. |
+| **N8-number** (the >0.02 figure) | **KILL (withdraw) until a span is produced** | The record states the number is unexamined. Under the law that a figure must trace to an examined span, it cannot stand. | Either a span from the source that yields >0.02, or a withdrawal of the figure. |
+
+---
+
+## Critic
+
+**Steelman of a rival claim:** N7 (q≤.0621, about 62 pairs) establishes that the effect is significant, since the threshold is met.
+
+**Kill:** The n≥1000 law is violated. Sixty-two pairs is about one-sixteenth of the required 1000, so the test cannot carry a significance claim under the stated law. **Falsifier:** Rerun the same q-test on at least 1000 paired items. If q no longer clears the threshold, or the pair count cannot reach 1000, the claim stays killed.
+
+---
+
+## Improve
+
+**Idea:** Run one pre-registered pass over the verified pool. It should compute the paired McNemar and Holm results and the recall lower bound on N9 with N12 denominators, reporting all three together.
+
+**Falsifier:** If the recall lower bound falls below 0.95, H1 promotion is dead regardless of the effect size.
+
+**Cost:** One compute run plus the 695,133 versus 712k reconciliation.
+
+**Delta:** It resolves the two largest open items, the recall bound and the pool count, in a single pass.
+
+---
+
+## Votes
+
+**H1 commitment:** I will not commit to promotion. I commit to treating the promotion claim as killed until the lower bound is computed, because the recall law cannot be checked without it.
+
+**H2 commitment:** I commit only to the conditional form, pending user sign-off. I do not commit to the broad direction, because Oss disagrees on N8 and the validation falsifier has not been run.
+
+---
+
+## Satisfaction
+
+**NO.** The following questions remain open:
+1. Does the pool equal 695,133 / 63 or 712k?
+2. What is the N9 recall lower bound on the N12 denominators?
+3. What span supports the >0.02 figure, or is it withdrawn?
+4. Has the user signed off on the H2 amendment?
+5. What is the H2 validation falsifier result?
+6. Does N7 reach the n≥1000 pair requirement?
+7. Does Oss's N8 disagreement hold after the span is examined?
+
+---
+
+## Forecast
+
+Without the N12 denominators, I can only give a rough band. My estimate for the recall lower bound is **0.93 to 0.955**, which is wide because the denominators are unknown. The point estimate of 0.962 sits about **0.012** above the 0.95 threshold, so the gap is small. My probability that the recall lower bound cracks below 0.95 is **roughly 0.45**. The delta is whatever the N12-denominator run returns: if the bound lands near 0.94, a further gain of about 0.01 would be needed to pass.
+
+**Sources:**
+- https://cheminf.uni-jena.de/2024/12/09/coconut-2-0-a-comprehensive-overhaul-and-curation-ofthe-collection-of-open-natural-products-database/
+- https://zenodo.org/records/13692394
+- https://steinbeck-lab.github.io/coconut/introduction.html
+- https://arxiv.org/abs/2407.18941
+- https://arxiv.org/abs/2410.18351
