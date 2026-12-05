@@ -1,0 +1,17 @@
+EXPERIMENTALIST — lock the estimand and failure rules before seeing outcomes; don’t let a favorable pooled number substitute for a reproducible paired result.
+
+The strongest rival case is that AdaEDL’s entropy-based stopping rule can improve latency in suitable settings: its paper reports gains across several configurations, so a narrowly specified replication is worth running. That does not establish a general latency claim, and the reported gain here remains conditional on preregistration and validation. <citation src="2"></citation>
+
+**Paired blind design:** For the open latency claim, make each row one fixed prompt × seed × hardware block, run baseline and candidate in randomized order under matched settings, and keep arm labels hidden through analysis. Estimate the median paired percent latency reduction; bootstrap paired rows 10,000 times and apply Holm across the four predeclared comparisons. Confirm only if the Holm-adjusted lower bound exceeds 1.8% and validation passes; kill if the adjusted upper bound is below 1.8% or validation fails; otherwise call it inconclusive, or invalid if the protocol was breached. The power note is that H1’s \(n=1{,}000\) and \(q\le .0621\) imply at most about 62 discordant pairs; at \(q=.0621\), the rough paired standard error is \(\sqrt{.0621/1000}\approx.0079\), so a .022 effect is only about 2.8 standard errors before multiplicity correction. I commit to withdrawing the unsupported “>0.02” figure unless its exact analysis span is produced; the stake is losing that headline result, not relabeling it as confirmed.
+
+**Critic:** Kill the *current evidentiary status* of the >0.02 figure—not the possibility that the true effect is positive. Its span is explicitly unexamined in this record. One audited rerun with the locked estimator is the falsifier: if the resulting interval does not support >0.02, withdraw the figure. The LEMoN paper reports task-specific evaluations, but that does not validate this separate pooled estimate. <citation src="1"></citation>
+
+**Improve:** Add a frozen, machine-readable analysis manifest (pair IDs, exclusions, estimator, code hash, and validation checks). Falsifier: an independent analyst cannot reproduce the primary estimate from the manifest. Cost: one audit pass and some release preparation; expected delta: fewer unresolved denominator and sequencing disputes, not a presumed increase in effect.
+
+**Verdicts — commitments**
+- **H1: DISAGREE, conditionally.** Keep the stated kill rules, but do not accept the effect until the bucket-8 falsifier, N12 denominators, and M1710 guards are resolved.
+- **H2: HOLD.** The amended design is plausible, but user sign-off and N11 sequencing are still pending; I would not treat broad-direction evidence as confirmation.
+
+**Satisfaction: NO.** Open questions: H1 bucket-8 result; N12 denominator definition; M1710 guard outcomes; N8’s exact >0.02 span; H2 user sign-off; N11 sequencing; and the precise validation-failure rule.
+
+**Forecast:** My subjective forecast is that the H1 recall lower bound lands near the stated threshold, but the full claim has a meaningful chance of failing the preregistered checks. **LB band:** 0.950–0.962 recall. **P(crack):** 0.60 for the current H1 claim under the full checks. **Gap:** unresolved bucket/denominator/guard details and the missing N8 span. **Delta:** no validated change to the stated +0.022 effect until the paired analysis is complete.
