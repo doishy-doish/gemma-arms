@@ -1,0 +1,19 @@
+This record mixes two unrelated papers with a separate database statistic, so none of the supplied study-specific thresholds can be treated as verified from those sources. I’ll distinguish what the papers say from what remains unexamined in the record.
+
+MATHEMATICIAN: A numerical claim is not established until its quantity, denominator, and supporting evidence are traceable.
+
+**H1 — flip condition: STRAYS.** The LEMoN paper describes “identify label errors” and reports gains in label-error detection and captioning; those passages do not establish a 40% prune point, a recall lower bound of 0.95, or the proposed flip condition. The supplied record itself says “Luna cond-DISAGREE” and mentions a “bucket-8 falsifier,” but gives no paper span or underlying observations that would resolve the disagreement. <citation src="1"></citation>
+
+**H2 — 1.8%: UNEXAMINED.** AdaEDL’s abstract reports “10%-57%” gains over static draft-length methods and “upto 10%” over other stopping methods. That does not verify a 1.8% median-latency effect under the amended protocol; the record calls the amendment “pending user sign-off,” and no supporting result span is provided. <citation src="7"></citation>
+
+**N8 — >0.02: UNEXAMINED.** The record explicitly says “The >0.02 NUMBER is UNEXAMINED - produce span or withdraw figure.” No source span, definition of the quantity, or denominator is supplied, so I cannot validate it. The cited database record’s “695,133” molecules and “63” collections are unrelated to this number. <citation src="11"></citation>
+
+**CRITIC.** Steelman: AdaEDL’s adaptive stopping approach is plausible, and its abstract reports improvements across multiple settings; that supports testing the method, not accepting the specific 1.8% figure. <citation src="7"></citation> Kill by arithmetic: \(695{,}133/63 \approx 11{,}033.9\), but that ratio is not evidence of an average number of unique molecules contributed per collection—the collections may overlap. The database lists the two totals, not that interpretation. <citation src="11"></citation>
+
+**IMPROVE.** Pre-register one paired benchmark for H2: same prompts, models, hardware, and load; compare median end-to-end latency against the static baseline; report the paired effect and bootstrap interval. Falsifier: the interval fails to support a reduction of at least 1.8%. Cost: two matched benchmark runs plus resampling. Delta: turns the proposed percentage into a reproducible, testable estimate.
+
+**Votes — commitments.** H1: **No commitment to flip**; the referenced paper does not test the stated condition. H2: **Conditional commitment to the amended evaluation design, not to the 1.8% result**; the effect needs a traceable result and sign-off.
+
+**Satisfaction: NO.** Open questions: (1) the exact H1 flip-condition span and observations; (2) the H2 1.8% result span and denominator; (3) the definition and source for N8’s >0.02 figure; (4) the N9/N12 denominators and whether their reported values use the same evaluation set.
+
+**Forecast:** The next evidence audit is more likely to leave the three figures unresolved than to substantiate them as written. LB band: not estimable from this record; P(crack): not estimable; gap: missing source spans and denominators; delta: one fully specified, reproducible run per claim.
