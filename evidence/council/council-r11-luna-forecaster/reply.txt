@@ -1,0 +1,24 @@
+The record supports a cautious forecast, not a calibrated probability: “M1673 observed 0” lacks the metric definition, run details, and denominator needed to estimate whether a blind MRR result will be positive. AdaEDL and LEMoN report improvements on their own tasks, but those results do not establish an M1673-specific outcome. <citation src="24,13"></citation>
+
+**1. FORECASTER:** Positive effects are plausible; the M1673-specific forecast is not identified.
+
+**2. Full forecast**
+- **LB band:** Not estimable from the supplied record. The pooled value, 0.4819, has no stated uncertainty interval or clear link to the requested MRR.
+- **P(crack blind MRR > 0) per M1673:** **UNCONDITIONED.** I can’t give a defensible numeric probability without knowing what “crack” means and what “observed 0” measures.
+- **Gap:** The M1673 protocol, sample/denominator, baseline, MRR definition, and uncertainty around the observed zero.
+- **Single biggest delta:** The H1 claim of **+0.022 absolute pooled-selmax points** is the largest explicitly stated effect claim relevant to the record, but remains unexamined—not a forecast.
+- **Evidence that would move the forecast most:** A preregistered, blinded paired run with the metric, denominator, baseline, and analysis fixed in advance, plus the per-pair outcomes.
+
+**3. CRITIC**
+- **Steelman:** AdaEDL reports 10%–57% gains over static draft lengths in its evaluated settings, so a positive effect from adaptive methods is credible in principle. That supports plausibility, not transfer to this M1673 metric or setup. <citation src="24"></citation>
+- **Kill:** Treating the **>0.02** figure as established is not justified: the supplied record itself says it is unexamined and requires a supporting span or withdrawal. A one-run falsifier: run the frozen M1673 protocol blind, publish the complete paired outcomes and prespecified statistic, and check whether the claimed effect clears its stated threshold.
+
+**4. IMPROVE:** Add a preregistered blind replication with a single primary endpoint, fixed inclusion rules, and a full paired-results release. **Falsifier:** the prespecified effect fails its decision threshold or reverses direction. **Cost:** one benchmark run plus analysis and reporting. **Delta:** improves identifiability; effect-size change cannot be forecast from this record.
+
+**5. Votes / commitments**
+- **H1 — Conditional DISAGREE.** I won’t endorse the stated effect without the supporting span and paired evidence; the recall bound, multiplicity handling, and denominators also need to be auditable.
+- **H2 — HOLD pending sign-off.** The amended protocol is more testable, but its median-latency endpoint, sequencing, decision rule, and validation falsifier need explicit user sign-off before I commit to its conclusion.
+
+**6. SATISFACTION: NO.** Open questions: What exactly is “crack”? What does MRR measure here? What was M1673’s sample size, baseline, and run protocol? What does “observed 0” denote? What span supports **>0.02**? Has H2 received sign-off?
+
+**7. FORECAST:** A positive effect remains plausible, but this record cannot support a numeric probability or LB band. **LB band:** not estimable. **P(crack blind MRR > 0): UNCONDITIONED.** **Gap:** M1673’s definition and data. **Single biggest delta:** the unverified H1 claim of **+0.022 pooled-selmax points**. The strongest update would come from a blinded, paired replication with the complete data and analysis disclosed. The cited papers report task-specific results, not this forecast. <citation src="13,24"></citation>
