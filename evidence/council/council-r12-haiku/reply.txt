@@ -1,0 +1,90 @@
+The stack's numbers mostly trace to measured values, but several "predicted" keeps may double-count evidence already in the measured cuts, and I'll flag those below. I need a 2024+ source for the fresh-idea requirement, so I'll check the recent literature on collision cross section (CCS) and retention-time filtering for small-molecule annotation.
+This audit found that the memo's random floors are about half of what the stated random-baseline formula gives, and that several "predicted" keeps overlap with cuts already measured or applied earlier in the chain. My search for a 2024+ collision cross section (CCS) or retention-time paper returned nothing, so the fresh-idea section cannot meet the 2024+ source requirement from literature. The one 2026 source I did find confirms the competition timing: the Kaggle page lists an entry deadline of December 7, 2026 and final submissions due December 14, 2026, which is 2 and 9 days from today.
+
+<citation src="3"></citation>
+
+## 1. Audit: which numbers follow and which stray
+
+I checked each measured value against the stated random law, where the expected mean reciprocal rank (MRR) at cutoff k is (1/N) × H_min(N,k), with H the harmonic sum. The chain arithmetic (96.9 → 40 → 20.6 → … → 1.11) multiplies correctly, so the chain's problems are in its assumptions, not its multiplication.
+
+| Quantity | Memo value | Random-law value | Status |
+|---|---|---|---|
+| N=96.9 hit@50 | 51.55% | 50/96.9 = 51.6% | **Follows** |
+| N=96.9 median | 49 | (N+1)/2 = 48.95 | **Follows** |
+| N=96.9 MRR@50 | 0.0204 | H₅₀/96.9 ≈ 0.0464 | **Strays**, about 44% of expected |
+| N=96.9 MRR@25 | 0 | H₂₅/96.9 ≈ 0.039 | **Strays**, a random ranker cannot score 0 when hits occur at ranks ≤25 |
+| N=40 hit@20 | 50.0% | 20/40 = 50% | **Follows** |
+| N=40 MRR@25 | 0.0476 | H₂₅/40 ≈ 0.0954 | **Strays**, exactly half |
+| N=20.6 MRR@25 | 0.0909 | H₂₀.₆/20.6 ≈ 0.175 | **Strays**, exactly half |
+
+The consistent factor of two in the MRR floors is the most important finding. Either the floors use a different denominator or there is a computational error. Because the policy gate and every floor in the ladder (0 → 0.0476 → 0.0909) depend on these values, they must be recomputed before any gate decision.
+
+Two more points follow from the table. First, "N" is not defined: if it means candidates per molecule, the hit@k values need the molecule count as well. Second, the memo mixes units for N (96.9, 20.6, 10.3) that look like expected candidate counts after a filter, not integer pool sizes, so the random law should be applied to the expected pool size, with a note on how that is computed.
+
+### Double-counting in the predicted keeps
+
+The chain multiplies every keep, which assumes independent removals. Several are not independent:
+
+- **Frag-tree (0.6P) over neutral-loss (0.7P):** Fragmentation trees are built from the same fragment-difference evidence that neutral-loss scoring uses. Applying both as independent multiplicative filters counts that evidence twice.
+- **Frag-tree over formula (0.515M):** Trees enforce formula consistency. If the formula step already removed inconsistent formulas, the frag-tree keep should be measured conditional on the formula-survivor pool, not on the full pool.
+- **N-rule/DBE (0.85P) over formula (0.515M):** If the formula generator already enforces parity and DBE bounds, this keep is zero-information on the survivor pool.
+- **Kendrick (0.8P) over mass (0.4128M):** Kendrick mass defect is a function of the same mass values the ppm window already filtered.
+
+Direction matters here. When two filters remove the same wrong candidates, multiplying their keeps understates the true combined keep, so the chain may be pessimistic on overlapping steps. It may be optimistic on steps the memo labels "product optimistic" if those predicted keeps were estimated on the full pool rather than the survivor pool. The memo should say which, per step.
+
+### Floor estimand: median or mean?
+
+The leaderboard scores **mean** reciprocal rank, so the floor should be the expected mean RR under random ranking, (1/N)·H_min(N,25). The median is a useful rank-location gate for the top-25 policy (the policy requires the median rank ≤25), but it is not the score. Using median MRR as the floor mixes a gate statistic with a score statistic.
+
+**Paired falsifier:** on the same molecule draws, run (a) the system and (b) a shuffled-score control that keeps N fixed. Compute the paired difference in mean RR@25 and in the fraction of molecules with rank ≤25, with bootstrap confidence intervals. If the mean-RR difference CI excludes zero and the median-rank gate also passes, the system has lift under both estimands. If they disagree in sign, the mean governs the score and the median gate should not be used to justify a submission-level claim.
+
+**Second falsifier for the floor itself:** sample 10⁶ random permutations at N=40. If the mean RR@25 is about 0.0954, the memo floors are wrong by a factor of two. If it is about 0.0476, the stated random law is wrong and must be rederived.
+
+---
+
+## 2. Fresh niche laws (orthogonal inputs)
+
+Estimates use the memo's chain, so they are relative to the existing ladder, not absolute.
+
+### CCS (collision cross section) filter
+
+- **Mechanism:** Predicted CCS from structure is compared with measured CCS, which separates isomers that share mass and formula. This input is orthogonal to mass, formula, and fragmentation.
+- **Keep estimate:** about 0.75P on the post-formula pool. Confidence is low because I could not verify a 2024+ CCS predictor for this purpose.
+- **One-run falsifier:** on a labeled set with measured CCS, check whether the predicted-CCS filter removes wrong isomers at a rate better than chance.
+- **Cost:** requires ion mobility data in the competition input. If the spectra lack it, the cost is zero and the law does not apply. Whether the data contains CCS is an open question.
+- **Delta vs floor:** at the chain's N≈10.3 point, a 0.75 keep shrinks the pool to about 7.7. Random mean RR rises from about 0.28 to about 0.34, roughly a 1.2× increase in the floor.
+
+### Retention-time prediction
+
+- **Mechanism:** Predicted retention time from structure (for example, from lipophilicity) is compared with the measured LC retention time, which is orthogonal to MS2 features.
+- **Keep estimate:** about 0.8P, conditional on RT being present in the input.
+- **One-run falsifier:** compare the mean RR of the RT-filtered and unfiltered pools on a labeled set with measured RT.
+- **Cost:** needs LC-MS retention data and a predictor. Like CCS, it applies only if the input carries RT.
+- **Delta vs floor:** similar structure to CCS; the larger value is that RT rarely overlaps with the mass or formula steps.
+
+I dropped isotope fine structure and multi-adduct fusion from this list because the existing adduct (0.5P) and isotope (0.6P) keeps already cover them, and adding them would be the double-counting this audit flags.
+
+---
+
+## 3. Kill one predicted keep, and steelman one
+
+**Kill: Kendrick (0.8P) after mass (0.4128M).** The ppm window already removes all candidates outside the mass tolerance. Kendrick mass defect re-sorts only the survivors. Those survivors are then passed through the formula step, which already removes formulas with inconsistent defect. The overlap arithmetic: the mass step removes about 59% of candidates, so Kendrick can act on at most the remaining 41%, and the formula step already acts on that same residual. Removing Kendrick from the chain gives a terminal value of about 1.39 instead of 1.11 (2.21 × 0.7 × 0.9). This is an arithmetic kill, not a counter-paper kill; I did not find a published 2024+ source that measures Kendrick redundancy with ppm filtering, so the claim should be checked on the labeled set.
+
+**Steelman: N-rule/DBE (0.85P).** The formula generator may enforce element bounds but not the parity or DBE constraints on every candidate, especially under ppm slack. The N-rule removes odd-electron formulas that the generator can still produce, and it is orthogonal to fragmentation. I would keep it, with the caveat that the 0.85P estimate should be remeasured on the formula-survivor pool.
+
+---
+
+## 4. Satisfaction
+
+**NO.** The memo still has open questions that block a YES:
+
+- Is N the candidate count, the molecule count, or an expected pool size, and how is it computed?
+- Why are the measured MRR@50 and MRR@25 values about half the random-law values, and which denominator is correct?
+- Is the floor the mean or the median random RR?
+- Which predicted keeps were estimated on the full pool versus the survivor pool?
+- Does the input include ion mobility or retention-time data, so the CCS and RT laws apply at all?
+- Is the COCONUT 2.0 molecule count 695,133 (2024 sourced) or 712,000 (unverified)?
+- What share of the competition set is blind, given that blind molecules score zero by construction and cap what any chain can achieve?
+- Given that the entry deadline is December 7, 2026, is the CPU-only, no-submission plan still intended?
+
+I'm not a lawyer or financial advisor, and nothing here is a recommendation to enter or submit to the competition.
