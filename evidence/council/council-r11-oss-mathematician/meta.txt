@@ -1,0 +1,6 @@
+model=tinfoil/gpt-oss-120b
+reasoning=low
+tools=true
+prompt_file=scratch/duck-council-r11-oss-mathematician.md
+prompt_bytes=2197
+reply_bytes=0
