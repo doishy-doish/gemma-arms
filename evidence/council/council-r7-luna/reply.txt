@@ -1,0 +1,40 @@
+**Experimentalist:** Treat the 40% prune as a held-out, paired retrieval experiment—not a training-margin story or an MRR result.
+
+### Blind preregistration for H1
+
+Freeze the COCONUT 2.0 snapshot and all retrieval code, index settings, prune rule, and top-\(K\) cutoff before sampling. Use the 34,991 citation-mapped molecules as the *auditable positive frame*; uncited molecules are not negatives. COCONUT 2.0 reports 695,133 molecules across 63 collections, with 34,991 citations mapped. <citation src="9"></citation>
+
+1. **Split:** Canonicalize structures and group by Bemis–Murcko scaffold. Assign each scaffold deterministically by the first 64 bits of `SHA256("H1-v1" || scaffold) mod 10`: 0–7 train, 8 validation, 9 test. No test scaffold may enter training or tuning.
+2. **Audit sample:** From test-set molecules with citation-backed gold targets, draw a simple random sample of 1,000 without replacement using a committed seed. Blind the evaluator to system identity. For each sampled query, freeze its citation-backed relevant target before retrieval; a hit is retrieval of that target in the predeclared top-\(K\). This estimates *citation-covered recall*, not recall over all COCONUT.
+3. **Estimator and test:** Let \(X_i\) and \(Y_i\) be hit indicators for the full and 40%-pruned indexes. Estimate the paired change as \(\hat\Delta=(\sum X_i-\sum Y_i)/1000=(b-c)/1000\), where \(b\) is prune-only wins and \(c\) is prune-only losses. Test \(H_0:\Delta\le0\) with the one-sided exact McNemar test. Apply Holm at familywise \(\alpha=.05\) to the prespecified H1 and H2 p-values; use the conservative first-step \(\alpha=.025\) for planning. Report a paired confidence interval.
+4. **Recall bar:** Separately report pruned-index recall and its one-sided 95% Clopper–Pearson lower bound. The bar is met only if that lower bound is at least .95. Do not turn absent citations into misses.
+5. **Blind decisions:** H2’s endpoint and direction must remain exactly as previously specified; don’t redefine it after seeing results. Freeze the H1 operating cutoff and H2 test before unblinding.
+
+| Result pattern | H1 interpretation |
+|---|---|
+| \(\hat\Delta\ge+.022\), Holm-adjusted H1 test rejects \(\Delta\le0\), recall lower bound \(\ge.95\), and all M1710 guards pass | **Operationally confirm** the +.022 claim; promote |
+| Adjusted upper confidence bound \(<+.022\) | **Kill +.022** as an effect-size claim |
+| Recall upper bound \(<.95\), or any M1710 guard fails | **Kill promotion**, even if the audit shows a positive gain |
+| Neither confirm nor kill condition holds | **Inconclusive**; do not promote |
+
+“Operationally confirm” means the observed gain reaches +.022 and is demonstrably positive—not that the true effect is proven to be at least +.022. To claim that stronger statement, the adjusted lower bound itself must exceed +.022.
+
+**Power arithmetic:** With true \(\Delta=.022\), total discordance \(q=P(X_i\ne Y_i)\), and \(n=1000\),  
+\[
+SE(\hat\Delta)=\sqrt{(q-.022^2)/1000}.
+\]
+For 80% power at the conservative one-sided Holm threshold, use \(z_{.975}=1.96\) and \(z_{.80}=.842\). Thus
+\[
+q\le .022^2+\frac{1000(.022)^2}{(1.96+.842)^2}
+\approx .0621.
+\]
+So **about 6.2% total discordance** is the approximate maximum for 80% power—about 62 discordant pairs per 1,000, with a net 22 wins. More discordance means less than 80% power; calculate realized power from the blinded discordance count, not by changing the sample or test.
+
+**M1710 gates:** paired pooled improvement \(\ge+.01\); no member regresses by more than .02; FP does not regress versus the matched baseline. The prior fp regression (0.1598→0.0444) makes that last gate decisive; a +.0539 training margin alone never promotes a candidate. LEMoN is an image-captioning paper, so it supplies no evidence for this retrieval operating point. <citation src="1"></citation>
+
+### Commitments
+
+- **H1: DISAGREE now.** I commit to flip to **AGREE** if the preregistered table’s full promotion row is met; no post hoc veto.
+- **H2: AGREE.** I commit to withdraw that vote if its prespecified Holm-adjusted test fails its registered decision criterion.
+
+The COCONUT counts and LEMoN scope are grounded in the cited release and paper; the numerical promotion thresholds above are the supplied M1710 and holdout criteria, not claims from those sources.
