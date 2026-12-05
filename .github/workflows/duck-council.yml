@@ -1,0 +1,39 @@
+name: duck-council (external council Round 1, real Chrome rail)
+"on":
+  workflow_dispatch:
+    inputs:
+      stamp:
+        required: true
+        default: 'council-r1-luna'
+      model:
+        required: false
+        default: 'tinfoil/gemma4-31b'
+      prompt_file:
+        required: false
+        default: 'scratch/duck-council-luna.md'
+permissions:
+  contents: write
+jobs:
+  council:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: playwright (system Chrome via channel=chrome, no browser download)
+        run: |
+          pip install -q playwright
+          python -c "import playwright; print('pw ok')"
+          (which google-chrome || ls /usr/bin/google-chrome) && google-chrome --version || true
+      - name: council send via rail
+        env:
+          COUNCIL_MODEL: ${{ inputs.model }}
+          COUNCIL_PROMPT: ${{ inputs.prompt_file }}
+          COUNCIL_STAMP: ${{ inputs.stamp }}
+        run: |
+          cd cpu/duck-rail-test && python rail_council.py
+      - name: commit evidence
+        run: |
+          git config user.name council; git config user.email council@users.noreply.github.com
+          git add evidence/council/ || true
+          git commit -m "council ${{ inputs.stamp }}" || true
+          for i in 1 2 3; do git pull --rebase origin main >/dev/null 2>&1; git push && break || sleep 10; done
