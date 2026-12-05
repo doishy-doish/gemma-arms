@@ -1,0 +1,24 @@
+TINKERER means run the next discriminating instrument, not infer results from the frozen notes. The cited LEMoN and AdaEDL papers address different methods and do not substantiate these experiment-specific values. <citation src="4,10"></citation>
+
+TINKERER: F20 only; SKIP the rest.
+
+1. **INSTRUMENTS**
+   - **F20 span:** I can’t calculate a span without the paired observations. Withdraw the claim that the effect is **greater than 0.02**; retain **+0.022** only as an unverified point estimate. Rerun on **at least 1,000 paired cases**; report the paired-effect interval and apply the frozen recall lower-bound and McNemar/Holm rules. Treat “greater than 0.02” as supported only if the interval’s lower bound exceeds 0.020.
+   - **N12 denominator check — SKIP:** denominator definitions and row-level counts aren’t provided.
+   - **N9 verification — SKIP:** the underlying measurement records aren’t provided.
+   - **N11 runnable order — SKIP:** the actual N11 sequence and inputs aren’t provided.
+
+2. **CRITIC**  
+   Strongest rival claim: hold the H1 conclusion until the unexamined effect is bounded by paired data. I reject the claim that the reported point estimate alone clears the “greater than 0.02” bar: its headroom is only **0.002**, and no interval is given. That arithmetic supports withdrawing the threshold claim, not deciding the true effect.
+
+3. **IMPROVE**  
+   Freeze a paired-data manifest and analysis script before rerunning. **Falsifier:** an independent rerun cannot reproduce the paired estimate and interval from that manifest. **Cost:** data preparation plus one paired rerun. **Delta:** turns an unsupported threshold claim into an auditable estimate; no performance gain is assumed.
+
+4. **VOTES — COMMITMENTS**
+   - **H1: conditional disagreement.** Commit to the test protocol, not the empirical claim: the supplied record does not establish that the true effect exceeds 0.02.
+   - **H2: hold.** The record says the amendment is pending sign-off and the N11 order is unresolved; no result-based commitment follows from that.
+
+5. **SATISFACTION: NO.** Open questions: What are the paired outcomes and their denominator? What exactly is the N12 denominator? What data or procedure defines N9? What is the runnable N11 sequence? What interval and multiplicity procedure should govern the F20 span?
+
+6. **FORECAST**  
+   The chance that the true effect clears 0.02 cannot be estimated from the point estimate alone. **LB band:** unavailable; **P(crack):** not estimable; **gap:** paired observations and a defined interval; **delta:** +0.002 reported headroom above 0.020.

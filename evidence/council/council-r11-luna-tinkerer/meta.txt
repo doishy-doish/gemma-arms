@@ -1,0 +1,6 @@
+model=gpt-6-luna
+reasoning=low
+tools=true
+prompt_file=scratch/duck-council-r11-luna-tinkerer.md
+prompt_bytes=2102
+reply_bytes=2600
