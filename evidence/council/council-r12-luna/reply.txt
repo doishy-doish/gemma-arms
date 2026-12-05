@@ -1,0 +1,31 @@
+I can check the stated arithmetic and assumptions, but I can’t inspect the referenced M1760–M1765 receipts from this prompt alone. The main correction is that reciprocal median rank is not the random-baseline mean MRR, and a median rank beyond the cutoff does not imply mean MRR is zero.
+
+### Review
+
+- **Independence/product:** Multiplying the listed marginal keep rates assumes independence. It is valid if each keep rate is measured *conditional on passing the preceding filters*; marginal rates alone are not enough. “Overlap only reduces gain” is not generally true: correlated filters can produce either more or less joint retention than the product predicts. Measure sequential conditional keeps on the same cases.
+- **Floor = median:** Disputed. For a fixed pool of \(N=40\), random truncated MRR@25 is \(H_{25}/40\approx0.0954\), not \(1/21\approx0.0476\). For \(N=21\), random MRR@25 is \(H_{21}/21\approx0.1736\), not \(1/11\). A reciprocal median rank is a useful median-rank summary, but it is not the mean-MRR floor. With variable pool sizes, the mean \(N\) alone is also insufficient to calculate expected MRR.
+- **Past-cut zeros:** The per-case score is zero when that case’s rank exceeds 25. But a *median* rank beyond 25 does not establish that all ranks exceed 25, so it does not establish mean MRR@25 is zero. It only says the median case scores zero under the stated rank law.
+- **Measured vs. predicted:** The prompt labels mass-window keep (0.4128) and formula keep (0.515) measured, and the rest predicted. I can check that these labels are clearly distinguished in the prompt, but can’t independently verify the underlying measurements. For the source check, I verified the span: “The approach can be of help wherever unknown small molecules need to be identified.” <citation src="9"></citation> I dispute the span “Median IS the floor” as a claim about mean MRR.
+
+### Fresh ideas
+
+The numerical deltas below use the stack’s *reciprocal-median proxy*, not corrected random mean MRR. They’re pre-registered hypotheses, not measured gains.
+
+1. **LC retention-time ranker, if retention time and method metadata exist.** Mechanism: compare observed retention order/time with candidate predictions, then rerank or filter. Hypothesis: keep 0.80. From \(N=40\), this gives \(N=32\), median rank 16.5, proxy floor 0.0606: **+0.0130** over 0.0476. One-run falsifier: grouped class-2 validation, comparing top-25 MRR with and without RT, keeping spectra from the same molecule together. Cost: CPU low; GPU none; operator medium for matching column/gradient metadata. The 2026 “2-step” method is described as predicting retention order and converting it to retention times using reference points; transferability still depends on experimental conditions. <citation src="9"></citation>
+2. **Collapse duplicate candidates by InChIKey14 before ranking.** Mechanism: duplicate SMILES for the same scored identity should not consume distinct ranking slots; this directly aligns candidate handling with the competition’s metric. Hypothesis to test: 10% fewer candidates where duplicates occur. From \(N=40\) to 36, rounded median rank 19, proxy floor 0.0526: **+0.0050**. Falsifier: one pass over candidate lists comparing unique-key counts and the true key’s rank before/after collapse. Cost: CPU tiny; GPU none; operator low.
+3. **Energy-resolved fragment-survival reranker.** Mechanism: use each fragment’s persistence/intensity change across collision energies, rather than a single generic instrument/CE feature. Hypothesis: keep 0.85 if used as a filter. From \(N=40\) to 34, rounded median rank 18, proxy floor 0.0556: **+0.0080**. Falsifier: one grouped validation run comparing the ranker against the existing CE feature alone. Cost: CPU low; GPU none; operator low if multi-energy spectra already exist, otherwise high to obtain them.
+
+### Critic
+
+**Steelman — isotope keep 0.60:** Isotope evidence can constrain elemental composition independently of many fragment-pattern cues, so it could help distinguish formula-compatible candidates. Its value should be tested *conditional on the formula filter*; otherwise the estimate may count the same formula information twice.
+
+**Kill — N-rule + DBE keep 0.85 after formula filtering:** If the candidate set already has exact formulas, nitrogen rule and DBE are calculated from those formulas. Their incremental filter should therefore retain essentially 1.0 of that set, not 0.85, unless formula uncertainty or a different candidate-generation stage is involved. Treating them as another independent shrink after formula filtering double-counts information.
+
+### Satisfaction
+
+**NO — open questions remain:**
+- Are the pool sizes fixed per molecule or summarized across varying pools? The mean \(N\) cannot determine mean random MRR.
+- Are the listed keep rates marginal or sequentially conditional, and are they measured on the same cases?
+- Are retention times/method metadata and multi-energy spectra available for this task?
+- How many candidate lists contain duplicate InChIKey14 identities?
+- Can the referenced banked receipts be supplied for independent verification?
