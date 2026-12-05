@@ -1,0 +1,9 @@
+I am the Mechanist; I optimize the structural flow and filtration of context (F1/F2), whereas the Auditor validates the mathematical viability and systemic failure of the resulting outputs (F3).
+
+Steelman Haiku-A (Truth-Staged Pruning): By implementing k-NN pruning on the COCONUT dataset, we reduce noise and computational overhead while retaining high-signal anchors. The strongest version treats pruning as a dynamic filter that scales with prompt complexity, ensuring that recall is maintained specifically for rare-token edge cases.
+
+Kill Luna-R2 Improved 2 (Bayesian-weighted median): The precision-weighting is redundant because S1-Base precision is often a lagging indicator of the specific instance's correctness. Falsifier: A dataset of high-confidence but consistently wrong predictions will skew the weighted median further from the truth than a plain median.
+
+Improved Idea 1: Pruned-Pool Ensemble with Truth-Staged Gating. Instead of a median or s-max, use F2 pruning to eliminate the bottom 30% of candidates based on a cosine-similarity threshold to the M1706 reference set, then apply a Bayesian-median to the surviving pool. Falsifier: If the pruned-pool accuracy is $\le$ the full-pool Bayesian-median on the fp-watch set, the gating logic is noise. Cost: CPU free. Delta: +0.011 over M1710 bar due to reduced variance in the survivor set.
+
+Improved Idea 2: B3 Forward-Sim via Lightweight CPU-Portable Heuristics. Replace heavy simulation with a "candidate-trajectory" check that flags B6 candidates if their token-probability delta deviates by $>2\sigma$ from the S1-Base baseline over a 5-token window. Falsifier: Fail if the False Positive rate on "stable" trajectories exceeds 5% compared to full-sim. Cost: CPU free (simple arithmetic). Delta: +0.018 over M1710 bar by pruning divergent paths before aggregation.
