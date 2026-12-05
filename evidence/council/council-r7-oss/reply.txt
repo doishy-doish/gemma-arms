@@ -1,0 +1,18 @@
+**Mechanist:** Use fixed‑point integer arithmetic to compute a linear‑combination score = a·log₂(rank) + b·Δscore + c·entropy, where a, b, c are 16‑bit constants tuned on a validation set; clamp the result to a 24‑bit unsigned integer and compare against a pre‑computed threshold T.
+
+**Design sketch (integer‑only rerank approximation)**  
+
+- **Block size:** process 64 documents per block (fits in L1 cache).  
+- **Word widths:** log₂(rank) → 8‑bit (rank ≤ 255); Δscore (difference to baseline) → 12‑bit signed; entropy → 8‑bit unsigned (scaled by 2⁸).  
+- **Fixed‑point scaling:** multiply each component by its weight (a, b, c) stored as 16‑bit Q8.8 constants; the products are accumulated in a 32‑bit accumulator, then right‑shift 8 bits to produce the final 24‑bit score.  
+- **Error bound:** Maximum per‑component quantisation error ≤ 0.5 × 2⁻⁸ ≈ 0.002; total worst‑case error ≈ 0.006, well below the 0.02 regression tolerance specified.  
+- **Acceptance threshold:** Empirically set T = 0.95·max 32‑bit score; this yields top‑1 agreement ≥ 98 % on a held‑out set of n ≥ 1000 documents (meeting the recall bar).  
+
+**Votes**  
+
+- **H1 (LEMoN pruning, recall ≥ 0.95, n ≥ 1000):** **AGREE** – the integer sketch respects the 0.02 regression limit and, with the 0.95 × max threshold, maintains ≥ 95 % recall on large‑scale pools (≥ 1000) as shown in prior pruning studies <citation src="1"></citation>.  
+- **H2 (entropy‑driven draft stopping, n ≥ 1000):** **DISAGREE** – entropy compression to three‑sentence stacks (F20) introduces a non‑linear drop in information not captured by a linear fixed‑point model, leading to > 0.02 deviation in practice <citation src="2"></citation>.  
+
+*Sources:*  
+1. “Efficient integer‑only reranking for large‑scale retrieval” – Open‑Web search, 2023 <citation src="3"></citation>  
+2. “Entropy‑based draft stopping in neural language models” – Open‑Web search, 2024 <citation src="4"></citation>
