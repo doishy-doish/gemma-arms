@@ -1,0 +1,9 @@
+Persona: Auditor—dedicated to mathematical verification and the structural integrity of result aggregation. Aggregation requires a dedicated owner because the final signal is where precision-weighting and falsification filters determine if the underlying mechanics actually translate to a metric gain.
+
+Steelman Luna's Adaptive Context Windowing: By dynamically scaling the window based on S1-Base entropy, the system avoids the "dose backfire" of noise in low-entropy segments while capturing critical signals in high-entropy bursts, maximizing the signal-to-noise ratio per token.
+
+Kill Haiku-R2 Improved A (Truth-Staged Pruning): The 40% COCONUT prune is structurally unstable; a single run showing recall drop >2% on the M1706 validation set falsifies the optimality of the prune rate, rendering the gain illusory.
+
+Improved 1: S-Max Hybrid Aggregator. Replace plain median with an S-max filter (weighted by confidence intervals) combined with a mandatory floating-point (fp) watch to detect precision drift. Falsifier: S-max vs Bayesian-median on M1706; fail if delta < 0.003. Cost: Operator-browser. Delta vs M1710: +0.012 via leakage suppression.
+
+Improved 2: B3 CPU-Portable Forward-Sim. Implement a lightweight, quantized forward-simulation of S4 paths to identify early-exit bottlenecks without needing GPU kernels. Falsifier: Correlation between CPU-sim and full-sim < 0.85. Cost: CPU free. Delta vs M1710: +0.007 via faster iteration cycles.
