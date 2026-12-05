@@ -1,0 +1,4 @@
+model=tinfoil/gemma4-31b
+prompt_file=scratch/duck-council-r2-luna.md
+prompt_bytes=3108
+reply_bytes=1750

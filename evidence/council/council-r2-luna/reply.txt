@@ -1,0 +1,17 @@
+Persona: Auditor—focused on rigorous verification and the elimination of systemic leakage.
+
+Steelman (Idea 1): Removing the S1 long-hint context minimizes the probability of prompt-induced noise triggering a sequence collapse in S4. By tightening the input window, the model avoids the "dose-law" backfire where excessive context degrades signal-to-noise ratios. This directly stabilizes the 0B output, maximizing selmax consistency.
+
+Kill (Idea 2): Deterministic bit-masks cannot account for the non-linear covariance between FP artifacts and blind set targets. If a single-variable contrast shows $\text{fp\_regress} \le 0.02$ on a banked set, it proves the ensemble is merely a better filter for the same noise, not dead weight. The deterministic mask is a blunt instrument that will fail on CASMI26's shifted distributions.
+
+Improved Ideas:
+
+1. Adaptive Context Windowing (Luna's experimentalism + Haiku's B7): Implement a dynamic prompt length that scales based on the S1-Base confidence score, using the long-hint only when S1-Base is below a specific entropy threshold.
+Falsifier: If $\text{selmax}_{\text{adaptive}} \le \text{selmax}_{\text{S1-Base}}$ on a 100-sample subset, the logic overhead is noise.
+Cost: Minor CPU / Logic layer.
+Delta vs M1710: $+0.015$ (prevents S4 collapse while retaining high-value hints).
+
+2. Weighted Robust Aggregation (Luna's exploration + Haiku's B5): Replace multi-spectrum aggregation with a Bayesian-weighted median that adjusts weights based on the S1-Base precision estimate.
+Falsifier: If $\text{agg}_{\text{Bayesian}}$ delta vs $\text{agg}_{\text{median}}$ is $< 0.005$ across 50 candidates, the weighting is redundant.
+Cost: CPU.
+Delta vs M1710: $+0.008$ (filters "max-leakage" without losing signal).
