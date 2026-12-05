@@ -1,0 +1,19 @@
+**Auditor:** I can't see Rounds 1–5; I'm working only from the summary in this message, and I ran no searches, so I cite no URLs this round.
+
+## Votes
+
+**H1 (S1, neighborhood-consensus pruning): AGREE, as stated.**
+The hypothesis is testable as written. The metric is defined (gold-valid retained ÷ all gold-valid pre-prune), the bar is set (≥0.95 at 40% pruning), the sample floor is set (n≥1000, audited), and the claimed gain is a concrete +0.022 absolute points under paired testing. My vote covers the specification, not the empirical claim. I have not verified the 2024 LEMoN source, so the claim is unsourced from my side. The vote would flip only if a counter-paper or a single falsifying run showed recall below 0.95 at 40% pruning on the M1710 bar.
+
+**H2 (S2, entropy-gated speculative draft length): DISAGREE, as stated.**
+The objection is to the metric, not the idea. H2 names latency and accepted-token rate as primary outcomes, but the +0.018 target is written in absolute quality points. Latency and accepted-token rate have no defined "absolute points" scale, so the F3 protocol cannot score H2 on its primary outcome. Either the primary metric needs to be named as a quality score, or the target needs to be restated in latency units with a stated threshold. That is a fix to the hypothesis, not a spec hold, and an amended H2 would get my AGREE.
+
+## F3 Protocol
+
+**Confirm, with one amendment: Holm correction across H1 and H2.**
+The protocol tests two hypotheses under one set of paired comparisons. Without a multiplicity correction, two shots at +0.01 or +0.02 inflate the false-positive rate. Holm is the least conservative standard choice that controls family-wise error across two tests. Everything else stands: three-way outcome (+0.01 / +0.02 / tie), paired absolute recall, false-positive counts with budget, n set from discordance with the ≥1000 floor, and bootstrap intervals.
+
+## State
+
+- Local: H1 DISAGREE → AGREE (on spec). H2 AGREE → DISAGREE (on metric definition, flippable).
+- Open: B3 re-sourcing for Oss is still owed. I have not addressed it because it wasn't in this round's ask.
