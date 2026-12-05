@@ -1,0 +1,24 @@
+Engineer: **No promotion on pooled uplift alone; bank only what clears every predeclared gate.**
+
+| Claim | Verdict | Law applied; missing run |
+|---|---|---|
+| H1-effect | **HOLD** | The reported +0.022 clears the pooled ≥+0.01 threshold, and the supplied FP rate improves. That alone does not establish the recall lower bound, sample-size requirement, Holm-adjusted McNemar result, or “no member regresses >0.02.” Missing: the complete, member-level M1710 decision run with those outputs. |
+| H1-promotion | **HOLD** | Promotion is falsifier-gated; an aggregate point estimate cannot waive the other gates. Missing: a locked confirmatory run that passes all M1710 criteria and resolves the validation falsifier. |
+| H2-amended | **HOLD** | Honor the amended conditional sign-off, not an unconditional one. Missing: the specified latency bootstrap and N11 sequencing result. Paired bootstrap and multiplicity control are appropriate tools for such comparisons, but do not replace this run. <citation src="1"></citation> |
+| N8-number | **KILL** *(current numeric assertion)* | The number is explicitly underived. Do not use it as evidence; restore it only with a reproducible derivation, denominator, and calculation. This does **not** kill the separate model-form claim. |
+
+**Rules.**  
+(a) Bucket 8: treat Haiku’s proposed falsifier as a **test-validity check**, not ship authorization. The record does not specify the intervention well enough to verify it is single-variable; until that is documented, don’t ship on it.  
+(b) N12: the supplied shorthand does not identify which of 695, 133, or 63 is the denominator for each metric, so an exact reconciliation is not supportable. Fix: “For every metric, report its numerator and its own eligible denominator after the stated deduplication; do not reuse a pool total as a universal denominator.”  
+(c) N9: **provisionally adopt ~0.962 as a screening threshold**, but keep the actual gate as Clopper–Pearson lower bound ≥0.95 on a named, reconciled denominator. Don’t treat 0.962 as validated until its denominator and derivation are confirmed.  
+(d) Replace the “confirm” row with: **“Confirmation pending: no qualifying locked run is recorded; promotion remains on HOLD until all preregistered M1710 gates pass.”**
+
+**Critic.** Steelman: Haiku’s amended H2 position is disciplined—conditional sign-off preserves the latency claim while requiring the bootstrap and sequencing evidence. Kill: an unconditional H1 promotion inferred from +0.022 alone; the stated M1710 guards make the pooled figure insufficient. The validation-method example uses paired bootstrap, McNemar, and Holm adjustment, but it does not establish that this project’s gates passed. <citation src="1"></citation>
+
+**Improve.** Run one locked, blinded confirmatory evaluation with the bucket-8 intervention and all metric denominators frozen in advance. Falsifier: any M1710 gate fails. Cost: one validation cycle plus paired resampling and reporting. Delta: report the observed pooled change, every member change, FP change, and recall bound against the same baseline; no numeric delta is inferable beforehand.
+
+**Commitments.** H1: **HOLD**; I will not promote from the pooled result alone. H2: **HOLD**, conditional only on the pending bootstrap and N11 sequencing evidence.
+
+**Satisfaction: NO.** Open questions: (1) What exactly changes in bucket 8, and is it the sole variable? (2) Which denominator belongs to each N12 metric? (3) How was ~0.962 derived, and on what denominator? (4) What derivation supports the N8 number? (5) Where are the full M1710 member, recall, and adjusted-test outputs? (6) What do SE .126/.057 refer to, and what is the M1673 noise threshold? (7) What are the H2 bootstrap and N11 results?
+
+**Forecast.** No qualifying M1673 run is recorded, so I can’t make a defensible numerical forecast from this ledger. **LB band:** not estimable from “observed 0” without the denominator and SE definitions. **P(crack):** not estimable. **Gap:** the qualifying locked blind run, with paired outcomes and a defined noise benchmark. **Delta:** none established. The record supplies no public URLs for its internal N7–N12 or M1710/M1673 materials; the citation above supports only the general statistical-method point.
