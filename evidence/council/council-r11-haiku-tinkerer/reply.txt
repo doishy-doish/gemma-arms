@@ -1,0 +1,64 @@
+I can't complete most of these instruments from the record alone, because it contains labels and verdicts but not the underlying logs, spans, or counts. The most useful move is to withdraw what can't be sourced, run only what the record supports, and mark the rest as blocked on data. Nothing below is a new measurement.
+
+## Round 11 Instrument Pass
+
+**TINKERER: run the next instrument only, and skip anything that can't be computed from the record.**
+
+### Instruments
+
+| Item | Status | Measurement and n | Rule applied |
+|---|---|---|---|
+| (a) F20 span for the >0.02 figure | **WITHDRAW** | No span appears in the record, so measured n = 0. | No span, no number. |
+| (b) N12 denominator check | **SKIP** | No N12 counts are given. The pool figures (695133/63 vs. an unverified 712k) can be compared arithmetically. | Reconcile counts before using them. |
+| (c) N9 verification | **SKIP** | Needs per-item predictions for n ≥ 1000 to recompute recall LB. | Cannot be verified from labels alone. |
+| (d) N11 runnable order | **Conditional** | Runs only after the H2 amendment is signed off. | Lock endpoint, then bootstrap, then decision, then falsifier. |
+
+**(a) F20.** The >0.02 number is unexamined in the record, and I can't find a span in the AdaEDL paper that I can attribute to it from the record. The rule is simple: produce the span or withdraw the figure. Since I have no span, I withdraw it. It can be reinstated only if one FindInDocument pass on the AdaEDL paper (https://arxiv.org/abs/2410.18351) surfaces a passage that states it with its context.
+
+**(b) N12 denominators.** The arithmetic gap is 712,000 − 695,133 = 16,867 items, about 2.4% of the pool. The record also gives 63 as a second figure beside 695133, but doesn't say what it counts. Until the 712k figure is sourced, it should not be used in any denominator.
+
+**(c) N9.** I can't recompute ~0.962 without per-item predictions. Labels alone aren't enough. I'll skip it rather than estimate.
+
+**(d) N11 order.** Once sign-off is given, the runnable order is: (1) pre-register median latency as the primary endpoint; (2) compute a 10k-resample bootstrap CI on the paired latency difference; (3) apply the 4-way decision rule; (4) run the validation falsifier. The record doesn't define the 1.8% threshold or its source, so it should be treated as unverified until one is given.
+
+### Critic
+
+**Rival claim (steelman):** H1's +0.022 absolute gain in pooled selmax points is real and settled, and the pooled approach captures it.
+
+**Kill:** The record also says N7 has about 62 pairs, and H1 requires n ≥ 1000 paired McNemar. If the H1 comparison uses the same ~62 pairs, then 0.022 × 62 ≈ 1.4 items of net difference. A difference of about one item cannot satisfy a paired McNemar test at the stated threshold.
+
+**Falsifier (one run):** Count the paired n for H1 in the existing logs. If n < 1000, H1's significance claim is void, and the +0.022 is at most descriptive.
+
+### Improve
+
+**Idea:** Add a hard gate that blocks H1 reporting until paired n ≥ 1000 and the denominator is reconciled.
+- **Falsifier:** If a count of the pooled run gives n ≥ 1000 with consistent denominators, the gate is passed and H1 can proceed.
+- **Cost:** One count pass over existing logs.
+- **Delta:** Removes the largest ambiguity in H1 without new experiments.
+
+### Votes (reason-based)
+
+- **H1: Do not commit to support as stated.** The n-gate and the unreconciled denominator mean the +0.022 can't currently be reported as a tested result.
+- **H2: Commit to the amended design, conditional on sign-off.** The median-latency primary endpoint and 10k bootstrap are sound. I withhold commitment on the 1.8% threshold until its source is shown, and I don't count the withdrawn >0.02 figure as support.
+
+### Satisfaction
+
+**NO.** There are open questions:
+1. The F20 span (withdrawn, not replaced).
+2. The N12 denominator and the 712k vs. 695133 discrepancy.
+3. The N9 recalculation from per-item data.
+4. The N11 sign-off.
+5. The H1 paired n gate.
+6. The N7 pair count and whether it refers to H1.
+7. The source of the 1.8% threshold.
+
+### Forecast
+
+Given the gaps above, I can't defend a precise recall-LB band. The N9 figure (~0.962) sits 0.012 above the 0.95 threshold, but that figure is unverified, so the margin could be wider or narrower than it appears. My subjective estimate is that H1 is more likely than not to fail its formal test once n is checked, with low confidence. The delta is the H1 paired-n count, which would move this estimate more than anything else.
+
+**Sources:**
+- https://cheminf.uni-jena.de/2024/12/09/coconut-2-0-a-comprehensive-overhaul-and-curation-ofthe-collection-of-open-natural-products-database/
+- https://zenodo.org/records/13692394
+- https://steinbeck-lab.github.io/coconut/introduction.html
+- https://arxiv.org/abs/2407.18941 (LEMoN)
+- https://arxiv.org/abs/2410.18351 (AdaEDL)
