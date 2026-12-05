@@ -1,0 +1,64 @@
+I read the full record. This prompt is the entire record, and I have nothing outside it, so every verdict below rests only on what is written here. H1 stays DISAGREE, and H2 stays conditional on sign-off. Several load-bearing items are still OPEN: the N8 number is underived, the 712k pool size is unverified, and the +0.022 effect is on a different estimand than the +0.01 gate.
+
+## 1. One line
+
+H1 should not be called supported by the +0.022 probe result until its scope is relabeled, and H2 should keep its 1.8% latency claim only as a conditional amendment.
+
+## 2. Dumb list: three one-variable tweaks
+
+- **Scope label:** Change "+0.022 pruning effect" to "+0.022 absolute points on the same-10-qidx probe" wherever it appears, and keep it out of the +0.01 gate sentence.
+- **Verb swap:** Replace "confirms" with "is consistent with" in any sentence about H1 until the full n≥1000 paired test runs.
+- **Headline metric:** Lead H2 with median latency alone, moving the 1.8% figure to a secondary line tied to the bootstrap interval.
+
+## 3. Emission check
+
+**What emits nothing measurable:** The 712k pool size and the N8 threshold of about 0.962 are both stated without a shown derivation or receipt. The pool count of 695,133 across 63 items is the only receipted figure.
+
+**Restoring sentences (mechanistic):**
+- "The pool size is 695,133 across 63 items; 712k counts only if the pool-building run is repeated and reproduces that count."
+- "The N8 threshold is valid only once the power calculation at n≥1000 with Holm-adjusted alpha (.025/.05) is written out step by step, showing the observed recall it targets."
+
+## 4. Critic
+
+**Steelman (Luna's relabel demand):** Luna is right that a probe effect cannot be cited as the gate effect without declaring a change of estimand. The +0.022 is measured on a 10-query probe, while the +0.01 gate is a pooled selmax criterion. Treating them as the same quantity is the relabel problem Luna raised, and the fix is to name the estimand before citing either number.
+
+**Kill (the +0.022 as H1 evidence), via derived arithmetic:** On 10 queries, each query contributes in steps of 0.1 to a proportion. A difference of 0.022 is not a whole number of query flips, so it must be an average over repeated runs, a molecule-level denominator, or a fractional weighting. That is not a defect by itself, but it means the probe cannot stand in for a paired McNemar result on 1000+ items.
+- **One-run falsifier:** Run the same pruning on the full pool (n≥1000) with paired McNemar and Holm correction. If the effect does not survive at the .025 level, the probe number is withdrawn as evidence for H1.
+
+Oss's nonlinearity worry is not killed here. It remains open because only one pruning rate (40%) is in the record.
+
+## 5. Amendment status (H2 1.8% latency)
+
+**Reaffirm, with no revision.** The 1.8% figure stays conditional on the sign-off that adopts median latency, the 10k bootstrap, and the N11 Holm sequencing. Without that sign-off, the amendment is not in force, and H2 remains at broad-direction only.
+
+**What sign-off would settle it:** A written acceptance of the three elements above, plus the 4-way decision rule and the validation falsifier, by the decision owner.
+
+## 6. Votes (commitments)
+
+| Hypothesis | My vote | Commitment |
+|---|---|---|
+| H1 | DISAGREE | I will not change this until a full n≥1000 paired McNemar with Holm correction is run and reported. |
+| H2 | Amended, conditional | I will hold the 1.8% latency claim as conditional and will not vote for the broad-only version unless sign-off is refused. |
+
+The tally (Luna conditional-DISAGREE, Oss AGREE, local AGREE) is not a basis for my vote, and I am not counting votes by tally.
+
+## 7. Satisfaction: **NO**
+
+Open questions remaining:
+1. The N8 number (~0.962) is underived.
+2. The 712k pool size is unverified.
+3. The H2 sign-off is pending.
+4. The +0.022 estimand relabel is unresolved.
+5. Oss's nonlinearity concern has only one pruning rate to test.
+6. The power re-derivation (≈62) is not checked by me.
+7. No external sources are cited.
+
+## 8. Forecast
+
+I can't derive the LB band from the record. My estimate is that a recall lower bound in the **0.95 to 0.97 band** is plausible if pruning recall holds at 40%, but that band depends on the unverified N8 derivation. The record's M1673 entry gives blind MRR@25 above noise with SEs of .126 and .057 and an observed count of 0, so I put **P(crack blind MRR>0) at about 0.2**, a low estimate given the observed 0.
+
+**Rival gap:** My H1 vote and Luna's conditional-DISAGREE differ only in whether the +0.022 counts as support. That is a small gap in wording, not in conclusion.
+
+**Biggest delta:** H2's scope. If sign-off is refused and only the broad-direction claim stands, the latency conclusion changes entirely.
+
+**Sources:** None. The record is frozen and I did not run a web search for this round, so I am not citing any URLs.
