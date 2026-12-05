@@ -8,6 +8,12 @@ name: duck-council (external council Round 1, real Chrome rail)
       model:
         required: false
         default: 'tinfoil/gemma4-31b'
+      reasoning:
+        required: false
+        default: 'low'
+      tools:
+        required: false
+        default: 'true'
       prompt_file:
         required: false
         default: 'scratch/duck-council-luna.md'
@@ -27,6 +33,8 @@ jobs:
       - name: council send via rail
         env:
           COUNCIL_MODEL: ${{ inputs.model }}
+          COUNCIL_REASONING: ${{ inputs.reasoning }}
+          COUNCIL_TOOLS: ${{ inputs.tools }}
           COUNCIL_PROMPT: ${{ inputs.prompt_file }}
           COUNCIL_STAMP: ${{ inputs.stamp }}
         run: |
