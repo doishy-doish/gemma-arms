@@ -1,0 +1,12 @@
+Experimentalist: Freeze the split, implementations, audit rubric, endpoints, and decision thresholds before running either paired comparison.
+
+**H1 — DISAGREE.** LEMoN supports using neighbor evidence to detect label errors, but its reported evaluation does not establish this frozen 40%-pruning operating point, ≥0.95 valid-label recall, or a +0.022 pooled-selmax gain; its study is specifically about multimodal image-caption data. One-run falsifier of that counter: on the frozen set, audit at least 1,000 examples and run the specified 40% prune; meeting the frozen recall bar and gain with the prespecified paired analysis would overturn my objection. <citation src="5,6"></citation>
+
+**H2 — AGREE.** AdaEDL directly motivates entropy-based early stopping of draft generation, rather than shortening the final answer. I agree to test the frozen comparison and +0.018-point claim, not to treat that gain as established: AdaEDL reports inference-speed improvements while aiming to preserve target-model accuracy. The specified paired run should report both latency per accepted token and quality. <citation src="10,11"></citation>
+
+**B6 provenance pilot refinement:** Keep the candidate list unchanged; for each candidate, attach its COCONUT identifier, source collection, available literature citation, organism record, and structure/stereochemistry match, with an explicit “not recorded” value for missing evidence. Blindly audit those links against the cited records before interpreting database provenance as support for a candidate. COCONUT 2.0 documents these kinds of records, but its September 2024 release maps citations for only 34,991 molecules, so missing citations must not be treated as negative evidence—or silently filled in. <citation src="1"></citation>
+
+**Sources**
+- Zhang et al., *LEMoN: Label Error Detection using Multimodal Neighbors* (2024 preprint): https://arxiv.org/abs/2407.18941
+- Agrawal et al., *AdaEDL: Early Draft Stopping for Speculative Decoding of Large Language Models via an Entropy-based Lower Bound on Token Acceptance Probability* (2024): https://arxiv.org/abs/2410.18351
+- *COCONUT 2.0 – Complete database* (September 2024 release): https://zenodo.org/records/13692394
