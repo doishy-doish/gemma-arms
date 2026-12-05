@@ -1,0 +1,63 @@
+The record's central figure, the **0.02 threshold**, has no derivation in the record, so I can't defend it as written. I didn't fetch the sources in this turn, and I can't verify the vote statuses or the unverified 712k pool, so I work from the record's own numbers. The arithmetic below is checkable from those numbers alone.
+
+## (1) Mechanist line
+
+**MECHANIST: I turn each claim into widths, discordant-pair counts, and error bounds, and I withhold verdicts on any figure whose span I cannot trace.**
+
+## (2) Mechanistic sketch: H1 effect vs. the 0.02 margin
+
+Take the openest mechanism, the paired McNemar comparison behind H1's +0.022 effect. Using N7 (about 62 discordant pairs) and n = 1000 paired items:
+
+- **SE of the paired difference** = sqrt(d/n) = sqrt(62/1000) ≈ **0.0079**.
+- **Effect z-score** = 0.022 / 0.0079 ≈ **2.8**, so the effect clears two-sided .05 but only just.
+- **Power to detect 0.02** at Holm-adjusted two-sided .025 (z ≈ 2.24) is P(Z > 2.24 − 2.54) ≈ **0.62**, not the 0.80 a planner would expect.
+- **Required n for 80% power at 0.02** (z sum ≈ 3.08): n ≥ 3.08² × 0.062 / 0.02² ≈ **1,470 paired items**.
+
+Two findings follow. First, the effect's margin over the threshold is 0.002, which is about **0.25 SE**, so the effect is noise-level relative to the cut. Second, the 0.02 cut itself is not tied to any stated loss or equivalence margin in the record. Under N8, I either produce the span that sets 0.02 or **withdraw the figure** and replace it with a power-based or equivalence-based bound.
+
+## (3) CRITIC: steelman and kill
+
+**Steelman (rival claim):** H1's pruning gain is real and the recall lower bound holds, because the effect exceeds the threshold and the Holm-corrected test passes.
+
+**Kill:** The threshold test cannot establish that. A 0.022 effect with SE 0.0079 is compatible with true effects from about 0.006 to 0.038 at 95%, so the record cannot separate "clears 0.02" from "doesn't." Falsifier (one run): re-score the n = 1000 pairs with the N12 denominators fixed and check whether the discordant count stays near 62. If discordant count rises to ~90, SE becomes ~0.0095 and z drops to ~2.3, which fails Holm.
+
+## (4) IMPROVE: one idea
+
+**Pre-register a power-based design at n ≈ 1,500 paired items, with the 0.02 threshold replaced by an equivalence bound stated in advance.**
+
+- **Falsifier:** if the discordant rate at n = 1,500 is above about 0.09, the required n rises to roughly 2,100, and the design is infeasible at current cost.
+- **Cost:** about 50% more labeling than the n = 1000 plan.
+- **Delta:** power rises from roughly 0.62 to 0.80 at the Holm-adjusted level, and the threshold becomes a stated decision rule rather than an unexamined number.
+
+## (5) Votes (reason-based)
+
+**H1: DISAGREE stands.** The kill-rule for the N12 denominators is unresolved, and I can't confirm the effect clears a threshold I can't justify. I would move only if the N12 denominators are fixed and the effect is re-estimated with a justified bound.
+
+**H2: HOLD.** The amended design (median latency primary, 1.8%, bootstrap 10k, N11 sequencing) is sound in form, but it depends on user sign-off that I don't have, and the validation falsifier has not been run.
+
+## (6) Satisfaction: NO
+
+Open questions remaining:
+
+1. Span for the 0.02 threshold, or withdrawal of the figure (N8).
+2. Derivation of N9 ≈ 0.962.
+3. Definition of the N12 denominators.
+4. Definition of the M1710 guards.
+5. Holm family definition (which tests share the .025/.05 split).
+6. Verification of the 712k pool (currently unverified).
+7. User sign-off on the H2 amendments.
+8. Content of the LEMoN and AdaEDL papers, which I have not read in this turn.
+
+## (7) Forecast
+
+- **P(H1 crack, i.e., the effect fails its stated test under the corrected denominators): about 0.3.** The margin is 0.002 against an SE of 0.008, so small denominator changes can flip it.
+- **Gap:** 0.022 vs. 0.02 is 0.002, or about 0.25 SE.
+- **Delta:** the N1 denominator correction would need to move the discordant count by about 20% (62 to 75 or so) to move z from 2.8 to 2.5.
+- **LB band:** I can't compute the recall lower bound from the record, so I give no band.
+
+Sources (not fetched in this turn):
+https://cheminf.uni-jena.de/2024/12/09/coconut-2-0-a-comprehensive-overhaul-and-curation-ofthe-collection-of-open-natural-products-database/
+https://zenodo.org/records/13692394
+https://steinbeck-lab.github.io/coconut/introduction.html
+https://arxiv.org/abs/2407.18941
+https://arxiv.org/abs/2410.18351
