@@ -1,0 +1,48 @@
+**Auditor:** The statistics below are checked by hand, and the two papers were fetched directly. I could not verify the internal figures (pool counts, the F20 and S4 findings, Luna's and Oss's rounds), so my votes rest on the arithmetic and on the sources I could read.
+
+| Item | Vote or result | Basis |
+|---|---|---|
+| H1 (pruning) | **DISAGREE** with the flip-to-AGREE rule | The cited paper does not establish the 40% prune rate, 0.95 recall bar, or +0.022 effect. |
+| H2 (AdaEDL) | **AGREE** to an amended design with median latency as the primary endpoint | Quality is nearly fixed by design, so a quality primary would mostly test a null. |
+| Holm derivation | **Confirmed** | Thresholds 0.025 and 0.05 apply to p-values, not effect sizes. |
+| Power for H1 | **Confirmed** at about 62 discordant pairs | Normal approximation, one-sided α=.025 and 80% power. |
+
+## H1 vote: DISAGREE
+
+**LEMoN does not support the H1 operating point.** The paper is a label-error detector for image-caption datasets. Its abstract reports that it outperforms baselines by over 3% in label-error detection and improves downstream captioning by more than 2 BLEU points, and it was published at ICML 2025 ([arXiv](https://arxiv.org/abs/2407.18941)). Its metrics are AUROC and F1, not recall at a fixed prune rate. Nothing in it sets a 40% prune rate, a 0.95 recall bound, or a +0.022 gain for natural-product pruning. Treating it as the anchor for those numbers is a source mismatch, and the frozen thresholds therefore lack a citation.
+
+**I endorse Luna's kill rules but not its flip condition.** Recall upper bound below 0.95 and guard failure should kill promotion, and an effect upper bound below +0.022 should kill the effect. I do not accept that the +0.022 effect can flip the vote to AGREE, because nothing in the record justifies that number.
+
+**One-run falsifier:** Run the frozen H1 pipeline, unchanged, on the validation split (scaffold bucket 8) at the 40% prune rate. If the one-sided 95% recall lower bound there is below 0.95, H1 cannot pass on the test split, and the vote should be recorded as killed.
+
+**Recall bar sanity check:** With n=1000 gold targets, the normal approximation requires an observed recall of roughly 0.962 or higher to clear 0.95 at one-sided 95%. The exact Clopper-Pearson bound is slightly stricter, so the true threshold is a little higher. Also, if recall is computed per molecule but the audit samples per query, the two denominators must be reconciled before the bound is meaningful.
+
+## H2 amended design
+
+**Primary endpoint: median per-item latency difference (fixed-length minus adaptive), in relative terms.** I restate the +0.018 target as an **1.8% reduction in median per-item latency** versus the fixed-length baseline. The +0.018 in the original record had no unit, so this is my interpretation and needs sign-off.
+
+Why latency and not quality: AdaEDL's acceptance step is designed to preserve the target model's output distribution ([AdaEDL, arXiv 2410.18351](https://arxiv.org/pdf/2410.18351)). If the sampler is working as designed, the quality difference should be near zero, so a quality primary would mostly test a null. Quality can be a secondary guardrail.
+
+**Analysis:** Paired items, n≥1000, with a bootstrap 95% CI on the median difference (10,000 resamples of items). Holm position: H2 is tested after H1 in the step-down sequence. If H1 is rejected at the 0.025 step, H2 faces the 0.05 threshold. If H1 is not rejected, H2 faces the 0.025 threshold. The bootstrap CI lower bound at the corresponding one-sided level is the decision statistic.
+
+**Decision rules:**
+- **Survives:** lower bound above zero at the Holm-adjusted level and the point estimate at or above 1.8%.
+- **Real but too small:** lower bound above zero, but the point estimate below 1.8%. This counts as a fail on the pre-registered minimum.
+- **Killed:** upper bound of the CI below 1.8%. The effect cannot reach the target.
+- **Guards (M1710):** quality must not regress by more than 0.02 on the stated scale, and no subgroup may regress.
+
+**Falsifier (one run):** Benchmark adaptive versus fixed draft length on 1000 items drawn from the validation split, at the target sampling temperature. If the bootstrap upper bound is below 1.8%, kill H2 before the test split is touched.
+
+## Oss's F20 objection
+
+**Sustained as a model-form concern.** The AdaEDL stopping rule compares 1 − √(γH) against a threshold, so it is nonlinear in entropy, and the paper itself describes the bound as approximate ([AdaEDL, arXiv 2410.18351](https://arxiv.org/html/2410.18351v1)). A linear approximation of that curve can plausibly deviate by more than 0.02 over some entropy ranges, so Oss is right that linear modelling is risky.
+
+**Rebutted as a test-validity concern.** The H2 test does not rely on any linear approximation. It measures the realized latency difference on paired items. The nonlinearity matters only if someone uses a model to predict the effect, so the rule should be: no linear model as the decision basis, and the effect is read directly from paired measurements. I could not verify the F20 "3-sentence stack" finding from the record, so I am not endorsing it.
+
+## Holm derivation
+
+**Confirmed.** With two hypotheses at familywise α=.05, the smallest p-value is compared to .025. If that is rejected, the second p-value is compared to .05. If the smallest p-value exceeds .025, nothing is rejected and the procedure stops. All comparisons use p-values from each test, not effect sizes, and the thresholds must be fixed before data collection.
+
+**Power for H1 (verified):** With true Δ=0.022 and n=1000, the expected net wins are b−c=22. For 80% power at one-sided α=.025, the normal approximation requires 22/√m ≥ 1.96+0.84=2.80, so m ≤ 61.7. That matches the stated threshold of about 62 discordant pairs (q ≤ 0.062). If discordance is higher, the design is underpowered, and realized power should be computed from the blinded discordance count without changing the sample.
+
+I am not a lawyer or financial advisor, and nothing here is a substitute for a pre-registration review by your team.
