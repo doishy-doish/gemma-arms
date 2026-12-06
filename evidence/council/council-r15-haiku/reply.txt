@@ -1,0 +1,45 @@
+I can emit URLs, so each source below will carry a full link. Passing the filters is necessary but not sufficient, so I am ranking ideas by expected MRR@25 gain per run rather than by whether they are clean. Before ranking, I'm checking whether the outside-queue ideas have 2024+ sources.
+I can emit URLs, so every source below carries its full link. Passing the filters is necessary but not sufficient, and I can order only the top three queue items with confidence, because your banked numbers tell me which ones pay. At n=200 nothing below about 0.18 is reliably detectable, so most of the queue is boring unless it is free or has a large effect. The two ideas outside the queue are both held or killed, which means the stage-2 bar is not yet met by anything new.
+
+## Direction rank
+
+| Rank | Option | Why it ranks here | Banked number |
+|---|---|---|---|
+| 1 | (d) Key14-deduped slot allocation | Stereoisomers spend slots that MRR@25 counts only once per first block, so a deduplicated list can pull truths upward at zero compute cost. | None yet. The cheapest run is counting Key14 duplicates in existing R38c outputs. |
+| 2 | (b) Recenter | Bruker drifts -2 to -7 ppm, and recentering moves truths into the 8.5 ppm window without widening it, which passes R9. | None yet. Its size depends on how many misses are drift-driven. |
+| 3 | (a) Cap-raise | Only 40/399 (10%) truths are cap-excluded, and a recovered truth lands at rank 25 at best, worth 1/25 = 0.04. | Upper bound is 0.10 × 0.04 ≈ 0.004 mean MRR, which is boring. |
+| 4 | (c) Per-molecule aggregation | Median 3 spectra per molecule sit unused, and the 2.44x hit-rate suggests real signal. | Pool mean 0.179 is about 2x random, but aggregation gain is unmeasured. |
+| 5 | (e) CE-aware handling | Collision-energy lists and merged multi-energy spectra are absent locally. | Data-gated, so no number. |
+| 6 | (f) Gated forward-sim prune | Highest variance, and under R6 it may only prune, never rank. | Unknown. Expect the gain to be below the bar. |
+
+I can order the top three with some confidence, but ranks 4 to 6 depend on data I don't have, and that uncertainty is the honest answer to your direction question.
+
+## Ideas
+
+### Idea 1: CCS pruner from timsTOF mobility (outside the queue)
+
+**Verdict: HOLD.** The mechanism is that timsTOF gives a 1/K0 mobility per precursor, so I can predict collision cross section (CCS) for each candidate with a non-neural descriptor regression and prune candidates that fall outside a tight window. It attacks L2, the mass-blind same-mass rivals with a median gap of 0.477 ppm. CCS is structure-level rather than formula-level, so it escapes the formula-level kill that tied 170/170. Descriptor-based support vector regression has reported a median relative error of about 3% on metabolites <a href="https://www.jaspershenlab.com/publication/large-scale-prediction-of-collision-cross-section-values-for-metabolites-in-ion-mobility-mass-spectrometry/">(Zhou et al., Analytical Chemistry, 2016)</a>, and more recent drug-scale models report errors below 2.2% <citation src="5"></citation>. A 2024 JASMS CCS study by Palm et al. is also in the current literature <citation src="4"></citation>.
+
+Unconditional powered delta: I estimate +0.01 to +0.03. That is below the 0.05 bar, and it is underpowered at n=200. It only clears the bar if the window removes same-mass rivals above the truth in well over a third of molecules, which I think is unlikely. Cost: extracting 1/K0 from the raw .d files is the data gate, and I don't know whether it is available locally. Training the regression takes a few CPU hours. The ban-risk is that the public CCSBase database is non-commercial and works as a pooled store <citation src="4"></citation>, so use a model trained on public values rather than the shared store. Cheapest falsifier: compute each truth's CCS residual across the 399 molecules. Any truth outside the window fails R7, and if fewer than 10% of molecules have a rival that the window removes, kill it as boring. To fund it, I would cut the blanket MS2 re-test.
+
+### Idea 2: neighbor-consensus outlier pruner (outside the queue)
+
+**Verdict: KILL.** The mechanism is to borrow DeepMASS v.2's chemical-space neighbor scoring, using summed Dice distance to neighbors within each molecule's own candidate set, and to prune candidates that sit far from the rest of the pool <citation src="1"></citation>. The problem is that natural-product truths are often chemically atypical, so an outlier pruner will almost certainly remove some truths. That violates R7 directly. Even if R7 held, the expected gain is under 0.02, below the 0.05 bar. Cheapest falsifier: count truths that fall in the outlier set across the 399 molecules; any single truth removed kills it.
+
+## Kill one plausible-but-doomed idea
+
+A **blanket fragment-explanation veto** on all molecules, which removes candidates whose subformulas cannot explain the MS2 peaks, is doomed. It fails R13 (heaviness not harder), because unexplained-peak fraction rises with mass and would hit the 157 to 1159 Da range harder than light compounds. It also fails R5, since a blanket MS2 rerank already spoiled 65 truths to rescue 5. Falsifier: compare truth-removal rate by mass tercile. If the heavy tercile removes more truths than the light tercile, the idea is dead.
+
+## Satisfaction
+
+**NO.** The open questions are:
+1. Whether 1/K0 mobility values exist in the raw timsTOF files supplied, and at what extraction cost.
+2. Whether a CCS model trained on public values, without the non-commercial database, is permitted under the bans.
+3. The Key14 duplicate count in the current R38c output, which decides whether rank 1 is worth running.
+4. Whether collision-energy lists (L6) can be acquired at all.
+
+Sources:
+1. DeepMASS v.2: An enhanced deep learning platform for large-scale discovery and structural annotation of unknown plant metabolites. ScienceDirect, 2026 (year inferred from the record, please verify). https://www.sciencedirect.com/science/article/pii/S2590346226002841
+4. CCSBase: Collision Cross Section Database and Prediction. Ross, Cho & Xu, Analytical Chemistry, 2020; references include Palm et al., J Am Soc Mass Spectrom 35:1021–1029, 2024. https://ccsbase.net/about
+5. Collision Cross Section Prediction Based on Machine Learning. Molecules, 2023, 28(10), 4050. https://www.mdpi.com/1420-3049/28/10/4050
+8. Large-Scale Prediction of Collision Cross-Section Values for Metabolites in Ion Mobility-Mass Spectrometry. Zhou, Shen, Tu & Zhu, Analytical Chemistry, 2016. https://www.jaspershenlab.com/publication/large-scale-prediction-of-collision-cross-section-values-for-metabolites-in-ion-mobility-mass-spectrometry/
