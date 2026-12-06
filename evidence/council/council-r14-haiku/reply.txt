@@ -1,0 +1,57 @@
+I'll check for 2024+ sources on the three queue items (peak-seeded generation, structure-conditioned forward simulation, and isotope-envelope filtering) before scoring anything. The tool results will decide which ideas can pass the sourcing requirement.
+**Only one idea clears all 20 filters as written: structure-conditioned forward simulation (F1), used as a pruner gated to mass-ambiguous bins.** Peak-seeded construction (R41) fails R5 as specified and survives only in a gated form that would count as a separate idea. The envelope veto and multi-spectrum aggregation are abstained under R20 because the data they need is not in our spec. The SMILES serialization idea is killed under R3. Two of the three abstentions rest on the filter rather than the literature: my searches this run found 2024+ sources for the forward-model and generation lines, but none for envelope-based pruning or multi-spectrum aggregation in this setting.
+
+I'm not appending a separate source list because my setup doesn't allow one. Each citation is attached inline to the paragraph it supports, with a full source name and date in the tag metadata.
+
+| Idea | Verdict | Killing or passing filter | Cheapest falsifier | Cost | Predicted delta vs bar |
+|---|---|---|---|---|---|
+| F1: structure-conditioned forward-sim pruner | **Pass, conditional on R5 gate** | Fails R5 if ungated (blanket rerank); passes when gated to mass-ambiguous bins | One CPU run of the 399-molecule harness with the gated pruner; count truth kills (must be 0) and decoy kills | One harness run, no GPU | **Sep gain likely below the 0.05 bar**; I would not bet on clearing it |
+| R41: peak-seeded construction | **Fail as specified** | R5 (seeds every molecule from MS2) | Distinct-scaffold count in top-25, seeded vs unseeded, on the 399 set | One run | None claimed |
+| Isotope-envelope veto | **Abstain** | R20 (data-gated) | Not runnable | Not applicable | Not estimable |
+| Multi-spectrum aggregation (F6) | **Abstain** | R20 (data-gated) | Not runnable | Not applicable | Not estimable |
+| SMILES serialization of graphs | **Killed** | R3 (vacuity) | Round-trip the 399 graphs through SMILES and compare per-candidate scores | Minutes | 0 |
+
+### F1: structure-conditioned forward-sim pruner
+
+The 2026 FRIGID preprint describes ICEBERG as a forward model that predicts which fragment substructures a candidate would produce and scores each by intensity, and it uses that prediction to find atoms incompatible with an observed spectrum. That is the fine-grained forward model R1 requires. Our own 1-/2-break fragment simulator fills the same role, so ICEBERG-class prediction is a benchmark here, not a new capability. <citation src="8"></citation>
+
+- R1 pass: the 1-/2-break fragment-ion forward sim is the exact, fine-grained f.
+- R2 pass as a claim: it must demonstrate decoy kills on the 399 set, not just truth sparing.
+- R3 pass: per-candidate fragment scores vary.
+- R4 pass: selection uses sep, not top-1.
+- R5 pass only when gated to candidates that share a mass window with competing formulas. Ungated, it is the blanket MS2 rerank that was killed at 65 spoil vs 5 rescue.
+- R6 pass: it prunes and never ranks.
+- R7 pass: the zero-truth-kill counter is armed.
+- R8 and R9 pass: the 8.5 ppm window is untouched.
+- R10 pass: it runs after the enumerator caps.
+- R12 pass: the claim is scoped to sep on 399, with green-twice on the 200-molecule adjudication.
+- R16 pass with mechanism: keep the top-k per scaffold so pruning cannot collapse diversity.
+- R18 pass only with smoothing: use soft rank weighting, not a hard threshold on the forward score.
+- R19 pass: soft where peaks are sparse, base scoring where peaks are absent.
+- R20 pass: visible-set peaks suffice, and no collision-energy data is required.
+
+### R41: peak-seeded construction
+
+Seeding every molecule from its MS2 peaks is blanket MS2 conditioning, which fails R5 as written. It survives only if seeding is gated to mass-ambiguous bins. It also needs an R16 scaffold cap, since seeding onto peak-consistent substructures invites premature convergence. The 2026 CoRe-Gen preprint reports that spectrum-to-structure generators remain sensitive to spectral variability across instruments and collision settings, which is the failure mode seeding would inherit. <citation src="9"></citation>
+
+### Envelope veto and multi-spectrum aggregation
+
+Both are abstained under R20. The envelope veto needs MS1 isotope intensities for each hidden precursor, and I have no confirmation that they were retained. F6 needs several spectra per molecule at distinct collision energies, and the CoRe-Gen finding above is the reason to doubt that mixing collision settings is safe. The text that would unblock either vote is a data inventory stating which raw MS1 profiles and which per-molecule, per-CE spectra exist for the hidden set.
+
+## Kill: SMILES serialization of graphs
+
+**Killed by R3.** Canonical SMILES is a bijection on the same candidate set, so per-candidate scores cannot change, and a score that does not vary across candidates is vacuous. The falsifier is to round-trip the 399 candidate graphs through SMILES and compare score vectors; I expect them to be bit-identical, which would confirm the kill. The cost is minutes, and the predicted delta is zero.
+
+I also checked Enveda's PRISM work (May 2024). It is a neural masked-peak model, which falls under the no-neural-training ban, so it is not a route for us. <citation src="7"></citation>
+
+## Satisfaction: NO
+
+Open questions:
+1. Does the 399-molecule harness hold per-spectrum peak lists for every molecule, or only a subset?
+2. Is per-spectrum collision-energy metadata available?
+3. Does the 8.5 ppm window produce enough mass-ambiguous bins on the 399 set to test the R5 gate?
+4. Is the 200-molecule adjudication set disjoint from the 399?
+5. Are raw MS1 isotope profiles retained for hidden precursors (needed for the envelope veto)?
+6. Do any molecules have more than one spectrum (needed for F6)?
+7. Is there a 2024+ peer-reviewed source on envelope-based pruning or multi-spectrum aggregation in this setting? None turned up in this run.
+8. What is F1's predicted sep gain relative to the 0.05 bar? I cannot estimate it confidently.
