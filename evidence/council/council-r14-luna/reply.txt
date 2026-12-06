@@ -1,0 +1,48 @@
+The proposals below are **conditional**, not authorization to run now: if the required peak, collision-energy, or envelope data are absent or cannot be linked to the blind adjudication set, R20 blocks the trial. None uses neural models, GPU inference, a pooled candidate store, or a submission.
+
+**Shared preregistration for each proposal:** 200 paired blind adjudications per run; maximum possible discordant pairs for a paired top-1 outcome is 200. For bounded paired MRR differences in \([-1,1]\), the worst-case standard deviation is 1, giving an approximate one-sided 5% / 80%-power detectable effect of 0.176 MRR; smaller effects may be underpowered, so report the paired interval and do not claim power the data do not support. A “green” requires sep \(>0.05\), top-1 gain, and no regression in any prespecified mass/ambiguity/size stratum; require a second independent green run.
+
+**Filter-by-filter gate, applied to all three proposals:**
+
+- **R1 — Pass:** cuts rely on exact, fine-grained, structure-conditioned fragment-mass compatibility, not typicality.
+- **R2 — Pass only if demonstrated:** each cut removes decoys; merely sparing truth is insufficient.
+- **R3 — Pass:** evaluate only in eligible pools where the proposed evidence varies across candidates; record \(N\), not candidate lists.
+- **R4 — Pass:** tune/retain using sep-like aggregate statistics, not top-1 anecdotes; respect the stated random floor.
+- **R5 — Pass:** operate only in mass-ambiguous cases with the specified evidence; no blanket MS2 rerank.
+- **R6 — Pass:** evidence only prunes; it never assigns a replacement rank.
+- **R7 — Pass only if demonstrated:** retain an untouched base lane and show zero staged-truth kills for every cut.
+- **R8 — Pass:** preserve the 8.5-ppm window; never tighten it.
+- **R9 — Pass:** correct measured calibration/recentering only; do not widen the window.
+- **R10 — Pass:** enumerate the candidate pool first, then apply any proposal.
+- **R11 — Pass:** isotope/formula handling is limited to noisy, size-conditioned formula feasibility; no formula-level isomer ranking.
+- **R12 — Pass:** use \(n=200\) per adjudication run and require two greens.
+- **R13 — Pass:** stratify by molecular size; do not treat heaviness alone as difficulty.
+- **R14 — Pass:** report results by mass and ambiguity class; do not imply one bound applies to all pools.
+- **R15 — Pass:** only peak-enabled proposals proceed toward staged peak data.
+- **R16 — Pass:** preserve distinct graph lineages; do not let one proposal family monopolize the bounded output.
+- **R17 — Pass:** each peak, ion, or envelope feature must contribute measurable selectivity.
+- **R18 — Pass:** smooth evidence around uncertain continuous inputs; no brittle hard threshold at noisy boundaries.
+- **R19 — Pass:** use soft evidence when peaks are sparse, exact constraints when dense, and leave the base path unchanged when evidence is absent.
+- **R20 — Pass as a gate:** no trial until the required linked data exist.
+
+**1. Peak-seeded R41 graph construction.** From observed peaks, enumerate plausible exact fragment formulas and connected subgraphs, then join compatible subgraphs into new graphs; keep proposal lineages diverse and retain the untouched base lane. This is a construction/pruning lane, not an MS2 ranker. The 2024 ICEBERG work supports representing fragmentation as substructure/graph events; this proposal uses no learned model from it. <citation src="6"></citation>
+
+- **Cheapest falsifier:** one CPU run on the eligible, peak-linked \(n=200\) set; kill if any staged truth is cut, decoys are not cut, sep stays \(\leq0.05\), or top-1 does not improve.
+- **Cost:** graph/subgraph enumeration against eligible peaks; CPU work scales with candidate count, peak count, and join attempts.
+- **Predicted delta (hypothesis, not observed):** \(\Delta\)MRR@25 \(+0.01\) to \(+0.03\); sep \(>0.05\). No-go if it fails the shared bar.
+
+**2. Structure-conditioned F1 with F6 aggregation.** For only mass-ambiguous candidates, compare a pure-algorithm, CE-conditioned fragmentation-tree prediction with each linked spectrum; aggregate evidence across spectra only when precursor/adduct and acquisition metadata match. Use a smoothed compatibility veto, not blanket reranking, and preserve the base lane. ICEBERG 2.0 (2025) documents structure-conditioned spectral prediction and candidate comparison as a relevant mechanism; its neural implementation is not part of this proposal. <citation src="13"></citation>
+
+- **Cheapest falsifier:** one CPU forward-simulation pass per eligible candidate per linked spectrum/CE on \(n=200\); kill on any truth kill or if the ambiguity-conditioned cut yields no decoy reduction, sep \(\leq0.05\), or no top-1 gain.
+- **Cost:** approximately \(N \times S \times K\) forward calls, for \(N\) candidates, \(S\) linked spectra, and \(K\) CE settings.
+- **Predicted delta (hypothesis, not observed):** \(\Delta\)MRR@25 \(+0.005\) to \(+0.02\), sep \(>0.05\). No-go if it fails the shared bar.
+
+**3. Isotope-envelope veto.** In formula-ambiguous pools only, calculate the expected envelope from each candidate formula and use a noise- and size-calibrated compatibility veto; do not rank same-formula isomers or reuse a single M+1 ratio as a score. Isotope-pattern calculation from elemental composition is a named, current mechanism; the 2026 overview describes formula-based envelope calculation and comparison. <citation src="16"></citation>
+
+- **Cheapest falsifier:** one CPU envelope calculation and veto on eligible, envelope-linked \(n=200\); kill if any staged truth is removed, no decoys are cut, sep \(\leq0.05\), or top-1 does not improve.
+- **Cost:** low; formula-level isotope convolution for the eligible candidates.
+- **Predicted delta (hypothesis, not observed):** \(\Delta\)MRR@25 \(+0.001\) to \(+0.01\), sep \(>0.05\). No-go if it fails the shared bar.
+
+**Kill:** Blanket MS2 reranking is dead under **R5** (and R6). One-run falsifier: paired \(n=200\) on the proposed blanket rerank; any stratum regression or absence of top-1 gain kills it. The supplied 65-spoiled/5-rescued result already fails that gate; do not route around it by relabeling the same operation.
+
+**Verdicts — Satisfaction: NO.** Open items: (1) whether CE-resolved peaks, linked spectra, and isotope envelopes are available and truth-linked for the adjudication cases; (2) whether two disjoint \(n=200\) blind adjudication sets can be formed; (3) whether the existing simulator exposes the candidate-conditioned CE inputs and runtime needed to price F1/F6.
