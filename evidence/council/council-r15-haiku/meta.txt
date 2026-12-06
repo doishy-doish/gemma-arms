@@ -3,4 +3,4 @@ reasoning=low
 tools=true
 prompt_file=scratch/duck-council-r15-haiku.md
 prompt_bytes=4761
-reply_bytes=6692
+reply_bytes=7167
