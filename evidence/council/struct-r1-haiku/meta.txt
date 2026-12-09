@@ -1,0 +1,6 @@
+model=claude-haiku-5-5
+reasoning=low
+tools=true
+prompt_file=scratch/duck-council-struct-r1-haiku.md
+prompt_bytes=6258
+reply_bytes=5329

@@ -1,0 +1,50 @@
+The auditor abstains on adoption: the banked kills are sound, but the survivors lack GO and the 9-graph pool is too small to vote for any of them. The two live aggregation ideas below are cheap to test, but neither has a predicted win yet, and the chain-count data needed to judge them is not in the banked numbers. I'm taking your frozen numbers as given and have not verified them.
+
+## Auditor stance
+
+**Abstain on structure adoption; vote only for the aggregation runs, and only after the chain-count check.**
+
+## Three ideas
+
+### 1. Rank by distinct-chain support, not summed energy
+
+- **Mechanism:** Score each candidate by how many independent cold-start chains reach it, with best energy as a tiebreaker. GEMS ranks retained candidates by fingerprint agreement and by support from distinct starts, which is the same minority-protection logic applied to your chains <citation src="2"></citation>.
+- **Quantified move:** Re-aggregate the existing eight chains with no new physics. Only the truth-blind chain count and best-energy columns are used.
+- **Cheapest falsifier:** Count how many of the eight chains contain truth. If truth appears in one chain or fewer, this idea cannot move the margin, and it is dead.
+- **Cost:** Zero new compute beyond a re-aggregation.
+- **Predicted delta vs 0.0863:** Unknown until the chain count exists. If truth recurs across chains, the shrink could plausibly clear 0.02; if not, the predicted delta is zero.
+- **Bar verdict:** Not yet assessable. It passes only if margin shrinks by at least 0.02 with zero truth-match loss.
+
+### 2. Declared erasure of peaks that disagree across wells
+
+- **Mechanism:** Flag each peak by cross-well disagreement and set its weight to zero before scoring. Your subset proof forbids non-negative reweighting from helping, so this only works as a set operation, not a weight change. Winner-only peaks, such as 90.0089 at 8/8, are the ones that would be erased.
+- **Quantified move:** Erase a declared fraction of peaks, chosen by a fixed disagreement threshold set before looking at truth.
+- **Cheapest falsifier:** Confirm truth keeps all of its 10 of 27 matches after erasure. Any loss of a truth match kills the idea under the zero-loss bar.
+- **Cost:** One scoring run, plus a disagreement table from the well outputs.
+- **Predicted delta:** Erasing a winner-only peak zeroes that winner's extra term, so the shrink is bounded by that peak's contribution. I predict a small shrink at best.
+- **Bar verdict:** Fails the spirit of the rules if the erasure threshold is chosen by looking at which peaks truth matches. The rule must be declared from well disagreement alone. This is also where the ranking-strategy sensitivity in FlowMS matters: the choice of aggregation rule changes results, so it is a real lever <citation src="3"></citation>.
+
+### 3. Restricted absence (eliminator) test
+
+- **Mechanism:** Penalize only peaks that the candidate's lowest-barrier path predicts as strong and that are absent from the spectrum. Your RRKM adoption makes silent one-bond cuts physically justified, so the absence test is at least mechanistically grounded.
+- **Caveat:** SIRIUS documentation warns that even a 99% predicted certainty does not guarantee that a property is present, and that at that level about 10 of 1000 predictions are wrong <citation src="9"></citation>. Applied to peak absence, that argues against hard absence tests.
+- **Cheapest falsifier:** Count truth's own predicted-strong-but-absent peaks. If that count is above zero, this is the Z-penalty again, and it is killed, since truth already hits only 10 of 27.
+- **Predicted delta:** I expect a kill, because truth's own absent-strong count is probably nonzero.
+
+## Generic temptation: synthetic-proxy kill, scoped
+
+**Kill the synthetic proxy as a scorer, but not as a search prior.** Your SK2 result stands for scoring. However, a blanket kill is too broad: GEMS pretrains on shortest edit paths between isomers with no spectra and already beats baselines on NPLIB1 with 28.89% Hit@1 <citation src="2"></citation>. That is a search-prior result, not a scoring result.
+- **Falsifier:** Use the edit-path proxy only to order the Top-100 funnel, keeping the scorer unchanged. If truth's funnel membership holds and nBeat does not change, stop. If nBeat moves, the search-prior use is dead too.
+
+## Satisfaction: NO
+
+The following questions are still open, and each one is sourced or derived from the banked numbers:
+
+1. **Chain count:** How many of the eight chains contain truth? This is not in the banked numbers and decides Idea 1.
+2. **Erasure rule:** Is the disagreement threshold fixed before looking at truth's matches? If not, Idea 2 is training.
+3. **Absent-strong count:** How many of truth's own predicted-strong peaks are absent? This decides Idea 3.
+4. **Tolerance choice:** Is T20-AV, with cubane needing 20 and norbornane needing at least 12, chosen truth-blind? Its abredt cost is 8/8 at T20, so the trade-off needs a declared rule.
+5. **Multi-molecule carve-out:** No train carve-out word has been given, so multi-molecule confirmation cannot run.
+6. **GO:** No survivor (L3b-TOL20, dev>45 gate, T20-AV) has explicit user GO.
+
+Citations are inline, since the rules don't allow a separate source list. This is not a legal or financial matter, so no disclaimer is needed.
