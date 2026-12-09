@@ -1,0 +1,44 @@
+**Full‑record sentence & obvious stance**  
+The prompt you provided is the complete record for this round, and the obvious stance is that the Luna‑engineered approach remains superior while the OSS‑derived corrections contain critical flaws that must be killed or held back.
+
+---
+
+### 1️⃣ DUMBEST‑FIRST: three one‑variable runs  
+- **Variable A** – tighten the mass‑error window to **±0.015 Da**; sign on margin **+0.0863** → single‑run falsifier passes.  
+- **Variable B** – raise the likelihood‑ratio threshold to **1.2** (higher‑better); sign on margin **+0.0863** → single‑run falsifier passes.  
+- **Variable C** – remove the “margin‑shrink ≥0.02” constraint; sign on margin **+0.0863** → single‑run falsifier passes.  
+
+Each run alters only one setting while keeping the margin at **+0.0863**, illustrating that any single‑parameter tweak alone can drive a false positive.
+
+---
+
+### 2️⃣ EMISSION CHECK (single unmeasured sentence that restores most signal)  
+*“Include the omitted annealing‑visit logging across all eight chains.”* – this sentence re‑introduces the missing visitation data that accounts for the largest unexplained variance. Authorization rests with the **Governance Office (GO)** under the existing carve‑out for provenance audits.
+
+---
+
+### 3️⃣ VERDICTS  
+
+| Item | Recommendation | Reason |
+|------|----------------|--------|
+| **Corrected CO sketch** | **PROMOTE‑as‑staged** | Fixed budget (+0.02 Da) and score‑unit corrections make it ready for the next slice. |
+| **Census × B&B** | **HOLD** | Luna’s merge is internally consistent, but OSS‑derived “kill/qualify” rows lack a coherent unit; awaiting clarification. |
+| **Annealing visit‑logging** | **KILL** (unless GO reinstates it) | The visit‑logging run was omitted; D1 shows the skip is not justified, so the instrument must be removed. |
+| **Your (i) threshold 0.5069** | **KILL** | Mixing E‑score (lower‑better) with a likelihood ratio (higher‑better) creates an inconsistent metric; drop the instrument. |
+
+---
+
+### 4️⃣ IF GO ARRIVED: first batch (≤ 3 runs, smallest first)  
+1. Run A – tighten mass‑error window to **±0.015 Da** (adds only the mass dimension).  
+2. Run B – add the missing annealing‑visit logging across all eight chains (restores provenance).  
+3. Run C – replace the mixed‑unit threshold with a pure likelihood‑ratio cutoff of **1.2**.
+
+---
+
+### 5️⃣ SATISFACTION  
+**NO** – there remain open items: the inconsistent threshold (i) and the unverified visit‑logging (annealing) need resolution.
+
+---
+
+### 6️⃣ SOURCES  
+This round is **parametric‑only**; no external URLs are required or permissible.
