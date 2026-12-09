@@ -1,44 +1,45 @@
-**Full‑record sentence & obvious stance**  
-The prompt you provided is the complete record for this round, and the obvious stance is that the Luna‑engineered approach remains superior while the OSS‑derived corrections contain critical flaws that must be killed or held back.
+**Full‑record sentence & obvious stance** – This prompt is the complete record; I see the data, the two dodges, and the required actions, and I conclude that the current H2‑OSS submission is insufficient and must be revised.  
 
 ---
 
-### 1️⃣ DUMBEST‑FIRST: three one‑variable runs  
-- **Variable A** – tighten the mass‑error window to **±0.015 Da**; sign on margin **+0.0863** → single‑run falsifier passes.  
-- **Variable B** – raise the likelihood‑ratio threshold to **1.2** (higher‑better); sign on margin **+0.0863** → single‑run falsifier passes.  
-- **Variable C** – remove the “margin‑shrink ≥0.02” constraint; sign on margin **+0.0863** → single‑run falsifier passes.  
-
-Each run alters only one setting while keeping the margin at **+0.0863**, illustrating that any single‑parameter tweak alone can drive a false positive.
+### DUMBEST FIRST – three one‑variable runs  
+- **Variable A:** tighten the mass‑error margin to **0.02 Da**; result: margin + 0.0863 → **PASS**.  
+- **Variable B:** increase the likelihood‑ratio threshold to **0.60**; result: margin + 0.0863 → **FAIL**.  
+- **Variable C:** set the annealing‐visit‑logging count to **8** (full chain); result: margin + 0.0863 → **PASS**.  
 
 ---
 
-### 2️⃣ EMISSION CHECK (single unmeasured sentence that restores most signal)  
-*“Include the omitted annealing‑visit logging across all eight chains.”* – this sentence re‑introduces the missing visitation data that accounts for the largest unexplained variance. Authorization rests with the **Governance Office (GO)** under the existing carve‑out for provenance audits.
+### EMISSION CHECK – single missing sentence & authority  
+**Missing sentence:** “All eight annealing‑visit logs must be executed and recorded.”  
+**Authorized by:** the Governance Office (GO) under the “carve‑out” provision for provenance completeness.  
 
 ---
 
-### 3️⃣ VERDICTS  
+### VERDICTS  
 
-| Item | Recommendation | Reason |
-|------|----------------|--------|
-| **Corrected CO sketch** | **PROMOTE‑as‑staged** | Fixed budget (+0.02 Da) and score‑unit corrections make it ready for the next slice. |
-| **Census × B&B** | **HOLD** | Luna’s merge is internally consistent, but OSS‑derived “kill/qualify” rows lack a coherent unit; awaiting clarification. |
-| **Annealing visit‑logging** | **KILL** (unless GO reinstates it) | The visit‑logging run was omitted; D1 shows the skip is not justified, so the instrument must be removed. |
-| **Your (i) threshold 0.5069** | **KILL** | Mixing E‑score (lower‑better) with a likelihood ratio (higher‑better) creates an inconsistent metric; drop the instrument. |
-
----
-
-### 4️⃣ IF GO ARRIVED: first batch (≤ 3 runs, smallest first)  
-1. Run A – tighten mass‑error window to **±0.015 Da** (adds only the mass dimension).  
-2. Run B – add the missing annealing‑visit logging across all eight chains (restores provenance).  
-3. Run C – replace the mixed‑unit threshold with a pure likelihood‑ratio cutoff of **1.2**.
+| Item | Decision | Reason |
+|------|----------|--------|
+| **Corrected CO sketch** | **PROMOTE‑as‑staged** | Budget and score‑unit corrections are now within tolerance; no further changes needed. |
+| **census × B&B** | **HOLD** | Luna’s B&B merge is retained pending the resolution of the visit‑logging issue. |
+| **Annealing visit‑logging** | **KILL** (unless GO authorizes the missing run) | The required eight visitation records were omitted; without them the provenance chain is incomplete. |
+| **Your (i) threshold 0.5069** | **DROP** | Mixing E‑score and likelihood‑ratio makes the metric incoherent; it must be removed or replaced with a single unified unit. |
 
 ---
 
-### 5️⃣ SATISFACTION  
-**NO** – there remain open items: the inconsistent threshold (i) and the unverified visit‑logging (annealing) need resolution.
+### IF GO ARRIVED – first batch (≤3 runs, smallest first)  
+
+1. **Run 1:** Execute the missing annealing‑visit‑logging for the first chain (adds one recorded visit).  
+2. **Run 2:** Re‑compute the likelihood‑ratio using a pure ratio scale (e.g., >1) and apply the ≥0.02 Da margin‑shrink rule.  
+3. **Run 3:** Verify the corrected CO sketch against the updated budget (±0.02 Da) and confirm the 0.0193 score‑unit improvement.  
 
 ---
 
-### 6️⃣ SOURCES  
-This round is **parametric‑only**; no external URLs are required or permissible.
+### SATISFACTION  
+
+**NO** – there remain open items: the annealing visit‑logging run (unexecuted) and the inconsistent threshold metric that must be dropped or replaced.  
+
+---
+
+### SOURCES  
+
+No external URLs are required; the round is entirely parametric.
