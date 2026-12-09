@@ -1,0 +1,6 @@
+model=gpt-6-luna
+reasoning=low
+tools=true
+prompt_file=scratch/duck-council-struct-r1-luna.md
+prompt_bytes=6358
+reply_bytes=3127

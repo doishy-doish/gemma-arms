@@ -1,0 +1,23 @@
+The nine-graph result supports screening a focused hypothesis, but it cannot establish that a scoring change generalizes. The supplied numbers also do not determine new peak-onset curves or per-peak error distributions, so I won’t invent predicted effects.
+
+**Stance:** Run only a preregistered, truth-blind screen; do not adopt anything without the stated bar and explicit GO.
+
+### Ideas
+
+1. **CE-resolved onset ordering for the CO-loss family.** Test whether the 90.0177 family appears at lower collision energy for truth than for decoys, using 90.0089 and 118.009 as comparison peaks. This is a new energy-ordering coordinate, not another CO-extrusion rule. The existing CO result shrank the margin by 0.067, from 0.0863 to 0.0193; it does not predict an additional shrink or establish an onset order. **Cheapest falsifier:** one nine-graph pool run of preregistered onset curves, once graph encodings are available. **Cost:** computational screen; experimental confirmation requires new CE-resolved spectra. **Confirm:** truth-favoring onset order and zero truth-match loss; **kill:** otherwise. **Current verdict:** INCONCLUSIVE; delta unknown. Collision energy and instrument conditions affect MS/MS prediction, so the ladder must be platform-specific. <citation src="24"></citation>
+
+2. **Peak-specific mass-error likelihoods.** Estimate error distributions from independent calibrants and marginalize peak assignments rather than widening a global tolerance. The relevant ambiguity is the 90.0134 theoretical ion midway between 90.0089 and 90.0177: an 8.8 mDa separation, or ±4.4 mDa from the midpoint. The hybrid-tolerance test already lost two truth matches, so this is not a proposal to revive that setting. **Cheapest falsifier:** arithmetic on the nine-graph assignments using independent calibration residuals; those residuals are not supplied. **Cost:** calibrant acquisition plus one scoring pass. **Confirm:** margin shrinks by at least 0.02 with zero truth-match loss; **kill:** otherwise. **Current verdict:** INCONCLUSIVE; delta unknown. The 2024 MS/MS-prediction perspective cautions that generic benchmarks and acquisition conditions can mislead, supporting independent calibration rather than tuning to this case. <citation src="24"></citation>
+
+Both are screens, not proof: the pool is n=9. Require paired-500 confirmation and then multi-molecule confirmation; the latter needs a train carve-out that has not been authorized. A 2024 benchmark paper likewise emphasizes standardized evaluation and generalization-demanding splits. <citation src="21"></citation>
+
+### Satisfaction: NO
+
+Open questions needed to run or confirm the experiments:
+
+- What are the graph encodings for truth and the eight decoys?
+- What are the raw peak lists and independent instrument-calibration residuals?
+- Which instrument and collision-energy settings should define the ladder?
+- What are the paired-500 protocol and endpoint, and is a multi-molecule train carve-out authorized?
+- Is there explicit GO to run either experiment?
+
+The prompt does not provide enough structure information to return exact InChIKey-14 values.
