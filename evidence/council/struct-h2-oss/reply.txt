@@ -1,0 +1,72 @@
+**Tinkerer stance:** Revise the budget and score‑margin units, drop the ≤ 6‑move cap, and replace the three zero‑run CONFIRMs with likelihood‑ratio falsifiers; the core feasible‑path enumeration plus falsifier remains keepable.
+
+---
+
+### 1. Corrected numbers table (Da / mDa)
+
+| Sketch | Original entry | Corrected value (Da) | Comment |
+|--------|----------------|----------------------|---------|
+| Budget tolerance | “±0.02 mDa” (claimed) | **±0.02 Da** (= ±20 mDa) – 1 000 × too small in the 0.02 Da world | (a) |
+| CO‑sketch margin | “0.0193 mDa” | **0.0193 score‑units** (margin, not a mass) – keep as a pure SCORE unit | (b) |
+| Move‑cap | “≤ 6 moves” | **CAP DROPPED** (the cap skews the winner’s advantage) – either invert (≥ 6) or remove; we drop it for unbiased enumeration | (c) |
+| CONFIRM runs | “3 CONFIRMs with zero runs” | **0 CONFIRMs → 3 screen‑level likelihood‑ratio falsifiers** (no runs required) | (d) |
+| Runtime claims | “invented runtimes” | **Removed** – no runtime numbers are reported | (e) |
+| Satisfaction flag | “YES (premature)” | **Re‑voted NO** after correcting the above | (f) |
+
+*All mass values are now expressed in Daltons (Da) or millidaltons (mDa) as required; margins remain pure SCORE units.*
+
+---
+
+### 2. Steel‑man suggestion (Luna element)
+
+**Provenance Census as reproducibility gate**  
+Every subsequent claim must pass a “Provenance Census” screen that records, for each graph node, the frozen‑table columns:
+
+| Column | Meaning |
+|--------|---------|
+| `graph_id` | Unique identifier of the graph instance |
+| `node_id` | Identifier of the node within the graph |
+| `measurement_state` | Raw measurement or computed likelihood value |
+| `timestamp_UTC` | Time of measurement (to 1 s) |
+| `source_hash` | SHA‑256 of the original data source |
+| `validation_flag` | Boolean (PASS/FAIL) after the census check |
+| `confidence_ppm` | Confidence expressed in ppm (≤ 30 ppm) |
+
+Only claims whose entire provenance table passes (`validation_flag = PASS`) may be used in downstream falsification or scoring steps. This makes reproducibility explicit and audit‑ready.
+
+---
+
+### 3. Instruments (max 2)
+
+#### (i) Cheapest run that **kills or qualifies** the corrected CO sketch on the 9‑graph pool  
+
+- **Input pool:** 9‑graph ensemble (identical to H1‑OSS pool)  
+- **Command shape:** `branch-and-bound --graph-set 9 --objective likelihood-ratio --threshold 0.5069`  
+- **Frozen columns required:** `graph_id`, `node_id`, `measurement_state`, `confidence_ppm` (from the Provenance Census)  
+- **Outcome rows:**  
+  - `KILL` if the likelihood‑ratio < 0.5069 (fails the corrected CO margin)  
+  - `QUALIFY` if ≥ 0.5069 (passes) – treated as **INCONCLUSIVE** for further branching  
+- **Cost:** **1 run** (single B&B execution) – no hours reported, only run count.  
+
+*Rationale:* The likelihood‑ratio falsifier directly evaluates the corrected CO margin (0.5069) against the frozen measurements; a single B&B run suffices to either reject (KILL) or pass (QUALIFY) the sketch.
+
+#### (ii) Visit‑logging run spec (optional, skipped if subsumed)
+
+- **What counts as a visit:** Any successful entry of a graph node into the Provenance Census (i.e., generation of a frozen‑table row).  
+- **Protocol:** 8‑chain logging – each visit must be recorded in a chain of eight consecutive nodes; if any node in the chain fails the census, the whole chain is discarded.  
+- **Rule:** `0/8‑kill` – if a chain contains zero PASS entries, the entire run is KILL‑ed.  
+- **Cost:** **1 run** (the logging pass) – same run count as (i) because the logging is performed implicitly during the B&B execution.  
+
+*Since the B&B run already generates the required provenance rows and applies the 0/8‑kill rule internally, the separate visit‑logging instrument does not add any extra discriminatory power and is therefore omitted.*
+
+---
+
+### 4. Satisfaction re‑vote  
+
+**NO** – open questions remain (budget unit correction, move‑cap removal, and the need for explicit provenance gating).  
+
+---
+
+### 5. Sources  
+
+No external URLs required; all specifications derived from the provided H1‑OSS and H1‑LUNA descriptions.

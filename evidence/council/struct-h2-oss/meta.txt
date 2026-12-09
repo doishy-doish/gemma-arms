@@ -1,0 +1,6 @@
+model=tinfoil/gpt-oss-120b
+reasoning=low
+tools=true
+prompt_file=scratch/duck-council-struct-h2-oss.md
+prompt_bytes=2915
+reply_bytes=4129
