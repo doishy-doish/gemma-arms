@@ -1,26 +1,28 @@
-The record contains hypotheses and gates, not executed outcomes, so none of the untested claims earns promotion; the no-adoption rule also remains in force. I’m treating missing protocol details as unresolved rather than filling them in with invented results.
+The record supports promoting one **test plan**, not any underlying claim: the corrected CO sketch is ready to run, but adoption still requires a user GO and passing its falsifier. The stated threshold of 0.5069 is not usable as a likelihood-ratio cutoff; I use the standing **0.02 score-unit margin-shrink bar** below, with zero truth-loss.
 
-| Claim | Verdict | Why; exact next run |
+| Claim / screen | Verdict | Why; exact next run |
 |---|---|---|
-| Corrected CO sketch | **HOLD** | Run one blinded rerun under the corrected, predeclared tolerance; record candidate survivors before unblinding. Use the applicable tolerance consistently—QTOL ±0.02 Da, or the stated hybrid rule—not a mixture. |
-| Census × B&B | **HOLD** | The combination has not been tested. Run B&B once against the frozen-column census; do not train or change other variables. |
-| Visit-logging (annealing definition) | **HOLD** | The annealing-chain falsifier is still owed; provenance-row chains are a different object. Run all 8 annealing chains and log visits to truth/CO-states. |
-| 91.0545 remeasure | **HOLD** | It is gated and no remeasurement is reported. Make one blinded remeasurement at the corrected, predeclared tolerance; retain the raw measurement and assess it before unblinding. |
-| CE-ramp | **HOLD** | It is gated and has no reported outcome. Run the planned single-variable CE ramp with all other settings frozen and the evaluation criterion locked in advance. |
-| Per-peak design | **HOLD** | No result supports it. Run one held-out, paired comparison of per-peak versus pooled design, changing only that design choice. |
-| H2-erasure (seconds pool screen) | **HOLD** | The screen is carried, but no outcome is supplied. Run the frozen seconds-pool screen once and record its prespecified survivors before unblinding. |
-| Funnel-prior | **HOLD** | No falsifier or result is given. Run a blinded, held-out prior-on versus prior-off ablation with the same data and scoring otherwise. |
+| Corrected CO sketch | **PROMOTE-as-staged** | The blinded, corrected-window rerun is a specified falsifier, not a result or adoption. Run sketch 1 once under the corrected window; log survivors before unblinding. **CONFIRM** only if margin shrink is at least 0.02 score units and no truth is lost; **KILL** if either condition fails; **INCONCLUSIVE** if the rerun or comparison is invalid or incomplete. |
+| Census × B&B | **HOLD** | The record explicitly holds this merge. Run the census with frozen columns and B&B, changing no other variable; record the prespecified score-unit shrink and truth retention. Apply the same CONFIRM/KILL/INCONCLUSIVE gate above. |
+| Visit-logging, annealing definition | **HOLD** | The banked falsifier concerns visits to truth/CO-states across the eight annealing chains; provenance-row chains are a different object. Run and log those visits across all eight chains; **0/8 kills visitation**. |
+| 91.0545 remeasure | **HOLD** | It remains gated. Once its stated gate is met, perform the independent remeasure at 91.0545 with the comparison conditions and analysis held fixed; report the measurement and truth retention. |
+| CE-ramp | **HOLD** | It remains gated. Once its stated gate is met, run the CE-ramp screen as the sole changed variable, with the comparison conditions frozen; report the score-unit margin change and truth retention. The record supplies no ramp settings, so none can be responsibly invented here. |
+| Per-peak design | **HOLD** | The record gives no result or protocol detail to justify promotion. Next run: compare the frozen baseline with the per-peak design as the sole change, using the 0.02 score-unit and zero-truth-loss gate. |
+| H2-erasure — seconds pool screen | **HOLD** | It is carried forward, not resolved. Run the seconds-pool screen alone against its frozen baseline; record score-unit margin change and any truth loss. |
+| Funnel-prior | **HOLD** | No falsifier result or operational details are in the record. Next run: change only the funnel prior against a frozen baseline and apply the 0.02 score-unit, zero-truth-loss gate; the prior and score definition must be specified before execution. |
 
-**D1 — Oss-(ii) skip:** The skip does **not** stand. The annealing visit-logging run remains owed; provenance-row chains do not subsume visits to truth/CO-states across the 8 annealing chains.
+**D1 — skip:** Does **not** stand. Annealing visit-logging is still owed. Provenance-row chains of eight consecutive nodes cannot substitute for visits to truth/CO-states across the eight annealing chains.
 
-**D2 — Oss-(i) threshold:** The 0.5069 value is an E score, not a likelihood-ratio threshold. Replace the mixed comparison with a score-unit rule: require a bar shrink of at least **0.02 E-score units**, with lower E better, against a locked pre-run reference. Do not use 0.5069 as an LR cutoff or derive the blinded-run cutoff from the test truth.
+**D2 — threshold:** The 0.5069 comparison is invalid: it is truth’s E score, lower-is-better, not a higher-is-better likelihood ratio. Use one criterion, in **score units**: CONFIRM at margin shrink ≥0.02 with zero truth-loss; KILL if the measured shrink is below 0.02 or any truth is lost; otherwise INCONCLUSIVE when the run or measurement is invalid/incomplete. Do not use 0.5069 as an LR threshold.
 
-**If a user GO arrives:** Execute this single batch, in order; it authorizes only these runs, not adoption.
+**If GO arrives:** Run this one batch, ordered by the banked falsifier sequence and the combined census test:
 
-1. **Census × B&B:** **CONFIRM** if the frozen census/B&B run meets the predeclared ≥0.02 score-unit bar shrink with zero truth-loss and zero training; **KILL** if it misses either requirement; **INCONCLUSIVE** if the run or blinding is invalid.
-2. **Annealing visit logging:** **CONFIRM** if at least one of 8 valid chains visits truth/CO-states; **KILL** if 0/8 do; **INCONCLUSIVE** if fewer than 8 chains are valid or logging/blinding fails.
-3. **Corrected CO sketch:** **CONFIRM** only if the blinded rerun meets the predeclared score-unit bar and has zero truth-loss, with survivors recorded before unblinding; **KILL** if it fails either gate; **INCONCLUSIVE** if the tolerance, data, or blinding is invalid.
+1. **Annealing visit-logging run:** log truth/CO-state visits on all eight chains. **CONFIRM:** at least one qualifying visit; **KILL:** 0/8; **INCONCLUSIVE:** incomplete or invalid chain logs.
+2. **Corrected CO sketch 1:** blinded rerun under the corrected window; record survivors before unblinding. **CONFIRM:** shrink ≥0.02 score units and zero truth-loss; **KILL:** shrink <0.02 or any truth-loss; **INCONCLUSIVE:** invalid/incomplete rerun or comparison.
+3. **Frozen-column census × B&B:** run the held merge without other changes. **CONFIRM:** shrink ≥0.02 score units and zero truth-loss; **KILL:** shrink <0.02 or any truth-loss; **INCONCLUSIVE:** invalid/incomplete run or comparison.
 
-**Satisfaction: NO.** Open questions remain: outcomes for the gated screens; the operational specifications and results for per-peak design and funnel-prior; the actual annealing visit count; and the missing source/marker details. No run has been reported as completed, and no GO has been supplied.
+No GO is present in the supplied record, so this is conditional—not authorization to run or adopt anything.
 
-**Sources:** Partial credit only. I found a 2026 paper, *CSF peptidomics reveals an IGF2-derived peptide as a candidate biomarker for neurosyphilis diagnosis*, DOI **10.3389/fmicb.2026.1931675**. Its methods mention a 0.02 Da ion-match tolerance for PRM processed with Skyline, but that is not evidence for the claimed timsTOF Pro2 product-ion window or markers; it does not verify the cited claim. <citation src="5"></citation>
+**Satisfaction: NO.** Open questions remain: the execution gates and settings for the 91.0545 and CE-ramp screens; the per-peak, seconds-pool, and funnel-prior protocols and their frozen baselines; and the cited study’s identifying details. These prevent a zero-open-questions verdict.
+
+**Sources:** No credit for the claimed 2026 timsTOF Pro2 study: I could not verify its title, DOI, URL, or the asserted 0.02 Da product-ion window. The search surfaced a related 2022 timsTOF Pro paper, which is not that study and does not verify the claim. <citation src="1"></citation>

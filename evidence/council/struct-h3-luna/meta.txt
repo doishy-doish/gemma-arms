@@ -3,4 +3,4 @@ reasoning=low
 tools=true
 prompt_file=scratch/duck-council-struct-h3-luna.md
 prompt_bytes=2758
-reply_bytes=3943
+reply_bytes=4684
