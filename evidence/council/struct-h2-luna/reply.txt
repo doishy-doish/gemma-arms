@@ -1,0 +1,25 @@
+The mathematical issue is that a strict set inclusion cannot be reversed by a nonnegative additive score; any apparent reversal must come from changing the feasible set or the scoring assumptions. The mass-unit errors and unexecuted “CONFIRM” labels therefore invalidate those specific claims, not the potentially useful enumeration idea.
+
+**Mathematician stance:** Treat the feasible set as primary; score only after its provenance and constraints are independently established.
+
+**STEELMAN — keep the oracle idea.** Branch-and-bound over feasible fragmentation paths, paired with a predeclared likelihood-ratio falsifier, could automate a useful oracle: enumerate candidates under stated constraints, then test whether the observed evidence distinguishes them. Best case: it exposes which conclusion depends on censoring, contamination, or ambiguity without letting truth labels shape the search. Use the actual mass scales: the flat QTOL window is **0.02 Da = 20 mDa**; the proposed hybrid is **max(6 mDa, 30 ppm)**, which is **6 mDa at m/z 90**. This is a method to test, not evidence that it works.
+
+**KILL — verdicts and units.**  
+- **FOLLOW:** OSS proposes “**branch-and-bound**” and a “**likelihood-ratio falsifier**”—worth retaining as a test design.  
+- **STRAYS:** OSS claims “**global exact-mass budget ±0.02 mDa**”; the frozen world says “**QTOL flat window = 0.02 Da = 20 mDa**.” Those differ by **1,000×**.  
+- **STRAYS:** OSS calls “**Mass error = 0.0193 mDa**”; the frozen record says “**E-margin units are SCORE units, never mass units**.” The 0.0193 is a score-margin shrink, not a mass error.  
+- **STRAYS:** OSS assigns “**CONFIRM**” despite “**zero runs executed**.” That is an unsupported verdict, not a result.
+
+A named 2026 study using the timsTOF Pro2 Q-TOF reports **0.02 Da** product-ion mass tolerance in its search methods; that is a Da-scale *matching window*, not a claim that the instrument’s calibration error is 0.02 Da. A separate instrument listing reports mass accuracy in ppm, underscoring that accuracy and search tolerance are distinct quantities. <citation src="11,6"></citation>
+
+**One-run falsifier:** Blindly rerun sketch 1’s assignment step once on the same exported peaks, using **max(6 mDa, 30 ppm)** rather than ±0.02 mDa; record the full surviving assignment set before looking at truth labels. At m/z 90, the window is ±6 mDa. Thus an assignment at **90.0089** is 4.5 mDa from **90.0134** and survives; the stated **±4.4 mDa** interval does not itself establish that assignment, but the corrected proposed window admits it. The **90.0137** tropylium value (+0.3 mDa) also survives. No raw assignment list was supplied, so further survivors cannot be asserted. The run would falsify the original assignment claim if its surviving set changes under the corrected unit scale; it would not, by itself, validate a chemical identification.
+
+**IMPROVE — two merges**
+
+1. **Provenance census × branch-and-bound.** Falsifier: truth-blind lineage enumeration followed by censoring fails to preserve the strict-superset finding or the feasible-versus-suspect separation on independent re-extraction. Cost: one blinded per-graph export and enumeration; runtime is unknown. Delta: turns provenance and feasibility into auditable outputs before any truth comparison. **Bar verdict: HOLD** until that falsifier is run; do not promote the survivors as proven.
+
+2. **Move-count direction.** Falsifier: one blinded path enumeration shows the non-truth winners still reach 90.0089 in fewer cuts than truth, with no independently specified chemical constraint excluding them. Cost: one enumeration; runtime is unknown. Delta: removes the cap’s accidental preference for the shorter-path winners. An upper move cap does not fix that bias; a lower bound would need independent justification. **Bar verdict: KILL the cap** unless such a constraint is specified and validated in advance.
+
+**SATISFACTION: NO.** Open: the underlying raw assignments and executed rerun; independent truth-blind provenance reconstruction; validation of any move-count constraint; and whether either proposed merge passes its stated bar.
+
+**Sources:** The cited 2026 timsTOF Pro2 Q-TOF study and instrument specification support the limited mass-scale comparison above. They do not supply the missing raw assignments or validate OSS’s verdicts. <citation src="11,6"></citation>
