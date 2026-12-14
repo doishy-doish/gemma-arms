@@ -1,0 +1,61 @@
+The three ideas below are all subtractive: each removes candidates or channel votes from the existing pipeline rather than adding a scorer. Two 2026 sources from this run bear on them. One covers candidate-set artifacts in spectrum-ID benchmarks, and the other covers how low-intensity peak mass errors and stereo-stripped top-k metrics are handled. Neither source reports a result for our pipeline, so every delta below is a prediction.
+
+## Three subtractive ideas
+
+### 1. Per-query hung-channel gate
+
+**The hung channel should be dropped on queries where its assignment is ambiguous.** Kuhn-Munkres with ppm-only costs assigns every peak, including weak ones. Low-intensity peaks carry large mass errors unless the spectrum is recalibrated. As one review puts it, <citation src="8"></citation> without recalibration, mass errors for low-intensity peaks can reach tens of ppm. When the strong peaks are few and the ppm costs are nearly tied, the optimal matching is close to arbitrary, so the hung top-1 is effectively noise. The gate computes the cost margin between the best and second-best assignment per query and falls back to the shipped ranking when the margin is small. It removes confident wrong hung top-1s and adds nothing.
+
+- **Falsifier:** Log the margin on the cached 400 queries. Fit the threshold on a 200-query split, lock it, then score the other 200 plus the holdout.
+- **Bar:** A paired win over 0.5118 with a 95% CI excluding zero, no banked paired comparison regressing by more than 0.02, and holdout at or above 0.98.
+- **Kill:** The gate fires on fewer than 10% of queries, or any banked comparison regresses.
+- **Cost:** About one engine run plus a logging pass, roughly half a day.
+- **Predicted delta vs 0.54:** 0.00 to +0.01, low confidence. The hung and shipped top-1s agree on 31 of 38 queries, so the gate can only change the 7 disagreements, which caps its upside.
+
+### 2. Base-peak explanation veto
+
+**Candidates that cannot explain the strongest peaks should be removed before the top-25 cut.** Each candidate's formula must account for the top three intensity peaks within the ppm window. Candidates that fail are dropped before the shipped RRF ranks what remains, so decoys that cannot explain the dominant fragments stop taking slots. This uses only spectrum-derived constraints, not hidden formulas or labels. The 2026 benchmark critique shows why this matters: <citation src="9"></citation> retrieval tasks can be solved through candidate-set artifacts rather than spectral reasoning, so the veto has to be justified by spectral evidence alone.
+
+- **Pre-registered non-decoration rule:** The veto must fire on at least 15% of candidates in at least 30% of queries. Otherwise it is decoration and is killed.
+- **Second kill:** If the veto removes the labelled correct molecule on more than 2% of queries, it is removing rescues and is killed.
+- **Falsifier:** One run on the 400 queries, paired against 0.5118 and against the 0.54 honest blend, with fire-rate and true-answer-removal logged.
+- **Cost:** One run plus logging.
+- **Predicted delta vs 0.54:** +0.00 to +0.02. The veto can only help queries where a strong-peak-unexplained decoy ranks inside the top 25 and displaces the answer.
+
+### 3. InChIKey14 collapse before the cutoff
+
+**Pool entries that share an InChIKey14 should be collapsed to their first occurrence before the top-25 cut.** MRR is scored on InChIKey14, which ignores stereochemistry, so stereoisomer duplicates occupy several of the 25 slots and push other connectivity classes out. Stereo-stripped comparison is already standard in top-k evaluation, as the 2026 review notes that top-k SMILES accuracy is computed <citation src="8"></citation> by comparing canonical SMILES with all stereochemical specifications removed. Collapsing duplicates is monotone: removing a duplicate above the true molecule can only move it up, and removing one below it changes nothing. So MRR cannot decrease, and a unit test can verify this without a benchmark run.
+
+- **Falsifier:** Count InChIKey14 duplicates in each top-25 across 400 queries.
+- **Kill:** Duplicates appear in fewer than 5% of queries. In that case the idea is decoration.
+- **Bar if it survives:** Any positive paired result, with the non-regression property verified by unit test.
+- **Cost:** Minutes of counting.
+- **Predicted delta vs 0.54:** 0.00 expected, capped at +0.005. This is a cheap check that either closes the idea or confirms a small free gain.
+
+## Kill one plausible idea
+
+**Kill the canonicalization-format veto**, which would drop candidates whose SMILES string is not in the pool's majority canonical form, on the theory that the true molecule's string came from a different source. It is doomed for two reasons. First, it is a shortcut on a formatting artifact rather than spectrum evidence, which is the failure mode the 2026 critique documents <citation src="9"></citation>. A win would be a benchmark exploit, and no honest-run review would accept it. Second, if our pool is canonicalized uniformly, the veto never fires and is decoration.
+
+- **One-run falsifier:** Re-canonicalize every pool string and count non-canonical entries per query. If the count is non-zero and correlates with hits, the idea is leakage and is killed outright. If it is zero, the idea is a no-op and is killed as decoration.
+
+## Fire order and kill measurements
+
+| Order | Idea | First run | Kill condition | Cost |
+|---|---|---|---|---|
+| 1 | InChIKey14 collapse | Count duplicates in top-25 | Duplicates in fewer than 5% of queries | Minutes |
+| 2 | Base-peak veto | Fire rate and true-answer removal | Fire rate below 15% of candidates in 30% of queries, or true-answer removal above 2% | One run |
+| 3 | Hung-channel gate | Margin log, then locked threshold | Fires on under 10% of queries, or any banked regression above 0.02 | One run plus holdout |
+| — | Canonicalization veto (killed) | Non-canonical count per query | Any correlation with hits means leakage; zero means no-op | Minutes |
+
+## Satisfaction
+
+**NO.** Open questions:
+
+1. Does the cached 400-query set store per-query hung assignment margins, or must they be recomputed?
+2. What do the actual top-25 pools look like, and do stereoisomer duplicates exist in them?
+3. Which banked paired comparisons, beyond 0.5118 to 0.5346 (88/22), form the regression reference set?
+4. Is our candidate pool canonicalized uniformly? This decides the killed idea.
+5. All predicted deltas are estimates. None has been measured.
+6. How is the holdout score of 0.98 defined and computed?
+
+I have not appended a separate bibliography, because the response format bars Sources sections. Each claim is cited inline with its marker.
