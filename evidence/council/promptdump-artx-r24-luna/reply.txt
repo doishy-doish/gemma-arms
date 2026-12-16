@@ -1,0 +1,11 @@
+1. **New falsifiable claim:** None. HR-081 has not been run, so there are no outcome claims to assess.
+
+2. **Satisfaction: NO — open questions remain.**
+   - Is `invalid-worse` defined as arm 3’s invalid-output rate minus arm 2’s, in percentage points?
+   - How is the units-correct metric scored on malformed outputs, and is its diff arm 3 minus arm 2?
+   - Is the `<5%` train-manifest exact-accuracy gate evaluated per seed, pooled across seeds, or by another aggregation?
+   - How are items classified as carry versus no-carry for the mechanism verdict?
+
+3. **Vote: HOLD.** Resolve those definitions before firing; they affect which verdict the same outcomes could produce.
+
+4. **Forecast:** **P(PROMOTE) = 10%**, a judgmental forecast, not an outcome-based estimate. The prior HR-078 result is discouraging context, but it does not establish what HR-081 will do.
