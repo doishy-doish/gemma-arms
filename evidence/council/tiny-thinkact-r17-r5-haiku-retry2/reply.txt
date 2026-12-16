@@ -1,0 +1,48 @@
+## Audit table
+
+| Item | Claim checked | Result |
+|---|---|---|
+| Training budget | 16 targets/update × 600 updates = 9,600 per seed; × 3 seeds = 28,800 | **Correct** |
+| Floor-2 quota | 2×4 = 8 floor; 24 proportional remainder over [30, 25, 1806, 1471] gives [0, 0, 13, 11] after largest-remainder rounding; total [2, 2, 15, 13] = 32 | **Correct** |
+| Floor-4 quota | 16 floor; 16 remainder gives [0, 0, 9, 7]; total [4, 4, 13, 11] = 32 | **Correct** |
+| 24-collection totals | 24 × [2, 2, 15, 13] = [48, 48, 360, 312]; 24 × [4, 4, 13, 11] = [96, 96, 312, 264] | **Correct** |
+| 24-collection attempts | 24 × 32 = 768 per seed; 16 × 25 = 400 draws per buffer; 400 / 32 = 12.5 | **Correct** |
+| "Four collections / 100-update buffers" | 4 × 100 = 400 updates, not 600 | **Invalid.** Covers only two-thirds of the run. |
+| Replay draws for the 100-update option | 16 × 100 = 1,600 per buffer; 1,600 / 32 = 50 | **Arithmetic correct**, but only applies to a valid buffer schedule |
+| Capacity figures | 20 × [30, 25, 1806, 1471] = [600, 500, 36120, 29420] | **Unit mismatch.** These equal 20 × item counts. Unordered pairs within those bands would be C(30,2) = 435, C(25,2) = 300, C(1806,2) = 1,629,915, C(1471,2) = 1,081,185. Which one the pool means must be fixed. |
+| Global used set across seeds | Band 0 pool of 30 vs 12 unique per seed × 3 seeds = 36 | **Invalid.** Exhausts in seed 3 unless the set resets per seed. |
+| 24-collection feasibility | Band 1 needs 2 per collection from a pool of 25 | **Invalid.** Band 1 exhausts at collection 13 (12 collections use 24 of 25). |
+| Cap of 20 "including first" | Retry ceiling per pair | **Consistent** only if it limits retries for one pair selection, not reuse of pairs. |
+| Silent fallback | Random repeat after 100 failed picks, old band-0 default | **Must be removed.** No fallback is acceptable. |
+
+---
+
+## Design decisions
+
+### 1. Quota: floor-2, six collections
+
+I choose **floor-2 with per-collection allocation [2, 2, 15, 13]**. Floor-4 is feasible but leaves almost no margin: band 0 needs 24 of 30 and band 1 needs 24 of 25 per seed, so any extra draw exhausts the pool.
+
+Per seed, over six collections, the requirement is **[12, 12, 90, 78] unique pairs**, totaling 192 selections. This fits every pool reading, including the smallest one.
+
+### 2. Uniqueness and exhaustion
+
+- The used-pair set **resets at the start of each seed** and is shared across all rollout rounds within that seed.
+- Each collection draws uniformly from the unused pairs of each band using a seeded RNG, with no failure weighting, no 100-attempt loop, and no repeats.
+- **Exhaustion is a hard abort.** If a band has fewer unused pairs than its quota, the run stops with an explicit status such as `ABORT_POOL_EXHAUSTED`. The run does not reassign slots to other bands, reuse pairs, or fill with band 0.
+- The 20-attempt cap is a **retry ceiling per pair selection**, counting the first generation attempt. A pair is used once per seed, so the cap never affects uniqueness.
+- The RNG must be fully specified: a named PRNG seeded from (run seed, collection index, band), with unbiased index selection, and pair IDs sorted lexicographically before shuffling.
+
+### 3. Refresh cadence: six buffers of 100 updates
+
+I reject the 24-collection design and the invalid four-buffer design. The valid option is **six collections, one every 100 updates**.
+
+- Attempts: 6 × 32 = **192 per seed**
+- Replay draws: 6 × 1,600 = **9,600 per seed**, which is 50 nominal draws per attempt slot
+
+### 4. Cap, replay logs, and aborts
+
+- **Cap** is per pair per seed, counting generation attempts. It is separate from replay.
+- **Replay logs** record, for each draw: seed, update, buffer ID, row ID, and pair ID.
+- **Generation logs** record each attempt, its pair, and its outcome.
+- **Aborts** are terminal and reported. A seed that aborts or has a missing log is reported as failed. It is not silently replaced. One rerun is allowed only for pre-declared infrast
