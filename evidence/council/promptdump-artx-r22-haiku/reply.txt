@@ -1,0 +1,46 @@
+## Verdict: HOLD, not yet fire-ready
+
+**No new falsifiable claim versus v9.** I checked the arithmetic and the decision rules, and I'm not proposing a new hypothesis. My comments are specification gaps that would change how the pre-registered outcomes get read.
+
+## Consistency checks
+
+| Item | Stated | Check | Status |
+|---|---|---|---|
+| Train exact accuracy | 222/2282 | 9.73% | **Above the 5% underfit threshold, so the HOLD-INVALID path does not trigger** |
+| Strata | 664 hundreds + 536 rest | 1200 total; weights 0.5533 / 0.4467 | Consistent |
+| Mix | 746 mixed + 454 both50 | 1200 total | Consistent |
+| Ordered emissions | 2382 with 18 diagonals | 2×1182 + 18 = 2382, and 1182 + 18 = 1200 clusters | Consistent |
+| Compute | 0.84–1.18 s/update | 9 runs × 600 steps = 5400 updates, about 1.3–1.8 h before eval | Feasible |
+
+## Gaps that block firing
+
+1. **The decision rule has an undefined middle.** PROMOTE needs Dnat ≥ +5pp, and KILL needs Dnat ≤ 0. A result of 0 < Dnat < 5pp with a positive CI lower bound fits neither. I'd pre-declare it as HOLD.
+2. **Accuracy convention for invalid outputs is not stated.** It should be written down whether invalid emissions count as wrong in the exact-accuracy numerator and denominator. The invalid-rate comparison depends on that choice.
+3. **The arm3 operand range is unspecified.** `pad3(sum)` only works if sums are at most 999. If operands can reach three digits, sums can have four digits and the length-3 validity check would mark correct answers invalid.
+4. **The carry 2×2 is underdefined.** It doesn't say which delta is tested against zero for the carry and no-carry subsets: point estimate, or CI lower bound. It also doesn't say whether each subset gets its own bootstrap. Without that, "carry>0" can't be evaluated.
+5. **Seed variance is outside the CI.** The bootstrap resamples clusters with three fixed seeds. That interval captures item sampling only, so it will look tighter than the real uncertainty. The seed-level sign rule (≥2/3 positive) is the only guard against it, and it's weak with n=3.
+6. **Dhw50 is a sensitivity estimate but is also a gate.** It uses equal weights while Dnat uses cluster-count weights. Gating on it means the two estimators can disagree, and the rule doesn't say what happens then.
+7. **Prior evidence points the wrong way.** HR-078 showed −3.5pp, and ThinkAct was killed on a different bundle. HR-080's trace is only 8/218 complete on the in-distribution side. Those results don't bear directly on this design, but they weaken the case for a large effect.
+
+## Satisfaction
+
+**NO, with exact questions:**
+- For 0 < Dnat < 5pp with CI lower > 0, is the outcome HOLD? Please confirm.
+- Do invalid emissions count as incorrect in exact accuracy?
+- What is the maximum operand value? Does any sum exceed 999?
+- For the carry 2×2, is the test a point estimate or a CI lower bound, and is each subset bootstrapped separately?
+- Will seed variance be reported separately, or only through the sign rule?
+
+## Vote
+
+**HOLD.** Resolve items 1–4 in writing before firing. Those fixes don't change the scientific question, only whether the result can be read unambiguously. Items 5–7 are limitations to report, not blockers.
+
+## Forecast
+
+These are priors on the design, not outcome estimates, since no runs exist.
+
+- **P(PROMOTE): about 15%.** PROMOTE requires six conditions to hold together, including a +5pp effect with a CI that excludes zero, and the three-seed sign rule.
+- **P(KILL): about 35%.** This includes the case where invalid outputs rise by more than 2pp, which is plausible for reversed-output training.
+- **P(HOLD): about 50%.** This covers the undefined middle region and the inconclusive carry patterns, which are the most likely outcomes given how the rule is written.
+
+I'm not a statistician, so treat the probabilities as rough judgment. A reviewer with power-analysis experience should check item 5 before any seed-level claim is made.
