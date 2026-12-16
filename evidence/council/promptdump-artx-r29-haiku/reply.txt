@@ -1,0 +1,13 @@
+**Vote: HOLD.** Most of the R28 items look closed on the summary's own terms. I checked the arithmetic and it holds: 5050 − 1200 = 3850, 664 + 536 = 1200, and 82 + 18 = 100. I can only assess the text you pasted, though. I have not seen the frozen document, the SHA, or the GH eval receipts, so I'm treating those as asserted.
+
+**Open items (each with a one-line closure):**
+
+1. **HOLD-INVALID has no stated trigger.** The precedence rule ranks it first, but the text never gives the invalid-rate threshold that fires it. Closure: state the threshold and whether it is computed on the 2400-item decision set.
+2. **"Rest-tens analogous" is underspecified.** The sums ≥50 subgroup is described only by reference to the hwReq definition. Closure: write out the tens-digit d0 rule and its denominator explicitly.
+3. **Confound attribution has no decision branch.** Item 10 attributes the confound via secondaries, but it does not say what happens to PROMOTE if a secondary is significant. Closure: add one sentence mapping secondary outcomes to precedence.
+4. **Decision unit at @2400 is ambiguous.** The text does not say whether 2400 counts items, cluster-items, or seed-items, and it does not say what happens if the full stream reaches a different count. Closure: name the unit and the stop rule.
+5. **Truncation at 8 tokens is not scored.** Greedy decoding capped at 8 tokens can cut off an answer mid-number. The text does not say whether a truncated output is parsed as-is or counted as malformed. Closure: one line stating that a truncated output is malformed unless the 8-token window already contains a complete answer.
+
+**Not reopened:** the pooling, the exclusion audit, the bootstrap design, the parsing regex, and the context-length bound all appear closed.
+
+**Forecast:** P(PROMOTE) is unchanged. The closures don't include effect sizes or the PROMOTE threshold, so I have no basis for revising it.
