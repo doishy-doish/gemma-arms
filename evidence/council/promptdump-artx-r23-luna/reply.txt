@@ -1,0 +1,11 @@
+1. **New falsifiable claim:** None.
+
+2. **Satisfaction: NO.** Exact open questions:
+   - What is the primary evaluation population and split, and are the 2,282 train rows distinct from the 2,382 ordered census items? If so, what accounts for the 100-item difference?
+   - What confidence level and bootstrap interval method define the CIs? Are the 1,200 clusters resampled in a paired way across arms, and how are the three seed-level effects combined?
+   - For the invalid-emission and units guardrails, what exact arm contrast and denominators are used? What precisely is the “units” metric?
+   - How are the `Dhw50` subset and the four carry 2×2 cells defined?
+
+3. **Vote: HOLD.** There are no HR-081 outcomes to support promotion or a kill decision, and the open definitions could change whether the gates pass.
+
+4. **Forecast:** **P(PROMOTE) = 15%**, conditional on running HR-081 under a finalized protocol. That is a judgment, not a result: HR-078’s −3.5 pp is a cautionary receipt, while the ThinkAct KILL is a different intervention and does not establish HR-081’s outcome.
