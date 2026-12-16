@@ -1,0 +1,102 @@
+## Gate: revised, not dropped
+
+The gate should not switch the intervention on its own, and I accept Luna's point that a3 is a scratchpad model. A teacher-forced units score on a3 cannot show whether the silent-direct units digit is wired. I still defend the gate's underlying question, but I change how it is used: the zero-draw result sets which arm gets priority and which arm runs as a fallback. It no longer decides whether an arm runs at all.
+
+The silent model has no carry tokens to teacher-force, so the test has to be redone on silent checkpoints. Use the existing a1-s17 and a1-s53 weights and fit a linear probe on the units-position hidden state for the true carry-in label, on about 2,000 held-out draws. Then measure units accuracy split by whether the probe's carry is correct. This costs zero training draws.
+
+- If units accuracy given a correct carry is **≥85%** on both seeds, the units digit is wired and the failure sits in carry composition. That favors I2, and I1 becomes a secondary arm.
+- If units accuracy given a correct carry is **<50%** on either seed, the units lookup is unwired. I1 then runs as a parallel arm, not a fallback.
+- Anything between those values means both arms run at matched draws.
+
+Luna's a3 teacher-forced test stays as a reported diagnostic, not a gate.
+
+---
+
+## Audit of Luna-r2 numbers
+
+Most of the arithmetic checks out. Two interpretive points need correction.
+
+| Claim | Check | Status |
+|---|---|---|
+| Tens-only loss vs no-carry | 71.3 − 68.4 = **2.9pp** | Correct |
+| Units-only loss vs no-carry | 71.3 − 51.8 = **19.5pp** | Correct |
+| Additive prediction | 71.3 − 2.9 − 19.5 = **48.9%** | Correct |
+| Interaction penalty | 48.9 − 38.2 = **10.7pp** | Correct |
+| Units-carry share of 33.1pp drop | 19.5 / 33.1 = **59%** | Correct |
+| Tens-only → both-carries | 68.4 − 38.2 = **30.2pp** | Correct, but see below |
+| Cost, 192k draws at 12.2/s | 192,000 / 12.2 ≈ **4.4h** | Correct |
+| Cost, 384k draws at 12.2/s | ≈ **8.7h** | Correct |
+
+**Correction 1: the 30.2pp gap is not independent evidence for composition.** It measures the units-carry effect with the tens carry already present. The 19.5pp figure measures the same units-carry effect without it. The only composition-specific number is the **10.7pp interaction**. Luna's claim that "the 30.2pp gap makes carry composition the more direct target" double-counts the units-carry effect.
+
+**Correction 2: the split of the drop cuts against Luna.** Of the 33.1pp drop, the composition term (10.7pp) is about **32%**, and the units-only term (19.5pp) is about **59%**. Composition is the interaction, but the largest single cell is units-only. I1 targets that cell more directly than I2 does.
+
+**Correction 3: the pass rule has a hole.** Luna rejects I2 below 45% and passes it at 55% or above. The 45–55% band has no decision rule. The regression guards are also set at raw seed-mean values (71.3, 68.4, 51.8) rather than paired differences, which makes them noisy with five seeds.
+
+**Correction 4: "38,400 matched draws per arm" needs a clarification.** Five seeds at 38,400 draws each gives 192,000 draws per arm. Luna's wording reads as if 38,400 is the per-arm total. The cost lines are consistent with the per-seed reading.
+
+---
+
+## Ranking and forecast
+
+I move to **I2 first**, on S1 grounds. The interaction term is the only composition-specific signal, and I2 is the only candidate that supervises carry directly. That is a revision of my r1 ordering. I keep I1 as a parallel or fallback arm, because units-only is the largest single cell.
+
+Two facts keep my forecast below Luna's. First, a3's trace accuracy is 3.02%, so the scratchpad fails at learning the trace itself, not only at composing it. Full-trace loss removes dilution, but it may not fix that. Second, the silent-direct model already reaches 32.9% without any trace, so I2 has to beat a stronger baseline than a3 does.
+
+**Forecast, P(chosen intervention lifts both-carries from 38.2% to ≥55% at matched draws): I2 = 20%, I1 = 15%.** The I2 figure is a bit below Luna's 25%.
+
+---
+
+## Joint zero-draw experiment spec
+
+Both of us endorse running this sequence. The zero-draw step comes first, and the training arms follow.
+
+### Step 0: zero-draw probe (no training draws)
+
+- **Measurement:** units accuracy split by probe-correct versus probe-incorrect carry-in, on the a1-s17 and a1-s53 silent checkpoints. Also report a3 teacher-forced units on s17 and s53 as a diagnostic.
+- **Decision:** the thresholds in the gate section above.
+
+### Step 1: I2 arm (192,000 draws)
+
+- **Design:** five seeds, 38,400 draws per seed, paired with matched silent-direct baseline seeds at the same draw count.
+- **Primary metric:** both-carries exact accuracy, paired mean difference against baseline.
+- **Secondary metrics:** exact accuracy in each slice cell, per-digit accuracy, carry-trace accuracy, and answer accuracy given a correct trace.
+- **Pass:** paired mean difference puts both-carries at **≥55%** and at least **4 of 5** seeds beat their paired baseline.
+- **Extend:** mean between **45% and 55%**. Add five more seeds (+192,000 draws) and re-test on all ten.
+- **Fail:** mean **<45%**, or answer accuracy given a correct trace **≤20%**. Both-carries **<20%** end-to-end after one matched run is a hard stop.
+- **Regression guards (paired difference, not raw values):** no-carry, tens-only, and units-only cells each lose no more than 3pp; hundreds and tens do not fall below the a1 seed means of 92.2% and 65.1%.
+- **Units overall:** **≥60%**.
+
+### Step 2: I1 fallback (192,000 draws, only if I2 fails)
+
+- **Pass:** both-carries **≥55%**, units overall **≥60%**, and s17 units **≥40%** (from its 14.7% baseline), with no regression beyond the guards above.
+
+### Power caveat
+
+With paired-difference SD near 20pp, the five-seed standard error is about 9pp. The 55% bar then sits roughly 1.9 standard errors above baseline. This is why the extension band exists. I do not have the measured paired-difference SD, so I cannot tighten this further.
+
+---
+
+## Cost
+
+| Step | Draws | Runner-hours at 12.2/s (1x) |
+|---|---|---|
+| Step 0 probe | 0 training draws | Inference only, negligible |
+| I2 arm | 192,000 | ≈ 4.4h (up to 8.7h at 2x cap) |
+| I2 extension, if triggered | +192,000 | ≈ 4.4h more |
+| I1 fallback, if triggered | 192,000 | ≈ 4.4h, plus unmeasured overhead |
+| Worst case (I2 extended, then I1) | 576,000 | ≈ 13.1h at 1x |
+
+The I1 overhead is unmeasured, so treat that figure as a floor.
+
+---
+
+## VERDICT
+
+**I2 first, I1 as parallel or fallback arm; the zero-draw probe sets the priority, not the selection.**
+
+**FORECAST:** 20% that I2 lifts both-carries to ≥55% at matched draws (I1: 15%).
+
+**SATISFIED: NO.** Luna and I agree on the zero-draw probe and the spec above. We still disagree on whether the ranking should be I2 first (Luna's position, which I now share) or I1 first on the magnitude of the units-only cell (my r1 position). The probe result is what should settle it.
+
+**Open question / data request:** Please send the paired-difference standard deviation for both-carries across existing matched seed pairs (a1 and a2). Without it, the five-seed power and the 45–55% extension band cannot be checked.

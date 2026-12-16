@@ -1,0 +1,6 @@
+model=claude-haiku-5-5
+reasoning=low
+tools=true
+prompt_file=scratch/duck-council-promptdump-artx-r35grp-haiku-r2.md
+prompt_bytes=8540
+reply_bytes=7203
