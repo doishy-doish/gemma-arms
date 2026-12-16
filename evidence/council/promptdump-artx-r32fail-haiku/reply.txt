@@ -1,0 +1,39 @@
+I'll check the external literature on two points the audit depends on: reversed-digit order for addition and late-onset generalization (grokking). Those citations will back the mechanistic claims below.
+**The dominant failure is the units digit, not the carry chain.** Across the five a1 seeds, units has the lowest seed-mean accuracy in four of five (49.9%, against 65.1% for tens and 92.2% for hundreds), and the a2 sampler mainly reshuffles which digit fails rather than changing the exact rate.
+
+---
+
+## Q1: Ranking of causes
+
+Per-digit deficits are averaged over the five a1 seeds, so they are seed-means, not item-pooled rates.
+
+| Rank | Cause | Numbers | Evidence strength |
+|---|---|---|---|
+| 1 | **Units digit not reliably computed in MSD-first order** | Seed-mean units 49.9% (deficit 50.1pp). s17 units 14.7% is only 4.7pp above 10% chance. | Strong: largest deficit, and it is the minimum digit in 4 of 5 a1 seeds. |
+| 2 | **Tens digit depends on an implicit units carry** | Seed-mean tens 65.1%. s53 tens 67.7% is its minimum. Units carry is needed in 45.2% of training items. | Moderate: binding only in the strongest seed. |
+| 3 | **Seed and optimization variance** | a1 exact SD 20.2pp, range 9.0 to 58.1. | Dominates the aggregate. |
+| 4 | **Hundreds carry lookahead** | Seed-mean hundreds 92.2% (deficit 7.8pp). | Minor. |
+| 5 | **Joint-failure correlation** | Exact minus independence product: +0.2 to +4.9pp. | Minor. |
+| 6 | **Malformed output** | Invalid rate 0.000 in all 15 cells. | Ruled out. |
+
+---
+
+## Q2: Most surprising anomaly (A1)
+
+The premise needs one correction: in MSD order, units is emitted **last**, not first. "First computed" only applies under LSD. Lee et al. show that emitting the most significant digit first forces the model to access all operand digits from the first output step, which is what makes MSD-direct hard ([Teaching Arithmetic to Small Transformers](https://arxiv.org/html/2307.03381v1)).
+
+My mechanistic reading: units is the only output digit that depends on just two operand digits with no carry input, so it is a pure local lookup. In a1, that lookup has to be executed after two output tokens are already committed. A weak seed can get hundreds (a magnitude-style threshold) and partial tens without ever wiring the a0/b0 lookup at the final output step, which is why s17 units sits near chance. Strong seeds learn that lookup (s53 units 84.2%), and then tens becomes the bottleneck because its carry is implicit. This is consistent with one-layer models learning the units digit first because it has no carry-in ([Quirke & Barez, via Lacuna summary](https://lacuna.tiptreesystems.com/work/understanding-addition-in-transformers/wrk_b7e47d16c7cab83cbc2415402f673df9)), though that is LSD, so the link is an analogy.
+
+A second observation strengthens this: the sampler moved units far more than exact. a2s53 units fell from 84.2% to 33.0% (−51.2pp) while a2s53 exact moved only +35.4pp against a1s53 but its units collapse suggests the sampler is changing digit-level exposure, not just seed luck.
+
+**What would prove me wrong:** teacher-forced units accuracy, given gold hundreds and tens prefixes, on s17. If it is ≥85%, the weak-seed failure is exposure to the model's own prefix errors, not a missing lookup. If it is <30%, the lookup hypothesis survives.
+
+---
+
+## A2–A6 audit
+
+- **A2 (late cliffs):** Power et al. describe grokking as an abrupt rise in held-out performance after a long plateau ([Grokking, Wikipedia](https://en.wikipedia.org/wiki/Grokking_(machine_learning))). With only ckpt@600 and @1200, I cannot time the ignition. Falsifier: checkpoints every 100 steps from 1200 to 2400 on a2s67. Ignition means ≥40pp gain within 200 steps, concentrated in tens (a2s67 tens is 81.4% at the end).
+- **A3 (hundreds):** Gold hundreds=1 occurs in 664/1200 clusters (55.3%), so always predicting 1 scores ~55%. Observed 89–96% is well above that, so it is not purely a majority-class artifact. Falsifier: rebalance to 50/50 sum≥100. If hundreds accuracy stays ≥85% in both strata, it is learned. If the sum≥100 stratum falls below 60%, it is a majority-class artifact.
+- **A4 (sampler):** With seed SD 20.2pp and five seeds per arm, the standard error of the arm difference is 12.8pp. The observed −0.83pp is 0.07 SE, so there is no detectable pooled exact effect. Detecting a 10pp effect would need about 63 seeds per arm. The sampler does matter at the digit level (units shifts of up to 51pp), so report per-digit deltas, not just exact.
+- **A5 (a3 digits):** Carry tokens are binary, so chance is 50% and the no-carry majority is ~55%. c1 at 79–82% in four seeds is modest, and s67 c1 at 56.9% is essentially majority. Tens digits at 9.8–13.6% are at or below 10% chance, so the digit lookup was not learned. Compounding explains most of a3's failure: s17 o0×c1×o1×c2 gives ~1.5%, against a measured trace accuracy of 3.02%, within 2×. Falsifier: teacher-forced o1 accuracy given gold carry-in. ≥80% means compounding dominates. ≤20% means the digit lookup is unlearned.
+- **A6 (correlation):** Independence predicts 53.1% for a1s53 (product of 93.1, 67.7, 84.2), against 58.1% observed (+4.9pp). The gap scales with seed strength (+0.2pp for s17, +3.4pp for s67). Fal
