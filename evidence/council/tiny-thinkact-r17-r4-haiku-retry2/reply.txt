@@ -1,0 +1,63 @@
+**Recommendation:** Keep the corrected selfplay-vs-direct comparison as one bundled package test, with **floor2** band allocation and **24 collections**. Fail closed on exhaustion, rerun direct on GitHub instead of bridging the old checkpoint, and drop the "seed contrast positive in at least 2/3" clause from the GO rule. These are design recommendations only. Nothing here shows that the run or any source hash establishes arithmetic skill.
+
+## Design choices and derived arithmetic
+
+Each row below is arithmetic from the stated facts. The recommendation column is my judgment.
+
+| Choice | Option | Derived arithmetic | Recommendation and reason |
+|---|---|---|---|
+| Band floor | **min2** | 8 forced slots plus 24 proportional slots gives quotas [2,2,15,13] per 32-task collection, or [48,48,360,312] per seed over 24 collections (sum 768). | **Recommended.** It prevents silent starvation of small bands. Band0 already gets about 7× its proportional share (48 vs. about 6.9 per seed), so a larger floor adds more repetition without a stated benefit. |
+| Band floor | min4 | Quotas [4,4,13,11], totals [96,96,312,264]. Band0 gets 3.2 slots per pair per seed, versus 1.6 under min2. | Not recommended as primary. It doubles repetition on the 30-pair band with no evidence it helps. Keep as a sensitivity option only if the owner wants it. |
+| Collection count | **24 collections** (every 25 updates) | 768 slots per seed. A 32-item buffer refreshed every 25 updates gives 400 draws per buffer, or 12.5 nominal draws per item. | **Recommended.** Fresher items and lower reuse than the old design. |
+| Collection count | 4 collections | 128 slots per seed. Reuse of 100 updates gives 50 nominal draws per item. | Not recommended. Four collections across 600 updates with 100-update reuse only covers 400 updates, so the refresh schedule is internally inconsistent and needs to be fixed before this option can be assessed. |
+
+The old hybrid's 37.5 nominal draws per item corresponds to 1,200 draws, which is 75 updates at 16 draws each. The cadence behind that figure is not stated in the facts, so I cannot verify it.
+
+## Cap semantics and exhaustion
+
+- **Counting rule (recommended):** The cap counts generation attempts per pair per seed, including the first attempt. Replay draws do not count toward the cap. The cap limits generation cost, not reuse, so it is not a replay control.
+- **Ceiling:** 24 × 32 × 20 = 15,360 attempts per seed is a budget ceiling, not an expected count. The planned 768 slots are slots, not attempts. Rejected attempts from the 20–80% accuracy filter consume the cap.
+- **Exhaustion (recommended):** If an item reaches its cap, it becomes ineligible. If any band has fewer eligible items than its quota, the collection fails closed. The arm is marked incomplete and logged. The sampler must not route to band0, and quotas must not be redistributed without a logged deviation.
+- **Open risk:** Exhaustion depends on the acceptance rate of the 20–80% filter, which is not stated. I cannot assess that risk without it.
+
+## Steelman and kill
+
+**Steelman:** The strongest version is one pre-registered, once-only final test of corrected selfplay against direct. It targets the documented failures: silent band0 routing, heavy reuse of a 32-item buffer, and missing per-item logs. It makes no mechanism claim and uses a cost-modest schedule (768 slots per seed).
+
+**Kill (one clause):** The GO rule requiring the seed contrast to be positive in at least 2 of 3 seeds should be removed. With three seeds and no ties, if corrected and direct have equal true rates and seed contrasts are symmetric, P(at least 2 of 3 positive) = 0.5. That clause is close to a coin flip and adds little beyond the pooled interval. With counts this small, ties at zero are likely, which lowers the probability but does not make the clause informative. Replace it with a descriptive per-seed table.
+
+**The +5pp threshold:** Observed dev arms have at most 1 of 256 pairs both-orientation correct, excluding the 2/512 direct prompt count. A +5pp pair-level gain on 256 pairs requires about 13 more correct pairs. No corrected run has produced anything close. That makes KILL the likely outcome. That is acceptable as a pre-registered bar, but it should be reported as a high bar, not a near-miss threshold.
+
+## Analysis unit and GO/KILL
+
+- **Unit:** A pair, scored 1 only if both orientations are correct.
+- **Primary contrast:** Corrected selfplay minus direct, pooled over pairs.
+- **Interval:** Pair-clustered bootstrap, 95% percentile interval.
+- **GO:** Contrast at least +5pp, and the interval lies wholly above zero. Seed results are reported descriptively.
+- **KILL:** Any other outcome.
+- **Caveat:** Even a GO is a fixed-seed result on a locked set, not proof of generalization.
+
+## Efficacy dev gate and the final test
+
+The dev result must not decide whether the planned once-only final evaluation is opened. The final should be run as pre-registered once the manifests and hashes are frozen. The only permitted blockers are integrity or execution failures, such as missing control provenance, a sampler crash, or arm exhaustion. Those must be logged with a reason before the final is unblinded.
+
+## Provenance decision
+
+Do not bridge the old direct checkpoint. Treat it as historical only, since the current source hash cannot be linked to the old checkpoint receipts and the browser and GitHub Node runtimes differ.
+
+**Cheapest next check:** Rerun direct on GitHub with the corrected harness and source hash a522…, then compare it to corrected selfplay under identical conditions. Parent parity (max error 3.755e-6) does not establish run-to-run equivalence.
+
+## Unresolved questions
+
+1. Are pair IDs stable across final manifests?
+2. Is the final set 512 pairs (both orientations per pair) or 512 prompts?
+3. What is the refresh interval for the four-collection option, and how does it reconcile with the 100-update reuse figure?
+4. What is the acceptance rate of the 20–80% filter, and what is the resulting exhaustion risk?
+5. Does the owner confirm that the cap includes the first attempt?
+6. Does the owner accept floor2 over min4, and is the objective (no starvation vs. more coverage of small bands) the right one?
+7. Will the owner fund a GitHub rerun of direct as the control, and is that cost acceptable?
+8. Who opens the locked final, when, and under what logging procedure?
+9. Does the owner accept removing the seed-sign clause and the +5pp threshold as written?
+10. Can the historical per-item draw and fallback logs be recovered? They are currently absent, so old per-item counts cannot be computed.
+
+SATISFACTION=NO
