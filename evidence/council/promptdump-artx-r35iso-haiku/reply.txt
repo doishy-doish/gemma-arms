@@ -1,0 +1,64 @@
+## Verdict: run I1 first, gated by a units-wiring test
+
+**I1 (per-digit auxiliary loss) ranks above I2 as the first intervention, and I2 should follow only if the composition gap survives I1.** The brief's numbers point to a first-order units-digit failure, and I1 targets that directly. I2 addresses composition, which is real but smaller. I did not run a web search because every claim below rests on numbers in the brief.
+
+| Option | Targets | Main evidence | Forecast P(both-carries ≥55%) | Cost (5 seeds) |
+|---|---|---|---|---|
+| I1 per-digit aux loss | Units-digit wiring (S3), indirectly carry | Units 49.9% seed-mean; weak s17 units 14.7%; units-carry drop −19.5pp | **~0.2** | ~192k draws, ~4.4 runner-h (TF.js) |
+| I2 full-trace supervision | Composition and carry externalization (S1, S2) | a3 failed at 1.10%; traces at 57–82% binary carry accuracy | **~0.15** | ~192k draws, ~11 runner-h at an assumed 2.5× per-draw cost |
+| I1 then I2 (conditional) | Wiring, then composition | Only if I1 leaves both-carries below 50% | **~0.35** combined | ~15–16 runner-h |
+
+## S1: Composition is real but second-order
+
+Using the failure-slice numbers, the drop from the no-carry baseline (71.3%) is:
+- Tens-carry only: −2.9pp (68.4%)
+- Units-carry only: −19.5pp (51.8%)
+- Both carries: −33.1pp (38.2%)
+
+If the two carries acted independently, the both-carries cell would be about 48.9%, since 71.3 − 2.9 − 19.5 = 48.9. The observed 38.2% is about **10.7pp below that additive prediction**. That interaction is the composition penalty, and it is real. However, the units-carry term accounts for about 59% of the total drop (19.5 of 33.1pp), and the composition penalty about 32%. Calling composition "the killer" overstates the case. The larger lever is units-carry.
+
+I could not reconcile the −30.2pp units-carry gap with the −19.5pp figure. Please confirm which baseline each is measured against.
+
+## S3: The units digit should be easy, which makes wiring the likely culprit
+
+For ordinary addition, the units digit is (a₀+b₀) mod 10, with no carry in. It should be the easiest digit to get right. Instead it is the worst at 49.9%, below the 92.2% hundreds and the 65.1% tens. That pattern is what a broken lookup looks like, not saturation.
+
+The weak-seed result is consistent with this. s17 units at 14.7% sits only about 5pp above the 10% chance level for ten digit classes. Saturation would show high training accuracy with low held-out accuracy, while wiring failure shows near-chance accuracy even on training draws. I would test which signature s17 shows before committing.
+
+Two caveats:
+- The brief gives hundreds as 92.2% in the seed-means but 94.2% for weak seeds under S3. These do not match, so please check the figure.
+- Hundreds accuracy may partly reflect a base-rate effect. If operands are short, most sums have a hundreds digit of 0 or 1, so a majority-class predictor could score high. I need the answer-length distribution to rule this out.
+
+I read the Haiku falsifier from R32 as follows. Teacher-forced units accuracy given the gold prefix of **≥85%** means the lookup is wired, which falsifies the unwired-lookup mechanism. **<30%** confirms it. If the result falls between 30% and 85%, neither mechanism is confirmed. Please confirm this reading.
+
+## S2: Near-miss slips point to boundary errors, not carry externalization
+
+Most errors being ±1 in digit space suggests the model's output distribution is smooth across adjacent digit values, so it gets the right neighborhood but the wrong bin. A per-digit classification loss gives each digit head its own cross-entropy target, which does not obviously sharpen boundaries between neighboring digits. I1 may help only if the slips come from a weak output head.
+
+Full-trace supervision (I2) does not sharpen boundaries directly either. It makes the carry explicit, but a3 showed carry tokens near chance and digit positions at or below chance. That means the trace is not learned well enough to externalize the carry. The compounding check supports this: a3's product of per-step accuracies is about 1.5%, against a measured trace accuracy of 3.02%. The trace is therefore not composing cleanly, and full-trace loss would weight a process the model has not learned.
+
+## Falsifier for I1 (matched draws)
+
+- **Design:** Parent-init, 2400 steps, bs16. Five I1 seeds matched to the a1 seeds. Use the same draws as a1 for paired comparison, and include s17 and s53.
+- **Diagnostics before training:** Teacher-forced units accuracy on a1 checkpoints given the gold prefix. Per-digit training accuracy for s17.
+- **Thresholds:**
+  - Teacher-forced units ≥85% on a1: the lookup is wired, so I1 targets the wrong cause. Stop I1.
+  - I1 units seed-mean ≥75% (up from 49.9%) and both-carries cell ≥48%: continue with I1 and move to I2 only if composition still lags.
+  - I1 units seed-mean <60%: I1 failed. Go to I2.
+- **Power:** With seed SD of 20.2pp and five seeds per arm, the standard error of the difference is about 12.8pp. The minimum detectable effect is roughly 29pp, which is far above the 17pp lift needed. Ten seeds per arm cut this to roughly 19pp, which is still marginal. Paired seeds and within-seed draw-level bootstraps over the failure slice are needed to detect a 17pp cell change.
+
+## Forecast reasoning
+
+To lift the both-carries cell from 38.2% to 55%, the cell needs +16.8pp. Using the additive model with the composition penalty held fixed at 10.7pp, halving the units-carry penalty (19.5 to about 10) would only bring the cell to roughly **48%**. The cell needs a composition gain as well. That is why I put I1 alone at about 0.2 and I2 alone at about 0.15. The sequence reaches about 0.35 only if both fixes work together.
+
+## Cost
+
+- **Throughput:** TF.js at 12.2 draws/s gives about 52 minutes (0.87 runner-h) per 38,400-draw run.
+- **I1:** Five seeds is about 4.4 runner-h (192k draws). Ten seeds is about 8.7 runner-h.
+- **I2:** The 2.5× per-draw cost is an assumption, giving about 11 runner-h for five seeds. Please confirm the real multiplier.
+- **Profiling:** Training steps are about 63% of runtime, so even a perfect training-step speedup saves at most 63%. The R34 rule (PyTorch port first, C only if ≥3× is left) still stands.
+
+## Open items
+
+- **SATISFIED: NO.** The ranking is conditional on the units-wiring test, and the forecasts rest on assumed cell sizes and the 2.5× I2 cost.
+- **Data request:** Per-digit accuracy by answer-length bucket, with training and held-out splits, for the a1 seeds. This would separate the wiring failure (S3) from base-rate effects in hundreds and tell us whether the units digit is near chance on training data too.
