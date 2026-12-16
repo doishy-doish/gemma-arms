@@ -1,0 +1,11 @@
+**1. New falsifiable claim vs. v11**  
+No additional falsifiable claim is introduced beyond those already enumerated in the v11 specification. The design, receipt generation, and outcome‑function partition are unchanged, and the listed constraints (e.g., cluster composition, bootstrap procedure, and verdict rules) remain identical.  
+
+**2. Satisfaction**  
+**YES** – the specification is internally consistent, all required components (receipt generation, outcome function, bootstrap, and verdict logic) are fully defined, and no open‑ended questions remain.  
+
+**3. Vote**  
+**HOLD** – the design does not meet the promotion criteria. The primary arms (arm 2 and arm 3) have not demonstrated a train‑manifest exact error < 5 %; the estimated Dₙₐₜ is not clearly positive enough, and the CI lower bounds do not satisfy the required thresholds for a PROMOTE decision.  
+
+**4. Forecast**  
+Given the current evidence and the strict criteria for promotion, the probability that the next version will be **PROMOTE** is low. A reasonable quantitative estimate is **P(PROMOTE) ≈ 0.12** (12 %).
