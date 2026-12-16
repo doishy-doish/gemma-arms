@@ -1,0 +1,37 @@
+### Decision
+
+**Use a smooth, failure-aware sampler with a fixed attempt floor—not fixed accepted-example quotas.** Fixed accepted quotas can force heavy reuse of the 30 band-0 and 25 band-1 pairs, while the current accuracy filter can silently discard precisely the zero-correct hard strata you need to explore. Set a predeclared minimum number of *attempts* per band, smooth sampling weights within bands, cap each pair’s exposure, and log attempted, accepted, and reward-bearing examples. Do not fall back to band 0 when a band has no qualifying examples. Recent work on cluster-balanced sampling likewise flags the need to limit repetition when rare clusters are upweighted; it supports the caution, not a specific sampler for this task. **“Balanced Data Sampling for Language Model Training with Clustering” (2024).** <citation src="2"></citation>
+
+**Steelman of Haiku:** Its strongest point is quarantine plus full-dev evaluation. The first-64 snapshot is a weak basis for a treatment decision; use all 256 dev pairs, and keep seed47 diagnostic-only regardless of its outcome.
+
+### Kill
+
+**Kill “simply extend training.”** Training loss is not demonstrated ability, and the observed direct-accuracy results do not justify spending the confirmatory budget on more steps. Exact one-run falsifier of the extension proposal: continue one receipted seed-17 step-600 checkpoint for 600 more updates under the frozen configuration, then score the full 256-pair dev set. If pair-level accuracy improves by **less than 5 percentage points** over that checkpoint, reject extension as the next study action. This is a decision rule for that proposal, not proof that no extension can ever work.
+
+### Two improved plans
+
+**Plan A — minimal mechanism test (preferred).** Run two paired arms on seeds 17, 31, and 47, 600 updates each. The control receives verifier-corrected answers. The self-play arm receives only a whole-answer correct/incorrect signal for its own sampled answer—no corrected answer, error digit, or verifier trace—and updates from that reward. Keep prompts, candidate-attempt budget, and total compute accounting matched; log generated tokens as well as training tokens. Use the attempt-floor, capped-exposure sampler above.
+
+- **Cost:** 6 runs × 600 × 16 = **57,600 target-token positions**, plus on-policy generation and scoring. Generation compute is additional; report it rather than calling the arms compute-matched by target tokens alone.
+- **Predicted direction:** binary-only self-play likely trails explicit correction on this small budget, but should outperform the observed near-zero direct baseline if its reward signal is learnable.
+- **Falsifier:** on full dev, self-play fails the preregistered treatment gate below versus corrected-answer control.
+
+**Plan B — sampler-inclusive alternative.** Three paired arms on the same seeds and schedule: corrected-answer control; binary-reward self-play with fixed per-band attempt floors and capped exposure; binary-reward self-play with smoothed, failure-aware within-band weights and the same floor/cap. This isolates whether smoothing beats rigid allocation while retaining the explicit-correction comparator.
+
+- **Cost:** 9 runs × 600 × 16 = **86,400 target-token positions**, plus logged generation/scoring. It is still fewer runs than rerunning all four original arms across all three seeds.
+- **Predicted direction:** the smoothed policy should be less prone to wasting exposure on tiny strata than rigid quotas, while the fixed floor should prevent the current hard-stratum drop. I expect a modest overall advantage for smoothing, not a guaranteed win.
+- **Falsifier:** the smoothing claim fails if its mean paired full-dev delta versus fixed-floor quotas is **≤0 pp**; report the three seed deltas and pair-cluster interval regardless.
+
+### Evaluation and decision rule
+
+Before training, freeze code, sampler, checkpoints, hashes, and thresholds. On dev, score all **256 pairs** in both orientations (512 orientation-level outputs); make the **pair** the unit, counting a pair correct only when both orientations are correct. Primary metric: pair accuracy. Report orientation accuracy secondarily. Do not open either 512-pair final set until the treatment, checkpoint-selection rule, and analysis are frozen; then evaluate each final set once and report it separately. Do not assume or use any final-set result in design decisions.
+
+Use one conjunctive preregistered success gate: mean paired self-play-minus-control improvement **≥5 percentage points**, all three seed-specific deltas **>0**, and a 95% paired bootstrap interval over **pair clusters** with lower bound above zero. The 5-point bar is a practical-effect threshold, not a statistical argument. Haiku’s exact McNemar test should not be the gate: treating orientations or repeated seed predictions as independent would overstate evidence. With only three seeds, even the cluster interval is conditional on these runs and does not establish broad seed-to-seed reliability. A recent paired-bootstrap proposal emphasizes paired outcomes and the fragility of small gains across few seeds; treat it as methodological motivation, not settled validation. **“When +1% Is Not Enough: A Paired Bootstrap Protocol for Evaluating Small Improvements” (2025).** <citation src="9"></citation>
+
+### Provenance and open questions
+
+Finish remote hybrid seed47 **only** for diagnostic/provenance completion; exclude it from confirmatory evidence. Seed17/31 hybrid files without run receipts are not evidence: recover receipts and verify hashes, or quarantine and rerun only if that arm is actually selected.
+
+Unresolved: Which plan fits the runner budget including generation? Can the harness implement binary-reward updates without exposing verifier detail? Can seed17/31 receipts be recovered? What are the frozen pair-cluster definitions and checkpoint-selection rule?
+
+**SATISFACTION=NO** — those questions remain unresolved.
