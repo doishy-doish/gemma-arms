@@ -1,0 +1,36 @@
+## Q1 — Define “best,” not “everything”
+
+For a testable target, define a fixed suite of **5 tasks**—arithmetic, copying, compositional rules, short-form language, and one held-out generalization task—and cap the model at **1M parameters**. Require **≥95% exact accuracy on every task**, no task more than **2 percentage points below its single-task control**, median CPU latency **≤100 ms per answer**, and peak memory **≤32 MB**. This is a proposed target, not a claim that those thresholds are already attainable.
+
+Some weaknesses look **engineering-eliminable**: the **10–50×** supervised-throughput gap is plausibly a stack/loss-masking problem, not evidence that a new architecture is needed. Some are **tradeoffs to manage**: visible reasoning and verifier sampling may buy accuracy at extra inference cost; adapters or routing may reduce interference but add parameters and routing cost. “No weaknesses” across accuracy, speed, memory, data, and generality is not a coherent promise without bounded tasks and budgets. In your own results, scratchpad training fell to **1.10%** while the direct arm reached **32.92% pooled**; adding a capability can hurt another axis.
+
+There is no defensible universal answer to “how many tasks fit in 100K–1M parameters.” The multi-task literature establishes competition and task grouping, not a transferable task-count rule for tiny language models. Standley et al. (2020) study task cooperation/competition and use a five-task example; the result supports measuring task relationships, not claiming five tasks fit any given model. <citation src="27"></citation>
+
+## Q2 — Most surprising anomaly
+
+**P5:** the apparent propulsion gap could dominate the architecture question. One current TF.js cell takes about **3,150 seconds** for **38,400 target draws**, while your PyTorch stacks are reported **10–50× faster**. If that holds on a controlled parity benchmark, the “pivot” may mostly purchase a better training stack that Stage 1 already includes. I’m wrong if, after PyTorch parity, a new architecture beats the matched baseline by **≥10 points on the worst task** at equal parameters and CPU-hours.
+
+## Q3 — Steelman: two milestones
+
+A worthwhile pivot hypothesis is a shared model with **small task-specific adapters and a learned router**: isolate conflicting updates while sharing common features. This can move interference rather than abolish it.
+
+- **M1, by Jan. 15, 2027 (2 weeks):** finish Stage 1’s full-trace/fresh-init control and PyTorch parity port; freeze the 5-task evaluation set, seed protocol, and parameter/compute accounting. Budget **≤40 GitHub runner-hours** for the controlled comparison. **Kill the pivot** if the PyTorch port is within **5 points** of the best current result on the worst task and throughput improves **≥10×**: no evidence yet that new architecture is the bottleneck.
+- **M2, by Mar. 16, 2027 (8 more weeks):** implement adapters/router, data generator, evaluator, then verifier/self-training loop. Budget **≤200 runner-hours**. Continue only if, across **5 seeds**, it reaches **≥95% on 4/5 tasks, ≥85% on the fifth**, beats the matched port’s worst-task score by **≥10 points**, and stays within the stated latency/memory caps. Self-training/verifiers have shown gains in other settings, but V-STaR’s reported improvements are on LLaMA2-scale work, not evidence of tiny-model results. <citation src="1"></citation>
+
+**Infra estimate:** roughly **1–2 weeks** for data/eval, **1–2** for trainer/port, **2–3** for verifier/self-training, and **1–2** for architecture/integration. These are planning estimates, not measured project durations. The existing **15-cell ≈1 hour** run gives a useful unit for budgeting; use runner-hours rather than assuming free-runner availability.
+
+## Q4 — Opportunity cost
+
+A pivot first delays the current Stage-1 experiment: full-trace TF.js plus fresh-init control, then PyTorch parity. That work directly tests whether trace supervision, initialization, or throughput explains the present failures. Starting a new data engine and training loop before this comparison risks spending the proposed **5–8 weeks** rebuilding infrastructure without learning whether architecture was the limiting factor.
+
+## Q5 — The deciding measurement
+
+Run **one matched, five-seed comparison**: Stage-1 PyTorch parity versus the routed/adapters model on the same five tasks, data, parameter cap, CPU-hours, and held-out evaluation. Report **per-task accuracy, worst-task accuracy, latency, and memory**. If the new model clears the M2 thresholds, pivot; if not, keep the port and task-specific training path.
+
+## Q6 — Forecast and verdict
+
+**Forecast:** **25%**, subjective interval **10–45%**, that the full pivot beats incremental work on the bounded goals by **Mar. 16, 2027**. The upside is real, but your own **20.2-point seed SD** and the untested throughput gap make a large clean win uncertain.
+
+**VERDICT: HYBRID** — allocate the first **2 weeks** to Stage 1 and parity; only authorize the bounded architecture test if M1 fails its kill test. That preserves the faster propulsion fix while allowing a falsifiable architecture experiment.
+
+**FORECAST:** 25% (10–45%). **SATISFIED:** NO—“best at everything” is not yet operationally defined beyond this proposed suite. **Open question:** Which five-task suite represents the goal well enough that passing it would count as success?
