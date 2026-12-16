@@ -1,0 +1,44 @@
+**No new falsifiable claim versus v10, satisfaction is NO, the vote is HOLD, and P(PROMOTE) is about 0.10.** No search was needed, and I make no literature claims.
+
+---
+
+## 1. New falsifiable claims versus v10
+
+None. Everything I checked restates v10 gates or receipt arithmetic. The train receipt reconciles (222/2282 = 9.73%), the cluster splits reconcile (746 + 454 = 1200; 664 + 536 = 1200), and sums ≤198 hold for all operands 00–99, so the validity rule cannot fire on arithmetic. What I found are specification gaps, not claims, and I assert no outcome numbers.
+
+---
+
+## 2. Satisfaction: NO
+
+Zero-open is not met because several verdicts are undefined as written:
+
+| Gap | Where | Question to close |
+|---|---|---|
+| Dnat ≥5pp but CI lower ≤0 | Gates | Is this HOLD or KILL? The rules only cover Dnat in (0,5) and Dnat ≤0. |
+| Invalid 1–2pp worse | Item 2 and gates | Which verdict applies? PROMOTE needs ≤1pp and KILL needs >2pp. |
+| Units-CI gate versus "descriptive" | Item 4 versus PROMOTE | Item 4 calls per-subset CIs descriptive, but PROMOTE gates on the units-CI lower bound ≥−2pp. Which governs? |
+| Carry 2x2 decision basis | Item 4 | Do point estimates feed the verdict, and if so, how do they interact with the CI gate? |
+| Dhw50 undefined | Item 5 | What is its estimand, is it per-seed or pooled, and how is it computed? |
+| Underfit scope | UNDERFIT rule | Does the 222/2282 train receipt refer to arm 2, arm 3, or both? Is the 5% check run per arm? |
+| Bootstrap stratification | Estimand | Do the 10k cluster resamples preserve the mixed/both50 and hundreds/units-carry strata? |
+| Seed point-positivity | Item 6 | Is point-positivity computed per seed on the 1200-cluster mean, and are seed-level CIs reported? |
+
+---
+
+## 3. Vote: HOLD
+
+PROMOTE requires six conditions to hold together, and KILL fires on two conditions. Several cases fall between them, so the rules cannot yet produce a verdict for them. Holding costs one design revision. Firing on an ambiguous rule risks a misread verdict. KILL is not justified without outcome data. The HR-078 result (−3.5pp at n=600) is a different run, so it does not bind HR-081, and the ThinkAct KILL concerns a different intervention.
+
+---
+
+## 4. Forecast and P(PROMOTE)
+
+No outcome data exists, so these are priors from the design alone, not results. PROMOTE requires Dnat ≥+5pp with a positive lower CI bound, point-positive results on at least two of three seeds, invalid rates within 1pp, a units-CI lower bound ≥−2pp, and Dhw50 >0. That conjunction is demanding. The only adjacent receipt, HR-078, points the other way, though it tested a different intervention.
+
+My rough priors are:
+
+- **P(KILL) ≈ 0.50**
+- **P(HOLD) ≈ 0.40**
+- **P(PROMOTE) ≈ 0.10** (range 0.05–0.15)
+
+Closing the gaps in section 2 would sharpen these. I would revise the estimates once the gate definitions are settled and before any run.
