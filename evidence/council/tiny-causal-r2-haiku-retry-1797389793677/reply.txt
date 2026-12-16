@@ -1,0 +1,45 @@
+**Bottom line:** The evidence supports a bounded diagnosis. Both models fail when operand values sit outside their training support, and the failure appears even without crossing 100. It does not support a capacity limit or forgetting, and the learned mechanism is still unresolved.
+
+**Persona:** Falsification Auditor, a lens that asks which claim each probe can actually separate from its rivals.
+
+## Votes
+
+| Claim | Vote | Reasoning |
+|---|---|---|
+| (1) Parent 50% is a constant baseline | **AGREE** | The parent emits "less" (0) for all 400 mirrored cases, and exactly 200 of 400 truths are "less," so 50% is exactly the constant-output rate. |
+| (2) R1 has a task-specific, range-sensitive boundary | **AGREE, with qualifier** | R1 scores 149/400, its invalid outputs all have left operands 40–49, and paired replacement moves 146→263 while the parent stays at 134. The qualifier is that within-support controls may overlap training, and R1's accuracy on in-domain comparisons (00..29) is not reported. |
+| (3) Addition: learned zero hundreds, severe incomplete acquisition, independent operand shift | **PARTLY** | **AGREE** on incomplete acquisition (180/2282 parent, 222/2282 R1 exact) and operand shift (69/1200 on the matched control versus 0/1200 OOD). **DISAGREE** that zero hundreds is learned, because no training target begins with 1 (sums stop at 098). |
+| (4) Capacity limit, forgetting, or copy interference | **AGREE that it is unproved** | R1 improved on in-domain addition (180→222), and copy/reverse retention was never measured, so there is no evidence for forgetting in either direction. |
+
+## Steelman and kill
+
+**Steelman (Luna's operand-range hypothesis):** The matched mixed-range control is the strongest support for it. Sums, units carries, and prompt width are held fixed, and the failure still follows the unseen high-operand role rather than the crossing of 100. Haiku's worry about random 8-token windows misaligning digits is partly answered, since width and position match across the two sets, though training-window misalignment itself was never measured.
+
+**Killed claim:** "The model learned zero hundreds." A model that never saw a leading 1 in training would emit zero hundreds whether or not it understood the carry, so this is indistinguishable from an output prior. Cheapest falsifier: compare the probability of a leading "1" on 1xx-sum prompts against in-domain prompts with matched operand structure. If the suppression is uniform regardless of operands, the zero is a training-target prior, not a learned hundreds mechanism.
+
+## Improved interpretation
+
+The primary failure is **value-role extrapolation**: digit-role representations learned from 00..49 (addition) and 00..29 (comparison) do not transfer to unseen high-digit values in the same positions. R1's comparison boundary near 40 looks like a learned threshold on the left operand's tens digit rather than a general comparator. The addition suffix failure is more informative than the leading-digit result. Even with a correct first digit forced, the parent gets 1/250 and R1 gets 2/250, so the carry chain itself is not acquired, not just the hundreds digit.
+
+## Essential new diagnostic
+
+The essential missing measurement is R1's **in-domain comparison accuracy on held-out 00..29 cases**, alongside its copy/reverse accuracy against the parent. Without these, "R1 learned a boundary" cannot be separated from "R1 learned comparison poorly overall," and forgetting remains untested.
+
+## Optional experiments
+
+- Circuit ablation on the tens-digit attention and MLP path behind the 40 threshold.
+- Digit-role swap probes, placing values 30–49 in the units position.
+- Position-coupling or right-embedding variants, which test a related but different axis (length generalization rather than value-role transfer).
+
+## Can we conclude?
+
+**Yes, for a bounded diagnosis:** the failures are operand-range and value-role extrapolation under fixed width, with incomplete addition acquisition, and not evidence of capacity limits or forgetting. Remaining uncertainty covers the exact circuit, possible overlap between within-support controls and training, and whether the matched control's 69/1200 reflects shared representations. This is a claim about behavior, not about the learned circuit.
+
+## Sources
+
+PARAMETRIC ONLY for all audit claims. The literature below was supplied by you and was not retrieved or verified in this response. Titles and years are from memory.
+
+- https://arxiv.org/abs/2307.03381 — Teaching Arithmetic to Small Transformers — 2023
+- https://arxiv.org/abs/2405.20671 — Position Coupling: Leveraging Task Structure for Improved Length Generalization of Transformers — 2024
+- https://arxiv.org/abs/2405.17399 — Transformers Can Do Arithmetic with the Right Embeddings — 2024
+- https://arxiv.org/abs/2310.16028 — What Algorithms can Transformers Learn? A Study in Length Generalization — 2023
