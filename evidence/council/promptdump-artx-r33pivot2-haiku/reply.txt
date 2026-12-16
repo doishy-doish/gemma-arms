@@ -1,0 +1,85 @@
+I'll check the external sources the pitch leans on (starlab, the multi-task capacity evidence, and the arithmetic chain-of-thought result) before auditing the numbers.
+**Verdict: HYBRID.** Keep the Stage-1 path (full-trace TF.js, fresh-init control, PyTorch parity port) and spend one bounded slot on a new-representation probe. Don't build a from-scratch "best at everything" model. The "no weaknesses" claim conflicts with tradeoffs the evidence already shows, and the closest external result (starlab) is a training recipe, not a new architecture.
+
+## Assumption audit
+
+| Pitch claim | Audit | Evidence | Status |
+|---|---|---|---|
+| P1: no weaknesses | Generality and sample efficiency trade against capacity and token cost | Smaller models give rare, complex tasks up to frequent ones ([7]); scratchpads raise sample efficiency but cost tokens ([2]) | Conserved for generality; latency is movable |
+| Latency can be cut without losing accuracy | Latent recurrence removes visible tokens | Your numbers: 99.90% at 49.5 ms vs 99.9% at 389.5 ms (about 7.9x) | Supported (user-supplied, unverified externally) |
+| P2: new model beats starlab + port | Starlab's STaR loop is the active ingredient, and your arm already has the parent-init and TF.js port | STaR's loop is published ([9]); I could not locate starlab itself | Abstain until you give a URL |
+| P3: capacity limits per task count | No task-count-per-parameter number found | Interference is documented qualitatively ([7], [9]) | Abstain; needs a sweep (Q5) |
+| P4: architecture is the cheap part | Infra likely dominates | My estimate, no source | Plausible, unmeasured |
+| P5: 10-50x deficit is propulsion | Yes, if masking is the cause | Your 12 draws/s vs 38,400 draws per cell | Supported; the port fixes it without a pivot |
+
+## Q1: Axes and what's eliminable
+
+Decompose the goal into measurable axes: exact accuracy per digit position, seed variance, draws/s, latency per answer, parameter count, number of tasks, and held-out generality.
+
+- **Eliminable (mechanism named):** latency. Latent recurrence avoids emitting visible tokens. Your numbers show no accuracy cost on this task, but that is one task.
+- **Moved, not eliminated:** throughput. Scratchpads add tokens per example, which moves cost from samples to compute. Your scratchpad arm (1.10%) shows the cost is real.
+- **Conserved:** generality versus per-task capacity. Each added task competes for the same parameters.
+- **Statistically conserved:** seed variance. With seed SD of 20.2pp, detecting a 10pp gain at 80% power needs about 64 seeds per arm (2×(1.96+0.84)²×(20.2/10)²). A 5pp gain needs about 256. At about 52 minutes per TF.js cell, 64 seeds is about 56 cell-hours. Any claim of "fast" or "better" needs this seed budget before it means anything.
+
+## Q2: Most surprising anomaly
+
+Parameter count is probably not the bottleneck for addition. A 181-parameter model with kernel size 3 and two blocks reportedly handles 10-digit addition without tokenization ([4]). A 6,080-parameter transformer found by an agent is cited in the same post ([4]). Your 100K model is far above these counts.
+
+- **Mechanism:** your failures (units digit in weak seeds, tens in strong seeds) look like optimization and representation problems, not capacity problems. The Liu construction works because a short convolution handles local carry structure, which softmax attention does poorly ([4]).
+- **What proves me wrong:** a fresh-init 100K run of your current architecture that reaches under 10% pooled exact. That would mean parameters are the bottleneck and this line of argument fails.
+- **Caveat:** [4] is a blog post, and its results are unreplicated.
+
+## Q3: Steelman plan and kill criteria
+
+**Milestone 1 (weeks 1–4, CPU):** Port the current 100K architecture to PyTorch with answer-token loss. Run a fresh-init control and a direct-versus-scratchpad comparison at matched parameters on your pair-disjoint split, across 10 seeds.
+- **Success:** pooled exact of at least 30% at no less than 5x your TF.js draws/s.
+- **Kill for the pivot:** if fresh-init reaches within 5pp of 32.9%, the architecture is not doing the work and the pivot has no lever. Stay with the port.
+
+**Milestone 2 (weeks 5–12, CPU):** One new representation at 110K parameters or fewer: a short-convolution, no-visible-token variant following [4].
+- **Success:** pooled exact of at least 45% (+12pp over 32.9%) with seed SD not above 20.2pp, and latency at most one-fifth of the visible-token baseline.
+- **Kill:** under 40% after 10 seeds, or no gain over the port at matched compute.
+
+**Kill criterion for the whole pivot:** if Milestone 1 shows the port alone reaches the target, or fresh-init matches the trained model, the pivot adds nothing over Stage-1.
+
+## Q4: Opportunity cost
+
+The pivot delays three things:
+1. The fresh-init control, the cheapest decisive experiment you have. It runs in under a day of CPU.
+2. The parity port, which fixes propulsion (P5) and is the only item that reduces the 10-50x deficit.
+3. The scratchpad loss-weighting fix. The 2.3–2.6x dilution is an incremental problem with a likely cheap fix.
+
+The pivot would also kill any clean result on the scratchpad arm, which is currently a publishable negative.
+
+## P4: Infra split (my estimate, unsourced)
+
+- Data engine with digit labels and pair-disjoint splits: 0.5–1 week
+- Eval harness with per-digit breakdown and seed statistics: 1 week
+- Training loop and PyTorch port with parity test: 1–2 weeks
+- Verifier or STaR loop: 2–3 weeks. Starlab's study is cheap in compute, but the loop is engineering-heavy. STaR itself reports 89.5% on arithmetic with rationalization versus 76.3% for an answer-only baseline ([9]).
+- Architecture exploration: 2–4 weeks
+
+Infra is roughly 4.5–7 of about 8–12 weeks. **Falsifier:** if infra exceeds 60% of the logged wall-clock after Milestone 1, the pivot is a port.
+
+## Q5: Data request
+
+The measurement that decides this is a **fresh-init control of the current 100K architecture on your pair-disjoint split, with at least 10 seeds and a per-digit breakdown**.
+
+- If fresh-init lands within 5pp of 32.9%, the trained weights aren't carrying the result, and an architecture search has room to win. Lean toward the probe.
+- If fresh-init is under 15%, parent-init is carrying the result. The from-scratch build starts with no advantage, so STAY.
+
+Compute cost: about 9 cell-hours, roughly 1 hour wall-clock on parallel runners.
+
+## Q6: Forecast and verdict
+
+**P(pivot beats incremental on your goals within 3 months of CPU-only work): about 15%, 90% interval 5–30%.** The main drivers are the seed budget (Q1) and the infra share (P4).
+
+**Verdict: HYBRID.**
+- **Stage-1 (about 80% of effort):** full-trace TF.js, fresh-init control, PyTorch parity port.
+- **Pivot slot (about 20%):** the Milestone 2 short-convolution probe, starting only after the fresh-init result.
+- **First milestone:** the fresh-init control with 10 seeds, due in 2 weeks, with the 5pp rule above.
+
+SATISFIED-YES/NO: **NO.** Your pitch's premise of "no weaknesses" is not met by the evidence, and I could not verify starlab's numbers or the 100,736-parameter arithmetic result externally.
+
+**Open question:** do you have a URL for starlab and the 100,736-parameter ChainOfThought-Arithmetic result, and can you run the fresh-init control first?
+
+I'm not a lawyer or financial advisor, so none of this is legal or financial advice.
