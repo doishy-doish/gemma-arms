@@ -1,0 +1,44 @@
+**Verdict:** The evidence supports an operand-role shift as the main measured failure in these probes. It does not yet support a mechanism, a capacity limit, or forgetting. The mixed-range result also weakens the "learned zero hundreds" explanation.
+
+| Claim | Vote | Reason |
+|---|---|---|
+| (1) Parent is a 50% constant baseline | **AGREE** | Parent emits `0` on all 400 comparison cases, scoring exactly 200/400 on the balanced set. That matches constant-output chance for this balanced binary subset. |
+| (2) R1 has a task-specific, range-sensitive boundary | **AGREE, conditionally** | R1 moves from 146 to 263 of 268 when high operands are moved into the 20–29 training range. The effect is real, but the control overlaps training, so it cannot separate range sensitivity from memorized support. |
+| (3) Addition has learned zero hundreds, severe incomplete acquisition, and independent operand shift | **DISAGREE** (as a conjunction) | Acquisition is clearly incomplete: exact training accuracy is 180/2282 for the parent and 222/2282 for R1. Operand shift is independent: the matched control differs from the OOD set only in operand range. But the mixed set uses sums 050–098 with no hundreds, and still fails (16/1200 for R1 vs 106/1200 control). So "zero hundreds" cannot be the explanation. |
+| (4) Capacity limit, forgetting, or copy interference | **AGREE that it is unproved** | No ablation, no budget-matched retraining, and R1 changed the objective, optimizer, and budget together. The data cannot distinguish these explanations. |
+
+### Persona and steelman
+
+My persona is a **role-shift auditor**: I accept a causal claim only when a control holds one variable fixed and changes only that variable.
+
+The strongest version of Haiku's alignment concern is this: random 8-token windows may shift where digits sit relative to the prediction position, so the model could be reading the wrong digit slot. The matched control partly answers this, since it keeps width, units, and carry fixed and still shows 69/1200 vs 0/1200 for the parent. That gap is hard to explain by misalignment alone. The concern is still unmeasured at the level of token offsets, so it cannot be dismissed.
+
+### Killed claim
+
+**Killed claim:** "R1 learned a comparison boundary at operand 30."
+
+The replacement test moves high operands into the 20–29 range, which is within training support. That means the gain could come from recognizing familiar pairs rather than from a learned threshold. **Cheapest falsifier:** evaluate R1 on held-out in-range pairs (both operands 00–29) with the same label distribution and orientation. If accuracy there is about 263/268, the boundary claim is mostly about training support. If it is much lower, the 30 boundary is a real operand-role effect.
+
+### Improved interpretation
+
+The variable that best explains the pattern is the **tens digit's role**, not crossing 100. Sums of 100 or more require operands above 49 in the addition task, so crossing and unseen tens digits are confounded in the existing OOD sets. The mixed set separates them only partly, because its sums stay below 100.
+
+The current evidence fits this reading: the model handles operands whose tens digits resemble training digits and fails when those digits are unfamiliar, with incomplete arithmetic acquisition making the failure worse overall.
+
+### New essential diagnostic
+
+The essential new test is **tens-digit patching**. Take OOD inputs and replace only the high operand's tens digit with a trained value while keeping units, carries, and width fixed. Then patch the activations of that digit position with activations from a seen-digit input.
+
+If accuracy recovers, the failure lives in tens-digit representation. If it does not, the failure lies in the units or carry computation. This test changes the current explanation more than any other probe, because it directly tests whether operand role is the cause.
+
+### Optional improvements
+
+- Budget-matched retraining of the parent with the R1 objective alone, and R1 with the parent's budget, to separate training choices.
+- Held-out in-range comparisons (the falsifier above) with varied label mixes.
+- Token-offset sweeps to measure the random-window alignment concern directly.
+
+### Can we conclude the diagnosis?
+
+**Partially.** We can responsibly say that operand-role shift is the dominant measured failure in addition and that R1's comparison gain is tied to training support. We cannot yet name the mechanism, rule out capacity or forgetting, or claim a true range boundary until the patching and falsifier tests run.
+
+Sources: PARAMETRIC ONLY (no retrieval performed this turn; no external citations are used in this audit).

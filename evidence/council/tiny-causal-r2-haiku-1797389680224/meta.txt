@@ -1,0 +1,6 @@
+model=claude-haiku-5-5
+reasoning=low
+tools=true
+prompt_file=scratch/tiny-causal-r2-haiku-1797389680224.md
+prompt_bytes=3426
+reply_bytes=4686
