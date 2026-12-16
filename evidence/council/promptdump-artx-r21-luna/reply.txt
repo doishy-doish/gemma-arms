@@ -1,0 +1,7 @@
+1. **New falsifiable claims:** no new claims. I see no additional kill criterion beyond v7’s stated rules.
+
+2. **Satisfaction:** YES — zero open questions on the design as provided.
+
+3. **Vote:** **HOLD** pending the HR-081 run. There are no HR-081 outcomes to evaluate, so neither promotion nor a result-based kill is justified.
+
+4. **Forecast:** Subjective ex ante band for \(d_{\text{nat}}\): **−5 to +5 pp**; **P(PROMOTE) ≈ 10%**. This is a forecast, not an outcome: the banked receipts suggest prior effects can be small or negative, while the reversed-output intervention remains untested.
