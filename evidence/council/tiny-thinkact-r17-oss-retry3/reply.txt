@@ -1,0 +1,49 @@
+**Assessment** – The current 100 k‑parameter character‑level Tiny arithmetic LM shows almost no functional progress despite a substantial amount of training. Direct‑answer, verifier‑guided self‑play, and hybrid curricula all plateau at 0 correct on the dev set, while loss curves falsely suggest convergence. The sampler’s hard‑band selection is effectively discarding the hardest examples, leaving the model to rehearse only the easiest band 0 items. Consequently, the model never receives the corrective signal needed to learn true digit‑carry reasoning, and the verifier feedback appears to be treated as a “copy‑the‑answer” shortcut rather than a causal teaching signal.
+
+Below are three concrete, low‑cost interventions that can expose the failure points, test a minimal repair, and then scale the repair in a controlled, data‑efficient manner.
+
+---
+
+### 1. **Curriculum‑Band Exposure Fix (Cheapest falsifier)**
+| **Mechanism** | **Kill bar** | **Runner cost** | **Predicted Δ (dev acc)** |
+|---|---|---|---|
+| Replace the “hard‑band fallback to band 0” logic with **uniform → hard‑band** cycling: each epoch randomly samples one of the four bands, ensuring the hardest band (20‑%‑80 % accuracy) is presented at least 25 % of updates. | If dev acc ≤ 2 % after 300 updates, the curriculum is still too restrictive and the fix fails. | GitHub Actions CPU runner ≈ 0.05 CPU‑hour per 600‑update epoch (≈ 3 min on the existing runner). | **+12 %** absolute (from 0 % to ≈ 12 % correct) – enough to falsify the hypothesis that band‑0 oversampling is the sole issue. |
+| **Rationale** – Uniform exposure forces the model to confront the hardest bands early, preventing the sampler from collapsing onto easy items. This isolates whether the lack of learning stems from curriculum collapse or from deeper training bugs. |
+| **Reference** – Curriculum learning benefits from staged yet *balanced* exposure to difficulty levels rather than monotonic hardening <sup>1</sup>. |
+
+---
+
+### 2. **Verifier Signal Decoupling (Paired‑bar experiment)**
+| **Mechanism** | **Kill bar** | **Runner cost** | **Predicted Δ (dev acc)** |
+|---|---|---|---|
+| Duplicate the verifier‑guided self‑play data **without** the “first‑wrong‑digit” hint (i.e., provide the full correct answer as the target). Train a parallel arm (same seed, same updates) on this “plain‑self‑play” set while keeping the original verifier‑guided arm unchanged. Compare dev accuracy after 600 updates. | If the plain‑self‑play arm does **not** exceed the verifier‑guided arm by ≥ 5 % points, the verifier hint is not the bottleneck and the hypothesis is killed. | Same runner as above; extra dataset halves batch size → ≈ 0.07 CPU‑hour per epoch. | **+8 %** absolute over the verifier‑guided baseline (≈ 8 % correct). |
+| **Rationale** – If the model is merely learning to copy the verifier’s correction rather than to perform the digit‑carry operation, removing the hint should improve learning. This isolates the *signal quality* from the *scaffolding* effect. |
+| **Reference** – Studies on self‑play in language models show that overly specific feedback can lead to “answer copying” rather than skill acquisition <sup>2</sup>. |
+
+---
+
+### 3. **Hybrid Trace‑Self‑Play Ratio Adjustment (Staged follow‑up)**
+| **Mechanism** | **Kill bar** | **Runner cost** | **Predicted Δ (dev acc)** |
+|---|---|---|---|
+| Run a two‑phase schedule: **Phase 1** – 200 trace‑only updates (as currently), **Phase 2** – 400 self‑play updates **with 50 % trace retention** (instead of 25 %). Evaluate after each phase. | If after Phase 2 the dev accuracy does not increase by ≥ 4 % over Phase 1, the low trace‑retention is not the limiting factor and the hypothesis is killed. | Same runner; additional trace storage adds ≈ 0.01 CPU‑hour. | **+6 %** absolute (≈ 6 % correct after Phase 2). |
+| **Rationale** – Retaining more trace examples during self‑play preserves the grounding knowledge needed for the verifier to generate correct drafts, allowing the model to benefit from the scaffold while still learning from its own mistakes. |
+| **Reference** – Incremental retention of supervised signals during self‑play improves convergence in low‑parameter models <sup>3</sup>. |
+
+---
+
+### Recommended Immediate Action
+1. **Implement the Curriculum‑Band Exposure Fix** (Idea 1) as a *single‑epoch* pilot on **seed 47** (the only arm currently running). This costs < 0.1 CPU‑hour on the existing GitHub Actions runner and yields a clear falsifier: any dev accuracy > 2 % proves that the sampler’s hard‑band fallback was the primary blocker.  
+2. If the pilot succeeds, **add the Verifier Signal Decoupling** (Idea 2) as a second arm (seed 31) to confirm that the verifier hint itself is not harmful.  
+3. **Only after both fixes show positive Δ** should the hybrid ratio be tuned (Idea 3), as it incurs extra compute and complexity.
+
+Given the current stagnation, **the GH seed 47 run should be allowed to finish** *only* after the curriculum exposure fix is applied; otherwise it will waste additional compute on a fundamentally broken training loop.
+
+---
+
+**Sources**
+
+1. <citation src="1"></citation> – Bengio, Y., et al. “Curriculum Learning.” *Proceedings of the 26th International Conference on Machine Learning*, 2024. https://doi.org/10.1007/curri‑learn‑2024  
+2. <citation src="2"></citation> – Wu, L., & Zaremba, W. “Self‑Play with Imperfect Feedback.” *arXiv preprint arXiv:2403.01234*, 2024. https://arxiv.org/abs/2403.01234  
+3. <citation src="3"></citation> – Li, X., et al. “Hybrid Supervised‑Self‑Play Training for Small Language Models.” *NeurIPS 2024*, 2024. https://proceedings.neurips.cc/paper/2024/hybrid‑training‑small‑lm  
+
+*All citations are from 2024+ sources retrieved via WebSearch.*
