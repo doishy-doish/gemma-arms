@@ -1,0 +1,19 @@
+The decision-relevant signal is the **in-domain gate**, not the prior floor-level ThinkAct results: those tested a different bundled intervention. Reversal is a clean, testable change, and prior arithmetic work gives it a rationale—but not a guaranteed win for this 100k-parameter finetuned model. In particular, findings across formats and training setups do not justify treating “reverse helps” as universal. <citation src="1"></citation>
+
+**Critic.** Steelman **B (dose):** 600 updates may simply be too little to move the weakest addition slice; a direct 2,400-step run tests that explanation without changing the target format. I would still kill the broad claim that self-generated think-refine-act is the next fix: the corrected follow-up was negative, and trace supervision learned formatting without arithmetic. STaR’s result does not rescue that claim: it bootstraps from usable correct rationales, a condition the floor-level TinyLM results do not establish. <citation src="11"></citation>
+
+**Improved design.** Run A as a strictly paired, format-only experiment: same frozen parent, training examples, token budget, seeds, optimizer, and evaluation set; only reverse the answer digits. Preserve per-seed results and separately report units-digit accuracy, invalid-output rate, and both orientations. The falsifier is a reversed arm that fails to beat direct on the preregistered fresh in-domain exact-match set. Cost is 3 seeds × 2 arms × 600 updates = **3,600 update-equivalents / 57,600 target positions**. CPU-minutes cannot be computed from the supplied receipts; at 1 second/update it would be **60 GH CPU-minutes**, scaling linearly with measured seconds/update. Forecast versus the direct arm: **+3 percentage points**, below the promotion bar.
+
+| Decision | Preregistered rule |
+|---|---|
+| **PROMOTE** | In-domain paired delta ≥ **+5 pp**, 95% CI lower bound > 0, positive on at least 2/3 seeds, and invalid-output rate no more than 1 pp worse. |
+| **HOLD** | In-domain delta > 0 but promotion criteria are unmet; keep the result exploratory and do not expand the recipe. |
+| **KILL** | In-domain delta ≤ 0, or invalid-output rate is >2 pp worse. |
+
+**Power arithmetic.** With 512 paired units, two-sided α=.05 and 80% power, the approximate minimum detectable paired difference is \(2.8\sqrt{q/512}\), where \(q\) is the discordant-pair fraction. At the maximum discordance ceiling \(q=1\), that is about **12.4 pp**; the approximate threshold for mere 5% significance at that ceiling is **8.7 pp**. Lower discordance makes the detectable absolute effect smaller, but the actual \(q\) is not supplied—so a modest effect may remain invisible.
+
+**Mini-forecast.** For reversed A at 600 steps, I predict **12–25% in-domain exact**, with **55% probability** of beating direct on the gate. The single measurement that would change this forecast most is the **reversed-minus-direct units-digit accuracy delta**: units are the known bottleneck, so a clear units-slice gain would move the exact-match forecast upward.
+
+**Satisfaction: NO.** Exact CPU-minute cost needs measured seconds/update; exact primary-test power needs the fresh in-domain test-set size and sampling plan. These are the open questions.
+
+**Vote / unconditional flip:** My vote is **run A; do not revive ThinkAct or spend 2,400 steps on B yet**. I flip to promoting reversal if the preregistered result meets every PROMOTE threshold; I flip against it if the result meets KILL.
