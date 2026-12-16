@@ -1,0 +1,59 @@
+## Quota decision
+
+The candidate floor-based quotas allocate 32 slots per collection. “Slots” are planned task-generation opportunities—not guaranteed successful generations.
+
+| Allocation rule | Per collection, bands 1–4 | 24 collections / seed | 4 collections / seed | Objective tested |
+|---|---:|---:|---:|---|
+| **Floor 2, proportional remainder** | [2, 2, 15, 13] | [48, 48, 360, 312] = **768 slots** | [8, 8, 60, 52] = **128 slots** | A bank-size-proportional mix, with a minimum presence for each band. |
+| **Floor 4, proportional remainder** | [4, 4, 13, 11] | [96, 96, 312, 264] = **768 slots** | [16, 16, 52, 44] = **128 slots** | More emphasis on the two small bands; tests a less bank-proportional, more minority-band-weighted mix. |
+| **Failure-weighted remainder** | Floor 2 each; allocate the remaining 24 slots by the rule below | **768 slots**, but band totals depend on logged outcomes | **128 slots**, but band totals depend on logged outcomes | An adaptive failure-focused curriculum, not a fixed proportional mix. |
+
+For a fully specified failure-weighted alternative, use only completed attempts from earlier collections: for each band \(b\), let \(f_b\) be failures and \(a_b\) attempts, and set \(w_b=n_b(f_b+1)/(a_b+2)\), where \(n_b\) is its bank size. Allocate the 24 remainder slots proportionally to \(w_b\), using largest remainders and ties in band order. If there are no prior attempts, or all observed outcomes are successes or all are failures, allocate the remainder proportional to bank sizes instead. Recompute at each collection. That fixes the rule and its edge cases, but **no exact aggregate band-count vector can be stated in advance** without knowing the outcomes.
+
+**Recommendation: floor 2 proportional, 24 collections.** Its quotas and total planned slots are fixed before training, and it avoids making the sampling distribution depend on observed failures. Use the same 24-collection policy for each of the three seeds.
+
+## Collection, sampling, and accounting
+
+Run all conditions for **600 optimizer updates per seed**. With 24 collections, refresh the 32-row buffer every 25 updates. Each buffer is then drawn 400 times, or 16 rows per update, for **9,600 replay-row draws per seed**.
+
+For the recommended quotas, global unused-pair selection yields **727 distinct unordered pair IDs** among the 768 planned slots if all slots receive a pair: 30 from the 30-pair band, 25 from the 25-pair band, 360 from the 1,806-pair band, and 312 from the 1,471-pair band. The 41 other selections are repeats in the two exhausted small bands.
+
+Use one global used-pair set per seed and band across all 24 collections. Select uniformly from unused pairs while any remain; after exhaustion, select uniformly with replacement from that band. The collector must not silently change bands. Each slot is assigned a pair before generation. Allow at most **20 dispatched generation attempts per unordered pair across the whole run, including the initial attempt**. A dispatched timeout, malformed result, or verifier failure counts as an attempt and must be logged. Do not substitute a different pair or band when a pair reaches its cap: mark that slot cap-exhausted. If a call was never dispatched because of an interruption, record it as undispatched and resume that same slot; do not count it as an attempt. Preserve the planned quota and report missing outputs rather than silently filling them.
+
+For a four-collection comparison, keep the **same 600 updates** and refresh at steps 0, 150, 300, and 450. That is still 9,600 replay-row draws, but only 128 planned generation slots and about 75 replay draws per slot instead of 12.5. It tests sparse collection and greater reuse of each buffer—not a smaller optimizer budget. Four collections every 25 updates would be only 100 updates and 1,600 replay draws, so that is not a budget-matched comparison.
+
+Keep these quantities separate in each run ledger:
+
+- **Collection slots:** 768 planned per seed for 24 collections; 128 for four.
+- **Generation attempts:** actual dispatched calls, including retries; cap 20 per unordered pair. The theoretical ceiling under 768 slots is 15,360, but the realized count is what matters.
+- **Unique pairs:** record distinct unordered IDs selected and distinct IDs that yielded usable tasks.
+- **Verifier drafts and tokens:** count actual drafts and input/output tokens from logs; neither is inferable from slot or attempt counts.
+- **Replay exposures:** 9,600 row draws per seed under either 600-update schedule.
+- **Supervised target positions:** **9,600 per seed**—16 selected positions per update × 600 updates; **28,800 across three seeds**. Under this setup, a replay-row draw supplies a selected target position, so report the two counters separately but do not add them as independent training examples.
+- **Wall clock:** measure and report collection and optimizer time separately, along with total elapsed time. Do not estimate it from any of the counts above.
+
+## Direct controls and final analysis
+
+If no contemporaneous source-hash-bound manifest can be found for the existing direct receipts, **rerun the direct controls on the GH runner**. Bind each run manifest to the runner SHA `a522b70dd60e0f839f6d2c1e62881c167cd062a0f81de0f21465d07da70e3cdf`, the parent SHA `8edc86a2aaff9b39f3922e84ba370edf0beafc98e4f7dd718c6842f83bf30b9c`, runtime, seed, and training configuration. Match the corrected condition’s 600-update and 9,600-target-position budget. Do not treat browser-run results as interchangeable with GH Node results.
+
+Use one primary metric: **pair-both-orientations accuracy**. For each test ID and checkpoint, score 1 only when both orientations are correct; otherwise score 0. Pool the 512 `test2` IDs and 512 `test4` IDs with equal weight, giving 1,024 pair-level outcomes. The primary effect is the mean across the three matched seeds of corrected on-policy minus direct accuracy.
+
+Use a **paired, stratified item bootstrap**: resample the 512 IDs with replacement within each stratum, keep both orientations together, and retain all method and seed results for a resampled ID together. Use 10,000 replicates and the percentile 95% interval. Seeds are fixed—not sampled—so the result supports an inference about these three trained seeds on the test-item population, not about the distribution of all possible training seeds.
+
+Pool the strata for the primary test; report `test2` and `test4` effects separately as descriptive results, with **no separate stratum gates**. Decision thresholds are:
+
+- **GO:** the pooled 95% interval’s lower bound is strictly greater than 0.
+- **KILL:** its upper bound is strictly less than 0.
+- **INCONCLUSIVE:** the interval includes 0, including a bound exactly equal to 0.
+
+These are thresholds for the pooled bundle comparison only. They do not establish an arithmetic mechanism or justify a binary-RL arm.
+
+## Integrity and access
+
+Keep dev tune-only; its repeated exposure means it cannot serve as confirmatory evidence. Do not use dev efficacy to withhold the already planned one-time final scoring. Block scoring only for an integrity or execution failure, such as a label/split mismatch, an unbound or altered run artifact, or an incomplete/invalid execution.
+
+Disclose the metadata-only label-file parse: a worker parsed the final manifest but returned only IDs, keys, and counts; no answer values were displayed, scored, or used for model selection. Treat this as a procedural deviation, preserve that disclosure in the record, and prevent further label access until the one-time scoring. Keep the final labels and splitter out of the public GH repository; bind scoring to the frozen test IDs and manifests.
+
+**Steelman for four collections:** it cuts generation workload substantially while preserving the same optimizer budget and replay-draw count. It is a reasonable efficiency design if generation cost dominates. I reject it here because it changes buffer age and reuse sharply, making the tested collection policy materially different; the cheaper check is the already specified four-collection schedule, run at the same 600 updates and compared under the same locked analysis—not a shortened 100-update run.
+
+**SATISFACTION=YES** — the design, accounting rules, control policy, analysis, thresholds, and integrity handling are fixed; data-dependent outcomes and measured wall clock are recorded results, not open design choices.
