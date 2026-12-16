@@ -1,0 +1,39 @@
+### Q1. Ranked causes of the remaining failures
+
+1. **Digit- and carry-sensitive arithmetic generalization.** The strongest clue is the position reversal: a1 s17 has 94.2% hundreds accuracy but 14.7% units, while a1 s53 has 84.2% units but only 67.7% tens. That points to uneven learned digit mappings, not a uniform inability to add. The training stream includes units carry in 45.2% of pairs, so carry handling is a plausible stress point—but the current results don’t prove it. **Falsifier:** On saved bins, compare carry-needed vs. no-carry items; if the carry-needed group is at least 15 percentage points lower in units accuracy *and* exact accuracy, this supports the hypothesis. If both gaps are under 5 points, it fails.
+
+2. **Seed-dependent learning basins or late ignition.** At 2400 steps, a1 ranges from 9.0% exact for s17 to 58.1% for s53; a2 ranges from 21.0% for s47 to 68.1% for s67. The late jumps—such as a2 s67 from 4.3% at 1200 to 68.1% at 2400—fit a threshold-like learning trajectory, but don’t establish why it happens. **Falsifier:** Across the five existing seeds, this explanation weakens if the exact-accuracy range within each arm is under 10 points and none of the reported 1200-to-2400 gains exceeds 10 points.
+
+3. **Hard-item concentration, potentially tied to boundaries or operand patterns.** For a1 s53, the digit marginals predict about 53.1% exact under independence, versus 58.1% observed; that is consistent with errors clustering on a subset of harder items, but the marginals alone can’t locate them. **Falsifier:** Split exact accuracy by sum≥100, orientation, and carry pattern. If no slice has an exact-accuracy gap of at least 10 points from its counterpart, this explanation has little support.
+
+A majority-class artifact does **not** explain hundreds accuracy: 664/1200 clusters (55.3%) have sum≥100, while reported hundreds accuracy is 89–96%. That substantially exceeds the always-predict-1 baseline.
+
+### Q2. Most surprising anomaly: A5
+
+a3 gets c1 right on 57–82% of items, yet o1 is only 9–14%; o0 is 11–26%. My leading mechanism is a gap between learning local trace tokens and using the trace to produce the answer digits. The carry labels may be learnable without the model reliably composing them with the digit-output steps. Also, a3’s 1.10% exact rate shows that reasonably accurate individual trace positions do not imply a correct whole trace-and-answer sequence.
+
+**What would prove me wrong:** On existing bins, condition answer-digit accuracy on the entire trace being correct. If answer accuracy is at least 80% on those items, then the answer-generation step works when given a correct trace; the main problem is getting the trace right, not trace-to-answer composition. If it is at most 20%, that also rejects my proposed “trace is learned but not used” mechanism as stated.
+
+### Q3. Top falsifier
+
+Compute the existing-bin units-carry-needed vs. no-units-carry split, reporting units accuracy and exact accuracy separately. **Pass for carry sensitivity:** both are at least 15 points lower when a units carry is needed. **Fail:** both differences are under 5 points. Values between those thresholds are inconclusive.
+
+### Q4. Single data slice requested
+
+A per-item table crossing **units-carry-needed × tens-carry-needed × sum≥100 × orientation**, with item counts, exact accuracy, each digit’s accuracy, and digit-confusion counts. A strong carry split would make carry-aware arithmetic the leading cause; a sum≥100 split without carry effects would shift attention to the hundreds boundary; an orientation split would implicate order sensitivity; no substantial splits would strengthen the seed/optimization explanation.
+
+### Q5. Stage-1 forecast
+
+The causes I expect to survive are digit/carry-sensitive generalization and seed-dependent optimization. Matched draws help test sampler effects, while the fresh-init a1 control tests whether the large seed spread persists; neither alone guarantees a3’s trace-to-answer gap closes.
+
+**Forecast:** Probability that pooled a3 reaches **at least 20% exact and at least 50% trace accuracy: 10% (subjective interval: 2–30%)**. The observed a3 exact rate is 1.10%, despite three seeds with trace accuracy reported at 50% or higher.
+
+### Q6. What would flip my verdict?
+
+I would drop carry-sensitive arithmetic as the leading cause if the requested carry split shows under a 5-point exact-accuracy gap and under a 5-point units-accuracy gap, while fresh-init a1 still spans at least 20 points in exact accuracy. That would make seed-dependent learning the better explanation.
+
+**VERDICT:** The leading explanation is uneven digit/carry generalization, amplified by seed-dependent learning.
+
+**FORECAST:** Pooled a3 meets both thresholds: **10% (2–30%)**.
+
+**SATISFIED-YES** — The remaining question is whether exact accuracy drops specifically on carry-needed items in the saved bins.
