@@ -1,0 +1,6 @@
+model=tinfoil/gpt-oss-120b
+reasoning=low
+tools=true
+prompt_file=scratch/duck-council-r17-oss-retry2.md
+prompt_bytes=3252
+reply_bytes=0
