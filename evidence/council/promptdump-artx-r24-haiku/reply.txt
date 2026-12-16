@@ -1,0 +1,34 @@
+## 1) New falsifiable claims vs v11
+
+**Yes, v11 as written leaves several claims untested.** The arithmetic that can be checked from the stated numbers mostly holds, but the design has one structural confound and one inference gap.
+
+| Claim | Prediction | Falsifier |
+|---|---|---|
+| Seed variance is outside the CI | The cluster bootstrap holds seeds fixed, so the CI understates uncertainty in Dnat. | Between-seed SD of the three per-seed deltas exceeds the cluster-bootstrap SE. |
+| The hundreds stratum is out of training support | Train has both operands ≤49, so sums ≤98 and no 3-digit targets. All 664 hundreds clusters require unseen output length, so Dnat may mostly measure length generalization. | Units-only (536) and hundreds (664) effects differ by more than their CI widths, or invalid-output rates are concentrated in hundreds items. |
+| Stride selection is not i.i.d. | Selecting every k-th item from an ordered candidate list is systematic sampling, so the i.i.d. cluster bootstrap may be miscalibrated. | Covariates (carry, hundreds, operand size) in the 1200 selected clusters differ from the 2735 candidate pool. |
+
+**Count check:** Mixed (746) + both≥50 (454) = 1200, and 2 × 1182 + 18 = 2382 ordered emissions, so those reconcile. The candidate pool does not. Unordered pairs over 0–99 with max ≥50 number 3775 (including 50 diagonals), not 2735. Mixed pairs alone are 2500 and both-≥50 pairs are 1275. The gap may come from the eval-exclusion census, but the census is not shown.
+
+## 2) Satisfaction
+
+**NO.** The protocol has open items that would change verdicts if left undefined:
+
+- **invalid-worse:** Arm 2 has no reversal or INVALID step. What are the numerator and denominator, and is the measure in exact-accuracy points or invalid-rate points?
+- **Dhw50:** Is reweighting applied only to the point estimate, or also inside each bootstrap replicate? What are the weights per stratum?
+- **PROMOTE CI:** Is the "CIlower > 0" requirement on the cluster-bootstrap CI for Dnat, or on the seed-mean?
+- **Carry verdict vs main verdict:** The 2×2 classification is orthogonal to (a)–(d). Can it change a PROMOTE to HOLD, or is it descriptive only?
+- **Operand census:** Which exclusions produced 2735 from 3775, and does the census list them?
+- **5% gate:** Is the train-manifest exact measured on the 2282 train rows or on the full train manifest?
+
+The decision function is a complete partition once these terms are defined. I checked that every branch lands in exactly one verdict.
+
+## 3) Vote
+
+**HOLD (design).** The design should not fire yet. KILL is not justified because nothing in the protocol shows Dnat is negative. PROMOTE-TO-FIRE is premature because key terms are undefined and the hundreds-stratum confound is unaddressed. Fire only after the six definitions above are fixed and the candidate census is attached.
+
+## 4) Forecast
+
+No outcomes exist, so I am not forecasting an effect size.
+
+**P(PROMOTE) ≈ 0.15** (subjective prior, not measured). PROMOTE is a conjunction of six conditions: Dnat ≥ +5pp, CI lower > 0, at least 2 of 3 seeds positive, invalid-worse ≤ 1pp, the units gate, and Dhw50 > 0. Three seeds make the seed condition fragile, and the 3-digit output shift adds risk to the invalid-worse condition. Most of the probability mass falls into HOLD.
