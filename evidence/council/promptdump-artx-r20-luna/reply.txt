@@ -1,0 +1,13 @@
+The receipt bank supports **no new empirical kill**: HR-081 has not run, and the earlier results do not directly test this arm-3-versus-arm-2 contrast. HR-078’s −3.5 pp and the corrected ThinkAct estimate are cautionary, not decisive evidence against this protocol; HR-079 is post-hoc, and HR-080’s OOD result is not this estimand.
+
+There is, however, a falsifiable reproducibility concern: “first 1200 unordered census candidates” does not specify a canonical pair list and ordering or how those 1200 are selected from the reported 5426 ordered candidates. Different reasonable implementations could test different clusters. The weighting and stratification are also not operationally specified in the prompt, despite being described as frozen.
+
+**Satisfaction: NO.** Remaining questions:
+- What exact canonical unordered-pair roster, ordering, and selection rule produce the 1200 clusters from the 5426 ordered candidates?
+- What are the exact strata, arm-2 stratified allocation rule, and formulas for natural-weight and 50/50 hundreds-reweighted effects?
+- What precise carry-stratum result would count as the registered mechanism falsifier?
+- Which interval procedure and contrast define the units-CI promotion gate?
+
+**Forecast:** Subjective central band for arm 3 minus arm 2: **−3 to +2 percentage points**. **P(PROMOTE): about 5%**; the +5 pp effect and additional gates make promotion a high bar, though this is a low-confidence forecast, not an outcome estimate.
+
+**Vote: HOLD**
