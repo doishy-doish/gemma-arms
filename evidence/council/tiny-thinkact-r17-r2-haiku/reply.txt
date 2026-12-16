@@ -1,0 +1,104 @@
+## Verdict on R1 and the dev-set question
+
+The 256-pair dev set should **remain repeated dev for tuning**. It should not become a once-only frozen result. It has already been read through learning curves, and it is the set that exposed the sampler bug, so it is no longer clean for confirmation. The **once-only confirmatory result should be the 512 final upper-range plus 512 length-shift cases**, opened once, after the checkpoints and the decision rule are frozen. Finals are unopened, so this preserves them. Both R1 authors agree on the sampler fix, the rerun, and no selective extension, so the disagreement is narrow.
+
+Note that the receipt curves use 128 prompts (first 64 pairs in both orientations), while the full dev is 256 pairs, or 512 prompts. Every bar below must state which set it uses. Mixing them is the most likely way to overstate a result.
+
+I did not run new web searches. The methods here (exact McNemar, sign tests, clustered bootstrap, quota sampling) are standard, so I have no external sources to cite.
+
+---
+
+## Steelman and kill
+
+### Steelman: Luna's full-256 freeze
+
+The strongest case for Luna's plan is power and hygiene. A 512-prompt set is far less noisy than 128 prompts, and a single frozen read avoids the garden-of-forking-paths problem of tuning on dev. Her "positive delta on all three seeds" rule is also simple to audit.
+
+### Kill: "+5pp on full-256 with positive delta on all 3 seeds"
+
+This bar cannot produce evidence at the threshold it names. With three seeds, the probability that all three deltas are positive under the null is 0.5³ = 0.125 one-sided. That is above 0.05 even if every seed is positive, so the rule cannot separate a real effect from noise. Baselines are near floor (0 to 5 of 128 for the direct arm), so a +5pp gain on 512 prompts is about 26 prompts, and it can be produced by a single scorer or format artifact.
+
+**One-run falsifier:** Evaluate the parent GGUF (no updates) on the full 512-prompt dev with the frozen scorer and greedy decoding. If the parent scores at or above 26 correct of 512 (5pp), or if its score changes by more than 2 prompts under reversed orientation order, the scorer or format is producing the gain, and the +5pp bar is invalid. Kill the bar.
+
+---
+
+## Sampler diagnosis (zero training cost)
+
+The receipt already contains the mechanism. The filter keeps only bands with 20–80% accuracy. Generated drafts score 0–3 of 32, which is below 20% for every band, so the filter is empty and the code falls back to band0. Subsequent collections are 26–31 band0 tasks, which matches.
+
+The count data also suggest heavy repetition. Training buckets are [30, 25, 1806, 1471]. If a fixed quota q per batch of 16 goes to each tiny bucket over 600 updates, each item in a bucket is seen about 600q/n times. For n=30 and q=4, that is about 80 presentations per item. A tiny bank seen this often can produce low training loss without learning arithmetic, which fits the guided arm's pattern (much lower trace loss, 0/128 base accuracy).
+
+**Diagnostic, replayed offline on CPU:** Log per-step band index and item ID from the existing runs if available. If not, replay the sampler with the recorded seeds and the cached per-item correctness. Report the fraction of steps that hit the fallback, the number of unique items per bucket, and the max and median presentations per item. Estimated cost: under 5 GH CPU-minutes.
+
+---
+
+## Corrected treatment: stochastic failure-aware quota
+
+Replace the filter-and-fallback with the following:
+
+- Each batch draws a band from a mixture: 25% uniform over bands 0–3, and 75% proportional to (1 − recent accuracy), with accuracy estimated over a sliding window.
+- Remove the band0 fallback. The uniform 25% floor guarantees exposure to all bands.
+- Cap each item at 20 presentations over the run. When an item hits the cap, redraw from its bucket. If a bucket is exhausted, report it as a diagnostic failure, not a silent repeat.
+- Log every draw so the replay can be checked.
+
+This is one corrected arm. Do not run all four arms again.
+
+---
+
+## Merged plans
+
+### Plan A: diagnostic-first (recommended)
+
+1. Run the offline sampler replay and the parent-floor falsifier. Cost: about 10 GH CPU-minutes.
+2. If the fallback fraction is above 50% or the max presentations per item is above 20, proceed to step 3. If not, stop and report the sampler is not the cause.
+3. Train one corrected arm (on-policy with the new quota, **no trace**), with seeds 17, 31, 47 at 600 updates, batch 16, 16 target positions per update.
+4. Evaluate each checkpoint on the 512-prompt dev with the frozen scorer.
+
+**Paired bars (dev, 512 prompts, against the direct arm at the same step):**
+
+| Measure | Go bar | No-go bar |
+|---|---|---|
+| Net prompt gain, pooled over seeds | ≥ +20 prompts (3.9pp) | < +20 |
+| Exact McNemar, prompt-level, pooled | p < 0.05 one-sided | p ≥ 0.05 |
+| Pair-cluster bootstrap 95% CI, lower bound | > 0 | ≤ 0 |
+| Seeds with positive delta | ≥ 2 of 3 | ≤ 1 of 3 |
+| Parent-floor check | parent ≤ 25 of 512 | parent ≥ 26 |
+
+**Estimated GH CPU cost:** about 60 to 90 minutes for training three seeds, plus under 5 minutes per checkpoint evaluation. These are estimates and need measuring.
+
+**Predicted direction:** a small positive delta, roughly 0 to 5pp on the 512-prompt dev, because the sampler fix addresses one failure mode and the model is weak. A larger gain would be surprising and should trigger a check for leakage.
+
+### Plan B: plus trace treatment
+
+Plan B adds the hybrid arm (200 trace steps then 400 on-policy steps, with the corrected sampler). Run it only after Plan A's corrected arm is measured, and use the same bars. Cost: about one additional arm, roughly 30 to 45 GH CPU-minutes.
+
+---
+
+## Scrambled trace control
+
+It can wait. Plan A contains no trace, so a scrambled-trace control is not needed to interpret it. It becomes essential the moment you claim that a trace helps. At that point, compare the true trace against a scrambled trace with identical tokens, length, and format, and against the on-policy arm. Without this control, the trace format confound flagged earlier makes any trace gain uninterpretable.
+
+---
+
+## Remote seed47 hybrid run
+
+**Let it finish, labelled as a non-confirmatory diagnostic.** Stopping a registered run now is itself a selective decision, and the result is cheap to keep. Exclude it from every confirmatory claim, and report it as run 49750937667, with its pre-fix sampler status stated. Do not use the local seed17 and seed31 hybrid files, since they have no run receipt.
+
+---
+
+## Runs to kill
+
+1. **Extended guided-arm training.** The guided base accuracy is 0/128 for every seed and checkpoint. Extending it adds compute and no information. Kill.
+2. **Re-running the four original arms with the same sampler.** The bug is in the sampler, so these reproduce the defect. Kill, and keep the original receipts as the record.
+3. **Unlogged reruns of seeds 17 and 31 hybrid to fill receipts.** Retroactive receipts are not evidence. Kill, and mark those files unverified.
+
+---
+
+## Open questions
+
+- What is the exact fixed quota per bucket in the original code? The repetition estimate depends on it, and I have only the bucket counts.
+- Does the verifier's explicit expected digit make the corrected-answer loss uninformative about inner arithmetic? If yes, the guided arm's loss cannot be used as a learning signal, only as a diagnostic.
+- Can the public dev split be reconstructed from the public synthetic data, and if so, does this affect the finals' independence? The hash and disjointness audit passed, but the exact final generator was not uploaded.
+- Is the 20-presentation cap too low for a 30-item bucket with a 600-update run, or too high? A replay on the recorded run will answer this.
+
+**Satisfaction: NO.** The open questions above remain unresolved, and the corrected arm has not been run.
