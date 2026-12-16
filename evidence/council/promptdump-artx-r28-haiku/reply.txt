@@ -1,0 +1,37 @@
+**Vote: HOLD.** The partition is mostly well defined, but several estimators, precedence rules, and the cell universe are unspecified. Each item below is closable in the spec without new training runs.
+
+## Undefined branches and estimators
+
+1. **Cell universe.** The sampler uses tens-cells of (sorted digit pair, carry-in), but the spec never gives the total cell count. The smoke fixture covered 19/20 cells, so the full universe is unknown. Define it explicitly (for example 55 sorted pairs × 2 carry-ins = 110 cells, if that is the intent) and state how the 48-draw coverage claim scales.
+2. **"Hundreds-required d0" and "rest-tens" are undefined.** The spec does not say whether these are exact-match rates on a subset, or what the subset is. It also does not say whether d0 means the hundreds digit or the zero-carry case. Both need a formal set definition and an estimator.
+3. **Pooling across seeds.** "Pooled A3 exact" does not say whether pooling is over all oriented items, all seed-by-item cells, or seed means. With 5 seeds and unequal per-seed item counts, these give different answers.
+4. **Bootstrap unit and stratification.** The contrast uses "HR-081 machinery," but the resampling unit (cluster, operand pair, or seed) and the strata are not restated. The HR-081 cluster definition (1200 clusters, 4764 oriented) also needs to be checked against the unordered-pair stream.
+5. **Diagonal pairs.** The 3850 count matches 5050 − 1200, which means the 100 diagonal pairs (aa+aa) are included in the stream. Confirm this is intended, and confirm that diagonal and off-diagonal clusters are handled the same way in the primary set.
+6. **Gate precedence.** HOLD-INVALID (underfit) and KILL can both be true at once. For example, arm-mean full-train exact could be below 5% while pooled A3 is ≤2%. The spec needs an explicit precedence order (suggested: HOLD-INVALID first, then KILL, then PROMOTE, else HOLD).
+7. **Invalid model outputs.** The parent emits a pad3 habit that is invalid by design under the B1 format. The scorer does not say how a malformed trace, a missing '=', or a non-numeric answer is handled. Choose one rule (score as wrong, and report the invalid rate separately) and make it part of the exact-match definition.
+
+## Leakage and contamination paths
+
+- **Checkpoint evals @600/1200.** These run on a 300-cluster subset. If they are used for any decision (early stopping, arm selection, or reporting the "best" checkpoint), they become selection data. Label them as non-decisional monitoring, and state that the primary decision uses only the @2400 full primary eval.
+- **Reused primary set across rounds.** The HR-081 primary set has now been used in multiple rounds of spec design. The gate thresholds were set after seeing HR-081 results. That is adaptive reuse, and it should be recorded as a limitation in the decision record. A fresh held-out cluster set would remove it.
+- **Scratchpad leakage in scoring.** The scorer reads only the final answer, but the model can copy operand-derived digits from the trace. That is not leakage in the usual sense, but it means the trace accuracy metric and the final answer metric are correlated. Report both, and do not let trace accuracy support a PROMOTE claim by itself.
+- **Operand overlap between training and primary.** The stream excludes primary clusters at the unordered-pair level. Confirm the exclusion covers both orientations of every excluded pair, and that no oriented variant of a primary cluster appears in the training stream.
+
+## Trainer capability versus spec
+
+- **Context fit.** With ctx32, the longest variable-length A3 sequence (a 4-digit answer with two carry-out pairs per position, plus operands, '=', and the answer) must fit. The token count for the worst case should be computed and reported. If it does not fit, the arm silently truncates, which would look like a model failure.
+- **Loss masking.** A3 scores the trace separately from the answer. Confirm the loss mask covers the trace tokens and the answer tokens as specified, and that the logged loss curve reports the two parts separately. Otherwise the underfit gate (arm-mean full-train exact <5%) cannot be interpreted.
+- **Carry-token weighting.** Carry-token loss weighting is deferred to rev2, so carry tokens are a small share of the 16 targets per step. Report the carry-token loss separately so an underfit A3 can be distinguished from an unlearned carry.
+- **Confound structure.** A2−A1 isolates the sampler and A3−A2 isolates the format. The primary A3−A1 contrast combines both, so a PROMOTE cannot say which change caused it. State this in the decision record.
+- **Training budget.** 2400 steps × 16 targets = 38,400 draws over 3850 pairs, roughly 10 draws per pair. This is adequate for coverage, but the spec should state whether the sampler draws with or without replacement.
+
+## Forecast update
+
+| Quantity | Update | Basis |
+|---|---|---|
+| P(PROMOTE) | About 20% (80% interval roughly 8–35%), down slightly from R27's 25–30% | The gate needs pooled A3 ≥20%, three of five seeds ≥15%, and two subset conditions. Conjunctive gates lower the probability even when the mean is near threshold. |
+| Best-arm primary exact at 2400 steps | Point estimate about 18%; 80% interval roughly 5–35% | Scratchpad arms typically help carry-heavy addition, but a 100K-parameter model with variable-length output and no carry weighting is a risky bet. A3 is most likely to be the best arm, and A2 is the most likely fallback. |
+
+I have not checked any new literature for this review, so no source list is needed. The forecast rests on the receipts in your message and on general reasoning about small transformers on carry-based arithmetic.
+
+I am not a clinician, so this is not relevant to this review, but I would also avoid using the phrase "satisfied" for any gate decision until the items above are closed.
