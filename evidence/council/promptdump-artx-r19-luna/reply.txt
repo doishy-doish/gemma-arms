@@ -1,0 +1,14 @@
+**Reasoning.** The strongest rival reading is that arm 3 tests *target-format adaptation*, not a newly learned addition algorithm. Reversing the target changes the autoregressive order in which digits are predicted; a gain could come from making next-digit prediction easier without showing that the model learned more general carry handling. That is a serious alternative, not a reason to abandon the contrast: formatting and output order are precisely the single variable being changed. Prior work reports that arithmetic accuracy can be highly sensitive to formatting and digit order, but its results do not establish what this much smaller, frozen-parent model will do. <citation src="1,9"></citation>
+
+**Claim to kill:** “A positive arm3–arm2 delta demonstrates improved carry computation.” It would demonstrate a benefit of this output-order intervention on this test set, not its mechanism. A one-run falsifier for the carry interpretation: predefine carry/no-carry slices and show that any gain is confined to no-carry examples, with no positive effect on examples requiring carry propagation. The mandatory units-digit slice is useful, but by itself does not settle that mechanism.
+
+The **2400 ordered examples are not 2400 independent units** if they include both orientations of each unordered pair. Keep both orientations together in the paired bootstrap; resampling individual ordered rows can make the interval too narrow. Pair dependence is a recognized issue in inference on dyadic data. <citation src="5"></citation> Also state whether the CI is conditional on the three fixed seeds—the sensible interpretation here—or intended to generalize over training seeds; three seeds do not support a reliable seed-population bootstrap.
+
+**Satisfaction: NO.** Remaining preregistration details to close before firing:
+- Freeze the test-set manifest and exact stratum allocation/sampling rule, including how pairs with both operands in 50–99 are counted.
+- Specify the bootstrap unit (unordered pair, retaining both orientations) and whether the CI averages the three fixed-seed effects or pools predictions.
+- Define the invalid-rate denominator and the exact units-slice estimator/CI. Freeze the training-example order and manifest too, so “same stream” is reproducible.
+
+**Forecast:** arm3–arm2 **+1 to +5 percentage points**; **P(PROMOTE) ≈ 20%**. The single point-estimate pivot is **+5 pp**: below that, promotion is impossible under the stated bar; at or above it, promotion still requires the positive lower CI and every other gate. The specified thresholds are otherwise coherent: zero-or-negative delta or invalid rate more than 2 pp worse kills; an intermediate result holds.
+
+**Vote: HOLD** as the final preregistration until those estimand and implementation details are frozen; then fire the three arms as specified.
