@@ -1,0 +1,35 @@
+**Attribution ranking:** 1) **A loss dilution** — the single sampled target is spread across B1 positions, and traceAcc is only 3.02% on both reported seeds; 2) **B dose** — a3 received 38,400 row draws, far below the cited 500k–1.78M training examples/updates in external comparisons, though those setups are not directly comparable; 3) **C parent interference** — plausible MSD-to-LSD conflict, but not isolated here; 4) **E sampler interaction** — a2 pooled exact is 0.83 pp below a1, too small to explain a3’s 1.10% alone; 5) **D a 100K B1 format floor** — weakened by the reported starlab result at 103,055 parameters, though its STaR loop is a major confound.  
+**Top discriminator:** traceAcc at 3.02% on both reported seeds, alongside a3 units at 21–25%, best indicates the trace channel is failing while some digit competence remains. It does **not** distinguish loss dilution from dose or initialization; the receipts have no factorial control for those causes.
+
+**Decisive arm:** Run **PyTorch full-loss a3** as a one-variable loss-mask test. Keep the parent SHA, stream, B1 rendering, optimizer and learning rate, batch size, and seeds 17/31/47/53/67 fixed; use 2,400 steps / 38,400 row presentations per seed. Supervise every valid B1 target position, with a per-row mean over valid targets. First require the proposed parity bar against TF.js: logits ≤1e-4, 100% argmax agreement, gradients ≤1e-3. Treat parity as an implementation check, not an experimental arm. Report pooled primary exact, traceAcc, and units across the five seeds; GH full-stream evaluations and gated verdict are still pending.
+
+Pre-register **success** as pooled primary exact ≥20%, traceAcc ≥50%, and units ≥60%. Pre-register **kill** as all three: exact ≤2%, traceAcc ≤5%, and units ≤25%. Anything between those conjunctions is inconclusive, not a win or a kill. These are proposed operational thresholds; the supplied receipts do not include the full doc25/26 M1/M2 gate text, so I cannot certify they are the official gates.
+
+For the budget comparison, report **row presentations, supervised-token events, and wall-clock**—they answer different questions. A token-normalized budget of 38,400 target events implies 480 steps for B1 at about five targets/row, or 800 steps for a1 at about three targets/row (batch 16). But that would reduce row exposure. For the decisive loss-dilution test, keep the 38,400 row presentations / 2,400 steps matched and report that full-loss B1 has about five times the target-token events; do not call that token-budget-matched.
+
+**Latest edition:** There is no defensible single “latest” cognition mechanism across these different tasks and evaluation regimes. On the supplied receipts, visible B1 plus STaR is the clearest small-model, arithmetic-specific demonstration: starlab reports 58.2% versus a 10.5% matched control, while its supervised-only round-0 figure is 6.5%. The reported latent-recurrence result leads a different axis—99.90% at 49.5 ms versus roughly 99.9% at 389.5 ms for visible CoT, with answer-only at 82.0%. The reported m-ladder/CoT-Arithmetic result leads on its own training setup: 100% at 10,000 problems × 50 epochs, with k=1 needing about 2,000 problems. Filler/pause tokens and separator-slot silent compute are also distinct claims in doc30, not directly comparable head-to-head with starlab. For the “ProtoReasoning” receipt specifically, the public primary paper I found describes Prolog/PDDL prototypes rather than the stated ~1M Dyck/filler-dot experiment, so I can’t confirm that receipt is the same work. <citation src="1"></citation>
+
+To claim a new “latest edition” for this loop, it would need to beat the **58.2% starlab STaR result** on a genuinely comparable ≤1M arithmetic task, with the same pair-disjoint evaluation, a matched control, and training-data/compute accounting. None of the other supplied figures establishes that comparison.
+
+**Engine upgrades, light → deep** *(effect and cost are left unquantified where the receipts provide no transferable estimate; GH-minutes/cell are absent)*
+
+| Part | Best next choice | Expected primary-exact / traceAcc effect | Cost and comparability | Receipt basis |
+|---|---|---|---|---|
+| Propulsion | PyTorch parity, then full-loss a3 | Unmeasured; this is the direct test of A | Port/parity work; GH-minutes unknown. Comparability depends on passing parity. | a3 traceAcc 3.02%; R30 parity bar |
+| Fuel | Defer a dose increase until the loss test; then test ×10 separately | Unmeasured | ×10 row dose; GH-minutes unknown. Changes training dose. | a3: 38,400 row draws; external dose figures are unlike-for-like |
+| Body | Hold the 100,032-parameter architecture fixed | No expected change from this arm; unmeasured | Lowest change cost; preserves HR-083 comparability | HR-083 frozen setup |
+| Engine type | STaR on a1 checkpoints, as a later separate arm | External starlab contrast is +47.7 pp; transfer to this task is unknown, and traceAcc isn’t supplied | Significant implementation/evaluation work; changes the training mechanism | Reported 58.2% vs 10.5% |
+| Metals | Hold vocab13 and B1 rendering fixed for the decisive arm | Unmeasured | Avoids a format confound; any alternative rendering risks comparability | a3 trace-shaped outputs are often wrong |
+| Gearing | Prefer unstratified sampling over cellbalanced for a follow-up, not this arm | Observed pooled contrast: −0.83 pp for a2 vs a1; traceAcc effect unknown | Low change cost; changes sampler, so keep it out of the decisive test | HR-083 pooled a1/a2 exact |
+
+**First upgrade overall:** **Propulsion — parity-checked PyTorch full-loss a3.** Its expected pp effect is **unknown** before the test; assigning a point estimate would invent a receipt.
+
+**FORECAST:** Subjective \(P(\text{pooled exact}\ge20\%\ \text{and traceAcc}\ge50\%) = 25\%\), with an **80% interval of 8–48%**. This is a judgment under substantial uncertainty, not a result from the pending GH evaluation.
+
+**Sources (primary receipts only):** HR-083 docs 25/26/30 (as supplied); starlab repo; ChainOfThought-Arithmetic repo; TokenMix; arXiv:2610.06605. The ProtoReasoning identity is unresolved as noted above.
+
+**Open items**
+1. Provide doc25/26 M1/M2 gate text and the pending GH full-stream gated verdict.
+2. Provide GH-minutes/cell receipts and the exact primary-source identifiers for TokenMix, ChainOfThought-Arithmetic, and the claimed Dyck/filler and separator-slot results.
+
+HOLD
