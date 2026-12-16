@@ -1,0 +1,112 @@
+**Mechanistic audit of the Tiny‑char‑addition implementation**
+
+---
+
+### 1.  Implementation facts (as given)
+
+| Item | Detail |
+|------|--------|
+| Model size | 100 032‑parameter “Tiny char‑addition” |
+| Parent commit hash | `SHA8edc86a2aaff9b39f3922e84ba370edf0beafc98e4f7dd718c6842f83bf30b9c` |
+| Context length | 32 tokens |
+| Runner `packRow` | selects **one** target index per example; with a batch of 16 rows this yields **16 supervised target positions per update step** |
+| Steps per seed | 600 |
+| Seeds per arm | 3 |
+| Positions per seed | 16 × 600 = 9 600 |
+| Positions per arm (3 seeds) | 28 800 |
+| Training‑bank band sizes | 30, 25, 1806, 1471 |
+| `taskForBand` logic | 100 random attempts to select an unseen unordered pair; if none is found it falls back to a repeat (silent fallback) |
+| Old sampler | limited to accuracy 20 %–80 % and silently routed everything else to band 0 |
+| Collections & slots (post‑correction) | 24 collections, 32 slots each per seed → 768 slots/seed |
+| Replay buffer draws | each 32‑item buffer is sampled 16 × 25 = 400 times → nominal **12.5 draws per item** |
+| Four collections (100‑step buffers) | 128 slots total → nominal **50 draws per item** |
+| Quota per band (floor 2) | `[2, 2, 15, 13]` → attempts per band across 24 collections: `[48, 48, 360, 312]` |
+| Quota per band (floor 4) | `[4, 4, 13, 11]` → attempts per band: `[96, 96, 312, 264]` |
+| Generation cap per unordered pair (including the initial generation) | 20 |
+| Resulting pair‑generation capacities | band 0 → 600, band 1 → 500, band 2 → 36 120, band 3 → 29 420 |
+| Expected behaviour on exhaustion | **must explicitly fail or log**; current code silently routes elsewhere (incorrect) |
+| Development‑run statistics (per seed) | Direct 2 / 512, Guided 4 / 0 / 0, Self‑play 0, Parent 0, Hybrid 47 / 0 |
+| Final label sets (local) | `test2‑0…511` (2‑digit) and `test4‑0…511` (4‑digit); both orientations are to be evaluated, clustering by unordered pair |
+| Worker handling of final split | Parsed JSON in‑memory, inspected IDs/key‑names/counts, **did not perform any model scoring**; therefore it was a **metadata‑only** procedural step |
+
+---
+
+### 2.  Arithmetic verification
+
+| Calculation | Expected value | Check |
+|-------------|----------------|-------|
+| **Supervised targets per seed** | 16 targets × 600 steps = **9 600** | matches the description |
+| **Supervised targets per arm (3 seeds)** | 9 600 × 3 = **28 800** | matches |
+| **Slots per seed** | 24 collections × 32 slots = **768** | matches |
+| **Draws per buffer item (single collection)** | 16 samples × 25 updates = **400** draws per 32‑item buffer → 400 / 32 = 12.5 draws per item | matches the “nominal 12.5 per item” statement |
+| **Draws per item (four collections, 100‑step buffers)** | 4 collections × 400 draws = 1 600 draws total → 1 600 / 32 = 50 draws per item | matches |
+| **Quota floor 2 → attempts per band** | 24 collections × quota per collection: <br>‑ band 0: 2 × 24 = 48 <br>‑ band 1: 2 × 24 = 48 <br>‑ band 2: 15 × 24 = 360 <br>‑ band 3: 13 × 24 = 312 | matches |
+| **Quota floor 4 → attempts per band** | 4 × 24 = 96 (band 0 & 1) <br>13 × 24 = 312 (band 2) <br>11 × 24 = 264 (band 3) | matches |
+| **Generation capacity per band** | band 0: 30 pairs × 20 = 600 <br>band 1: 25 × 20 = 500 <br>band 2: 1806 × 20 = 36 120 <br>band 3: 1471 × 20 = 29 420 | matches |
+
+All arithmetic is internally consistent.
+
+---
+
+### 3.  Design‑level issues & strongest falsifier
+
+| Issue | Why it matters | Concrete falsifier (what would break the protocol) |
+|-------|----------------|----------------------------------------------------|
+| **Silent fallback in `taskForBand`** | The sampler is required to **fail** when no unseen unordered pair exists; silently re‑using a pair corrupts the “unique‑coverage” guarantee and biases the training distribution. | If a band with 30 pairs reaches the 20‑generation cap on every pair, the sampler should raise an exception or log “exhausted”. In the current code it would silently select a repeated pair, violating the intended “exhaustion must be explicit” rule. |
+| **Old sampler’s hard‑coded accuracy window (20 %–80 %)** | This discards many candidates and routes them to band 0 without documentation, breaking the claimed uniform band allocation. | A batch containing only >80 % accuracy examples would be incorrectly forced into band 0, inflating band 0’s effective size beyond the declared 30‑pair capacity. |
+| **Pair‑generation cap (20) vs. attempted draws** | The caps imply a *maximum* number of generations per unordered pair. If the sampler draws more than 20 for any pair, the protocol is violated. | A run where band 2 (1806 pairs) is sampled 36 120 times *and* the observed per‑pair count exceeds 20 (e.g., a particular pair appears 25 times) falsifies the cap. |
+| **Replay‑buffer draw‑counts vs. unique‑coverage estimates** | The design assumes *with‑replacement* draws for estimating coverage; however, the global unique‑pair set used by `taskForBand` creates *without‑replacement* constraints, making the analytic “12.5 draws/item” estimate inaccurate. | Simulating the buffer with the current global‑unique policy yields a distribution where many items are never drawn, contradicting the claimed nominal 12.5 draws/item. |
+| **Metadata‑only final‑split handling** | The protocol expects a **full evaluation** of the final 1 024 labeled examples (both orientations). The worker only inspected IDs, never scored the model, leaving the core metric (e.g., paired‑accuracy) undefined. | The absence of any model‑score log means the final decision (GO/KILL/INCONCLUSIVE) cannot be justified; this constitutes a procedural falsifier. |
+| **Gate definition ( +5 pp, lower 95 % CI > 0, majority of seeds )** | The gate relies on **paired‑cluster bootstrap** estimates. If the bootstrap procedure is not implemented (or uses the wrong pairing logic), the gate cannot be evaluated. | No bootstrap results are reported; therefore the gate cannot be verified, violating the design specification. |
+
+The *strongest* falsifier is the **metadata‑only final split**: without any actual model scoring, the entire downstream decision (whether the model meets the gate) is impossible to assess, rendering the experiment inconclusive regardless of earlier arithmetic correctness.
+
+---
+
+### 4.  Recommendations
+
+#### 4.1  Sampler & exhaustion handling
+* Replace the silent fallback with an explicit exception or logged error when the global unseen‑pair set is empty.  
+* Log the exact pair that caused exhaustion; this aids debugging and provides evidence that the cap was respected.
+
+#### 4.2  Uniqueness vs. with‑replacement estimates
+* Keep the **global unique‑pair set** (required for the “no‑repeat until exhausted” guarantee), but **decouple** the analytic coverage estimate from the sampler.  
+* Report *empirical* draw counts per item (from logs) rather than the nominal 12.5/50 draws/item, acknowledging the depletion effect.
+
+#### 4.3  Band quota choice (floor 2 vs 4)
+* **Floor 4** provides a safer margin against premature exhaustion in the small bands (0 and 1) while keeping the overall attempt budget comparable.  
+* Given the large capacities of bands 2 and 3, the extra draws from floor 4 have negligible impact on statistical power.  
+* **Recommendation:** adopt the floor 4 quota for future runs.
+
+#### 4.4  Collections per seed (24 vs 4)
+* The **24‑collection** regime yields finer‑grained replay‑buffer turnover (768 slots vs 128) and thus more uniform exposure to all pairs, reducing variance in pair‑frequency.  
+* However, it increases bookkeeping overhead.  
+* Because the protocol already mandates explicit exhaustion logging, the extra granularity is beneficial.  
+* **Recommendation:** retain the 24‑collection design.
+
+#### 4.5  Paired direct controls & final analysis
+* Continue using **pair‑both‑orientations** as the primary evaluation metric; this respects the unordered‑pair nature of the task.  
+* Implement a **paired‑cluster bootstrap** that respects the unordered pairing and seeds as strata.  
+* Report: mean paired accuracy, 95 % CI, and the proportion of seeds where the lower CI > 0.  
+* Apply the gate **+5 pp** (i.e., require > 5 percentage‑point improvement over baseline) **and** the bootstrap criteria (lower 95 % CI > 0, majority of seeds pass).  
+
+#### 4.6  Outcome decision
+* **GO** – if all the above criteria are met and no explicit exhaustion or silent‑fallback events occurred.  
+* **KILL** – if any pair exceeds the 20‑generation cap, the sampler silently falls back, or the final‑split scoring is absent.  
+* **INCONCLUSIVE** – if the gate cannot be evaluated because bootstrap results are missing or the final‑split lacks scores, but no hard protocol violations are observed.
+
+Given the current state (metadata‑only final split, silent fallback present), the appropriate label is **INCONCLUSIVE** pending remediation.
+
+---
+
+### 5.  Summary of actionable steps
+
+1. **Update `taskForBand`** to raise an error on exhaustion; add logging.  
+2. **Remove the 20 %–80 % hard filter** or document it as an optional heuristic; ensure band 0 receives only its intended pairs.  
+3. **Switch to floor 4 quota** for all bands.  
+4. **Maintain 24 collections**, but add automated checks that each collection’s slot count matches 32.  
+5. **Implement the paired‑cluster bootstrap** (stratified by seed) and store the results.  
+6. **Run a full evaluation on the final 1 024 labeled examples** (both orientations) and record paired‑accuracy metrics.  
+7. **Document any exhaustion events** explicitly in the run log; they must cause a failure rather than a silent reroute.  
+
+Following these changes will align the implementation with the stated design, eliminate the strongest falsifiers, and allow a decisive GO/KILL/INCONCLUSIVE determination.
