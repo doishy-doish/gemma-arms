@@ -1,0 +1,17 @@
+# COUNCIL R19 — HR-081 v3 final design vote
+# Persona: AUDITOR. Thinking ON, search ON. End with Sources list (full URL+paper+year per citation).
+MODEL: 100,032-param character LM, vocab13, RoPE rev2 (no absolute positions), frozen parent SHA 8edc86a2...30b9c.
+RECEIPTS: addition in-domain R1 train exact 222/2282 (9.73%); R5 children train addition 427-480/2282, per-digit hundreds 2282 tens ~1830 units ~490-538 of 2282. Comparison R1 OOD 149/400 (40 invalid = left tens, left-40-49). HR-077 fb536 rnd582 -7.67pp confounded. HR-078 fb551 rnd572 -3.5pp stratified. HR-079 (90-99 post-hoc): parent 300 (0/300 high-left), R3 410, fb 572, rnd 544, no paired banked. HR-080 trace syntax 100%, complete 8/218 ID 0/1200 OOD. ThinkAct corrected: -0.0032552 CI[-0.0065104,-0.0006510] KILL (bundled pkg). Length4=0.
+CENSUS (computed R19 from tiny-trace-manifest.json): train covers 1165/1275 unordered 00-49 pairs; only 110 unordered (220 ordered) novel. A fresh 00-49 primary n>=1200 is therefore impossible.
+COSTS (measured GH receipts): 600-update job = 504-708s CPU (0.84-1.18 s/update). 9 jobs = 76-106 CPU-min sequential, ~12min parallel wall.
+POWER (Math-R2): paired CI half-width = 1.96*sqrt(discordance/n): n=1200,d=0.15 => 2.2pp; n=2400 => 1.55pp; n=220 => 5.1pp.
+LEE FORMAT (2307.03381 full text): example $128+367=594$ — operands NOT reversed, ANSWER reversed, $ wrappers. Our vocab13 has no $ symbol; frozen parent forbids adding it.
+FINAL DESIGN HR-081 v3 (15 words: three arms, one dispatch):
+Arms x seeds17/31/47, 600 steps Adam.001, 16 targets/step, frozen parent, ctx8 trailing-window (HR-080 protocol):
+ arm1 direct-MSD unstratified (control) | arm2 direct-MSD orientation-stratified | arm3 LSD-first reversed orientation-stratified.
+Format string (arm3 ONLY change vs arm2): prompt unchanged "AA+BB=", target = reverse(pad3(A+B)). Scoring reverses arm3 output back; per-digit correct (hundreds/tens/units in true order) mandatory (string-reversal confound discriminator).
+PRIMARY contrast arm3-arm2 on fresh disjoint set: >=1 operand in 50-99, n=2400 ordered pairs, both orientations, stratified (mixed/both-50-99, hundreds-required, units-carry), disjoint from train manifest + all prior eval receipts (census at staging). Paired identical set all arms (range shift hits all arms; contrast clean).
+PROMOTE (Luna bar): delta>=+5pp AND paired-bootstrap 95% CI lower>0 AND positive >=2/3 seeds AND invalid rate <=1pp worse AND units-digit slice non-regressing (CI lower>=-2pp). KILL: delta<=0 or invalid >2pp worse. Else HOLD/INCONCLUSIVE -> next single-variable rev (dose B).
+Continuity diagnostics (never pooled): retained-218, novel-00-49 220-set, HR-080 OOD1200.
+ANSWERS TO R18 OPEN QUESTIONS: test-set size n=2400 plan above; CPU 76-106 CPU-min measured; Haiku Q1 format string above; Q2 high-left = high operand in left slot, primary orientation-balanced by construction; Q3 gate margin = Luna bar above; Q5 controls: arms1/2 run fresh in same dispatch, same seeds/budget/stream.
+TASK: 1) CRITIC: steelman one rival reading of v3, kill one remaining claim with sourced kill/one-run falsifier or concede none left. 2) VOTE on v3 as THE prereg: PROMOTE-TO-FIRE / HOLD / KILL with thresholds. 3) SATISFACTION: YES only if zero open questions remain (list them if NO). 4) FORECAST: arm3-arm2 delta band + P(PROMOTE) + single delta that changes it. <1200 words, reasoning first, vote last.
