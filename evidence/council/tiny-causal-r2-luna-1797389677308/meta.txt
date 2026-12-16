@@ -1,0 +1,6 @@
+model=gpt-6-luna
+reasoning=low
+tools=true
+prompt_file=scratch/tiny-causal-r2-luna-1797389677308.md
+prompt_bytes=3426
+reply_bytes=3157

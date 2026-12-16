@@ -1,0 +1,15 @@
+**Persona: counterfactual auditor.** The evidence supports a behavioral diagnosis, not a mechanistic one.
+
+**Votes**
+1. **AGREE**, with a scope note: the parent’s 200/400 is exactly the constant-`0` score on this balanced test set. It is a useful benchmark, not evidence that the parent learned comparison.
+2. **AGREE, narrowly.** R1’s 149/400 OOD score, invalid outputs concentrated on high left operands, and the replacement probe support range-sensitive behavior. They don’t establish a clean numerical “boundary,” especially because some controls may overlap training.
+3. **AGREE.** For sums 100–198, both models’ first output digit was `0` on all 250 cases; forcing the correct `1` prefix barely rescued generation, and teacher-forced suffix accuracy was poor. In-domain exact addition was also weak. The matched mixed-range test adds important evidence: performance fell relative to controls with the same sum and listed carry/unit properties, so crossing 100 alone cannot explain the deficit. This is evidence for an operand-range/role shift, not proof of the internal cause.
+4. **AGREE.** Capacity limits, forgetting, and copy interference remain unproved: the intervention bundles added training, tasks, and an objective change, with no circuit ablation or controlled comparison isolating those causes.
+
+**Strongest rival:** Luna’s caution is persuasive: the outputs show what these checkpoints do, not why. In particular, neither the comparison rescue nor the addition deficit identifies a learned algorithm or a unique failure mechanism. The arithmetic literature also shows that formatting and digit-position representations can strongly affect arithmetic learning; much of it studies length generalization, so it motivates hypotheses rather than directly explaining these fixed-width value/role shifts. <citation src="6,10,2,14"></citation>
+
+**Cheapest falsifier:** Don’t call the comparison replacement result proof of a learned range boundary until checking whether those exact probes occur in the training set. Deduplicate against all training examples, then rerun a matched, non-overlapping replacement set. If the rescue disappears, overlap was a plausible explanation; if it persists, the behavioral range-sensitivity claim strengthens.
+
+**What changed:** The 1,200-case matched mixed-range diagnostic is the essential new result: it separates operand-range/role extrapolation from merely crossing the hundreds threshold or changing the stated carry/unit features. It warrants revising the explanation toward *both* poor arithmetic acquisition and sensitivity to operand distribution. Optional next experiments—not prerequisites for that behavioral diagnosis—include repeated seeds, digit-role breakdowns, and interventions or ablations to locate the computation.
+
+**Bottom line:** Yes, a responsible diagnosis is possible if stated at the behavioral level: comparison is range-sensitive in R1; addition is severely incomplete, with a zero-leading-digit failure on the tested OOD sums and a separate mixed-range deficit. The precise learned mechanism, and causal claims about forgetting, capacity, or task interference, remain unresolved.
