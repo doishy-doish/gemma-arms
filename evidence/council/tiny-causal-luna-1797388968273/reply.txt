@@ -1,0 +1,33 @@
+## Causal read
+
+The record supports **three plausible failure mechanisms**, but not a causal ranking. The key comparison is descriptive: R1 scores 133/166 on the reported held-out comparison set versus the parent’s 79, but the parent was never trained on comparison. R1 also changes the data mixture, objectives, optimizer settings, and training duration. So this does **not** isolate the effect of R1’s multitask curriculum. Likewise, the 24/218 versus 19/218 addition retention is evidence of poor addition performance in both, not by itself proof of catastrophic forgetting.
+
+### 1. Comparison extrapolation is brittle; prompt aliasing is possible, not established
+
+**Measured:** On the unseen-range comparison set, the parent predicts `0` on all 400 cases and gets 200 correct—the 50% constant-class baseline for this balanced test. R1 gets 149/400 (37.25%): it predicts `0` 219 times, `2` 141 times, and invalid `4` 40 times. All 40 invalid `4`s have the larger operand on the left. The truth-2 errors are 115 predictions of `0` plus 40 invalid outputs; truth-0 cases also flip to `2` 96 times.
+
+**Interpretation:** This is not just “the model defaults to zero”: R1’s wrong-direction predictions and invalid outputs make it worse than that baseline. The left-larger association is a clue, not proof of prompt aliasing. In particular, `4` is a legal digit token but not a comparison class; its appearance could reflect a competing task behavior or a learned output-token preference. The copy and reverse prompts have explicit leading task digits (`0=` and `1=`), whereas comparison prompts begin with an operand, so “structural alias” needs to be demonstrated at the token level.
+
+**Cheapest falsifier:** For each invalid-`4` example, inspect the exact prompt and first-step logits. Check whether the left tens digit is `4`, whether `4` is copied from either operand, and whether any exact prefix/suffix pattern overlaps copy or reverse examples. Then score paired operand swaps: the comparison label should swap `0↔2` while equality remains `1`. If `4` follows a literal prompt feature rather than the truth relation, that supports an alias/shortcut account; if not, it weakens it. Also report accuracy after restricting the first answer token to `{0,1,2}`—diagnostic only, not a model fix.
+
+### 2. Addition failures fit missing carry/generalization, not “just the leading digit”
+
+**Measured:** Addition training answers all start with `0`; the unseen 50–99 operand tests all require `1` in the hundreds place. Both models score 0/250 and output three-digit strings beginning with `0`. But the rest is also wrong: `50+50` yields `040` / `050` instead of `100`; `50+67` yields `050` / `059` instead of `117`. R1’s tens and units matches are only 29 and 30 of 250, respectively. So changing the predicted hundreds digit alone cannot repair these examples.
+
+**Interpretation:** There are at least two entangled shifts: operands beyond the training range and the unseen hundreds-carry/output class. The evidence does **not** isolate a defective carry algorithm: the test changes both operand range and sum regime. Nor is this a sequence-length test: the operands remain two digits, the prompt remains six characters, and the answer remains three characters. The supplied context-visibility and runtime checks further argue against truncation as the cause.
+
+**Cheapest falsifier:** Evaluate matched fixed-width probes, including `50+00` (range shift without hundreds carry), `50+49` (range shift with a result below 100), and `50+50` (hundreds carry). Compare per-position teacher-forced logits as well as exact strings. This separates “cannot handle unseen operands,” “cannot emit `1` at the hundreds position,” and broader digit/carry errors much more cheaply than another training run.
+
+### 3. Zero is a plausible learned output prior, but its cause is unresolved
+
+**Measured:** Every original addition answer begins with `0`, and every R1 addition-training answer also begins with `0`; R1’s comparison training additionally uses `0` as a valid class. The parent’s all-`0` comparison output is therefore compatible with a strong output-position prior. R1’s frequent `0` predictions are compatible with one too, but its 96 truth-0-to-`2` errors show that the problem is not simply a universal zero bias.
+
+**Cheapest falsifier:** Log first-token logits by task and truth class on the existing examples. Compare the `0` margin against legal alternatives, then use the same comparison prompts with labels grouped by operand tens digits and left/right ordering. A broad first-token `0` preference points toward output/task-mixture interference; errors that track operand features point more toward a brittle comparison rule. Neither proves a training cause without matched ablations.
+
+The literature is a caution against assuming that RoPE or a small parameter count determines the outcome: *Length Generalization in Arithmetic Transformers* (2023) finds strong dependence on task and positional setup; *The Impact of Positional Encoding on Length Generalization in Transformers* (2023) reports that RoPE does not reliably guarantee downstream length generalization; and *What Algorithms can Transformers Learn? A Study in Length Generalization* (2023) frames success in terms of whether a task admits a compact generalizing algorithm. These are context, not evidence about this checkpoint. <citation src="1,6,11"></citation>
+
+**Challenge to the interpretation:** “R1 improved comparison” is true only as a reported score difference; it is not evidence that its curriculum caused the improvement. “R1 learned comparison but fails out of range” is also too neat: its 37.25% OOD accuracy is below the constant baseline, and invalid outputs plus asymmetric confusions suggest a more basic failure of robust class selection or feature use. Don’t infer a capacity ceiling from 100,032 parameters.
+
+**Open questions:** Are the 40 invalid `4`s specifically tied to left tens digit `4` or a copy-like prompt feature? Does the first-position `0` logit dominate even when it is not the correct class? Can R1 handle out-of-range operands when no hundreds carry is needed?
+
+**Confidence:** High on the descriptive findings and on rejecting sequence-length/truncation as the leading explanation; moderate that output-class and range/carry shifts are central; low on prompt aliasing and on any single causal account without the proposed stratified checks.
