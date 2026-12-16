@@ -1,0 +1,64 @@
+**SATISFACTION=NO.** The sampler defect is real but not yet quantified, the comparator has no verified seed or checkpoint match, the parent ceiling is unmeasured, and the trace-content hypothesis is untested. I consulted no external sources, so there are no URLs to cite. Statistical references are named by author and year only.
+
+| Item | Auditor verdict | Cost (GH CPU unless noted) | Gate |
+|---|---|---|---|
+| Sampler unit test | Run first, offline, no training | Under 1 minute | Zero silent band0 fallbacks, realized band frequencies within ±1pp of target |
+| Parent floor check | Confirm parity and dev baseline before any arm | Inference only, unmeasured | Parent dev rate recorded before any arm is judged |
+| Corrected arm (sampler fix only) | One arm, 3 seeds, 600 updates | About 36 min (3 × ~12 min) | Pre-registered dev gate, tuning only |
+| Direct control | Reuse only if receipts match, otherwise rerun | About 0 min if reused, up to about 36 min if rerun | Same parent SHA, code commit, and seeds |
+| Hybrid seed47 | Diagnostic only, excluded from claims | Already done | None |
+| Final holdouts | One-time open after freeze | Not estimated | Single pre-registered test |
+
+### Sampler unit test and falsifier
+
+The cheapest useful test is a deterministic unit test on the band-selection function, with per-band accuracy injected rather than measured. Feed it three cases: all bands at 0%, all at 100%, and a mix where only band0 is in range. The old behavior fails if it returns band0 for every draw in the first two cases with no log entry. The corrected code must either raise or log an explicit floor event. This is an exact falsifier. If the old function does not show the defect on these synthetic inputs, the observed band0 collapse comes from something other than the fallback, and the sampler is not the cause.
+
+I cannot reconstruct the historical fallback frequency. There is no saved per-item correctness state, so any figure for how often the old code defaulted would be fabricated. The collections at 26–31/32 band0 are consistent with the fallback but do not prove it. The unit test establishes whether the bug exists. It does not establish how often it fired in past runs.
+
+### Replay budget and cap feasibility
+
+The current arms draw 16 examples per update for 100 updates, which is 1,600 draws against 32 rollout samples. That gives about 50 replays per example per interval, and the hybrid arm's ~37.5 reflects its different schedule. The hybrid47 receipt shows 80 unique pairs from 128 rollouts, which means about 20 draws per unique pair across the run.
+
+Cap feasibility under the proposed design: band0 has 30 pairs and band1 has 25. With a per-item cap of 20 attempts, band0 has 600 attempts of capacity and band1 has 500. A 25% uniform share over four bands gives each band 6.25%, or about 100 draws per interval. That is about 3.3 attempts per item in band0, which fits. The caps are feasible at this scale. They become infeasible only if the proportional share is concentrated into a tiny band, so the smoothing term and the uniform floor both matter.
+
+### Comparator mismatch
+
+The corrected arm and the existing direct control do not share a sampling path, so the seed pairing is nominal. Changing the sampler changes RNG consumption, so the same seed yields a different batch order. The pairing is therefore by seed label, not by data stream.
+
+Rerun the direct control only if one of these holds: receipts for seeds 17, 31, and 47 are missing or lack a checkpoint SHA, or the commit changed anything in the training loop besides the sampler. Otherwise reuse it. The earlier hybrid seed17 and seed31 files lack receipts, so they cannot serve as controls.
+
+### Paired dev analysis (tuning only)
+
+Treat the pair as the unit of analysis. The 512 orientations are correlated within a pair and should not be counted as independent. Use a clustered bootstrap over the 256 pairs (Efron 1979) and an exact McNemar test (McNemar 1947) on pair-level discordance, not orientation-level.
+
+Power is poor at this base rate. Direct dev is around 1%, so discordance is small. Under a discordance rate of about 10%, the standard error of the paired difference is about 2pp, giving a 95% interval of roughly ±4pp. A 5pp gain corresponds to a net shift of about 13 pairs. Expect the interval to be wide and report it.
+
+**Killed rival:** Haiku's gate of "+20/512, McNemar p<.05, ≥2/3 seeds" fails because it treats orientations as independent. Falsifier: recompute McNemar on the 512 orientations and compare it to the clustered bootstrap lower bound on 256 pairs. If McNemar gives p<.05 while the clustered lower bound is at or below zero, the gate was invalid. This needs only existing dev outputs.
+
+**Steelmanned rival:** Luna's smoothed failure-aware sampler with a floor. Its strength is that smoothing never gives a band zero mass, which removes the fallback problem at its source. My proposal adopts this logic. The explicit-correction binary-reward variant is blocked, because the runner lacks a genuine reward or policy update path. Stripping feedback to simulate it would not test the same hypothesis.
+
+### Proposed minimal design
+
+- **Sampler:** 25% uniform over four bands, plus 75% proportional to (1 − smoothed accuracy), where smoothed accuracy = (correct + 1)/(attempts + 2).
+- **Caps and floors:** per-item cap of 20 attempts. Each band gets a fixed minimum draw count per collection. An empty or out-of-range band raises an error and logs an attempt ID. No silent default.
+- **Rollouts:** keep 4 collections × 32 samples, the same cost as the hybrid run. Replay ratio stays near 50 unless collections are increased, which doubles rollout cost.
+- **Logging:** attempt IDs, selected bands, feedback, rewards, and repeat counts, all written to the receipt.
+- **Dev gate (selection only):** mean paired difference ≥5pp versus the measured parent-and-direct baseline, all three seeds positive, clustered bootstrap lower bound > 0.
+
+### Trace-content hypothesis
+
+The trace target has 3 answer characters within 9 total, while direct has 3/3, so the answer supervision per target-token budget differs. The falsifier is an answer-matched control: a direct arm with the same number of answer-supervised characters as the trace arm. If it still scores 0/128 on dev, the trace-budget explanation is dead. The trace scramble control is irrelevant unless the write-up makes a claim about trace content.
+
+### Final one-time report
+
+Open the 512 upper2 and 512 four-digit length-shift holdouts once, after all choices are frozen. Analyze each with pair-clustered inference and report them separately, with a Holm correction across the two. Pre-register the test and the minimum detectable effect before opening.
+
+### Unresolved assumptions
+
+1. The fallback frequency in past runs is unknown and cannot be reconstructed.
+2. Whether band0 concentration causes overfitting or simply repeats 30 items is untested.
+3. Whether the model learns skill or imitates the verifier's expected digit is unresolved, since correction context exposes the answer.
+4. The parent's full-dev baseline is unmeasured, so the ceiling is unknown.
+5. The 256-pair dev set is also the tuning set, so repeated use inflates its apparent gains.
+6. Three seeds give low power for seed-level claims.
+7. The public artifact expires December 30, 14 days from today (December 16). Archive receipts, checkpoint hashes, and the seed47 files now.
