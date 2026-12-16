@@ -1,0 +1,119 @@
+**Audit of the implementation and arithmetic**
+
+**1. Target‑selection arithmetic**
+
+- `packRow` picks one target index per example.  
+- Batch size = 16 → 16 supervised target positions per forward pass.  
+- 600 training steps per seed → 16 × 600 = 9 600 target updates per seed.  
+- Three seeds → 9 600 × 3 = 28 800 target updates total.
+
+These numbers match the description; no extra “allocated sequence context” or tensor‑size counts are needed for the target‑update tally.
+
+**2. Band‑size and sampler behavior**
+
+| Band | Size (provided) | Nominal per‑seed draws (if all slots sampled equally) |
+|------|-----------------|------------------------------------------------------|
+| 0    | 30              | 30 × (25 updates / 25 fresh slots) = 30 |
+| 1    | 25              | 25 |
+| 2    | 1 806           | 1 806 |
+| 3    | 1 471           | 1 471 |
+
+The sampler tries up to 100 random pairs to find an unseen unordered pair; if none is found it falls back to a repeat. The original “hard‑est‑accuracy‑20‑80 %” rule silently redirected all failures to band 0, which is **incorrect** because it masks exhaustion in the higher bands.
+
+**3. Collection and replay‑buffer accounting**
+
+- 24 collections per seed, each with 32 slots → 24 × 32 = 768 slots per seed.  
+- Replay buffer size = 100 steps → each buffer is sampled 16 × 25 = 400 times across the 25 updates (because each update draws 16 slots).  
+- Nominal draws per item = 400 / 32 ≈ 12.5 per item, as stated.
+
+When four collections are combined:
+
+- Slots = 4 × 32 = 128.  
+- Draws per item = 400 / 128 ≈ 3.1.  
+- The “50 draws per item” figure applies only when the buffer is *re‑used* across a full 100‑step run (100 steps × 16 draws = 1 600 draws total, 1 600 / 32 ≈ 50). The audit must distinguish between **per‑update** and **per‑run** draw counts.
+
+**4. Quota calculations**
+
+Floor‑2 quota (remainder proportional):
+
+```
+[2, 2, 15, 13] → total 32 slots per seed
+```
+
+Floor‑4 quota (remainder proportional):
+
+```
+[4, 4, 13, 11] → total 32 slots per seed
+```
+
+Multiplying by the 24 collections gives the two candidate totals listed in the prompt:
+
+- Floor‑2 → [48, 48, 360, 312] attempts per band (total 768).  
+- Floor‑4 → [96, 96, 312, 264] attempts per band (total 768).
+
+These are *attempts* (i.e., draws), not **unique** pair counts. Because the sampler permits repeats, the actual number of distinct unordered pairs observed will be lower, especially in the larger bands where the 100‑trial limit may force repeats early.
+
+**5. Per‑pair generation caps**
+
+The cap of 20 generations **including** the initial generation yields the following maximum unique pair capacities:
+
+| Band | Size | Max unique pairs (cap = 20) |
+|------|------|------------------------------|
+| 0    | 30   | 600 |
+| 1    | 25   | 500 |
+| 2    | 1 806| 36 120 |
+| 3    | 1 471| 29 420 |
+
+If the sampler exhausts a band before reaching 20 draws for a given pair, it must **explicitly fail** (e.g., raise an error, log a warning) rather than silently redirect to another band. Silent redirection violates the intended per‑band quota enforcement and contaminates downstream statistics.
+
+**6. Development‑phase runs**
+
+Counts reported for the development phase:
+
+| Mode       | Direct | Guided | Self‑play | Parent | Hybrid |
+|------------|--------|--------|-----------|--------|--------|
+| Observed   | 2 / 512 each seed | 4 / 0 / 0 | 0 | 0 | 47 (GH only old sampler) |
+
+These numbers are consistent with the description and do not affect the final test‑set integrity, as the final test never used these runs for scoring.
+
+**7. Final‑label handling**
+
+- Labels exist locally (512 examples for 2‑digit, 512 for 4‑digit).  
+- Both orientation orders must be evaluated, grouped by unordered pair.  
+- The worker that parsed the split JSON performed a **metadata‑only** inspection (counted IDs, keys, etc.) and never scored the model. This deviation should be disclosed as a procedural irregularity but does not invalidate the label set itself.
+
+**8. Trade‑off analysis (floor‑2 vs. floor‑4, 24 vs. 4 collections)**
+
+| Dimension | Floor‑2 (2 % remainder) | Floor‑4 (4 % remainder) |
+|-----------|--------------------------|--------------------------|
+| **Unique‑pair coverage** | Slightly higher in the smallest bands (more attempts allocated to bands 0/1) → better guarantee of *some* coverage early. | Fewer attempts in bands 0/1, more in larger bands → higher overall coverage of the large bands but risk of early exhaustion in the tiny bands. |
+| **Variance across seeds** | Lower variance because the small bands dominate the attempt budget, reducing stochasticity of draws. | Higher variance: the large bands dominate, and the random‑pair sampler’s 100‑trial limit causes more repeats, especially across seeds. |
+| **Memory / replay‑buffer pressure** | Fewer total draws per large band → less pressure on the buffer, lower risk of buffer overflow. | More draws in large bands → higher buffer usage; may require larger replay buffers to avoid early overwriting. |
+| **Statistical power** | Concentrates evidence in a few easy‑to‑exhaust bands; may under‑utilize the full diversity of the data. | Spreads evidence across many pairs, increasing the chance of detecting subtle improvements, provided the sampler can find new pairs. |
+
+**Recommendation** – retain **floor‑2** for the *small* bands to guarantee that the hardest‑to‑sample pairs (bands 0 and 1) are not silently exhausted, while using **floor‑4** for the *large* bands to increase coverage. Keep **24 collections** (the current design) because it yields 768 slots per seed, giving a reasonable per‑item draw count (≈12.5) without overwhelming the replay buffer. Reducing to 4 collections would drop the per‑item draws dramatically (≈3.1), limiting learning signal.
+
+**9. Uniqueness enforcement & exhaustion rule**
+
+- **Retain** the global‑unique‑pair set **but** modify the sampler to **track** per‑band exhaustion. When the 100‑trial limit fails, the sampler should **raise a deterministic exception** (e.g., `BandExhaustedError`) and log the band name, step, and seed. This makes the failure observable and prevents silent fallback to band 0.
+- Implement a **fallback policy** that, after logging, **terminates training for that seed** or **skips the current example**, rather than re‑routing to another band. This preserves the intended statistical guarantees of the experimental design.
+
+**10. Gate & analysis design**
+
+Proposed gate (per seed) – +5 pp (percentage points) on the primary metric, with a lower‑95 % confidence bound > 0 on the paired‑cluster bootstrap. Acceptance requires the bound to be positive in **≥ 2/3** of the three seeds. This is internally consistent, but the following limitations must be noted:
+
+- The bootstrap assumes **independence** of pair draws, which is violated by the with‑replacement sampling and the global‑unique constraint.  
+- The “+5 pp” offset implicitly assumes a **fixed variance** across seeds; actual variance may differ because the large bands have far more pairs.  
+- The requirement of **≥ 2/3 seeds** is robust to a single outlier seed but does not protect against systematic bias in the sampler (e.g., one band consistently exhausted early).
+
+**11. Outcome recommendation**
+
+Given the audit:
+
+- **Design** (floor‑2 vs. floor‑4, 24 collections, uniqueness enforcement) is **sound** after the suggested sampler change.  
+- **Implementation** matches the arithmetic described, except for the silent fallback bug, which must be fixed.  
+- **Data** (final labels, pairwise‑disjoint split) is present and correctly structured, though the metadata‑only inspection should be documented.
+
+**Verdict:** **GO** – the experiment can proceed once the sampler is updated to enforce explicit exhaustion failures and the logging is added. No open questions remain that would block the run.
+
+**SATISFACTION=YES**
