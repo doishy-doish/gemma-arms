@@ -1,0 +1,76 @@
+I'll check the two key literature claims against their primary papers before judging the candidates, since the reversal design rests on Lee et al. and the self-play kill rests on STaR's precondition.
+The reversal design (A) is the strongest candidate, because the literature mechanism lines up with the units-digit bottleneck. The rival is the orientation-stratified direct arm (C), which I'd merge into A rather than run alone. The weak point is that the spec's "only the answer order changes" constraint may not match the format that the cited papers actually tested.
+
+Lee et al. argue that generating the least significant digit first lets the model compute each output digit from three inputs: two operand digits and the incoming carry. Under plain most-significant-first output, the first digit depends on every digit of both operands. <citation src="7"></citation> That mechanism points directly at the banked failure: units is the worst in-domain slice (about 490–538 of 2282, roughly 21–24%), and units is the one digit that would become a three-input local function under reversal. Two further papers report the same pattern. Reversed-answer multiplication reached 99.3% against 89.8% for ordinal output at three heads. <citation src="10"></citation> The Abacus paper notes that reversing digits is the standard fix in this line of work. <citation src="8"></citation>
+
+**Steelman of C:** the HR-079 invalids are all left-tens-digit errors on high-left cases, and the parent scores 0/300 there versus 300/300 on high-right. That looks like exposure starvation in the left-operand path, not an output-order problem. If so, orientation-stratified direct training could fix most of the gap without changing answer order at all.
+
+---
+
+## Critic
+
+**KILL: candidate C as a standalone gate.** C's only decision value is as a confound control. It cannot pass a gate by itself, and it does not test a hypothesis that A does not also need answered. The falsifier is one run: if the stratified direct arm moves in-domain exact by more than the reversed arm does, C becomes the lever and A is demoted. This is a design judgment, not a sourced kill, and I'm labeling it that way.
+
+**Second claim I'd challenge: the transfer of the literature result.** Lee et al. trained small transformers from random initialization. <citation src="7"></citation> Our arm finetunes a frozen 100k-parameter RoPE parent, so the benefit may not carry over. This is an open question rather than a kill.
+
+**Third claim: ThinkAct kills self-play generally.** The CI excludes zero on the bundled package, which kills that package. It does not kill self-play in general. STaR's own method is a loop that keeps correct self-generated rationales and fine-tunes on them, so it presupposes that some rationales are correct. <citation src="1"></citation> Our in-domain complete traces were 8/218 (HR-080) and the ThinkAct dev arms sat at the floor, so the precondition is unmet here. That is a grounded reason to drop self-play for this round, not a reason to kill reversal.
+
+---
+
+## Improve: one merged design
+
+Run a three-arm matrix, 3 seeds (17/31/47), 600 steps, frozen parent: (1) direct-MSD unstratified (existing control), (2) direct-MSD orientation-stratified (C), (3) reversed-answer orientation-stratified (A). Compare arms 3 and 2 for the answer-order effect, holding orientation fixed. Primary metric is fresh 00–49 in-domain exact with paired bootstrap CIs. The falsifier is that arm 3 does not beat arm 2 by a CI excluding zero on at least two seeds. Cost: 9 runs at 9600 target positions each, which is about 86,400 positions total. GH CPU-minutes are unpriced, so I cannot give that number. Predicted delta: arm 3 minus arm 2 in-domain exact of +5 to +20 pp, with the units slice carrying most of it.
+
+---
+
+## Aggregate: grounded vs soft vs unpriced
+
+| Banked claim | Status | Reason |
+|---|---|---|
+| Addition in-domain bottleneck: 222/2282 (9.73%) R1; units worst slice (~21–24%) | GROUNDED | Recomputed from JSON primaries |
+| ThinkAct corrected minus direct = -0.0033, CI [-0.0065, -0.0007] | GROUNDED | CI excludes zero; kills bundled package only |
+| HR-080: syntax 218/218 and 1200/1200; complete traces 8/218 in-domain, 0/1200 OOD | GROUNDED | Clean receipts, matched budget |
+| Comparison R1 OOD 149/400, below the parent's constant 200/400 | GROUNDED | Constant baseline, so the comparison is weak evidence of anything |
+| HR-077: -7.67pp, 0 vs 46 discordant | SOFT | Unstratified random, so orientation-confounded |
+| HR-078: -3.5pp, 4 vs 25 discordant, 571 ties | SOFT | Matched, but almost all ties; the signal is thin |
+| HR-079: 0/300 high-left, 300/300 high-right | SOFT | Post-hoc band chosen after seeing 80–89; exploratory only |
+| Dose and orientation arms (B, C) | UNPRICED | No CPU-minute costs given |
+
+The feedback-versus-random results (HR-077, HR-078) both show random training matching or beating feedback, so they support no positive feedback claim.
+
+---
+
+## Commit
+
+**VOTE: A advances, but only as the three-arm design above.** I flip to a firm yes on A if the reversed arm beats the orientation-matched direct arm (arm 2) in pooled fresh in-domain exact with a paired-bootstrap 95% CI lower bound above zero, and the units slice rises above 50%. Anything less keeps me at abstain on A. I also flip to no if the reversed arm only beats the unmatched control (arm 1), because that difference would be the orientation confound again.
+
+---
+
+## Satisfaction
+
+**NO.** Open questions:
+1. Does arm A reverse operands as well as the answer? The spec says only the answer changes, but the cited format reverses the whole string. The spec's format string is needed to know which one is being tested.
+2. Does "high-left" mean the high operand is on the left, and does the 00–49 fresh set keep orientation balanced? If not, the primary is confounded again.
+3. What margin defines the gate "reversal must beat direct first"? No threshold is stated.
+4. What are the CPU-minute costs for arms and dose?
+5. Are the existing direct controls matched to the same seeds and token budget?
+
+---
+
+## Mini-forecast for arm A (reversed), 600 steps
+
+- **In-domain exact band:** 20–40%, median around 28%. The best banked addition arm sits at 18.7–21.0% (427–480 of 2282). This is my estimate, not a measured result.
+- **P(A passes its gate):** about 0.35. The mechanism is sound, but the from-scratch-to-frozen-parent transfer and the possibly-partial format make it uncertain.
+- **Delta that moves the forecast most:** whether arm A also reverses the operands. If it does, the band likely moves up to roughly 35–60%. If it does not, the three-input argument only partly applies and the band likely stays near the lower end.
+
+---
+
+## Sources
+
+1. Zelikman, E., Wu, Y., Mu, J., & Goodman, N. D. (2022). STaR: Bootstrapping Reasoning With Reasoning. arXiv:2203.14465 (NeurIPS 2022). https://arxiv.org/abs/2203.14465
+2. Zelikman, E., Wu, Y., Mu, J., & Goodman, N. D. (2022). STaR: Self-Taught Reasoner, full text. arXiv:2203.14465v2. https://arxiv.org/pdf/2203.14465
+7. Lee, N., Sreenivasan, K., Lee, J. D., Lee, K., & Papailiopoulos, D. (2023). Teaching Arithmetic to Small Transformers. arXiv:2307.03381. https://arxiv.org/html/2307.03381v1
+8. McLeish, S., Schwarzschild, A., & Goldstein, T. (2024). Transformers Can Do Arithmetic with the Right Embeddings (Abacus Embeddings). arXiv:2405.17399v2. https://arxiv.org/html/2405.17399v2
+10. Dissecting Multiplication in Transformers: Insights into LLMs (2024). arXiv:2407.15360v1. https://arxiv.org/html/2407.15360v1 (author list not verified from the retrieved excerpt)
+
+Not a lawyer or financial advisor.
