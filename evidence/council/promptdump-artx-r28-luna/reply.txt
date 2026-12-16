@@ -1,0 +1,12 @@
+**HOLD.** The trainer receipts support the listed capabilities—variable-length formatting with parent parity, cell-balanced sampling, B1 trace targeting/scoring, checkpoint evaluation, and GH workflow parsing. I see no demonstrated trainer-capability mismatch, but these decision-spec items remain open:
+
+1. **Overlapping outcomes need precedence.** PROMOTE can coincide with KILL if A3 meets its gates while A2’s hardware-required d0 is below 10%. HOLD-INVALID can also coincide with KILL, or potentially PROMOTE, because it uses a separate full-train metric. Specify which label takes precedence.
+2. **Training/evaluation exclusion needs an auditable mapping.** The stream says 3,850 of 5,050 unordered pairs remain, implying 1,200 excluded pairs. But the primary set is described as 1,200 clusters / 4,764 oriented examples. State how those clusters map to operand pairs and confirm the actual train/eval pair IDs are disjoint.
+3. **Define the aggregation behind each gate.** “Pooled A3 exact,” “arm-mean full train exact,” and the subgroup rates need explicit denominators and aggregation across seeds and examples—especially whether pooled means micro-averaged over all seed-example evaluations or averaged across seed rates.
+4. **Define the subgroup metrics.** Specify the membership rule and denominator for “hundreds-required,” “rest-tens,” and “hwReq d0,” including what d0 measures and how invalid or unparsable outputs count.
+5. **Pin down the contrast interval.** “HR-081 machinery” is a useful receipt, but the spec should identify the paired estimand, bootstrap resampling unit/strata, interval level, and handling of seed pairing so the CI lower-bound gate is reproducible.
+6. **Confirm the A3 format boundary.** The smoke receipt establishes support, but state the exact trace/answer parsing and scoring rule, and confirm the longest prompt-plus-target fits ctx32. This matters because the parent’s pad3 habit is reported as invalid under A3’s variable-length format.
+
+The decision logic otherwise covers the numeric ranges, subject to those definitions and precedence. The supplied receipts do not resolve these spec details, so this is not yet “zero open items.”
+
+**Forecast:** P(PROMOTE) **~30%**; best-arm primary exact at 2,400 steps **~20%**, with A3 my likeliest best arm. The sampler and carry-token path improve the case relative to the earlier 25–30% gate forecast, but the promotion threshold and multiple subgroup gates still make promotion uncertain.
