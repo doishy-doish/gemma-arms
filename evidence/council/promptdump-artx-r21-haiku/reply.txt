@@ -1,0 +1,43 @@
+## Vote: HOLD
+
+**Vote HOLD: do not fire v7 yet.** Not KILL, because there is no outcome to kill on. Not PROMOTE-TO-FIRE, because several verdict branches are undefined in the text as written. No outcome numbers exist, so nothing here treats a design threshold as a result.
+
+---
+
+## New claims and kills
+
+I can't see R18–R20 from this chat, so these points are new against the v7 text as written, not checked against past adjudications. The review makes no literature claims, so no sources are needed.
+
+- **Undefined carry branch:** The carry kill fires only when delta_carry<=0 AND delta_no-carry>0. The case delta_carry>0 with delta_no-carry<=0 has no verdict. **Falsifiable:** if the carry subset gains while the no-carry subset does not, the text currently gives no ruling on the mechanism.
+- **Ambiguous "delta" in KILL:** "KILL: delta<=0" does not say which estimand. It is presumably dnat, but the text should say so.
+- **d50 does not match its name:** d50 = (delta_hundreds + delta_rest)/2 uses the hundreds and rest strata. The both50 stratum (454 clusters) is never used. Either rename the quantity or change the formula.
+- **Underfit arm has no outcome rule:** An arm with train exact under 5% is ineligible for PROMOTE, but the text does not say whether it can still trigger KILL or whether the other arms proceed to a verdict.
+- **Denominator mismatch in the units check:** The primary analysis runs on 1200 clusters and 2382 ordered emissions. The units-CI bootstrap runs on "units-correct diff," but the text does not say which set it uses. The 490–538/2282 units baseline is on the 2282 train set, so it is not on the same denominator.
+- **Ordered-count arithmetic:** 1200 unordered pairs would emit 2400 ordered items if none were self-pairs. The stated 2382 implies about 18 self-pairs (a=b), which emit once each. The text should confirm this and say how self-pairs are weighted in the bootstrap.
+- **Seed scope:** The CI is conditional on seeds 17, 31, and 47. Any promotion claim covers only these three seeds, not seed-to-seed variance in general. The text should say so, and it should not describe the result as robust.
+
+---
+
+## Satisfaction
+
+**NO. Open questions remain.** The items above need answers before a verdict is defined:
+
+1. Is "delta" in KILL the same as dnat?
+2. What is the verdict when delta_carry>0 and delta_no-carry<=0?
+3. Should d50 be renamed or recomputed to match the stated stratum?
+4. Which set does the units-correct bootstrap use, and what is its denominator?
+5. How are the ~18 self-pairs weighted in the 2382-item bootstrap?
+6. If an arm is UNDERFIT, does a KILL still apply to the other arms?
+
+---
+
+## Forecast
+
+These are my estimates. They are not results.
+
+| Quantity | Estimate | Basis |
+|---|---|---|
+| dnat band | **-4pp to +4pp, central near 0pp** | HR-078 came in at -3.5pp (n=600), and the 9.73% train-exact rate suggests weak fit. |
+| P(PROMOTE) | **About 0.08 (range 0.05–0.15)** | The +5pp threshold, CI lower bound above 0, and 2/3 seed agreement are all required together. |
+
+The reversed-target arm has a plausible mechanism, since reversing the target order often helps digit-wise addition, so the upside is not zero. Still, clearing all six PROMOTE conditions with 1200 clusters and three seeds is a high bar.
