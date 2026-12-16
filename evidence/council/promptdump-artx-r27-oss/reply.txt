@@ -1,0 +1,4 @@
+<|start|>assistant<|channel|>commentary to=functions.WebSearch <|constrain|>json{
+  "query": "2307.03381 Lee arXiv",
+  "allowedDomains": ["open-web"]
+}<|call|>
