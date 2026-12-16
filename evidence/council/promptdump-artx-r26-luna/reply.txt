@@ -1,0 +1,33 @@
+The main bottleneck is **not verifier availability**: inference-time verification moved accuracy only from 0 to 0.68% in both arms, while the first-draft rate is at floor. First build a reliable answer policy, then give refinement examples that are both learnable and close to the model’s own errors. Reversed output is a strong candidate because it makes each next digit depend more locally on operand digits and carry; that is promising evidence from small-transformer arithmetic, not a guarantee for this model. STaR likewise filters for correct outcomes, but its bootstrap depends on having useful successful samples to learn from. <citation src="6,9"></citation>
+
+**Ranking for this model and budget**
+
+1. **T1 — Acquisition-first.** Highest priority: raise first-draft competence before expecting the model to refine. Use LSD-first output and balance carry cases; gate refinement training on the proposed ≥20% in-domain exact milestone.
+2. **T4 — Per-digit frontier sampling.** The unit-digit results are far weaker than the hundreds-digit results. Sampling by digit position and error band should direct scarce examples toward the weak local operation instead of treating exact-match failures as interchangeable.
+3. **T2 — Positive-only episodes, after T1.** Keep only verified successful revisions; training on hopeless attempts already failed here. But don’t expect this alone to bootstrap from a near-zero first-draft rate. The literature supports outcome-filtered self-training, not the claim that this tiny model will automatically acquire correction behavior. <citation src="9"></citation>
+4. **T6 — Anchor rehearsal.** Include mastered examples to reduce forgetting; the reported retention result makes this a practical safeguard, though it does not directly teach refinement.
+5. **T3 — System-first, then distill.** Log and reuse successful scaffolded episodes, but the current verifier result gives little reason to expect the inference loop itself to improve performance yet.
+6. **T5 — Comparator auxiliary.** Comparison is already strong, and its transfer to addition is uncertain; test it only as a small ablation against direct digit/carry practice.
+
+**Two missing mechanisms**
+
+- **Controlled repair curriculum:** Start with verified correct answers, corrupt exactly one output digit, and train the model to repair it from localized verifier feedback. Match corruption positions and patterns to observed model errors; progress from one error to carry-related errors. This guarantees repair examples without teaching from hopeless drafts.
+- **Separate “detect” from “repair”:** First train on a compact feedback record identifying the first incorrect LSD-indexed digit and its replacement; then train the revised answer. Mix in already-correct drafts with a “no change” outcome so the model doesn’t learn to alter correct answers. This staged approach is consistent with research that treats verification and correction as distinct skills. <citation src="1"></citation>
+
+**First prototype**
+
+Assuming the model’s 13-character vocabulary includes digits, `+`, `=`, and newline, use LSD-first answers and a numeric feedback line. Exact episode:
+
+```text
+123+456=985
+1+8=7
+123+456=975
+```
+
+Here the first line is the draft; the middle line means “at LSD index 1, replace 8 with 7”; the final line is the revision. Train only on the final line given the first two. If newline is not in the vocabulary, serialize boundaries with existing control characters rather than adding unseen characters.
+
+After reaching ≥20% first-draft exact accuracy, sample **8 drafts per problem** across the 3,332-problem collection, with temperature 0.8; retain problems with both a correct and an incorrect draft. Add one-digit controlled corruptions matched to the observed error distribution, and reserve **20%** of training examples for mastered-range rehearsal. Spend **600 optimizer steps** on repair training. Track **conditional correction rate**—the fraction of initially wrong held-out drafts made correct after feedback—and “correct-to-wrong” regressions separately. Set the first milestone at **≥10% conditional correction rate**, with no increase in regressions versus the no-feedback control.
+
+**Forecast:** At 20% first-draft exact accuracy, the banked simulation gives roughly **2,773/3,332 problems** with at least one correct draft among 8; requiring a wrong draft too barely changes that coverage. That is an episode-mining ceiling/estimate, not a count of model-generated successful revisions. For the 600-step prototype, I’d forecast **10–20% conditional correction** on held-out, feedback-matched one-digit errors. This is a testable estimate, not a receipt; performance on natural multi-digit errors may be lower.
+
+Literature URLs: https://arxiv.org/abs/2307.03381 ; https://arxiv.org/abs/2203.14465 ; https://arxiv.org/html/2406.01297v3
