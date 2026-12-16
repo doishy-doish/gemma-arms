@@ -1,0 +1,41 @@
+The strongest measured fact is that the unseen-range outputs collapse onto a few prior-driven classes, mostly the leading **0**, rather than showing a graded failure. The count bookkeeping is internally consistent: R1's 219 zeros, 141 twos, and 40 invalids sum to 400, and the 200 truth-2 cases split as 45 right, 115 wrong, and 40 invalid. The causal stories are still hypotheses.
+
+## Mechanisms, evidence strength, and cheapest falsifiers
+
+| Mechanism | Evidence strength | What is measured | Cheapest falsifier |
+|---|---|---|---|
+| **Leading-zero output prior** | **Strong for behaviour, moderate for cause.** The parent emits 0 on 400/400 compare cases, and all addition training answers start with 0. | Parent emits 0 on all 400 unseen cases. R1 emits 0 on 219/400. | Tabulate first-answer-token frequencies per training task. Check whether R1's first-token probabilities on unseen inputs track that prior. No retraining needed. |
+| **Prompt or copy-circuit aliasing** | **Weak to moderate.** All 40 invalid4 outputs occur on truth-2 cases with the larger operand on the left. Mechanism untested. | Copy is 235/235, so the copy circuit works. The digit 4 is never a valid compare label. | The exact check below. |
+| **Value extrapolation of tens digits 3–4** (compare and addition carry) | **Weak.** Accuracy drops, but there is no per-digit breakdown. | Unseen compare accuracy is 149/400. Addition units are 26/250, about chance. | Stratify accuracy by left and right tens digit. Compare in-range carry and non-carry addition accuracy. |
+
+## Causal critique
+
+**Sequence length is largely ruled out.** The longest forward pass is 8 tokens, and every sum fits in three characters, so these prompts sit inside the training length. The failure is therefore about **value and output-class extrapolation**. This matches the distinction drawn in the length-generalization literature, where relative position encodings help length extrapolation for addition but do not address value shifts <citation src="12"></citation>. Nogueira et al. also report that models cannot learn addition rules independent of the training number length, regardless of parameter count or training size <citation src="1"></citation>. Your setup tests value extrapolation, so RoPE is not the first suspect. I would not attribute anything to capacity from size alone.
+
+**The training design is itself a confound.** Random contiguous 8-token windows over lines mean answer digits appear at varying offsets, so the parent rarely sees line-start alignment. This is a design fact, not a measured result, but it could explain why in-range exact match is only 199/2500. Likewise, R1's addition retention of 24/218 means the base is weak even in-domain, so unseen addition errors cannot be cleanly attributed to range.
+
+**Challenges to your interpretation:**
+- **The baseline.** The 400-case set has no equality truths, so the right comparison is a binary constant baseline, not 33% three-way chance. Always-0 scores exactly 200/400, so R1's 149/400 is below trivial, not merely low. Its truth-2 recall is only 45/200.
+- **"Flipping the leading digit is insufficient."** This rests on two examples. In 50+67=117, the middle digit 5 equals the left tens digit. That is a pattern to test, not a conclusion.
+- **Missing hundreds carry.** The units digit is near chance (26/250, 10.4%) and tens are 40/250. The failure is broader than a missing carry, so carry is not isolated.
+- **Delimiter transfer.** The tasks differ in prompt length and token positions, so "delimiter" is confounded with task. Transfer cannot be attributed to the delimiter alone.
+
+## Why zero occurs, and why comparison falls below 50%
+
+**Zero occurs because it is the dominant leading token.** Every addition answer in training starts with 0, and the parent's sums are all under 100, so 0 is the highest-prior first token for any digit-answer context. R1 also has 0 as a valid compare label. The output is therefore a prior-dominated default rather than evidence of a learned "less" decision. This is my hypothesis, and the first-token check above would test it.
+
+**Comparison falls below 50% because the decision is inverted on the unseen subset.** R1 emits 2 on 96 truth-0 cases while emitting 0 on 115 truth-2 cases. Its truth-2 recall is 22.5%, below the constant-0 baseline. The likely cause is that a learned boundary on tens digits 0–2 is applied to tens digits 3–4 without generalising. Stratifying by tens digit would test this directly.
+
+## Can all invalid4 be a structural prompt alias?
+
+**Not established.** The 40 invalid4 outputs could be a copy of the left tens digit, since the 4 may come from a left operand in 40–49. Exact check: for the 200 truth-2 cases, tabulate emitted token against left tens digit, left units digit, and right digits. If the 40 invalids are exactly the cases where the emitted 4 equals the left tens digit, that supports copy aliasing. Second, prepend a newline to every prompt, which shifts positions without changing the operands. If invalid4 persists unchanged, position is not the driver; if it moves or vanishes, it is structural.
+
+## Open questions
+- Does R1's first-answer distribution on unseen inputs match the training prior for first tokens?
+- Are the invalid outputs exactly the left-tens-equals-4 cases?
+- Does in-range addition accuracy depend on carry?
+
+## Confidence
+- **High:** the reported counts, which are internally consistent.
+- **Moderate:** the zero-prior explanation for the output collapse.
+- **Low:** any specific mechanism for invalid4 or the decision inversion until the stratified checks are run.
