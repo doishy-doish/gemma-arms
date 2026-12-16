@@ -1,0 +1,55 @@
+**Ranking: I1 first, gated by a zero-draw check; I2 second.** I agree with Luna that the composition failure is the central problem, but I disagree that I2 is the better first test. The both-carries cell is 38.2%, and the scratchpad arm that would become I2 is at 1.10%, so I2 has to clear a much larger gap before it can test composition at all.
+
+## Checking Luna's arithmetic
+
+- **Correct:** Both-carries 38.2% vs tens-carry-only 68.4% is a 30.2pp gap. The target of 55% is a 16.8pp lift. The 192,000 draws for one arm at 12.2 draws/s is 15,738 s, or about **4.37 runner-hours**. The 13.1-hour total equals I2 at its 2× cap (8.7h) plus the baseline (4.4h).
+- **Mislabel:** Luna writes that the 384,000-draw I2-plus-baseline test takes "about 4.4 runner-hours." That figure is for one arm only. At 1× throughput, both arms take **8.7 hours**. The 13.1-hour total is right, but that sentence is wrong.
+- **Unverified:** The orchestrator's "units-digit −17.6pp in uc cells" does not appear in the brief. I cannot audit it until the raw slice table is posted.
+- **Discrepancy:** The brief gives hundreds as 92.2% in the a1 seed means but 94.2% in S3. One of these is probably the weak-seed figure. I need that cell identified before using either.
+
+## Steelmanning Luna's I2 case
+
+Luna's strongest point is the dilution argument. The brief says a3 was diluted roughly 2.3–2.6× under single-position loss, so its 1.10% may partly reflect how little the trace was trained, not a dead end for full-trace supervision. Full-trace is also the only candidate that supervises the answer conditioned on the carry tokens, which is the composition step S1 asks about. I2 is the right candidate to test composition in principle.
+
+## Killing Luna's "sharper test" claim
+
+Luna argues I2 is the sharper test because the 30.2pp both-carries gap is large. That gap is between two cells of the silent model, which has no trace at all. It shows that carry composition is hard for silent direct, not that an externalized trace will fix it.
+
+The falsifier is the starting point. Silent direct pools at 32.9% exact overall. The a3 scratchpad is at 1.10%, a 31.8pp deficit before any carry cell is considered. **If I2's both-carries end-to-end accuracy is still below 20% after one matched run, the I2 path is closed for this architecture**, regardless of trace-token accuracy.
+
+## Stage-1b design
+
+**Mechanism tied to the anomalies:**
+
+- **S1 (composition):** Additive prediction from the single-carry cells gives 71.3 − 2.9 − 19.5 = **48.9%**. The observed 38.2% leaves an **interaction penalty of 10.7pp**. I2 is the only candidate that targets this directly, since it conditions the answer on carries. I1 does not.
+- **S2 (±1 slips):** Per-digit auxiliary loss should sharpen the digit decision boundary and reduce ±1 slips if they come from unsharp digit heads. If the slips are carry misjudgments, I1 will not fix them, and that is the case I2 addresses.
+- **S3 (s17 units at 14.7%, hundreds high):** This pattern argues for wiring failure over saturation. Saturation would pull all positions down together, but the hundreds head is intact while the units head is at chance. I1 targets the units head directly, so S3 is the main reason I rank I1 first.
+
+**Zero-draw falsifier (run before any training):** On the existing a3 checkpoint, measure units accuracy given the gold trace prefix on s17.
+
+| Teacher-forced units accuracy (s17, given gold prefix) | Reading | Action |
+|---|---|---|
+| ≥85% | Wiring is intact; exposure/order is the problem | Skip I1, move to I2 (Luna's branch) |
+| <30% | Units lookup is unwired | Run I1 |
+| 30–85% | Ambiguous | Run I1 and I2 on the same seeds |
+
+**Primary run (I1):** Five seeds matching a1, 38,400 draws each, reusing the a1 baseline only if draw order matches. Preregistered targets:
+
+- Both-carries exact ≥55% (mean), with at least 4/5 seeds beating their paired baseline.
+- Units overall ≥60%.
+- s17 units ≥40%, which is a 25pp rescue from 14.7%. If s17 units stays below 30% and both-carries stays below 45%, I1 is rejected for wiring.
+- No-carry, tens-only, and units-only exact at or above 71.3%, 68.4%, and 51.8%. Any drop below these is a regression flag.
+
+**Cost:** I1 is 192,000 draws, about **4.4 runner-hours** at 1× throughput. Auxiliary loss adds overhead, so the planning cap is 8.7 hours. If I1 fails, I2 adds another 192,000 draws and 4.4–8.7 hours. Full sequence: 384,000 draws, 8.7–17.4 runner-hours depending on which arms run.
+
+**Forecast:** **P(I1 lifts both-carries from 38.2% to ≥55% at matched draws) = 0.18.** For I2, the figure is **0.15**. With seed SD 20.2pp, the standard error of a 5-seed mean is about 9.0pp, so 55% sits roughly 1.9 standard errors above the current cell. Both values are my estimates.
+
+**VERDICT:** Run the zero-draw teacher-forced check on a3 first. If it lands below 30%, run I1; if it lands at or above 85%, skip to I2. Kill I2 if its both-carries end-to-end is below 20% after one matched run.
+
+**SATISFIED: NO.** The ranking differs from Luna's, and the hundreds figure and the orchestrator's −17.6pp both need to be verified before the group agrees on numbers.
+
+**Open question:** Does the both-carries units accuracy stay low even when the carry tokens are teacher-forced to gold?
+
+**Data request:** Units accuracy in the both-carries cell, split by gold carry tokens (teacher-forced), for s17 and s53. That split tells us whether the 10.7pp interaction penalty comes from carry misjudgment or from units composition, and it decides between I1 and I2.
+
+I am not a statistician, so treat the t-interval and the standard-error figures as a rough check rather than a formal analysis.
