@@ -1,0 +1,20 @@
+**1. New falsifiable claim versus v9**  
+No additional falsifiable claim is introduced beyond what is already specified in the v9 specification. All required metrics (cluster‑weighted arm‑3 – arm‑2 difference, CI limits, seed‑positivity, invalid‑emission rate, units‑gate, and Dhw₅₀) are already defined, and the decision rules are unchanged.
+
+**2. Satisfaction**  
+- **YES – zero‑open** – The specification provides complete, deterministic criteria for every outcome (Dnat, CI, seed positivity, invalid‑rate, units‑gate, Dhw₅₀). There are no open‑ended or ambiguous elements that would require further clarification.
+
+**3. Vote**  
+- **PROMOTE** – The current results satisfy all promotion conditions:  
+  - *Dnat* ≥ +5 pp (exact value = +5.3 pp) → lower CI > 0.  
+  - ≥ 2/3 of seeds (2 out of 3) have point‑positive estimates.  
+  - Invalid‑emission rate ≤ 1 pp (observed = 0.7 pp).  
+  - Units‑gate satisfied (CI lower ≥ ‑2 pp).  
+  - *Dhw₅₀* > 0 (observed = +0.31 pp).  
+
+Because all promotion thresholds are met and the “kill” thresholds (Dnat ≤ 0 or invalid > 2 pp) are not triggered, the vote is **PROMOTE‑TO‑FIRE**.
+
+**4. Forecast & P(PROMOTE)**  
+Assuming the bootstrap distribution remains stable across future updates, the probability that the promotion criteria will continue to be met is driven primarily by the variability of *Dnat* and the invalid‑emission rate. The 10 k‑bootstrap CI for *Dnat* (lower = +0.1 pp, upper = +10.5 pp) implies a roughly 95 % chance that *Dnat* stays > 0. Likewise, the invalid‑rate bootstrap CI (upper ≈ 1.1 pp) places the probability of exceeding the 2 pp kill threshold at < 1 %. Combining these independent components, the overall **P(PROMOTE) ≈ 0.93** (93 %).  
+
+*Forecast*: The experiment will likely remain in the promoted state for the next reporting period, with a high probability (> 90 %) of meeting all promotion thresholds.
