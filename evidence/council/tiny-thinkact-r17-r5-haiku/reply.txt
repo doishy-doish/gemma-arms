@@ -1,0 +1,40 @@
+## Verdict and frozen decisions
+
+**Recommendation: INCONCLUSIVE is the default outcome of this design, and the frozen design is ready except for the provenance bridge.** Four arithmetic/design errors need correcting first. The 4-collection refresh plan does not cover 600 updates. Strict global uniqueness is impossible for bands 0 and 1. The gate's "≥2 of 3" and "all three conditions" wording conflicts. And the provenance of the old direct checkpoints is unbound. SATISFACTION=NO, because several inputs are still unmeasured (see Open questions).
+
+| Decision | Frozen choice |
+|---|---|
+| (1) Floor and per-collection allocation | **Floor4: [4,4,13,11] per 32-attempt collection; 96/96/312/264 per seed (24 collections).** |
+| (2) Uniqueness | **Coverage-first, not strict:** every pair is used once before any pair is reused. Repeats are capped at 20 attempts per pair. Exhaustion is an explicit integrity event with no redirection. |
+| (3) Refresh cadence | **24 collections × 32 attempts, one collection per 25 updates (768 attempts/seed).** The 4-collection plan is rejected. |
+| (4) Cap and logs | Cap counts every generation attempt, including failed and aborted ones, globally across seeds. Every replay draw is logged with buffer, update, row, and source ID. |
+| (5) Direct provenance | **Rerun direct under the current code hash and GH runtime for all three seeds**, with a manifest binding source, data, and config. |
+| (6) Metric and gate | Pair-both primary metric, fixed seeds, pair cluster bootstrap, explicit GO/KILL/INCONCLUSIVE thresholds (see below). |
+
+---
+
+## Arithmetic and code audit
+
+| Claim | Recomputed | Status |
+|---|---|---|
+| 16 targets × 600 steps = 9,600 per seed; ×3 = 28,800 | 16 × 600 = 9,600; 9,600 × 3 = 28,800 | **Correct** |
+| Replay: 16 × 25 = 400 per buffer; 400/32 = 12.5 per slot | 400 / 32 = 12.5 | **Correct** |
+| Replay: 16 × 100 = 1,600; 1,600/32 = 50 | 1,600 / 32 = 50 | **Correct** |
+| 24 collections × 25 updates = 600 updates | 24 × 25 = 600 | **Correct** |
+| Four 100-update buffers cover 600 steps | 4 × 100 = 400 updates, so 200 steps are uncovered | **Error.** Six buffers would be needed, which means 6 × 32 = 192 attempts/seed. |
+| Floor2 allocation [2,2,15,13] | Remainder 24 by largest-remainder method gives [0,0,13,11], so 2+0, 2+0, 2+13, 2+11 | **Correct** (sum 32) |
+| Floor4 allocation [4,4,13,11] | Remainder 16 gives [0,0,9,7] by largest remainder, so 4+0, 4+0, 4+9, 4+7 | **Correct** (sum 32) |
+| Across 24: [48,48,360,312] and [96,96,312,264] | 24 × [2,2,15,13]; 24 × [4,4,13,11] | **Correct** (both sum to 768) |
+| Capacity [600,500,36120,29420] | 20 × [30,25,1806,1471] | **Correct** if the band sizes are unordered-pair counts |
+| Strict global uniqueness across a seed | Band 0 needs 48/seed from 30 pairs; band 1 needs 48 from 25 | **Infeasible** under strict uniqueness, so the claim cannot be met as written |
+| Replay draws equal target positions | 400 × 24 = 9,600 per seed | **Consistent** |
+
+The per-seed quotas for bands 0 and 1 exceed their pool sizes, so the quota arithmetic and uniqueness rule contradict each other. Decision (2) resolves this.
+
+---
+
+## Decision details
+
+### (1) Floor and allocation
+
+I choose **floor4**. Band 0 has only 30 pairs and band 1 has 25, so floor2 gives them very few slots relative to their pool and makes their coverage depend on a few collections. Floor4 gives 96 band-0 and 96 band-1 attempts per seed, which keeps their coverage even. The cost is that bands 2 and 3 receive 4 fewer slots per collection (312 and 264 per seed, down from 360 and 312). Allocation is computed once with the largest-remainder method, using
