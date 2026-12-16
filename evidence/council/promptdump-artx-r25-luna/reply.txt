@@ -1,0 +1,7 @@
+1. **New falsifiable claim:** None. The supplied receipts support the design context; HR-081 has no outcomes to evaluate.
+
+2. **Satisfaction: YES — zero open questions.**
+
+3. **Vote: PROMOTE-TO-FIRE.** The protocol specifies the comparison, validity handling, estimands, bootstrap, gates, and verdict rules sufficiently to run.
+
+4. **Forecast:** **P(PROMOTE) = 12%**, a subjective forecast conditional on executing the protocol as written. The promotion threshold is demanding, especially the required +5 pp effect alongside the confidence-interval, seed-consistency, invalid-rate, units, and balanced-strata gates.
