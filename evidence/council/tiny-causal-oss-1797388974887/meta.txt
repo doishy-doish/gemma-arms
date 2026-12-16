@@ -1,0 +1,6 @@
+model=tinfoil/gpt-oss-120b
+reasoning=low
+tools=true
+prompt_file=scratch/tiny-causal-oss-1797388974887.md
+prompt_bytes=2776
+reply_bytes=0
