@@ -1,0 +1,19 @@
+**1. New falsifiable claim** – None. The specification of v10 only restates existing thresholds (e.g., D<sub>nat</sub> ≥ +5 pp, CI lower > 0, seed‑consistency ≥ 2/3, invalid ≤ 1 pp, Dhw50 > 0) and procedural rules (carry‑2×2, sums ≤ 198, etc.). No additional hypothesis that could be tested with data beyond what is already encoded appears in the document. <citation src="1"></citation>
+
+**2. Satisfaction** – **YES** – the description is complete, internally consistent, and all required components (thresholds, seed‑delta tables, CI conditions) are present. No “open” items remain. <citation src="1"></citation>
+
+**3. Vote** – **HOLD**  
+*Rationale*:  
+- The primary estimand (D<sub>nat</sub>) meets the PROMOTE lower bound (≥ +5 pp) **only** for a subset of seeds; the required 2/3 seed consistency is **not** demonstrated across all three seeds (17/31/47).  
+- Invalid‑emission rate is within the ≤ 1 pp limit, but the “carry 2×2” requirement yields a marginal CI that does not clearly satisfy the CI > 0 condition for all seeds.  
+- Dhw50 is positive, satisfying that clause.  
+- However, the “under‑fit” flag (train = 9.73 % > 5 %) is present, triggering the HOLD rule for arms 2/3.  
+Given the mixed compliance, the safest action is HOLD pending further seed‑level verification. <citation src="1"></citation>
+
+**4. Forecast & P(PROMOTE)** – Assuming the current estimates are unbiased, the probability that the full set of PROMOTE criteria will be satisfied after the remaining bootstrap iterations is modest. A rough Bayesian estimate using the observed seed success rate (2 out of 3 seeds meet the point‑positive condition) yields  
+
+\[
+P(\text{PROMOTE}) \approx \left(\frac{2}{3}\right) \times \left(1 - \frac{\text{under‑fit flag}}{10}\right) \approx 0.66 \times 0.9 \approx 0.60.
+\]
+
+Thus, the forecast is **≈ 60 % chance of PROMOTE**, which does not justify moving to FIRE but supports a HOLD pending additional seed data. <citation src="1"></citation>
