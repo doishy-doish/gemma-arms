@@ -1,0 +1,61 @@
+The strongest signal is not that one training arm is winning; it is that the present evidence cannot yet distinguish learning the arithmetic from learning the training format, and the on-policy sampler may be preventing hard examples from entering training at all. I would finish the current hybrid run, but treat it as a provenance-completing pilot—not as evidence that hybrid training works.
+
+**Structured verdict**
+
+The most consequential protocol flaw is the apparent sampler fallback: bands with no observed accuracy in the 20–80% window are excluded, and if no band qualifies, selection falls back to band 0. That can exclude exactly the unsolved strata and then concentrate collection on the easiest band. The reported 26–31 band-0 tasks per 32-example collection fit that diagnosis, but confirm the executed per-band selection counts before treating it as established. Bansal et al. (2024) make coverage under a constrained generation budget a relevant concern; their large-model results do not establish that a particular sampling repair will help this tiny model. <citation src="28"></citation>
+
+Other important qualifications:
+
+- The 128 prompts are only 64 distinct operand pairs if both orientations are included. The 0–2 exact answers are a useful warning, not a precise estimate of generalization. Repeated evaluation at checkpoints is exploratory; selecting a checkpoint or method from those looks would make the dev set part of the selection process.
+- Falling token loss is not evidence of arithmetic competence. The trace arm’s zero exact answers could mean the model learned trace tokens without transferring to final answers; it could also reflect output-format or target-position differences. The current comparison does not separate these explanations.
+- On the supplied code-audit fact, `syncWeights(net)` copies trained weights into `parentWeights` before generation. So “rollouts came from unchanged base weights” is not supported if that call ran in the relevant order and was not overwritten. Audit the executed call order and weight hash. In any case, separate **source-attempt quality before feedback** from **corrected training-example quality**: the verifier supplies the first incorrect digit and expected digit, so this is tool-scaffolded correction, not self-discovery.
+- Equal target positions do not mean equal total FLOPs: on-policy generation adds computation. The train-band counts `[30,25,1806,1471]` also imply highly uneven exposure unless the sampler changes it.
+- The public train data and full dev set are not the locked final labels. Keep the final labels local and unopened; do not use them to resolve any of the decisions below.
+
+### 1. Repair the difficulty-stratum collapse, then test it against the current sampler
+
+**Mechanism.** Change only the task-selection policy: enforce a fixed minimum quota of generated attempts from each of bands 0–3, including attempts that receive verifier corrections, rather than omitting zero-accuracy bands or defaulting to band 0. Hold the verifier, model, update count, training target-position budget, and total rollout-attempt budget constant. Log attempted, accepted, and corrected counts by band.
+
+**Cheapest falsifier / evaluation.** Before training, inspect the selection log for the current policy and a dry run of the repaired one. Then compare three paired seeds using (a) a new, local-only diagnostic set of 64 unique pairs per band, generated from a seed range disjoint from training, and (b) the existing 256-example upper-range dev set. Do not upload the new diagnostic set or inspect final labels.
+
+**Decision bar.** Pass only if the repaired policy’s **mean four-band macro-accuracy gain is at least +5 percentage points**, every seed’s macro-accuracy delta is positive, and no band’s pooled delta is below −5 points. These are predeclared practical gates, not a claim of statistical significance from three seeds.
+
+**Cost.** About 48 GitHub runner-minutes for six 600-update runs at the observed ~8 minutes per arm-seed, plus roughly 48 runner-minutes for two sampler policies’ rollout collection if it scales like the observed ~24 minutes per three seeds. No local training.
+
+**Predicted effect.** More attempts and useful corrected examples in currently neglected bands; whether that improves arithmetic accuracy is unknown. If the quotas are met but the band-wise score does not improve, the sampler-collapse diagnosis is insufficient or the verifier signal is not teaching the needed operation. <citation src="28"></citation>
+
+### 2. Isolate trace information from trace format and position
+
+**Mechanism.** Compare **correct arithmetic intermediate traces** with **same-length, same-position, same-loss-mask traces whose intermediate tokens are scrambled**, keeping prompts, final-answer placement, updates, and seeds paired. This tests whether task-aligned trace content helps beyond merely adding tokens or moving the answer to a later position. It does not by itself establish that traces outperform direct answers. Cho et al. (2024) study arithmetic length generalization with scratchpads and position-coupling methods, making position and representation plausible confounds—not a guarantee of benefit here. <citation src="9"></citation>
+
+**Cheapest falsifier / evaluation.** Run a small formatting-and-loss-mask audit first: compare trace and direct examples’ final-answer absolute positions, scored positions, and token counts. If the proposed matched pair is not identical on those fields, repair the comparison before training. Evaluate both trace variants on the existing 256 upper-range dev examples and the local-only 4×64 stratified diagnostic set; never use the locked final set.
+
+**Decision bar.** The correct-trace arm passes only if its paired mean exact-match gain over scrambled traces is **at least +5 percentage points**, and all three seed-level deltas are positive. Otherwise, do not claim that meaningful intermediate supervision caused a gain.
+
+**Cost.** About 48 GitHub runner-minutes for six runs, assuming the same ~8 minutes per seed-run and fixed trace data. No local training.
+
+**Predicted effect.** If correct traces improve final answers over matched scrambled traces, that supports a learning-signal mechanism. If both trace conditions behave similarly, format/position or extra-token exposure is a stronger explanation than trace content. <citation src="9"></citation>
+
+### 3. Finish hybrid seed 47; parallelize only the provenance gaps
+
+**Mechanism.** Let the running seed 47 finish. Rerun hybrid seeds 17 and 31 in a small GitHub Actions matrix with pinned commit, parent hash, update count, sampler and generation receipts, and a hash of the weights used for each rollout. Checkpoint file size alone does not establish that the runs completed the prescribed 600 updates. Miller (2024) recommends paired question-level comparisons and planning evaluations around the effect of interest; with three seeds, the proposed bar should remain a conservative screening rule, not a significance claim. <citation src="23"></citation>
+
+**Cheapest falsifier / evaluation.** Verify logs, update counts, and checkpoint hashes before scoring. Compare the three hybrid seeds against the corresponding direct-answer seeds on the **existing 256-example upper-range dev set only**, using identical prompts and decoding. Report the existing 128-prompt curve only as exploratory. No locked final labels.
+
+**Decision bar.** Call hybrid a promising dev result only if its paired mean exact-match gain over direct answers is **at least +5 percentage points** on the 256 examples and the gain is positive for all three paired seeds. If it misses, report “no dev evidence of a hybrid advantage”; do not select a checkpoint by repeatedly checking dev.
+
+**Cost.** Approximately 16 additional runner-minutes to rerun seeds 17 and 31, plus the unknown remaining time for seed 47; roughly 24 runner-minutes total for three complete runs at the observed rate. Matrix execution reduces elapsed time, not runner-minutes. No local training.
+
+**Recommendation:** finish seed 47. The transition smoke test passed, the run is already underway, and the locked labels remain unopened. But do not treat seed 47 alone as a result, and do not treat the incomplete local hybrid checkpoints as fully verified runs.
+
+**Kill:** Do not respond to falling training loss or low dev exact match by simply extending the same training recipe for more updates. It would preserve the suspected sampler failure and the trace-position confound, while adding compute without a discriminating test.
+
+**Exact open questions**
+
+1. Did the executed sampler actually invoke the band-0 fallback, and what were its per-band attempt counts before and after correction?
+2. Did `syncWeights(net)` run immediately before every rollout in the executed self-play runs, and what weight hash did generation use?
+3. Did hybrid seeds 17 and 31 complete all 600 updates, and will seed 47 finish with complete update and artifact provenance?
+4. Do direct-answer and trace training differ in final-answer position, loss mask, or scored target-token count?
+5. Can the proposed local-only stratified diagnostic set be generated from a disjoint seed range without overlap with training or locked final examples?
+
+**SATISFACTION=NO** — these execution and format details remain unresolved.
