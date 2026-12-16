@@ -1,0 +1,98 @@
+## Attribution: dose and per-position dilution are the likely cause, and the current receipts cannot separate them
+
+**Dose and per-position dilution (A+B) together carry most of the weight, roughly 60%.** Both reduce how much supervision each trace position gets, and the current receipts cannot tell them apart. The a3 pooled exact is 262/23,820 = **1.10%**, while a1 is 7,842/23,820 = **32.92%**. A1's checkpoint curve is still rising steeply (about 4–8% at 1,200 steps to 21–58% at 2,400), so a3 may simply be before its ignition point.
+
+| Rank | Candidate | My weight | Key receipt | Assessment |
+|---|---|---|---|---|
+| 1 | A+B: dilution and dose (confounded) | ~60% | a3 is 0% at 600 and 1,200 steps, versus a1's 4–8% at 1,200; traceAcc 3.02% | Both shrink per-position supervision. The dilution ratio is smaller than the framing suggests (see below). |
+| 2 | C: parent interference (MSD-silent init vs LSD-first trace) | ~20% | TokenMix cold start 0.00% vs warm 99.25% | Plausible, but only if a3 is parent-initialized. Confirm the init first. |
+| 3 | D: format or size floor at about 100K | ~10% | starlab at 103,055 params learns the same B1 format | Weak. starlab's success came from its STaR loop, and its round-0 supervised accuracy was only 6.5%. |
+| 4 | E: sampler (cellbalanced) | ≤3% | Pooled a2 − a1 = **−0.83 pp** | Cannot explain a 32 pp gap. It is at most a small multiplier. |
+
+**Dilution is smaller than the "5×" framing.** The 5× figure assumes a1 places all its supervision on one answer token. If a1's sampled target is uniform over its 3 answer digits, a1 gets 38,400/3 = 12,800 draws per digit and a3 gets 38,400/5 = 7,680 per trace position. That is a ratio of about **1.7×**, not 5×. Confirming which design a1 uses is one of the open items below.
+
+**Discriminating observable: step-resolved per-position accuracy for a3.** The 21–25% units-digit accuracy is only about 2× chance (10%). Read it together with the carry and tens positions:
+- If the units digit (first emitted, o0) is already above chance while c1, o1, c2, and o2 sit near chance, and this pattern holds at 1,200 and 2,400 steps, that supports A+B.
+- If every position is near chance at both checkpoints, the failure is ignition, which points to C or D.
+- **Falsifier for A+B:** if the arm with equal draws but full-trace supervision (below) does not lift non-units positions, dilution is not the binding cause.
+
+---
+
+## Decisive arm: full-trace supervision at matched draws, one variable changed
+
+**Spec:** TF.js trainer, the same parent-or-fresh init as the a3 baseline, the same stream, the same 2,400 steps and 16 rows per step (38,400 draws), and 5 seeds (17, 31, 47, 53, 67). The only change is that every B1 trace position and the answer are supervised on each row, instead of one sampled target. This isolates supervision density (A) while holding draws fixed, so dose (B) is held constant.
+
+**Pre-registered thresholds (my proposal, not receipts):**
+- **Success:** pooled primary exact ≥ 5% (about 4.5× the 1.10% baseline), traceAcc ≥ 15%, and units-digit accuracy ≥ 40%. The paired cluster-bootstrap 95% CI for the mean per-seed Δ(exact) versus the a3 baseline must exclude zero.
+- **Kill:** pooled exact < 2.0% and traceAcc < 6% at 2,400 steps. Also kill if the CI includes zero and the pooled Δ is below 3 pp.
+
+**Estimator:** paired cluster bootstrap over the 1,200 pair-disjoint primary clusters (same clusters for both arms, B = 10,000), with per-seed Δ averaged over 5 seeds. With only 5 seeds and the observed seed variance (a2 went from 4.3% to 68.1% between 1,200 and 2,400 steps), the seed-level sign count is the binding constraint. Report it alongside the bootstrap CI.
+
+**What each outcome means:**
+- Success supports A (dilution) as the binding cause.
+- Kill, with per-position accuracy still flat, shifts weight to B (dose) or C (init), and the next arm should be ×10 dose or fresh-init.
+
+---
+
+## Matching rule: count supervised token-gradients, and hold draws fixed when testing dilution
+
+The honest budget unit is **supervised token-gradients** (rows × supervised positions per row). Draws are the right unit only when the experiment varies supervision density while holding draws fixed, as the decisive arm does. Wall-clock is a secondary check, since per-step cost rises with the longer sequence.
+
+Arithmetic, assuming about 5 supervised positions per row for the full B1 trace and 3 for a1:
+- Baseline a3: 16 rows × 1 target = 16 supervised tokens per step. At 2,400 steps that is 38,400 token-gradients.
+- Full-trace a3 at equal draws (2,400 steps): 16 × 5 = 80 per step, or **192,000** token-gradients, which is 5× the baseline.
+- Full-trace a3 at equal token-gradients: 38,400 / 80 = **480 steps**.
+- a1 at 2,400 steps with about 3 positions: 16 × 3 × 2,400 = **115,200** token-gradients.
+
+Pick the equal-draws arm for the attribution test, and report the equal-token arm as a control.
+
+---
+
+## Latest edition: starlab-class STaR is still the best-documented B1 result at this size
+
+**No receipt in the packet shows any axis beating starlab's 58.2% at ≤1M parameters.** Here is each axis, based on the numbers you supplied. I have not verified them independently in this turn.
+- **Latent recurrence (TokenMix):** 99.90% at 49.5 ms versus visible CoT at about 99.9% at 389.5 ms. This is a latency win with accuracy parity, not a learnability win. Answer-only is 82.0%.
+- **m-ladder theory (CoT-Arithmetic):** 100% at 10k problems × 50 epochs, and k1 needs about 2k problems. This is a dose and curriculum result on a different task, not a superseding method for B1.
+- **Filler/pause tokens (protoreasoning):** the content ablation shows content matters. It does not show a method that beats trace-based training.
+- **Separator-slot silent compute (2610.06605):** the packet reports 1% to 89% without CoT. I have not verified this, and I do not know its model size or task. Treat it as unverified.
+
+**The bar to beat:** starlab's 58.2% against a matched control of 10.5%, a gain of about +47.7 pp from the STaR loop. Its seeds are bistable (13.6%, 70.1%, 90.9%), so a single-seed comparison is not meaningful. Our a3 is supervised-only, so beating starlab requires either a matched STaR arm or a better supervised result. Our internal bar is a1's 33%.
+
+---
+
+## Engine upgrades: one first upgrade
+
+| Part | Best upgrade now | Expected effect (my prior) | Cost | Risk to HR-081/083 comparability | Evidence |
+|---|---|---|---|---|---|
+| Propulsion | Full-trace supervision, same draws (the decisive arm) | +2 to +8 pp exact; traceAcc +10 to +25 pp | About 1× a3 GH-minutes per cell | Low, since draws and init are unchanged | A+B ranking above |
+| Fuel | Warm-curriculum init (parent-initialized) | Large if C is correct; 0 to +20 pp | Moderate; needs a new parent | High, since it changes the init | TokenMix 0% cold vs 99.25% warm |
+| Body | Keep ~100K | None now | None | None | starlab success at 103K |
+| Engine type | Keep visible B1 trace | Unknown until propulsion is tested | None | None | starlab's B1 format |
+| Metals | Keep LSD carry format | Unknown | Low | High | Not yet tested |
+| Gearing | Keep cellbalanced sampler | ≈0; a2 − a1 = −0.83 pp | None | None | a2 vs a1 |
+
+**First upgrade overall: propulsion (loss masking), with full-trace supervision and draws held fixed.** It is the cheapest test and it directly tests the top-ranked cause.
+
+---
+
+## Forecast
+
+**P(pooled exact ≥ 20% AND traceAcc ≥ 50% under pair-disjoint primary) ≈ 0.05, 80% interval 0.01–0.15.** Reaching 20% requires roughly an 18× gain over the a3 baseline, and traceAcc of 50% requires near-correct traces. I put most of the probability mass on the A+B arm only if full-trace supervision is the binding cause. The gated verdict is pending GH full-stream evals, so these numbers may shift.
+
+---
+
+## Sources
+
+These are the sources I relied on, all taken from your packet. I did not run searches in this turn, so I have not independently verified them.
+- Repos and papers from your packet: starlab (GitHub), ChainOfThought-Arithmetic (GitHub), tiny-math (GitHub), protoreasoning, TokenMix, arXiv 2610.06605 (unverified).
+- Internal receipts: HR-081, HR-083, doc25, doc26, doc30.
+
+---
+
+**HOLD.** Open items:
+1. Verify that traceAcc 3.02% is identical for s17 and s31 from raw counts, since an identical value across two seeds could indicate a logging or metric bug.
+2. Confirm a1's target design: a single answer token or uniform over answer digits. This sets the dilution ratio at 5× or about 1.7×.
+3. Confirm whether a3 is parent-initialized or fresh-initialized, which decides whether C is testable as stated.
+4. Verify starlab's 10.5% matched control and 6.5% round-0 accuracy against the repo.
+5. Verify arXiv 2610.06605's 1%→89% claim, including its model size and task.
+6. Wait for the gated GH full-stream verdict before accepting any baseline number as final.
