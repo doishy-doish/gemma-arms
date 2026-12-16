@@ -1,0 +1,64 @@
+## Preregistered decision
+
+**Run 24 collections, 32 generated-task slots per collection, with floor-2 proportional quotas**: `[2, 2, 15, 13]` in band order `[30, 25, 1806, 1471]`. Use the three fixed training seeds `0, 1, 2`; treat them as fixed runs, not a random sample of all possible seeds. This tests the **on-policy bundle against direct training**, not any claim about internal arithmetic or a separate RL mechanism.
+
+### Allocation choices
+
+| Allocation | Exact slots per 32-row collection | At 24 collections, per seed | Objective actually tested |
+|---|---:|---:|---|
+| Floor 2, proportional remainder | `[2, 2, 15, 13]` | `[48, 48, 360, 312]` | Fixed, bank-size-proportional mixture with a minimum for every band |
+| Floor 4, proportional remainder | `[4, 4, 13, 11]` | `[96, 96, 312, 264]` | Fixed mixture that deliberately gives more weight to the two small bands |
+| Failure-weighted remainder | Dynamic: reserve 2 per band, allocate the remaining 24 | Exactly 768 total slots; per-band totals depend on observed failures | Adaptive curriculum that shifts later collections toward bands with higher observed failure rates |
+
+For the failure-weighted option, a deterministic version would use each band’s smoothed rate `(failures + 1) / (attempts + 2)` from completed prior collections, then allocate the 24 remainder slots by largest remainder, breaking ties by band order. The first collection has no prior observations, so the remainder is split equally: `[8, 8, 8, 8]` total slots across bands. This rule handles no observations and equal all-success or all-failure rates without a zero denominator, but it tests an adaptive mixture, not a fixed allocation.
+
+### Collection frequency
+
+| Schedule | Collections per seed | Total generated-task slots per seed | Slots per band per seed under floor 2 | Replay row draws per seed |
+|---|---:|---:|---:|---:|
+| 24 collections | 24 | 768 | `[48, 48, 360, 312]` | 9,600 |
+| 4 collections | 4 | 128 | `[8, 8, 60, 52]` | 9,600 |
+
+At 4 collections, each refresh spans 150 optimizer updates, so each buffer row has **75 nominal replay draws**; at 24 collections, each spans 25 updates, so the nominal figure is **12.5 draws per row**. Four collections therefore tests infrequent refresh and heavier reuse, not the same exposure schedule with fewer administrative checkpoints.
+
+Across three seeds, the recommended floor-2 design has **2,304 planned task slots**: `[144, 144, 1,080, 936]`. The rival floor-4 design at 24 collections has `[288, 288, 936, 792]` slots across the three seeds.
+
+**Steelman for floor 4:** the small bands may need more representation to be learned reliably. **Why it is not the primary design:** it allocates 96 slots per seed to bands with only 30 and 25 pairs, forcing at least 66 and 71 repeat slots, respectively, even if every pair is used once first. Floor 2 still forces repeats—at least 18 and 23—but less severely. The cheapest decisive check for this repeat-coverage concern is a sampler-only enumeration of pair IDs against the two quota vectors; it needs no training or final-label access.
+
+## Sampling and attempt rules
+
+Within each band, select an unordered pair from the **globally unused pairs first**, using the run’s deterministic seeded RNG. Mark a pair used when it is first attempted, including when generation fails. Once all eligible pairs in that band have been attempted, sample with replacement from that band’s pairs that remain below the generation-attempt cap. Thus repeats are explicit and logged, not a silent fallback.
+
+A pair may receive at most **20 generation attempts total, including its initial attempt**. Every failed, invalid, timed-out, or missing generation attempt counts toward that cap and is logged with its pair, band, attempt number, and outcome. For an unfilled slot, try another eligible pair in the same band under the same unused-first rule. Do not transfer slots to another band. If all pairs in that band reach the cap before the slot is filled, leave that slot missing, log the reason, and mark the collection as an execution failure; do not silently backfill it or train on a shorter buffer. A repeated pair is allowed only after that band’s unused eligible pairs have been exhausted.
+
+Record these quantities separately—do not infer one from another:
+
+- **Planned task slots:** 768 per seed in the recommended design.
+- **Generation attempts and cap hits:** count each attempt, including failed attempts; this total can exceed the slot count.
+- **Unique unordered pairs attempted:** report the observed count by band; the maximum available is the corresponding band bank size.
+- **Verifier drafts and tokens:** log each draft and token count separately; these totals are not supplied by the facts and should not be guessed.
+- **Replay row draws:** 400 per 25-update collection, or 9,600 per seed across 24 collections.
+- **Supervised target positions:** **16 per optimizer update**, so **9,600 per seed** at 600 updates and **28,800 across three seeds**.
+- **Wall clock:** record actual elapsed time per run; it is not implied by any of the counts above.
+
+## Execution, controls, and integrity
+
+Use the same GH Node runtime for every arm. The local/GH runner bytes match SHA `a522b70dd60e0f839f6d2c1e62881c167cd062a0f81de0f21465d07da70e3cdf`, but that alone does not bind older checkpoints, and the browser runtime differs. Bind each run’s manifest to the runner SHA and parent SHA `8edc86a2aaff9b39f3922e84ba370edf0beafc98e4f7dd718c6842f83bf30b9c`. **Rerun the direct controls on GH with the same runtime unless a contemporaneous, hash-bound manifest for those receipts is found.** Do not add a binary-RL arm.
+
+The final-label manifest was parsed in a metadata-only audit: the worker returned IDs, keys, and counts, but did not display answer values, score them, or use them for model selection. Record this as a procedural deviation. Preserve the labels from further access; keep the prior split-hash, disjointness, and label-validity audit record. Freeze checkpoints and the scoring script before the one-time final scoring. The final labels and splitter are not in the public repo; do not move them there.
+
+Keep the 256-item upper-2 dev set **tune-only**. Do not use dev efficacy to suppress the planned final scoring. Only an integrity or execution failure may block final access.
+
+## Primary final metric and decision thresholds
+
+For each stable test ID, score **pair-both-orientations correct**: the ID succeeds only if both orientations are correct. The primary metric is the pooled success rate over the 512 `test2-*` IDs and 512 `test4-*` IDs; since the strata have equal size, this weights them equally. Compare the bundle with direct controls using the paired difference in percentage points.
+
+Use a **stratified paired bootstrap over unordered test IDs**: resample 512 IDs with replacement within each stratum, keeping both orientations together and preserving the same sampled IDs across arms and all three seeds. Run 10,000 replicates and report the percentile 95% interval. Seeds are fixed at 0, 1, and 2; the interval reflects benchmark-item resampling conditional on those runs, not uncertainty across all possible training seeds. Report each stratum’s point estimate as a guardrail, not as a separate efficacy gate.
+
+- **GO:** pooled lift is at least **+2 percentage points**, the 95% interval’s lower bound is above 0, and neither stratum’s point estimate is below **−2 points**.
+- **KILL:** the 95% interval’s upper bound is below **+2 points**; this rules out the preregistered minimum useful lift.
+- **INCONCLUSIVE:** all other outcomes.
+
+These thresholds govern the bundle’s efficacy conclusion, **not access to the already planned final scoring**. Do not select checkpoints or alter the plan based on final results.
+
+**SATISFACTION=YES** — the allocation, collection schedule, sampling/exhaustion behavior, accounting, controls, metric, thresholds, integrity handling, and final-access rule are specified.
