@@ -1,0 +1,58 @@
+**Verdict: the language tier is not first. Profile the TF.js step, then try a PyTorch CPU port, and write C or Rust only if the profile says the training step itself is the cost.** The 12.2 draws/s baseline doesn't show that dispatch is the bottleneck, and at 100K parameters PyTorch is mostly compute-bound, so most of the speedup a C loop could deliver is probably available without a rewrite.
+
+## Core arithmetic (Q1, L1)
+
+| Quantity | Value | Source |
+|---|---|---|
+| Wall time per training step | 3150 s / 2400 steps ≈ **1.31 s/step** | Your baseline |
+| Tokens per step | 16 × 32 = 512 | Your config |
+| FLOPs per step (≈6·P·T) | 6 × 100,032 × 512 ≈ **0.31 GFLOP** | My arithmetic, ignores attention and sampling |
+| Effective TF.js throughput | 0.31 / 1.31 ≈ **0.23 GFLOP/s** | My arithmetic |
+| Single-core AVX2 fp32 peak | ~100 GFLOP/s (32 FLOP/cycle × ~3 GHz) | My estimate |
+| Realistic autovec small-matmul | ~5–15 GFLOP/s per core | My estimate, needs measuring |
+| Per-op eager dispatch overhead | ~5–10 µs per op (unverified here) | Estimate, not searched |
+
+At roughly 200 ops per step, PyTorch dispatch costs about 1–2 ms per step. Compute at 20 GFLOP/s effective is about 0.31 GFLOP / 20 GFLOP/s ≈ 15 ms per step. Dispatch becomes equal to compute at about **10–15K parameters** for bs16 × ctx32 on a laptop-class CPU. Doubling the batch roughly halves that crossover. At 100K parameters you are about 7–10× past the crossover, so PyTorch dispatch is roughly 10% of its step time, not the dominant cost. The claim that dispatch dominates at this scale is refuted on arithmetic, pending a measurement.
+
+The bigger problem is TF.js. If it has about 200 ops per step, 1.31 s/step implies about 6.5 ms per op, which is far above typical dispatch costs. Either the op count is much higher, or most of the time sits outside the training step, most likely in per-draw sampling or the data loop. The spec doesn't say whether "draws" include autoregressive generation, and that is the first thing to pin down.
+
+## Anomalies (Q2)
+
+**Most surprising: the baseline is 0.23 GFLOP/s effective, about 40× below what this matmul size can reach on one core.** The likely mechanisms are an unbatched sampling loop (up to 32 forward passes per draw), the Adam update running per-variable in JS, or the TF.js CPU backend being slow. A C rewrite of the trainer would fix none of these if the cost is in sampling. Self-falsifier: if forward, backward, and optimizer together take under 20% of the 1.31 s/step, the C trainer cannot deliver 10× and this thesis is dead.
+
+**L2 is weaker than the gate suggests.** A gradient check at 1e-4 absolute is meaningless when gradients are around 1e-6, because a fully wrong gradient of that size passes. Use per-tensor relative error with an absolute floor. Parity on one step also cannot catch Adam bugs: a wrong bias-correction step counter, epsilon placed outside the square root, or decoupled versus L2 weight decay will show up only in parameter trajectories. Gradient parity is necessary but not sufficient. You need a trajectory test.
+
+**The llm.c precedent is weaker than stated.** The only evidence I found is an unvetted Hackaday comment claiming llm.c's CPU implementation runs about 6× slower than PyTorch's CPU path, despite compiler optimizations <citation src="1"></citation>. Treat "competitive wall-clock" as unverified.
+
+**L5 is not a variance fix.** Fixed reduction order gives run-to-run bit reproducibility, which helps debugging. It does nothing for the 20.2 pp between-seed SD, which is real outcome variance. The determinism bonus is real but does not reduce the SD you care about.
+
+## Falsifier milestone (Q3)
+
+- **M0, profile (1 day, ~1 GH runner-hour):** time sampling, forward, backward, and optimizer separately for the TF.js trainer. **Kill** if the train step is under 20% of 1.31 s/step.
+- **M1, gradient parity:** C versus TF.js on identical weights and batch. Per-tensor relative error ≤1e-4, absolute floor 1e-8.
+- **M2, trajectory parity:** 200 Adam steps on a fixed seed. Parameter relative drift ≤1e-5 at step 200, and loss curves matching within 1e-4.
+- **M3, throughput:** same GH `ubuntu-latest` runner for both, median of 5 runs, measured as draws/s including sampling. **Pass** at ≥10× TF.js. **Kill** below 3×.
+- **Compute:** about 1–2 runner-hours for benchmarking.
+- **Dev hours (estimate):** 50–80 hours for hand backprop through attention, LayerNorm, and MLP, plus AdamW, sampler, and tests. Two dev weeks at 30 hours a week is tight.
+
+## Language choice (Q4)
+
+I pick **Rust**. Both C and Rust go through LLVM, so raw kernel speed is nearly identical, and numbers like "−march=native versus −O3" matter more than the language choice. Rust's bounds checks catch the shape-indexing bugs that hand backprop produces, which is the main risk. Bounds checks add roughly 5–10% in hot loops, and you can switch to unchecked indexing after tests pass. For GCC or clang, avoid `-march=native`: GH runner CPUs vary across the pool, so pin `-march=x86-64-v3` and set `-ffp-contract=off` to prevent FMA-driven differences. C is faster to write only if the team already knows it. C++ adds the most complexity for no benefit here.
+
+## Flexibility price (L4)
+
+Assume each architecture change costs 4–8 hours in C with parity re-checks, versus 0.5–1 hour in Python. That is a real cost, and C only pays if you run many seeds. Seed SD of 20.2 pp means a ±5 pp 95% CI needs about **63 seeds per cell** (1.96 × 20.2 / 5 ≈ 7.9, squared ≈ 63). For 15 cells at 3150 s each, that is about 2.98 M s, or **~830 CPU-hours**. A 10× speedup brings it to about 83 hours. That is where the C loop earns its keep: seed-count scaling, not single-run speed.
+
+## Data request (Q5)
+
+Run one profile: per-step timing breakdown of the current TF.js trainer (sampling, forward, backward, optimizer), plus the same architecture's step time in PyTorch CPU at bs16. If sampling dominates, neither a C loop nor a PyTorch port matters for the trainer. If the PyTorch step is already under 50 ms, the port alone gets most of the gain.
+
+## Forecast (Q6)
+
+**P(C loop reaches ≥10× TF.js draws/s at grad parity ≤1e-4 within 2 dev-weeks) ≈ 15%.** The main reasons are the unknown sampling share and the hour estimate.
+
+**Verdict:** after a PyTorch port, conditional on the profile. Not first, and not never if the profile shows the training step dominates and you need the seed count.
+
+**First milestone:** M0 profile, with a kill at under 20% training-step share.
+
+SATISFIED: **NO**. Open question: how many of the 38,400 draws per cell involve autoregressive sampling, and how many architecture changes do you expect in the next quarter?
