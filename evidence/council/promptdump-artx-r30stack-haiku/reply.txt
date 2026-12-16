@@ -1,0 +1,86 @@
+**Starlab shows more promise as a training recipe, and our stack shows more promise as a measurement instrument. The next budget should go to porting our recipe's loss and batch settings, after a fresh-init control that needs no port.** I did not re-fetch the repos or receipts in this pass. Every number below comes from your brief, and I flag where it is missing or inconsistent.
+
+| Axis | Ahead | Why |
+|---|---|---|
+| Framework / loss masking / batch schedule | Starlab and CoT-Arithmetic | Both use answer-token loss and standard batched optimizers. Ours supervises **one target per row** (16 per step), so most of each forward pass is discarded. |
+| Init | Unclear, leaning starlab | Starlab and CoT-Arithmetic train from scratch, so their results are clean. Our parent-continued init is the active confound behind our 21–58% numbers. |
+| Format granularity | Tie, leaning starlab | Our B1 is starlab's exact format. Starlab's round-0 accuracy (2.9–10.2%) shows format alone does not carry it. CoT-Arithmetic's m-ladder is a separate, unproven arm for us. |
+| Positional encoding | No basis to rank | No receipt compares RoPE against absolute positions at this scale. |
+| Eval rigor | Ours, clearly | Pair-disjoint primary, 5 seeds, cluster bootstrap, per-digit gates. Starlab has n=3 and no pair-disjoint gate. tiny-math has 1 seed per cell. |
+| Loop extensibility | Starlab | Its STaR loop is the only demonstrated ~100K think→verify→refit loop. We have none yet. |
+
+**Top claim:** the largest gap is the recipe (answer-token loss, batch and optimizer), not the format. Porting it at matched draws should lift a3's primary exact by **at least 10 pp**. **Falsifier:** after 5 seeds, the paired effect is under 5 pp or its CI includes 0, or a3 is no better than a1.
+
+---
+
+## Attribution control (Q2)
+
+The single control that isolates parent-init is **a1 with fresh random init**, with the same stream, format, 2,400 steps and 38,400 draws, run on 5 seeds. It needs no port and can run on the current TF.js stack.
+
+**Decision rule:** the paired difference (parent minus fresh), with a stratified cluster bootstrap 95% CI, decides the matter. Init is **active** if the lower CI bound is above 0 and the effect is at least 10 pp. Init is **inert** if the upper CI bound is below +5 pp. Anything in between is HOLD.
+
+Two things stand out in the receipts. CoT-Arithmetic's direct format got **8.33% with far more draws** (about 500k) on a harder 3-digit task, so dose alone does not explain our 29–58%. Our **a2 (cell-balanced) sits below a1 at every seed** so far (21.0–24.0% vs 29.0–58.1%), which suggests the balancing did not help. Coverage and dose are separable with a half-dose arm (1,200 steps, same init and stream). A steep 1,200→2,400 curve means dose-limited. HR-081 (0/4,764) is confounded with coverage and steps, and I cannot confirm its config from the brief.
+
+---
+
+## HR-084 port spec (Q3)
+
+**Budget mismatch to fix first:** bs256 at 2,400 steps is **614,400 draws**, which is 16× the 38,400 draws in HR-083. Keep draws as the primary matched budget, so use **150 steps at bs256 = 38,400 draws**. Report a 2,400-step bs256 arm separately. Log supervised answer tokens and wall-clock as secondary metrics, since answer-token loss raises supervised tokens per draw several-fold.
+
+**Parity bar before any cell fires (proposed thresholds, not receipts):**
+- Load TF.js weights into PyTorch and check RoPE pairing convention, RMSNorm epsilon, SwiGLU ordering and causal mask.
+- Logits on a fixed probe of 512 prompts across all 32 positions: max absolute difference ≤1e-4 in fp32, with 100% argmax agreement.
+- One-batch gradient parity: relative error ≤1e-3.
+- 200-step loss curve within 2% of TF.js.
+
+---
+
+## STaR phase-2 on a3 (Q4)
+
+Use **5 seeds** (matching our protocol), not 3. Keep starlab's shape: 6 rounds, k=8 drafts at temperature 1.0, verifier-keep, and a gold seed of about 240 examples.
+
+**Ignition predictor (pre-registered):** round-0 exact ≥5% on the primary-disjoint dev set. Starlab's three points (2.9%→13.6%, 6.4%→70.1%, 10.2%→90.9%) put the cut in the gap between 2.9 and 6.4. Three points cannot pin a threshold, so this is a guess to test. **Kill-condition:** any seed at round-0 ≥5% that ends under 30%, or below 5% that ends at or above 50%.
+
+**Pool disjointness:** draw gold and draft pools only from the stream, which already excludes primary. Reject any item whose oriented pair falls in the primary's clusters. Log the overlap count every round, and it must be 0.
+
+---
+
+## Filler control and mechanism ranking (Q5 + ranking)
+
+**Filler control: defer.** It identifies content effects, given equal length, which a1-vs-a3 cannot. Our current question is whether the stack learns at all, so it is not needed yet. Revisit it only if a3 beats a1 with a CI above 0.
+
+**Mechanism ranking (highest priority first):**
+1. **Fresh-init control**, on the current stack. Cheap, and it decides how to read everything else.
+2. **Answer-token port (HR-084)**, at matched draws. Largest expected gain, once parity passes.
+3. **STaR on a3.** Only after the a3 verdict and port parity.
+4. **Dose arm** (1,200 vs 2,400 steps). Cheap and tells us whether we are dose-limited.
+5. **m-ladder (split/k1) arm.** Only if a3 stays below 20%.
+6. **Filler control.** Deferred.
+7. **Scale above 100K.** Out of scope for this constraint.
+
+---
+
+## FORECAST (Q6)
+
+**P ≈ 0.30 (80% interval 0.12–0.45)** that HR-084 plus STaR reaches fresh exact ≥20% and units ≥60%. The event needs both halves, and I put roughly 0.55 on the exact half and about 0.5 on the units half given the exact half. **My milestone:** if the a3 verdict is under 20% at matched draws, or the fresh-init control shows init inert with a3 under 30%, drop this to about 0.10.
+
+---
+
+## Missing numbers and open items
+
+- The a3 verdict (3 cells still training) is pending. It gates the STaR choice.
+- The "units ≥60%" gate is undefined in the brief. I assumed it means the rest-tens/units gate from doc25/26.
+- The stream count does not reconcile. 3,850 stream pairs plus 4,764 oriented primary pairs does not obviously partition the 10,000 ordered pairs. Please attach the partition file.
+- HR-081's arm config is not in the brief.
+- No receipt exists for PyTorch throughput, which we need for wall-clock matching.
+
+**Sources (as given in the brief; not re-verified in this pass):** arXiv 2307.03381; arXiv 2610.06605; arXiv 2610.09003; arXiv 2608.04980; GitHub Lesereingrape/starlab; GitHub Neil-Deshpande29 (ChainOfThought-Arithmetic); GitHub Its-Atharva-Gupta (tiny-math); GitHub Beneii (TokenMix); internal HR-081/HR-083 receipts (doc25/26/30).
+
+HOLD
+1. Supply the a3 verdict (3 cells pending) before choosing STaR.
+2. Run the fresh-init a1 control on 5 seeds, using the decision rule above.
+3. Redefine HR-084's budget as 150 steps at bs256 = 38,400 draws, with a 2,400-step arm separate.
+4. Pass the parity bar (logits, argmax, gradients, 200-step curve) before firing any PyTorch cell.
+5. Define "units ≥60%" against the doc25/26 gate text.
+6. Reconcile the 3,850 stream count against the 10,000-pair partition.
+7. Attach the HR-081 arm config.
