@@ -1,0 +1,53 @@
+## Evidence ledger
+
+- “The original arms used three seeds, 600 updates, and batches of 16×16 target positions.” **FOLLOWS.** That implies 153,600 target-token positions per seed, or **460,800 across three seeds per arm**. The draft’s “28,800 target positions total” instead equals 600×16×3 sequence slots; it is not the token-position count if each of the 16 sequences contributes 16 target positions. **STRAYS** as worded; reconcile the unit before quoting costs.
+- “The old direct receipts identify the parent SHA, seeds, schedule, and checkpoint hashes, but omit the source hash.” **FOLLOWS.** Those receipts support some provenance, but do not by themselves establish which training-source bytes produced the checkpoints.
+- “Parent parity proves the old training run’s provenance.” **STRAYS.** The 3.755e-6 parity maximum concerns parent-model parity, not the direct checkpoints’ training code or data lineage.
+- “The sampler could silently route to band 0, and later rollout rounds were observed there.” **FOLLOWS.** “The exact historical fallback count and replay exposure are known” **STRAYS**: the per-item receipt needed to reconstruct them is absent.
+- “Corrected feedback supplies the expected value of the first wrong digit.” **FOLLOWS.** Therefore an accuracy change cannot, by itself, establish that the model learned internal arithmetic rather than using the revealed value. No internal-arithmetic claim is supported.
+- “The dev set is tuning-only, and final labels and splitter were not exposed in the audited public branch.” **FOLLOWS.** “Dev can serve as an unbiased final efficacy test” **STRAYS.**
+- “R2 OSS has advised something.” **STRAYS.** Its dispatch and retry status are pending. The cited R1/R2/R3 facts do not establish an R2 OSS recommendation.
+- “The completed GH hybrid run is a control.” **STRAYS.** It is a diagnostic hybrid run, not a direct control; hybrid17/31 are unreceipted and quarantined.
+
+## Decisions and comparisons
+
+**Direct controls:** Don’t automatically rerun them, but don’t treat the missing source hash as repaired by parent parity. First attempt the cheapest provenance bridge: locate the exact archived training-source snapshot, data, configuration, and run manifest, then verify their hashes and a manifest or other contemporaneous record that binds them to each direct checkpoint hash. Check the checkpoint metadata and logs for the same linkage. A hash calculated today is useful only if it can be linked to the old run. If that bridge cannot be made, the old direct results remain exploratory comparators; a clean confirmatory comparison requires rerunning direct controls under the frozen protocol. This is a provenance decision, not something the receipts settle.
+
+**Four versus 24 collections:** Assuming 32 generated tasks per collection, four collections mean 128 task slots per seed (384 across three seeds); 24 mean 768 per seed (2,304 total). With 16 draws per update, a 32-item buffer sampled for 100 updates yields 1,600 draws, or **50 nominal draws per item**. If a 32-item buffer is replaced every 25 updates, it yields 400 draws per collection, or **12.5 nominal draws per item**. Thus the four-collection design does **not** support a claim of lower replay under those explicit buffer assumptions. Actual per-item exposure still needs logging; the missing historical receipt prevents reconstructing it. The 24-collection design costs six times as many generated task slots. Runtime for that generation increase is not established by the GH runtime.
+
+**Exact batch allocation:** The four training-band counts sum to 3,332. A reproducible, non-arbitrary comparison is to reserve the stated minimum per band, then apportion the remainder in proportion to those counts using largest remainders. That gives:
+
+| Per-collection rule | Exact band quotas, in listed band order | Four collections: tasks per seed | 24 collections: tasks per seed |
+|---|---:|---:|---:|
+| Minimum 2 per band | [2, 2, 15, 13] | [8, 8, 60, 52] | [48, 48, 360, 312] |
+| Minimum 4 per band | [4, 4, 13, 11] | [16, 16, 52, 44] | [96, 96, 312, 264] |
+
+These are quotas, not proof of unique coverage. For example, with minimum 2 and 24 collections, the first two bands receive 48 slots each, exceeding their 30 and 25 available training pairs; selection must therefore repeat examples unless the task definition or source pool changes. Log pair IDs and repeats.
+
+For an empirical-frequency stochastic mixture, the per-task probabilities are exactly [30/3332, 25/3332, 1806/3332, 1471/3332]. Its expected counts per 32-task collection are approximately [0.288, 0.240, 17.34, 14.13]. It provides no per-collection floor; in particular, rare bands can be absent. Don’t substitute an unspecified “mixture” or silently chosen weights for this distribution. My protocol preference is **24 collections with the minimum-2 quotas** if the goal is repeated, guaranteed representation of all four bands while lowering nominal replay per task. Minimum 4 instead doubles the rare-band floor but further increases repeats in the two small bands. The receipts do not determine which floor is best; that is a design choice to freeze before training.
+
+**Attempt cap:** If “cap 20” means at most 20 generator attempts per requested task, including its first attempt, the maxima are 2,560 attempts per seed for four collections and 15,360 per seed for 24; across three seeds, 7,680 and 46,080. A cap limits attempts, not replay. Log all attempts—including failures—and all subsequent replay draws. If “20” means something else, the cap totals change and must be defined before use.
+
+The supplied cost estimate of 28,800 counts 16-per-update sequence slots across three seeds. Under the stated 16×16 target-position batch, the corresponding total is **460,800 target-token positions**. The 2,304 refreshed tasks figure is consistent with 24 collections ×32 tasks ×3 seeds. The existing GH run is a rough runtime reference, not evidence for the time needed by the revised sampler or generation schedule.
+
+## Steelman, falsifier, and evaluation gate
+
+The strongest case for Haiku’s proposal is that deterministic, no-training sampler tests are cheap and directly target the known bug; four collections minimize the generation burden; and a corrected arm across the three original seeds avoids adding a binary-reward arm that the supervised runner does not implement. Reusing direct controls is sensible **if** their provenance bridge succeeds. The exact replay calculation above defeats only the claim that four collections, under the stated buffer schedule, are a low-replay design. It does not prove four collections could never be useful for another objective.
+
+A precise falsifier for the sampler-fix mechanism—“the revised sampler prevents *silent* band-0 fallback”—is: run preregistered 0%-eligible, 100%-eligible, and mixed-eligibility fixtures; **any** case in which selection falls through to band 0 without an explicit, logged, preregistered fallback event falsifies that claim. These tests validate sampler behavior, not learning or arithmetic competence.
+
+A dev efficacy gate should **not** cancel the already planned one-time locked assessment based on whether the results look promising. Because dev has been repeatedly viewed and used for tuning, using its efficacy to decide whether to reveal final performance creates selective assessment. Dev may block final assessment for a preregistered integrity or execution failure—such as a broken checkpoint or invalid labels—not because efficacy is low. If resource constraints force cancellation, report the final test as unrun; do not present dev as a replacement.
+
+One operational **GO/KILL gate**: after the protocol and analysis are frozen, compare corrected self-play with direct on the locked final sets using the **underlying problem pair** as the cluster (both orientations stay together). GO only if corrected self-play exceeds direct by at least **5 percentage points** in pooled pair-both-orientations accuracy, the paired 95% cluster-bootstrap interval for that difference is wholly above zero, and the seed-level difference is positive in at least two of the three seeds. Otherwise KILL the claim of a demonstrated improvement under this gate. Report each test stratum and each seed regardless; do not treat this small, fixed-seed gate as proof of generalization or of a particular mechanism.
+
+## Open questions and status
+
+1. Can the old direct checkpoints be cryptographically or contemporaneously linked to the source, data, and configuration? **Unresolved; retrieve and check before deciding whether to rerun direct.**
+2. Do the final manifests define stable pair IDs that join both orientations and identify the clustering unit? **Unresolved; required before applying the proposed gate.**
+3. Does the sampler implement the chosen exact quotas, tie-breaking, and repeat policy, and log every attempt, selected task, fallback, and replay draw? **Unresolved until specified and tested.**
+4. Is the cap of 20 attempts per task, including the initial attempt? **Assumed for the calculations; must be frozen explicitly.**
+5. Which floor—2 or 4—will be used? **A design choice, not an evidence-derived answer.** I recommend 2 for the stated coverage/replay tradeoff, but the evidence cannot settle the objective.
+6. Will the study make any claim beyond the bundled corrected-self-play-versus-direct package comparison? **No mechanism claim is justified by current evidence; freeze the claim scope before final evaluation.**
+7. Is the locked-test manifest and one-time access procedure in place? **Not established by the supplied facts; verify before opening any final labels.**
+
+**SATISFACTION=NO.** The evidence supports resolving the protocol direction, but these provenance, manifest, implementation, and specification questions remain open. No training is authorized or dispatched here.
