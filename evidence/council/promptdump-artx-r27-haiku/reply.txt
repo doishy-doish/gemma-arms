@@ -1,0 +1,77 @@
+**C3 ranks first because it is the only candidate that breaks two walls (W1 and W2) with one change. Every other option leaves at least one of them in place.**
+
+## Ranking against the walls
+
+| Rank | Candidate | Breaks | Does not break | Verdict |
+|---|---|---|---|---|
+| 1 | C3 range-complete data | **W1** (sums ≥100 put a nonzero hundreds digit into targets); **W2** (tens 5-9 appear in operand position) | W5 only partly; needs balancing and per-digit reliability | Run now |
+| 2 | C4 carry-token scratchpad on C3 data | **W1** structurally (carry becomes an explicit trained state); **W5** (each step is a local function of a, b, carry-in) | W2 unless C3 data is used | Run as arm 3 |
+| 3 | C5 phase-0 anchor rehearsal | Indirectly W4 (keeps parent circuits stable) | W1, W2 | Add only if budget allows |
+| 4 | C1 dose, 2400-6000 steps | None directly; may reduce W4 variance | W1, W2 (no gradient toward hundreds=1 or tens 5-9 at all) | Conditional extension only |
+| 5 | C2 drop pad3 | Removes the constant-token artifact | W2; with no carries in sum<100 data, W1 persists | Fold into C4 |
+| 6 | C7 1M scale | Possibly W4 | W1, W2, W5 | Defer; changes the parent |
+| 7 | C6 NoPE or abacus positions | Nothing: the failures are coverage and format, not position | All | Drop for this stage |
+
+W3 is resolved, so no candidate is needed for it.
+
+## Why this ordering
+
+**W1** is a distribution failure, not a capacity failure. The model is correct on its training distribution: the hundreds token is always '0' in training, so '1' has essentially no probability mass. More steps (C1) cannot raise a token the model never sees as a target. C2 removes the constant token, but without carry examples the model still has no reason to emit a hundreds '1'.
+
+**W2** means the operand embeddings for digits 5-9 in tens position are essentially untrained. The 0.2% tens accuracy on the rest stratum is what you would expect. Only C3 fixes this.
+
+**W5** says exact match is the product of three per-digit failures, so fixing one digit gives roughly zero. C3 fixes two of the three factors together, which is why it has the highest expected value. The third factor, carry-in reliability, is what C4 targets.
+
+**W4** (lsd seed 17 at 4.9% against siblings at 15.5%) says the 600-step solution is brittle. That argues for ≥5 seeds in every arm and for balanced sampling, not just more steps.
+
+Pair generalization is a separate risk. The shattered-compositionality result (2601.22510) suggests a model can match digit-pair correlations without composing them, so a pair-disjoint test can still be passed by memorized tables. Scratchpad targets are the most direct guard against that.
+
+C6 is out of scope here. Kazemnejad et al. (2305.19466) show NoPE helps with length generalization, and this failure is not about length. ctx32 already fits the sums.
+
+---
+
+## Missing mechanisms
+
+1. **Joint carry-cell coverage.** Training needs balanced counts of (a_i, b_i, carry-in) at each position, not just marginal digit coverage. Uniform sampling over 00-99 under-represents carry-in=1 at the hundreds position, so stratify on those cells.
+2. **Loss weighting on carry-critical tokens.** Token-averaged cross-entropy gives the constant-zero and carry tokens almost no weight, even though they decide exact match. Upweight carry-affected positions, or add a sequence-level exact-match term.
+
+---
+
+## HR-083 preregistration (staged)
+
+- **Parent:** unchanged 100K model, RoPE rev2, ctx32, vocab 13, Adam lr 1e-3, 16 targets per step.
+- **Stream:** operands 00-99. Exclude every unordered pair cluster in the primary set from training, so the test is pair-disjoint.
+- **Primary:** the HR-081 definition, 1200 unordered clusters (4764 oriented), operands 00-99 with max ≥50. It is fresh and not reused from training.
+- **Arms (5 seeds each: 17, 31, 47, 53, 67):**
+  - A1: C3 unstratified, pad3 format.
+  - A2: C3 with cell-balanced sampling and carry-upweighted loss, pad3 format.
+  - A3: A2 plus the carry-token LSD scratchpad, variable-length answer (pad3 dropped).
+- **Steps:** 1200 fixed. Extend to 2400 only if A2 or A3 held-out exact is still rising over the final 200 steps (preregistered trigger).
+- **Target format:** A1 and A2 use the existing operand-op-answer layout with a three-digit hundreds field. A3 emits (carry, digit) pairs in LSD order, then answer digits, then end-of-sequence.
+- **Primary contrast:** A3 minus A1. A2 minus A1 is secondary.
+- **Milestones:**
+  - M1 (W1): hundreds-required exact ≥50% in A2 and A3 (HR-081: 0%).
+  - M2 (W2): rest-stratum tens accuracy ≥60% (HR-081: 0.2%).
+  - M3 (W4/W5): primary exact median ≥20% across 5 seeds, with minimum seed ≥12%.
+  - Kill: A2 hundreds-required accuracy <10% at 1200 steps. Stop the format path and move to C4 with more data.
+  - Null: if the A3-A2 CI includes 0, the scratchpad is not needed and A2 becomes the base.
+
+---
+
+## Forecast
+
+- **Primary exact at this budget (1200 steps, ~19k examples):**
+  - A1: median ~6%.
+  - A2: median ~10%.
+  - A3: median ~14%, 80% interval 4-30%.
+- **P(clear fresh-exact ≥20% gate, meaning median ≥20% and minimum seed ≥10%):** about 0.25 for the best arm.
+
+Chance on the primary is roughly 10-11%, so a 20% gate needs clear separation from chance, not just a small lift. The main risk is the tiny training budget: if seed variance (W4) is as large as HR-081 suggested, it may dominate the arm differences.
+
+**Sources** (URLs built from the arXiv IDs you provided; I did not re-fetch these papers in this session, so the characterizations are from your receipts):
+
+- Lee et al., formatting and data scale phase transitions: https://arxiv.org/abs/2307.03381
+- Kazemnejad et al., NoPE vs RoPE/ALiBi/APE for length generalization: https://arxiv.org/abs/2305.19466
+- Tiny-transformer scratchpad study, division and curriculum: https://arxiv.org/abs/2610.09003
+- Shattered compositionality: https://arxiv.org/abs/2601.22510
+- STaR, verified bootstrap: https://arxiv.org/abs/2203.14465
