@@ -1,0 +1,52 @@
+## Preregistered decision
+
+This is a **bundle comparison of corrected on-policy training against direct training**. It supports no claim about internal arithmetic or mechanism, and adds no binary-RL arm.
+
+| Choice | Per-collection allocation across bands | Total generated-task slots per seed | What it tests |
+|---|---:|---:|---|
+| **Floor 2 proportional, 24 collections** | `[2, 2, 15, 13]` | `[48, 48, 360, 312]` = **768** | The recommended design: proportional exposure to the band banks, with a minimum of two slots per band per collection. |
+| Floor 4, 24 collections | `[4, 4, 13, 11]` | `[96, 96, 312, 264]` = **768** | A deliberate shift toward the two small bands and away from the larger bands; not proportional sampling. |
+| Floor 2 proportional, 4 collections | `[2, 2, 15, 13]` | `[8, 8, 60, 52]` = **128** | Fewer collection events and much more reuse of a fixed batch during training. |
+| Floor 4, 4 collections | `[4, 4, 13, 11]` | `[16, 16, 52, 44]` = **128** | Both the small-band emphasis and the reduced collection cadence. |
+| Failure-weighted remainder, 24 collections | Start with `[2, 2, 2, 2]`; allocate the other 24 slots by the rule below | **768** if all slots fill; band totals depend on observed outcomes | Adaptive allocation toward bands with more verifier failures; it tests a different, outcome-adaptive policy, not a fixed quota. |
+
+For the failure-weighted candidate, make the rule explicit if it is ever evaluated: at each collection, use only prior collections’ accepted-task verifier results. For band \(b\), let \(e_b\) be verifier failures and \(n_b\) the number of verifier-evaluated accepted tasks; set \(w_b=(e_b+1)/(n_b+2)\). Allocate the 24 remainder slots proportional to \(w_b\), using largest remainders and fixed band order to break ties. This smoothing gives defined positive weights for all-perfect, all-failing, and no-history cases; with no history, the first collection allocates the remainder equally. Because later quotas depend on outcomes, there is no fixed per-band total to preregister in advance.
+
+**Recommendation:** floor 2 proportional for 24 collections. It has exact, interpretable quotas and avoids making verifier outcomes part of the sampling policy. The floor-4 rival has a reasonable case: it gives the small banks meaningfully more representation. I reject it for this study because it changes the distribution away from proportional exposure and forces more repetition in those banks. The cheapest useful check is a deterministic allocator/sampler dry run—no training—to verify its quota totals, repeat behavior, and cap handling. Failure-weighting is also not selected: it changes the estimand and depends on adaptive outcomes.
+
+## Collection and training rules
+
+Use **replacement**, not a global unused-pair set. Global uniqueness cannot sustain the proposed small-band quotas across the run; the banks have only 30 and 25 pairs, while floor 2 schedules 48 slots in each of those bands.
+
+Within each band and seed, select unordered pairs uniformly from that band’s pairs whose attempt count is below 20. A generation call consumes one attempt, including the initial call; success and failure both count. Allow a pair to be selected again until it reaches 20 attempts. A slot is filled only by a parse-valid, schema-valid task with a verifier-validated canonical answer. A failed, malformed, or rejected call is logged and the same quota slot is retried with another eligible pair in that band. If that band has no eligible pairs left, mark its remaining slots missing; **do not** borrow slots from another band or silently reuse a capped pair. If any slots are missing, flag the arm-seed as a quota shortfall rather than representing it as a full-quota run.
+
+Record the following separately, per seed and arm:
+
+- **Collection attempts:** every generation call, including rejected calls and retries.
+- **Unique pairs:** distinct unordered pair keys attempted; also record per-pair attempt counts.
+- **Verifier drafts and tokens:** actual drafts and token counts, separately from task-generation attempts.
+- **Supervised target positions:** 16 per optimizer update; **9,600 per seed** at 600 steps, or **28,800 across three seeds**.
+- **Replay exposures:** 400 row draws per 25-update collection window, hence **9,600 row draws per seed** across 24 windows. With 768 successful slots, that is 12.5 nominal draws per slot; it is not a count of unique tasks or target positions.
+- **Wall clock:** record measured collection and training times separately, plus total elapsed time. Do not infer it from tokens, attempts, or update counts.
+
+Use the 32-row buffer refreshed every 25 optimizer updates. For the four-collection comparison, hold each 32-row collection for 150 updates, still refreshing replay draws every 25 updates. That gives 128 generated slots but the same 9,600 replay row draws per seed—75 nominal draws per generated slot if all slots fill. Thus four collections test batch staleness and concentrated reuse as well as lower collection frequency; they are not simply a cheaper version of 24 collections.
+
+## Controls and execution
+
+Rerun the direct controls on the **same GH Node runtime** as the treatment if no contemporaneous source-hash-bound manifest for the existing direct runs is found. The current runner bytes match SHA `a522b70dd60e0f839f6d2c1e62881c167cd062a0f81de0f21465d07da70e3cdf`, but that does not bind the older checkpoints; browser and GH Node runtimes differ. Preserve the parent SHA `8edc86a2aaff9b39f3922e84ba370edf0beafc98e4f7dd718c6842f83bf30b9c`, runner hash, runtime identity, seed, configuration, and checkpoint hashes in each run manifest. Keep the 600-step budget and three predeclared seeds fixed.
+
+## Primary final analysis
+
+The sole primary metric is **pair-both-orientations accuracy**: for a test ID, score 1 only if both orientations are correct, otherwise 0. The primary comparison is treatment minus direct, pooled equally over the 512 `test2` IDs and 512 `test4` IDs—equivalently, their equal-sized pooled set of 1,024 pair IDs. Report each stratum separately as descriptive information, but impose **no separate stratum efficacy gates**.
+
+Use a paired, stratified bootstrap with 10,000 replicates: resample 512 IDs with replacement within each stratum; keep both orientations together; use the same sampled IDs for treatment and direct and across all three matched seeds. Average each replicate over the three fixed seeds and the equally weighted strata. Use a preregistered bootstrap RNG seed of `20261216`. The one-sided 95% bounds are the 5th and 95th percentiles of the paired bootstrap differences.
+
+- **GO:** pooled point estimate is at least **+5 percentage points**, and the one-sided 95% lower bound is **above 0**.
+- **KILL:** the one-sided 95% upper bound is **at or below 0**.
+- **INCONCLUSIVE:** every other result.
+
+This bootstrap is conditional on the three fixed training seeds; it does not establish performance across a broader population of training runs. These labels classify the bundle comparison and do not imply mechanism.
+
+Keep dev strictly tune-only. Do not use dev efficacy to suppress the already planned one-time final scoring; only an integrity or execution failure can block it. Preserve final labels from further access before scoring. The metadata audit deviation must be disclosed: a worker parsed the final manifest and returned IDs, keys, and counts, but did not display answer values, score models, or select models. The prior audit found split hashes, pairwise disjointness, and labels valid. Keep the final labels and splitter private; do not use dev or the metadata-only parse as a reason to select or withhold the final evaluation.
+
+**SATISFACTION=YES**
