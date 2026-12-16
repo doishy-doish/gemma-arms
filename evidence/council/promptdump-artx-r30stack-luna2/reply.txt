@@ -1,0 +1,41 @@
+1. **Framework/loss/batch:** PyTorch is a sensible port target, but HR-084’s bundled framework, objective, batch, optimizer, and schedule changes are not yet attributable.
+2. **Initialization:** parent continuation has the strongest immediate signal in the supplied HR-083 receipts; fresh initialization is the essential control for claims about learning from scratch.
+3. **Format:** retain B1 as the lead. The cross-repo convergence on LSD-first digit/carry traces is more task-matched than jumping straight to an m-ladder.
+4. **Positional encoding:** keep RoPE fixed; the supplied comparisons do not isolate a positional-encoding winner.
+5. **Evaluation:** HR’s pair-cluster split, seed pairing, stratified bootstrap, and gates are the strongest evidence standard here; the smaller-stack results are not directly equivalent.
+6. **Loop:** STaR is the clearest demonstrated Think→Refine loop near this scale, but seed bistability makes it a high-priority experiment, not yet a reliable recipe. The repository describes verifier-filtered chains, accumulated refitting, and a matched-compute control. <citation src="1"></citation>
+
+**Mechanism ranking — experiment priority**
+
+1. **Pure port/parity:** first establish that PyTorch reproduces the existing forward pass, loss, and one-step update before changing the training recipe.
+2. **Fresh-init control:** train from random initialization on the identical stream and schedule; this most directly tests whether the apparent advantage is parent initialization rather than the newer coverage/dose.
+3. **Dose:** equalize the number of supervised target tokens, then report optimizer updates and input/compute exposure separately; equal tokens alone do not make the runs fully compute-matched.
+4. **STaR:** test the loop after parity and the base-format result are stable; its value is potential iterative improvement, not evidence that the port itself helps. The repo’s reported spread makes seed-level outcomes important. <citation src="1"></citation>
+5. **m-ladder:** a valuable follow-up for trace granularity, but the three-digit results are not a controlled prediction for this two-digit, parent-continued setup. The repository reports split/k1 near-perfect results and weak direct results under its own data and training regime. <citation src="36"></citation>
+6. **Filler-trace control:** useful after B1 has a measured effect; it isolates meaningful trace content from the effect of adding same-length tokens, which a1-versus-a3 does not. The cited protoreasoning result is on Dyck tasks at a different scale, so it motivates the control rather than predicting its outcome here. <citation src="31"></citation>
+7. **Scale:** defer. First learn whether initialization, data dose, and trace format explain the within-scale result.
+
+**Attribution.** If only one arm is available, use fresh initialization with the exact same stream, sampler order, target objective, steps, and hyperparameters as the parent-initialized arm, paired across seeds. A parent-frozen ablation answers a different question—whether adaptation requires changing inherited weights. To separate coverage from dose as well, the clean extension is a small factorial: initialization (fresh/parent) × stream regime (HR-081/HR-083), with exposure matched within each comparison. HR-081’s zero result versus preliminary HR-083 a1 results does not by itself identify which changed factor caused the difference.
+
+**HR-084 comparability and budget.** As proposed, this is a bundled intervention: framework, loss mask, batch size, optimizer, and schedule all change. Even with architecture and data held fixed, any outcome would not identify which training change mattered. First do a parity-only port using the existing single-sampled-position objective and update recipe. Then test answer-token loss as a separate change; batch/optimizer/schedule can follow as another.
+
+For the answer-token run, count the actual nonmasked answer labels in the serialized training batches and stop at **38,400 supervised labels**, the supplied HR-083 target budget—not at a fixed number of examples or epochs. Use a token-weighted mean loss, handle the final partial batch explicitly, and log optimizer updates, examples, forward compute, and wall time. With batch 256 and multiple answer labels per example, matching 38,400 labels will not match HR-083’s 2,400 optimizer updates or its input exposure; report that mismatch rather than implying equivalence. The ChainOfThought-Arithmetic results likewise use answer-token loss, but their batch, schedule, and problem/data regime differ. <citation src="36"></citation>
+
+**Smoke/parity bar before firing:** confirm identical parameter count and tensor mapping; tokenizer, serialized examples, masks, and data order; forward-logit parity on fixed examples; parity of the selected-position loss and gradients on the same minibatch; and a one-update comparison from the same checkpoint. Fix tolerances in advance for the numerical dtype and backend. Any mismatch should block the experiment until explained.
+
+**STaR phase 2.** I’d preregister **10 seeds, six rounds, and eight drafts per prompt per round**, with verifier rules and refit data frozen. Treat round-0 exact accuracy of **6%** as a *candidate* ignition marker only: it lies between the low and higher round-0 outcomes in the supplied three-seed receipt, but three seeds do not validate a threshold. Report it continuously and do not use it to discard seeds or stop runs. Keep gold prompts, generated/refit prompts, ignition-dev prompts, and primary evaluation disjoint at the unordered operand-cluster level; no primary cluster should enter the STaR prompt pool or refit set. The reported STaR study is a useful protocol precedent, not evidence that this threshold or seed count is optimal. <citation src="1"></citation>
+
+**Filler trace.** Defer it until a3 has results. A1-versus-a3 changes trace content and likely sequence structure together; a length-matched filler arm asks the narrower question of whether *informative* intermediate state beats extra tokens/context. Protoreasoning’s ablation supports that distinction on its own task, not its necessity here. <citation src="31"></citation>
+
+**FORECAST:** subjective probability **30%**, with an **80% uncertainty interval of 8–60%**, that the proposed PyTorch-port-plus-STaR path reaches fresh exact ≥20% **and** units ≥60% under the stated gates. This is a forecast, not a measured rate. The pending a3 results are a major uncertainty; they block a claim that B1 is already the winning format, though they do not prevent a parity-only port.
+
+**Sources (primary):**
+- <citation src="1"></citation>
+- <citation src="36"></citation>
+- <citation src="31"></citation>
+
+**HOLD**
+1. Complete the three pending HR-083 a3 cells and report the gated, seed-level results.
+2. Run a parity-only PyTorch port before changing loss, batch, optimizer, or schedule.
+3. Add the fresh-init, identical-stream arm to isolate initialization from coverage/dose.
+4. Freeze the supervised-token accounting and STaR pool-disjointness protocol before phase 2.
