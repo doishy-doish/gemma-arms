@@ -1,0 +1,1 @@
+<|start|>assistant<|channel|>commentary to=functions.WebSearch <|constrain|>json{"query":"Lee 2307.03381 LSD reversed output sample efficiency gain","allowedDomains":"open-web"}<|call|>
