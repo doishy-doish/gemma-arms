@@ -1,0 +1,38 @@
+## 1) Remaining sourced kills or falsifiable claims against v5
+
+**No sourced kill against v5 exists in the banked receipts.** The only KILL on record is ThinkAct, a different experiment, and it doesn't bear on HR-081's design. I did not consult literature for this review, so I have no literature claims and no URLs to list.
+
+The receipts do support several falsifiable concerns about v5's design and reporting:
+
+- **HR-078 arithmetic doesn't reconcile.** fb551 vs rnd572 out of 2282 is about -0.9pp, not the -3.5pp recorded. Either the denominator differs (a subset not stated) or one number is wrong. Until this is fixed, any use of HR-078 as a noise baseline for the +5pp threshold is unsafe.
+- **The +5pp threshold has no banked variance estimate.** The only comparable pair is HR-078, and it is unreconciled. The threshold may be set above or below the actual seed-to-seed spread, and nothing banked shows which.
+- **The CI is conditional on seeds.** With only three seeds, a bootstrap over pair clusters captures item sampling but not seed variance. The CI can exclude zero while the true effect is indistinguishable from zero across seed draws.
+- **Stratum composition is not checkable from the receipts.** The census gives 5426 ordered candidates (mixed 3400 + both50 2026 = 5426, which reconciles), but the natural stratum weights for the first 1200 unordered candidates are not banked. The "frozen natural" weights therefore cannot be verified against the census.
+
+Falsifiable prediction: if the carry-stratum mechanism is real, arm3's gain should concentrate in units-carry cases (2436 ordered candidates), not hundreds-required ones. A gain spread evenly across strata would count against the mechanism.
+
+## 2) Satisfaction
+
+**NO.** The protocol is not yet closed. The open questions are:
+
+1. **Selection rule.** The protocol says "first 1200 unordered census candidates" but does not state the ordering that defines "first." Without it, the sample is not reproducible.
+2. **Stratum weights.** The numeric natural weights and the 50/50 hundreds-reweight gate need to be written down with the census counts they derive from.
+3. **HR-078 reconciliation.** The -3.5pp versus the raw counts must be resolved before HR-078 can inform the threshold.
+4. **Invalid-rule scope.** The rule "scored-form length != 3 or non-digit" is stated, but it is not clear whether the arm1/arm2 comparators are scored under the same rule, or whether the reversed-output scoring is applied before the length check.
+5. **Seed-variance treatment.** The protocol needs either a seed-level variance estimate or an explicit statement that the CI does not generalize across seeds.
+6. **Carry-stratum falsifier threshold.** It is pre-registered in name but the numerical criterion is not in the spec I was given.
+7. **Train-accuracy logging.** The log exists, but no criterion says what train-accuracy gap would invalidate a run. Given the banked train exact of 222/2282 (about 9.7%), an arm that fails to fit the training set should be flagged, not scored.
+
+Note that HR-081 has never been run, so "satisfaction" here refers only to the design.
+
+## 3) Vote
+
+**HOLD.** It is not PROMOTE-TO-FIRE, because items 1 through 7 are open and at least one banked receipt (HR-078) is internally inconsistent. It is not KILL, because no sourced kill exists and the design is otherwise well formed. The cost arithmetic reconciles: 600 steps at 0.84 to 1.18 s/update is 8.4 to 11.8 min per job, and 9 jobs gives 76 to 106 CPU-min.
+
+## 4) Forecast (prior only, not an outcome table)
+
+- **Delta (arm3 minus arm2, mean of three seeds):** central estimate about **+1.5pp**, plausible band **-2pp to +4pp**. Reversed-digit targets could help the carry structure, but the 100k-parameter model sits at about 9.7% train exact, and the units-digit slice is already the weakest. Gains of +5pp or more would be a surprise on these priors.
+- **P(PROMOTE):** about **0.10 to 0.15**. PROMOTE requires six conditions to hold jointly, including the +5pp threshold and a positive lower CI bound, so the joint probability is well below any single condition's.
+- **P(KILL):** roughly **0.35 to 0.45**, mostly through the "delta ≤ 0" path.
+
+These numbers are priors from the banked receipts, not results. HR-081 has not been run.
