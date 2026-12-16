@@ -1,0 +1,6 @@
+model=claude-haiku-5-5
+reasoning=low
+tools=true
+prompt_file=evidence/council/tiny-thinkact-r17-r4-haiku-corrected/prompt.md
+prompt_bytes=4987
+reply_bytes=7815

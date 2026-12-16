@@ -1,0 +1,64 @@
+**The source audit changes the budget figure but not the overall cost conclusion.** The supervised budget is **9,600 target positions per seed-arm** (600 updates × 16 rows × one target per row), or **28,800 for three seeds**. The 16×16 figure should be dropped. Because the loss touches one logit per row, the target count is small, and the forward passes and on-policy generation dominate cost. Any cost argument should rest on generation attempts and wall-clock time, not target positions.
+
+One arithmetic inconsistency remains. The "four ×16 sequence slots per update" phrasing gives 64 slots per update and 38,400 over 600 updates, not 9,600. The 9,600 figure is simply 16 rows × 600 updates. Someone should correct the label in the receipts before they are reused.
+
+## Budget and sampler design
+
+**I recommend 24 collections with floor2 (per-collection band allocation [2,2,15,13]).** The reasoning is below.
+
+| Design | Attempts per seed | Band0 (30 pairs) attempts | Band1 (25 pairs) attempts | Expected band0 coverage (ideal random) | Draws per item per 32-buffer |
+|---|---|---|---|---|---|
+| 4 collections, floor4 | 128 | 16 | 16 | about 12.6 of 30 | about 75 if refreshes are 150 updates apart (assumed) |
+| 4 collections, floor2 | 128 | 8 | 8 | about 7.1 of 30 | about 75 (assumed) |
+| 24 collections, floor2 | 768 | 48 | 48 | about 24.1 of 30 | 12.5 |
+| 24 collections, floor4 | 768 | 96 | 96 | about 28.8 of 30 | 12.5 |
+
+The coverage column assumes uniform sampling within each band and ignores the 20–80% eligibility filter. The real coverage will be lower wherever eligibility is low.
+
+Twenty-four collections cut per-item replay from the old roughly 50 draws to about 12.5. Floor2 gives band0 about 1.6 attempts per pair, while floor4 gives about 3.2. Floor4 buys roughly 4–5 extra covered pairs at double the repetition on the smallest bands, which is an overfitting risk. Floor2 should be the default, but the choice must be frozen only after a feasibility check on training pairs only. If band0 pairs rarely pass the 20–80% window, the floor will mostly produce wasted attempts and cap exhaustion, and the floor should be revisited before freezing.
+
+The cap of 20 attempts per pair is not the binding constraint: the largest floor4 load is about 3.2 attempts per band0 pair. Exhaustion should halt the run and be logged, never redirect to another band. Band-level capacities of [600, 500, 36,120, 29,420] tell us the cap will rarely bind, so the real risk is eligibility, not capacity.
+
+## Steelman and kill
+
+**Steelman:** the on-policy package focuses supervision on the model's learnable frontier (the 20–80% window) and refreshes that frontier every 25 updates. With only one target per row, directing rows at informative pairs could raise sample efficiency more than replaying a fixed distribution would. This is a claim about the combined package, not about feedback as a mechanism.
+
+**Kill:** the claim that the existing guided arm beats direct on dev. The cheapest falsifier is already in hand. On the 512-orientation dev set, direct scored 2 per seed (6 total) and guided scored 4, 0, 0 (4 total). On the pair-both-orientations dev set, direct scored 1, 0, 1 (2 total) and guided scored 1, 0, 0 (1 total). Guided is not ahead of direct on either metric, and it wins in only one of three seeds. The claim is dead on existing data, and killing a claim from tuning data is safe because it cannot manufacture a confirmation.
+
+## Direct rerun and provenance
+
+**Yes, rerun direct on GH if no binding provenance manifest for the old direct runs can be found.** Matching the parent SHA is not enough: the old receipts lack a source hash, and local browser and GH Node runtimes differ. Without a shared runtime, a direct-versus-feedback comparison confounds the method with the platform. Treat old direct results as exploratory context only. The direct rerun is cheap, since it has no generation step, and it should be frozen and run before the test sets are opened. Use the same code hash, runtime, seeds, and batch configuration as the feedback arm.
+
+## Dev gate
+
+**There should be no dev efficacy gate.** Dev has been viewed repeatedly and is now tuning-only, so it cannot decide whether to open or interpret the final test. Dev should be used only for integrity and execution checks: the run completes, losses are finite, checkpoints load, parity holds, and the sampler does not halt unexpectedly. Those failures can block execution. Poor dev efficacy must not block the once-only final evaluation.
+
+## Final analysis and go/kill
+
+For each seed s, compute pair-both-orientations accuracy over the 1,024 pair IDs (512 `test2` plus 512 `test4`), with both orientations required for a pair to count. Let D_s be the feedback-minus-direct difference on the same pair IDs. The primary estimate is the mean of D_s across the three seeds.
+
+- **Primary effect:** the mean difference must be at least 5 percentage points, about 51 pairs out of 1,024. Given parent and direct dev rates near zero, this is a large effect threshold, so the design is powered only for a large effect.
+- **Uncertainty:** a pair-cluster bootstrap resamples the 1,024 pair IDs, with the same resample applied to both arms. The 95% lower bound must be above zero. This ignores seed-to-seed variance, so with three seeds it will be too narrow. It should be reported honestly as a limitation.
+- **Consistency:** at least two of three seeds must have D_s > 0.
+- **Secondary checks:** report the two splits separately and an exact McNemar test on discordant pairs as a sensitivity analysis.
+
+**GO** only if the integrity checks pass and all three efficacy conditions hold. **KILL** otherwise. A GO supports only "the package improves these held-out sets under this protocol," not any mechanism. A KILL does not show that feedback is harmful, only that the package did not clear the bar. An integrity failure is a block, not evidence for or against efficacy.
+
+## Unresolved questions
+
+1. **Band definition:** what defines the four bands, and how was the 30/25/1806/1471 partition made?
+2. **Feasibility:** what share of pairs in each band passes the 20–80% window under the parent? This determines whether floor2 or floor4 is viable.
+3. **Leakage:** have training pairs been checked for overlap with `test2` and `test4` pairs, including shared operands?
+4. **Reference scoring:** will the parent checkpoint be scored once on the final sets as a reference? This is needed to interpret any absolute gain.
+5. **Primary endpoint:** is the primary the pooled 1,024-pair difference, or must both splits independently clear the threshold?
+6. **Seed rule:** does "positive effect" mean any positive difference, or a difference at least as large as the 5 pp threshold?
+7. **Bootstrap:** does the council want a hierarchical bootstrap that also resamples seeds, given that three seeds is a very small set?
+8. **Exhaustion handling:** if a seed halts on cap exhaustion, does it count as an integrity failure or as a missing efficacy result?
+9. **Verifier leakage:** because feedback reveals the expected digit, can the council rule out memorization of training answers as a source of gain, given that `test2` and `test4` are unseen but may share structure?
+10. **Runtime equivalence:** has the GH runtime been checked for deterministic reproduction of a single seed before the arms are compared?
+11. **Cost:** the share of the 697-second hybrid run spent on generation is not recorded. Without it, the cost of 24 collections cannot be projected beyond an upper bound of roughly six times the old generation time per seed, if generation dominated.
+12. **Arithmetic label:** the "four ×16 slots per update" phrasing needs correction, as noted above.
+
+This is council review only. Nothing here authorizes or sends a training run.
+
+SATISFACTION=NO
