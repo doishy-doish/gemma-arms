@@ -1,0 +1,38 @@
+**Satisfaction: NO.** Five items need exact answers before the design is fixed. v12 makes no new falsifiable claim that changes its verdict.
+
+## Receipt check
+
+| Item | Stated | Recomputed | Status |
+|---|---|---|---|
+| Ordered items to clusters | 2382 ordered, 18 diagonals | (2382 − 18)/2 + 18 = 1200 clusters | Consistent |
+| Exclusion union | 740 + 200 + 100 = 1040 | If "both 100" is the overlap, the union is 740 + 200 − 100 = 840, giving a pool of 2935 | **Open** |
+| Unit-carry stratum | 533 | Bootstrap uses 536, and 664 + 533 = 1197, not 1200 | **Open** |
+| Pool covariate match | Under 0.6pp | Cannot verify from the receipts | Accept as stated |
+
+## Open questions
+
+1. Is "both 100" a subset of the 740 and 200, or a disjoint category? If it is a subset, the pool is 2935, not 2735, and the selection sizes need rechecking.
+2. Is the unit-carry stratum 533 or 536? The bootstrap needs 536 to total 1200.
+3. What does "mixed746 both50 454" denote? These numbers don't map to a stated stratum.
+4. "Arm2/3 mean train exact <5%": is this the mean of the two arms' rates, or does each arm have to clear it? Is it measured on train or eval?
+5. Invalid-worse is defined as invalid/scored. What is the denominator when arm3 produces zero valid outputs? If it is undefined, the KILL/PROMOTE branch cannot be evaluated, so the partition is not actually total.
+6. Dhw50 > 0: is this the point estimate or the CI lower bound? The PROMOTE rule uses CI lower bounds elsewhere, so this matters.
+
+## New falsifiable claim?
+
+None that changes the verdict. The only candidate, that the arm3 gain concentrates in carry-class items, is already the descriptive mechanism check in v12, and the spec bars it from overriding the verdict. Making it a gate would be a new claim and would require a v13.
+
+## Vote
+
+**HOLD** (fix before firing). The design is sound, so this is not a KILL. The problems are bookkeeping and definitions. Re-vote PROMOTE-TO-FIRE once questions 1–5 are reconciled, with the stratum counts and exclusion arithmetic written into the receipts.
+
+## Forecast
+
+No outcomes exist, so these are priors:
+
+- **HOLD-INVALID:** about 0.10. The 9.73% train baseline suggests exact-match rates above 5%, but 600 steps on a 100k-parameter model is thin training.
+- **KILL:** about 0.55. The most likely failure is that the reversed-target arm underperforms, or its invalid rate exceeds 2pp.
+- **HOLD:** about 0.35.
+- **P(PROMOTE):** about 0.05 to 0.10. PROMOTE requires six conditions to hold together, including Dnat ≥ +5pp with a positive CI lower bound and at least 2 of 3 seeds point-positive. With three seeds and a bootstrap conditional on seeds, that conjunction is strict.
+
+No literature claims are made here, so no sources are cited.
