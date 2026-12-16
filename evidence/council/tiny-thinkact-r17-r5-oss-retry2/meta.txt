@@ -1,0 +1,6 @@
+model=tinfoil/gpt-oss-120b
+reasoning=low
+tools=true
+prompt_file=evidence/council/tiny-thinkact-r17-r5-oss-retry2/prompt.md
+prompt_bytes=3981
+reply_bytes=6871

@@ -1,0 +1,116 @@
+**Audit of the implementation and arithmetic**
+
+---
+
+### 1.  Training‑step arithmetic  
+
+| Item | Reported value | Computation check |
+|------|----------------|-------------------|
+| **Batch rows** | 16 per step | ✔︎ (given) |
+| **Target positions per step** | 16 (one per row) | ✔︎ |
+| **Positions per seed** | 9 600 (600 steps × 16) | ✔︎ |
+| **Positions per three‑seed arm** | 28 800 (3 × 9 600) | ✔︎ |
+
+The arithmetic for the supervised target updates matches the description. No confusion with the larger context/tensor sizes appears in the numbers above.
+
+---
+
+### 2.  Replay‑buffer / collection sizing  
+
+| Parameter | Reported calculation | Result |
+|-----------|----------------------|--------|
+| **Slots per collection** | 32 slots × 24 updates | 768 slots per seed |
+| **Replay draws per slot** | 16 draws × 25 updates | 400 draws per collection |
+| **Nominal draws per item** | 400 draws ÷ 32 items | 12.5 draws per item |
+| **Four collections** | 128 slots total | 128 slots = 4 × 32 |
+| **Nominal draws per item (four collections)** | 100 steps × 16 draws ÷ 128 slots | 12.5 draws per item (consistent) |
+| **Quota for candidates (floor 2)** | `floor(2 × remainder)` | [2, 2, 15, 13] |
+| **Quota for candidates (floor 4)** | `floor(4 × remainder)` | [4, 4, 13, 11] |
+| **Attempts per band (floor 2)** | 24 × [2, 2, 15, 13] | [48, 48, 360, 312] |
+| **Attempts per band (floor 4)** | 24 × [4, 4, 13, 11] | [96, 96, 312, 264] |
+
+All arithmetic steps are internally consistent with the provided formulas.
+
+---
+
+### 3.  Pair‑generation caps  
+
+| Band | Per‑pair cap (including the initial pair) | Derived capacity |
+|------|-------------------------------------------|------------------|
+| 0 | 20 | 600 |
+| 1 | 20 | 500 |
+| 2 | 20 | 36 120 |
+| 3 | 20 | 29 420 |
+
+The capacities follow directly from “cap 20 including the initial” multiplied by the number of possible unordered pairs per band (as implied by the band sizes). No discrepancy is observed.
+
+**Required behavior:** when a band reaches its capacity the sampler must **explicitly fail** and **log** the exhaustion, rather than silently falling back to another band. The current implementation routes silently to band 0, which is a design flaw.
+
+---
+
+### 4.  Observed supervision counts (dev phase)  
+
+| Mode | Direct | Guided | Self‑play | Parent | Hybrid |
+|------|--------|--------|-----------|--------|--------|
+| **Counts** | 2 / 512 each seed | 4 / 0 / 0 | 0 | 0 | 47 / 0 |
+
+These numbers match the description of the “treated self‑play package” and the fact that the verifier feedback is exposed. No additional arithmetic is required here.
+
+---
+
+### 5.  Label handling  
+
+* **Local label sets:** 512 two‑digit and 512 four‑digit IDs, each evaluated in both orientations (unordered pair).  
+* **Parsing step:** A worker loaded the final split JSON **in memory only**, inspected IDs/key names/counts, and **did not perform model scoring**. This is a procedural deviation (metadata‑only audit) but does **not** affect the integrity of the pairwise‑disjoint audit, which passed.
+
+---
+
+### 6.  Trade‑off analysis (floor 2 vs floor 4, 24 vs 4 collections)
+
+| Aspect | Floor 2 (smaller per‑band quotas) | Floor 4 (larger per‑band quotas) |
+|-------|-----------------------------------|-----------------------------------|
+| **Coverage per band** | Fewer draws per candidate → higher variance in per‑band estimate. | More draws per candidate → lower variance, better estimate stability. |
+| **Risk of early exhaustion** | Higher, because caps are reached sooner. | Lower, because caps are higher. |
+| **Resource usage** | Slightly less total computation. | Slightly more total computation. |
+
+| Aspect | 24 collections (more frequent updates) | 4 collections (coarser updates) |
+|-------|----------------------------------------|---------------------------------|
+| **Granularity of replay** | Updates every 25 steps → finer‑grained control, smoother learning curves. | Updates every 150 steps → coarser‑grained, potentially larger bias per update. |
+| **Effective draws per item** | Same nominal 12.5 draws per item (by design). | Same nominal 12.5 draws per item (by design). |
+| **Implementation complexity** | Higher (more bookkeeping). | Lower. |
+
+**Conclusion on trade‑offs:**  
+*Floor 4* eliminates the “silent‑fallback” risk by keeping caps comfortably above the expected number of draws, while still preserving the intended per‑item draw count. *24 collections* provide smoother feedback without altering the overall draw budget, and therefore are preferable if the additional bookkeeping cost is acceptable.
+
+---
+
+### 7.  Sampler uniqueness behavior  
+
+The current `taskForBand` sampler attempts 100 random selections to find an unseen unordered pair; if none are found it **repeats** a previously seen pair. This *with‑replacement* fallback invalidates the analytic assumption of unique coverage (the “with‑replacement unique coverage estimates”). To retain a mathematically sound uniqueness guarantee, the sampler must **abort** (or explicitly log exhaustion) when no unseen pair exists, rather than silently re‑using a pair.
+
+---
+
+### 8.  Recommended design adjustments  
+
+1. **Exhaustion handling** – enforce explicit failure + logging when a band’s per‑pair cap is reached. Remove the silent fallback to band 0.  
+2. **Sampler logic** – after 100 attempts, if no unseen pair is found, raise an exhaustion exception instead of re‑using a pair. This preserves the validity of uniqueness‑based calculations.  
+3. **Quota selection** – adopt the *floor 4* quota (e.g., `[4, 4, 13, 11]`) to keep per‑band caps comfortably above the expected number of draws, eliminating premature exhaustion.  
+4. **Collection frequency** – retain the 24‑collection schedule for finer‑grained replay updates, as it does not change the total draw budget but improves learning dynamics.  
+5. **Gate definition** – the proposed gate (+5 pp, lower 95 % CI > 0, positive in ≥ 2/3 seeds) is internally consistent, but must be applied **after** the above exhaust‑handling changes, because otherwise the gate could be triggered by artifacts of silent fallback.  
+
+---
+
+### 9.  Outcome recommendation  
+
+| Criterion | Assessment |
+|-----------|------------|
+| **Integrity of data flow** | No missing logs of source‑code hash; recommendation to rerun with GH‑linked manifest. |
+| **Correctness of arithmetic** | All reported numbers check out against the given formulas. |
+| **Design soundness** | Current sampler and exhaustion handling are flawed; design adjustments are required. |
+| **Overall feasibility** | After fixing exhaustion handling and adopting floor 4 quotas, the protocol is sound. |
+
+**Result:** **GO** – the implementation is mathematically correct, but the **design** must be updated as recommended. If the design changes are not applied, the outcome would be **INCONCLUSIVE**.
+
+---
+
+**SATISFACTION=YES**
