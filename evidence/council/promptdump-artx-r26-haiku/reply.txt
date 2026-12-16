@@ -1,0 +1,55 @@
+## Ranking: T1 is the gate, and T3 has no fuel yet
+
+**T1 should lead, and no refinement training should start until the base model clears the floor.** The first-draft floor is about 0.6%, so T2 and T3 have almost no correct drafts to learn from. The verifier-at-inference result (0 to 0.68%) confirms there is nothing to distill yet.
+
+| Rank | Track | Verdict | Mechanism reason for this model |
+|---|---|---|---|
+| 1 | T1 Acquisition-first | **Gate.** Build it first. | Reversed LSD-first output lets each higher digit condition on finished lower digits and carries. The bottleneck is units (about 21 to 24% per-digit correct), so this targets the actual failure. |
+| 2 | T6 Anchor rehearsal | **Run from step one.** | It is cheap insurance. Hundreds are already at 2282/2282, and that skill should not erode while units training pushes the weights. |
+| 3 | T4 Per-digit frontier | **After T1.** | Selecting problems by units-digit band needs a base with some variance. Exact-match bands are too coarse at the floor. |
+| 4 | T5 Comparator | **Ablate, do not assume.** | Comparison at 95% is a real sub-skill, but its transfer to addition is unproven. Treat it as an experiment. |
+| 5 | T2 Positive-only STaR | **Right mechanism, wrong time.** | Verifier-filtered episodes are the correct bootstrap, but only if enough correct episodes exist. Independence math gives about 495 problems with at least one correct draft (k=16) at p=0.01, versus about 2773 (k=8) at p=0.20. Below the floor, the yield collapses. |
+| 6 | T3 System-first then distill | **Logging only.** | With a 0.68% verifier-loop success rate, there is almost nothing to distill, and the loop mostly burns compute. |
+
+The ranking rests on one point: STaR-style bootstrapping works only when the base policy is above the floor. Zelikman et al. describe exactly this, and it is why T2 sits below T1 here.
+
+## Two missing mechanisms
+
+**M1: Synthetic error injection with known-good targets.** Take correct traces from the generator, where ground truth is known, and corrupt exactly one digit or drop one carry. Feed the draft and a first-error index as the verifier signal, then train on the correct suffix. This yields 100% usable revision targets and bypasses the 0.6% floor entirely. The risk is that the model learns the injected-corruption distribution rather than its own error distribution. Kumar et al. report that self-generated correction data can suffer distribution shift, which is why M1 should be mixed with self-mined drafts rather than used alone.
+
+**M2: Loss masking and prefix-locked feedback.** The verifier returns only the index of the first wrong digit, not the answer. The model then regenerates from that index with the correct prefix locked. Loss is masked on draft tokens after the first error, so the model never imitates its own wrong digits. Under LSD-first ordering, the first error is almost always in a low position, so this feedback is cheap and local.
+
+## Prototype to build first
+
+Assume vocab13 contains digits 0 to 9, `+`, `=`, and one spare token. If it does not, adapt the widths below. Use fixed-width fields so no separator tokens are needed:
+
+- **Episode string:** `aaa+bbb=DDDD k RRRR`
+  - `aaa` and `bbb` are operands reversed and zero-padded to 3 digits.
+  - `DDDD` is the 4-digit reversed draft.
+  - `k` is one digit: the first-error index from 0 to 3, or `9` if the draft is correct.
+  - `RRRR` is the 4-digit reversed revision.
+  - Length is 17 tokens, well inside ctx32.
+- **Loss mask:** Train on the operands, the correct draft prefix, `k`, and `RRRR`. Mask the draft tokens after position `k`.
+- **Sampling:** Temperature 1.0 for drafts, since greedy decoding gives duplicate samples and destroys independence. Use k=16 with deduplication and top-p 1.0.
+- **Mix per batch:** 50% synthetic injected episodes (M1), 30% self-mined episodes whose revision was verified correct, and 20% mastered-range replay (T6).
+- **Stage gate:** Run refinement only after the no-tool gate passes.
+
+**Milestones:**
+- **Gate (T1):** No-tool in-domain exact of at least 20%, with units-digit accuracy of at least 60%. Current baseline: 9.73% exact, about 21 to 24% units.
+- **Refinement:** Revision success of at least 70% on injected single faults, and at least 40% on self-mined drafts.
+- **Internalization:** Draft-only exact on held-out in-domain problems rises while the verifier-on minus verifier-off gap shrinks.
+
+## Forecast at 600 steps (low confidence)
+
+- **Gate reached by step 600:** About a coin flip. The most likely outcome is exact accuracy of 12 to 18% with units at 40 to 55%, which means T1 is not yet done.
+- **Mining yield at p=0.01, k=16, 3332 problems:** The independence ceiling is about 495 problems with at least one correct draft. Correlated errors across problems should pull that down to roughly 250 to 400.
+- **Refinement success:** About 60 to 80% on injected single faults, and about 20 to 35% on self-mined drafts.
+- **Pipeline effect:** Draft-then-verify-then-revise should beat draft-only by about 3 to 6 exact points. Draft-only exact should land around 10 to 14%.
+
+If the gate is not met by about step 400, stop before refinement. Refinement training on a base that is still near the floor will mostly teach the model to imitate its own errors.
+
+## Sources (cited from memory, not re-fetched)
+
+- Lee et al., "Teaching Arithmetic to Small Transformers" (reversed-format arithmetic): https://arxiv.org/abs/2307.03381
+- Zelikman et al., "STaR: Bootstrapping Reasoning With Reasoning": https://arxiv.org/abs/2203.14465
+- Kumar et al., "Training Language Models to Self-Correct via Reinforcement Learning": https://arxiv.org/abs/2409.12917
