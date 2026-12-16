@@ -1,0 +1,1 @@
+There are **no new falsifiable claims** presented beyond those already detailed in the v12 design description. <citation src="1"></citation>
