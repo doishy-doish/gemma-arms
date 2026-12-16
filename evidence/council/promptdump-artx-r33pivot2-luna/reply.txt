@@ -1,0 +1,43 @@
+## Q1 — Define “best,” or drop the claim
+
+“No weaknesses” isn’t a measurable target until the task set, test distribution, and resource ceiling are fixed. For a **CPU-only, 100K–1M-parameter model**, I’d define “strong” on a preregistered suite of 5 task families—arithmetic, symbolic rules, language following, factual recall, and simple coding—with held-out examples and no task-specific tuning.
+
+Proposed gates by **March 16, 2027**:
+
+- **Quality:** ≥90% exact/criterion pass on each family, and no family more than 5 percentage points below a separately trained same-size baseline.
+- **Robustness:** ≥85% on compositional and format-shift tests; report worst family and seed, not only the average.
+- **Speed:** median CPU inference ≤100 ms per short answer on a named reference machine.
+- **Cost:** training ≤100 CPU-runner hours; model ≤1M parameters.
+
+These thresholds are a *proposed contract*, not a claim the model can meet them. The deficits most plausibly **eliminable** are engineering deficits: TF.js throughput, loss masking, evaluation leakage, and unstable sampling. Named mechanisms: PyTorch answer-token loss, held-out test generation, and seed-balanced sampling. Accuracy/latency, data breadth, memory, and generality are **conserved tradeoffs**, not weaknesses architecture can erase; task objectives can conflict, so multi-task training is inherently a multi-objective optimization problem (Sener & Koltun, 2018). <citation src="19"></citation>
+
+No responsible paper-based answer gives a universal “task capacity” for 100K–1M parameters. A 2025 study reports a **100M-parameter** model on a particular multitask prompt-generation setup, but that does not establish a task-count law—nor extrapolate to 100K. <citation src="7"></citation> Your own 100K model’s 14.7% units-digit failure versus 67.7% tens-digit bottleneck already warns that even one task can contain competing subskills.
+
+## Q2 — Most-surprising anomaly
+
+The **51-point digit-level shift despite only 0.07 pooled SE** is the warning sign: aggregate exact accuracy can conceal large changes in *which subproblem* fails. A plausible mechanism is distribution-sensitive learning of the easier units pattern while tens remains capacity- or optimization-limited. I’d be wrong if a preregistered, balanced multi-seed replication showed digit-level rates stable within **±5 points** across sampler variants.
+
+## Q3 — Steelman pivot: two milestones
+
+1. **Parity first (2 weeks; ≤30 CPU-runner hours).** Port the current model and answer-token loss to PyTorch; compare identical data, seeds, and eval. **Pass:** ≥10× supervised-token throughput and accuracy within **2 points** of TF.js. Otherwise stop: the propulsion problem remains unsolved, so a from-scratch pivot has no demonstrated advantage.
+2. **Novelty test (4 weeks; ≤60 CPU-runner hours).** Compare the strongest port against one genuinely distinct mechanism—verifier-filtered self-training, not merely a renamed training loop—on the same arithmetic and transfer suite. **Pass:** ≥10-point exact-accuracy gain on the held-out target and no >5-point regression on other families, across 5 seeds. If not, kill the pivot.
+
+The “starlab” and TokenMix figures in your brief are useful **reported existence proofs** (58.2% vs 10.5%; 99.90% at 49.5 ms), but I couldn’t locate a matching public source in search, so I treat them as supplied results, not independently verified citations. Your strongest pivot case is that a verifier/self-training mechanism could improve *behavior* rather than merely speed training; the arithmetic 100% result you cite makes a direct matched baseline essential.
+
+**Infra estimate (planning estimate, not benchmark):** data/eval engine 2–3 weeks; reproducible training loop and PyTorch parity 1–2; verifier/self-training pipeline 2–3; model experiments 2–4. That is **7–12 weeks**, with model architecture only a slice of the work. Milestone 1 is the kill gate.
+
+## Q4 — Opportunity cost
+
+A 6-week pivot delays Stage‑1 full-trace/fresh-init controls and the parity port—the experiments most likely to explain whether scratch initialization, trace supervision, or throughput caused the observed gap. At today’s stated pace, a TF.js cell costs **~3,150 seconds** for 38,400 target draws; spending runner time on a new stack before isolating those variables risks paying infra cost without learning which hypothesis failed.
+
+## Q5 — Deciding measurement
+
+Run the **matched PyTorch parity ablation**: same data, five seeds, same held-out pair-disjoint split; measure throughput, exact accuracy, and units/tens accuracy for full-trace vs answer-token loss. If PyTorch is ≥10× faster and reaches within **5 points** of the best reported external-style result, **stay** and build on it. If it is ≥10× faster but remains **>10 points behind** despite verified parity and balanced digit scores, that supports testing a new learning mechanism—not yet a new architecture.
+
+## Q6 — Forecast and verdict
+
+**Forecast:** 15% chance the pivot beats the incremental path on your stated goals within three CPU-only months (**plausible interval: 5–35%**). The pivot has a real upside, but the verified bottleneck is throughput and within-task imbalance, not evidence that the architecture is exhausted.
+
+**VERDICT: HYBRID** — spend **80%** of effort on Stage‑1 controls and PyTorch parity; reserve **20%** for the gated verifier/self-training novelty test. **First milestone:** parity port, due **December 30, 2026**, capped at **30 CPU-runner hours**; continue only if it reaches **≥10× throughput** and **≤2-point parity error**.
+
+**SATISFIED: NO.** Open question: what exact five task families and reference CPU should define the “best at everything” benchmark?
