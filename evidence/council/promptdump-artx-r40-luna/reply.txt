@@ -1,0 +1,34 @@
+**Parametric-only:** the stipulated ledger is the evidence source, so there are no external URLs to cite.
+
+1. **M5′ format reversal:** HR096 normal-fresh scored 72.0% at s17, while s53 was at most 5.5%; the current contrast therefore favors a seed effect over a format effect. M5′ directly reruns s53 at 2400, and I expect that rerun to remain closer to its prior low result than to cross the 50% discriminator. **Forecast: 10–25%.**
+2. **M6 ternary + 4-term clauses:** The strongest relevant ternary result is 72.0% at s17, with s53 at most 5.5%; HR099 trace initialization reached at most 17.5%. Frozen 4-term performance is 0 everywhere, so clearing both the ≥90% ternary and ≥50% frozen 4-term gates looks unlikely. **Forecast: 1–5%.**
+3. **M7 frozen W20 ≥50%:** In the ctx48 skip-hop results, frozen performance falls from 83.3% at W13 to 71.7% at W14; the zero-training hop8-bin tail is 77.8% at W12. Those figures leave room for W20 to clear 50%, but they do not establish that a longer tail will hold. **Forecast: 25–45%.**
+4. **Hybrid goal certified within the stated manifold:** The goal requires trained W31 ≥90%, while the listed M7 test evaluates frozen W16–24 and M6 addresses ternary and 4-term clauses. Since the manifold has no trained-W31 test, certification cannot be completed under it as written. **Forecast: 0% operationally.**
+
+**Single delta that most changes these forecasts:** M5′’s s53 result, because its ≥50% outcome gates M6; the result would directly change the chance of M6 being run and what its outcome says about format versus seed effects.
+
+**Closure audit**
+
+| Item | Vote | Evidence or exact unresolved test |
+|---|---|---|
+| S1 (ctx48 tail) | **OPEN-named** | The observed tail reaches frozen W13/W14 at 83.3%/71.7%, but there is no ctx48 frozen-tail evaluation beyond that. Add a 2-seed, eval-only ctx48 frozen W15–24 test; require W20 ≥50% in each seed. |
+| S2 (verifier) | **OPEN-named** | Mining accepts pairs only when they match program-computed gold; no independent verifier audit is reported. Add an independent arithmetic-verifier audit of regenerated accepted pairs, require zero disagreements, maximum 38,400 draws. |
+| S3 (eval integrity) | **OPEN-named** | The ledger reports results but no independent or sealed-evaluation check. Add a blinded, independently scored evaluation audit; require zero scoring disagreements, maximum 38,400 draws. |
+| S4 (pad4 drift) | **CLOSED-by-evidence** | The retest is 75.5%/86.3%, below the ≥90% preservation bar but explicitly not a collapse. The miss is already represented by the goal’s threshold. |
+| S5 (cause) | **OPEN-named** | The format-versus-seed cause remains unresolved: s17 is 72.0% while s53 is at most 5.5%. M5′ is the specified 38,400-draw discriminator: rerun s53 at 2400, with ≥50% implicating format and ≤5.5% implicating seed. |
+| S6 (goal) | **CLOSED-by-definition** | The hybrid goal specifies thresholds for binary pad4, ternary, frozen 4-term, W31, per-hop performance, and final retention; it is a proposed criterion, not an untested banked result. |
+| A1 (hop closure) | **OPEN-named** | M7 tests frozen W16–24, not trained W31 or every trained/frozen+1 hop. Add a 2-seed, four-hop-stage test; require trained ≥90% and frozen+1 ≥50% at each hop, and trained W31 ≥90%. Cost: up to 153,600 draws per hop-stage per seed. |
+| A2 (units-end) | **OPEN-named** | “Units-end” is not operationalized in the ledger. Add a 2-seed eval-only terminal-units-position test, requiring ≥90% accuracy per seed; specify the evaluation slice before running it. |
+| A3 (fresh abacus-trace binary fail) | **CLOSED-by-evidence** | HR099 fresh abacus-trace is reported as approximately 0, while init-hop7 abacus-trace is at most 17.5%; binary retention at init is separately 86.5–94.5%. |
+| A4 (control exact-zero) | **CLOSED-by-evidence** | Frozen W5 control is 0.000 across all doses/seeds; the separate control means are reconciled as 95.26% for 2 seeds and 91.00% for 5 seeds at 4800. |
+| A5 (seed rank reversal) | **OPEN-named** | M3 reports a 7.3-point seed gap, consistent with historical gaps of 4.4, 8.2, 11.1, and 10.7 points. M5′ is the exact pending reversal test described under S5. |
+
+The existing hash-audit regeneration is also still marked **OPEN-minor**: finish M1 within its 0–38,400-draw allowance and retain its stated overlap bound of <0.1pp.
+
+**Steelman of the rival goal:** A rival could argue that certification should focus on demonstrated task performance rather than making every capability probe a gate: binary pad4 has reached 75.5%/86.3%, while the reported fresh ternary results include 72.0% at s17 and at most 5.5% at s53, and frozen 4-term performance is 0 everywhere. On that view, ternary and 4-term should be separately reported capability milestones, not conditions that can veto an otherwise successful binary and hop-closure system.
+
+**PROMOTE the hybrid goal**, as a deliberately stringent, conjunctive certification standard: its explicit ≥90%/≥50% thresholds make failures legible rather than allowing strength in one clause to mask a miss in another. Its falsifier is straightforward: if either of the 2 seeds misses any required threshold—including final pad4 retention ≥90%—the hybrid goal is not certified.
+
+**Manifold completeness: not complete.** Add the thresholded S1, S2, S3, A1, and A2 tests above; run M1’s hash audit; and retain M5′ as specified for S5/A5. These are the remaining gaps; the stated hop-stage cap is 153,600 draws per seed, and M5′ already has its 38,400-draw allocation.
+
+**SATISFIED-NO.** Open banked-claim suspicions remain for S1, S2, S3, S5, A1, A2, and A5, alongside M1’s open hash audit; the listed tests are the exact closure work.
