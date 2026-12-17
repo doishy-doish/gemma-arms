@@ -1,0 +1,36 @@
+FORECAST  
+SATISFIED
+
+**(a) Round-2 critique**
+
+- **Staged @38,400:** Not dead, but its phase-1 ignition premise already has support: the supplied Round-1 result reports 3/5 ignitions for pure ternary at 19,200. That does **not** establish the proposed phase-2 retention threshold; the supplied results do not report that ternary retention outcome. The no-reset 0/5 result is a warning about the staged candidate, not a measurement of this exact two-phase forecast.  
+  **VERIFY:** Round-1 values and conditions are from your supplied record; not independently verified.
+
+- **Joint-shuffle @19,200:** Not dead—the shuffle condition was not tested in the supplied Round-1 results. The pure-ternary result of 0.495 is inside the proposed 0.460 ± 0.15 band, but it is not evidence about joint-shuffle specifically; that band is also too broad to discriminate much.  
+  **VERIFY:** The comparison to the band uses the supplied 0.495, 0.460, and 0.15; no new measurement is implied.
+
+- **PCGrad @19,200:** The power critique is right **if +0.03 is meant as the measured, undiscounted threshold**. If +0.03 is the *discounted forecast* and the 0.15 factor is applied to the estimated effect after measurement, then the corresponding raw threshold is +0.20. Keep those scales separate: test the raw effect, then discount the forecast. With the stated SE near 0.06 at 20 pairs, this is a test aimed at a raw +0.20 effect—not a reliable test for a raw +0.03 effect. Don’t interpret a null result as excluding a smaller raw effect.  
+  **VERIFY:** \(0.03/0.15=0.20\). This conversion assumes the stated 0.15 factor is a linear effect discount; the SE and pair count are supplied by you.
+
+- **Joint @76,800:** Still untested, so not dead. The earlier reported rise does not establish that the next step will improve, but it makes this a reasonable remaining test if the budget is justified.  
+  **VERIFY:** The reported trajectory and proposed threshold are from your supplied record; not independently verified.
+
+**(b) Saturation**
+
+**Explicit none.** I don’t see a defensible new improvement beyond the Round-1 and Round-2 list. Adding another intervention now would be speculation rather than a forecast anchored to these results. The clean falsifier for closing the loop is no reproducible gain on the remaining preregistered comparisons, with outcomes judged on the raw measurement scale before applying forecast discounts.
+
+**(c) “Walls”**
+
+Withdraw any claim that these are proved general bounds. The supplied results support condition-specific conclusions: the scaffold rationale is falsified at the matched budget; reset necessity is not supported; and monotonic dose is falsified by the reported downward comparison. Those are empirical findings for the tested settings—not universal limits on ternary methods, staging, or dose response.  
+**VERIFY:** This classification follows the supplied Round-1 summary; not independently verified.
+
+**(d) Staged-no-reset 0/5**
+
+Maintain **0/5 as the observed result**. Withdraw “lethal test” if that means decisive proof against staging generally. It is a strong negative for that tested candidate, but it does not by itself establish a general bound or settle the distinct phase-1/phase-2 retention prediction.  
+**VERIFY:** The 0/5 result is from your supplied record; not independently verified.
+
+**(e) Quantization-annealing**
+
+Concur that quantization annealing is a category error if the stack has no quantization. I also concur that the mixture-annealing salvage is falsified **as the specific expectation attributed to it**, given your C1 result. I would not generalize that to every possible mixture-based method without a separate prediction and test.
+
+**SATISFIED + open questions:** The remaining material questions are whether ternary retains through the proposed second phase, whether joint-shuffle differs from its comparator, whether PCGrad clears a prespecified raw-effect threshold, and whether the joint curve improves again at 76,800.
