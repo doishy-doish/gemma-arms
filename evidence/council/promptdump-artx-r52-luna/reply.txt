@@ -1,0 +1,43 @@
+FORECAST: **P(definition survives this attack) = 20%** *(UNVERIFIED estimate).*  
+SATISFIED: **NO** — none of the five goal cells is reported closed under the adopted criteria.
+
+**Verdict: RELABEL.** The strongest case *for* the definition is that some tasks do benefit from evolving hidden state and adaptive computation: recurrent nets carry state across steps, and grokking shows that learning/generalization can have distinct time courses. But neither establishes that a three-timescale system is necessary for these addition goals. <citation src="5,8"></citation> The strongest case *against* is that the definition treats “no writable state” as the obstruction while leaving the episode boundary vague: a transformer has changing activations and, during autoregressive decoding, a growing token/KV history. Those aren’t the proposed latent carry medium, but they make “no state evolves between inputs” too absolute. My vote is **RELABEL**: a useful hypothesis about *which state and training loop* help, not a forced definition of intelligence or generalization.
+
+The single alternative obstruction I find most plausible is **failure to learn a stable compositional algorithm whose intermediate predictions remain usable under free-running rollout**. Teacher-forced accuracy can look strong while an early wrong digit or carry changes the inputs to later predictions; that explains A-A without positing missing physiology. The P1 and chemotaxis examples establish biological instances of persistent state or adaptation, not that this architecture is required for arithmetic. <citation src="20,1"></citation>
+
+**Five cells, one claim:** width does not belong. W5→W6 is a scale/representation extrapolation test, not inherently a missing-timescale test; recurrent state could help, but the proposal gives no reason it must. A failed width test could reflect the learned representation or training distribution instead.
+
+**Gate order and repricing:** Run K0 first. It is the cheapest *definition-level counterexample*; K1 and K2 then test T3’s proposed mechanisms. These are proposed thresholds, not empirically established cutoffs.
+
+| Gate | Test and cost | CONFIRM / KILL / INCONCLUSIVE |
+|---|---|---|
+| **K0 — first** | Evaluate the existing frozen, weights-alone checkpoint on the held-out width+1 and arity slices, with its ordinary decoding path allowed; score the goal-cell metric. **Cost:** one inference sweep. | **Kill doc110’s necessity claim** if either cell reaches **≥50%** without T3’s proposed writable latent state. **Confirm provisionally** if both are **<20%**. **20–49%** on either, or missing matched slices, is inconclusive. |
+| **K1** | On matched T3 examples, compare intact dynamics with carry/integrator state clamped or reset; match inference FLOPs. **Cost:** one paired evaluation sweep. | **Confirm the state mechanism** if ablation costs **≥10 pp** on the target cell; **kill that mechanism** if **<2 pp**; otherwise inconclusive. This tests the component, not the whole definition. |
+| **K2** | One retention-replay run, then measure retained capability on the same frozen evaluation set. **Cost:** one training run plus evaluation. | **Confirm the proposed retention target** at **≥85%**; **kill the compiler-at-100K hypothesis** at **<70%**; **70–84%** is inconclusive. |
+
+The **≥85%** target is a board goal, not grounded by the evidence provided. The **<70%** stop line is also a decision rule, not a literature-derived boundary. K0—not K2—is the cheapest falsifier of the *definition*: a frozen counterexample would defeat the claimed necessity, even if it did not prove T3 unnecessary for every cell.
+
+**Budget audit:** T3 fits the stated parameter ceiling, but that alone does not establish compliance with the adopted inference-bit-plus-FLOP budget. Its total inference FLOPs depend on recurrent iterations and the unreported trunk/coupling operations; a convergence halt without a hard cap does not bound worst-case compute.
+
+| Ledger item | Estimate / supplied figure |
+|---|---:|
+| Trainable parameters | **≤100,032** scalars; **≤400,128 bytes** at FP32 |
+| T3 runtime state | **576 bytes**, assuming 128 carry + 16 integrator scalars at FP32; excludes temporaries |
+| Optimiser state | **200,064 FP32 floats = 800,256 bytes**, assuming two Adam slots for 100,032 parameters |
+
+The board’s **8,192-float** KV cache is **32,768 bytes** at FP32; it is separate from T3’s state estimate. The optimiser is training-time memory, not inference state. All conversions assume FP32; the exact T3 ledger is **UNVERIFIED** until dtype, temporary buffers, and parameter count are specified.
+
+**Three ideas (delta estimates UNVERIFIED):**
+1. **Test rollout mismatch first:** Mechanism—free-running errors compound despite strong teacher forcing. Cheapest falsifier—paired teacher-forced/free-run evaluation on the exact same examples; reject this account if the free-run gap is **<2 pp**. **Cost:** one evaluation sweep. **Predicted delta:** fixing the dominant rollout error improves free-run accuracy **+10–30 pp**.
+2. **Ablate latent state before scaling T3:** Mechanism—if the new medium matters, its causal contribution should survive matched-compute comparison. Cheapest falsifier—K1 clamp/reset. **Cost:** one paired evaluation sweep. **Predicted delta:** intact state beats ablation **≥10 pp** on at least one target cell; smaller gains would weaken the rationale for the extra machinery.
+3. **Reprice width and scaffold separately:** Mechanism—width may be representation extrapolation while scaffold removal is transfer/evaluation protocol. Cheapest falsifier—score both as separate matched interventions, rather than pooling them as evidence for one missing timescale. **Cost:** one evaluation matrix. **Predicted delta:** at least **10 pp** difference between their responses to the same intervention would argue against treating them as one mechanism.
+
+**Mandatory data request:** the next slice should contain paired, per-example records for the *same frozen checkpoint and input IDs*: W5 true-format and W6-format width cases; all available arity bins; gold output and carry labels; teacher-forced per-position logits/predictions; free-running outputs; and, for T3, pass-1–8 carry deltas, halt step, state norms, inference FLOPs, and state-ablation outputs. Include checkpoint hash, split, and seed. If free-running errors begin at a specific carry despite high teacher-forced accuracy, prioritize rollout diagnosis; if intact T3 beats its matched ablation by ≥10 pp, retain the state mechanism; if frozen weights-alone crosses K0’s threshold, withdraw the necessity claim; if retention falls below 70%, stop the proposed compiler path at this budget.
+
+**Single question that most changes what we build next:** When you say “weights-alone,” does ordinary autoregressive token/KV history count as allowed internal state, or must the model succeed after *all* within-episode state is reset?
+
+**Sources**  
+- Power et al., “Grokking: Generalization Beyond Overfitting on Small Algorithmic Datasets” (2022). <citation src="8"></citation>  
+- Jung et al., “Neurons that Function within an Integrator to Promote a Persistent Behavioral State in *Drosophila*” (2020). <citation src="20"></citation>  
+- Neumann et al., “Imprecision of Adaptation in *Escherichia coli* Chemotaxis” (2014). <citation src="1"></citation>  
+- *Dive into Deep Learning*, “Recurrent Neural Networks” (retrieved; publication year not stated in result). <citation src="5"></citation>
