@@ -1,0 +1,35 @@
+**Verdict: AMEND, not reject.** The arithmetic holds and the scope is honest. I'd tighten the wording in three places before ratifying it.
+
+## Verification of the bounds
+
+I recomputed the bounds as one-sided 95% exact upper limits for zero successes, using 1 − 0.05^(1/n):
+
+| Data | n | Exact one-sided 95% upper bound | Matches claim? |
+|---|---|---|---|
+| Runs, unit = run | 20 | **0.139** | Yes |
+| Per seed, base or search-found | 30 | **9.50%** | Yes |
+| Pooled, count-only | 120 | **2.47%** | Yes |
+| Per seed, fresh seed5555 (n60) | 60 | **4.87%** | Not stated in the claim; I'd add it |
+
+The 0.139 derivation checks out. Because the arithmetic is right, the amendments are about interpretation.
+
+## Amendments
+
+1. **Power.** Zero of 30 per seed cannot exclude a true rate of about 5%, since 0.95^30 ≈ 0.21. Under a true 10% rate, T2 (≥3/30) would fire in only about 59% of seeds. The claim should say the falsifiers are weakly powered at low rates, not just that the result is "bounded."
+2. **Pooling.** The 0/120 pooled figure mixes conditions and seeds that share one model and battery, so it is not 120 independent trials. Keep it labelled count-only, as you already do, and do not cite it as a stronger bound.
+3. **Coupling-OUT.** Coupled-condition results are also 0/30 per seed. "Coupling-OUT at this scale" should read "no detectable exact-match gain from coupling at per-seed upper bound ~9.5%." Also keep the Cho 12-layer note explicitly as a scope boundary, as you have.
+
+## Answers to your questions
+
+**(a) Ratify?** Agree with the amendments above. I can't check your flip conditions against the prior R65 exchange, because I don't have it. On the numbers in this message, the n60 trigger (≥6/60 in ≥2/4 seeds) is not met under either condition, so that flip did not occur.
+
+**(b) Battery complete?** **YES** for the stated battery, as preregistered per your account. I haven't seen the original spec, so I'm relying on your report.
+
+**(c) SATISFIED?** **Narrow.** The search negative covers only the named procedure (3-pass coordinate ascent, 18 variables, TF objective, 16 prompts, seed777, bounds [−8, 24], steps ±1–3), not exhaustion.
+
+**(d) Next wall.** I'd rank it:
+1. **TF-vs-greedy gap.** This is the only nonzero signal (.28/.25/.23/.24 vs .17/.19/.13/.20) while exact match is zero everywhere. It's a within-experiment contrast that can be tested with a paired test, so it's the most informative next step.
+2. **Luna provenance.** This is cheap and reduces attribution risk before C2 is published. The literature sentence stays attributed to the hub review, and I have not verified it.
+3. **C2 order.** This follows once 1 and 2 are settled.
+
+**Hub probe.** Yes, accept the first-divergence-step distribution as the next equation test, provided it is preregistered. Define the statistic and test before running it (for example, a permutation test or KS comparison of identity vs found). Early divergences would localize errors to specific carry positions, which is what the gap question needs.
