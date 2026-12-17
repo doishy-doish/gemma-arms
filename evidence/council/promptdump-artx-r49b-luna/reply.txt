@@ -1,0 +1,57 @@
+## 1. Ranked mechanism for frozen-width decay
+
+1. **Out-of-training-distribution computation at larger widths**—especially longer carry dependencies and the changed interaction between input digits and answer generation. This is my leading explanation, though it is broader than any one listed mechanism. The sharp hop-bin change and the strong dependence on training hop (W8 sig0 at 97.5–99.0% for hop7 versus W6 sig0 at 38.5–43.0% for hop5) point to learned coverage of computation regimes, not width alone. (Brief: hop5/hop7 bins.)
+2. **Untrained high significance IDs.** This plausibly contributes to pooled frozen-width decay: W5 is 79.9% on average, but W6 is 16.4% and W7 about 1.9%. It cannot, by itself, explain why sig0—the most-trained ID—collapses within the hop5 bin. (Brief: fresh abacus W4; hop5 bin.)
+3. **Answer-length/start-anchor effects.** A plausible part of the boundary failure, but not yet isolated. I’d expect this to matter most if the answer’s position or length changes systematically with the width/hop condition.
+4. **Longer-sequence rotary/attention drift.** Possible, but less consistent with the results showing substantial frozen transfer on longer contexts and widths after hop7 training, including W9–W12 on a ctx48 shell. (Brief: hop7 frozen-radius result.)
+5. **Operator-ID shift at evaluation width.** Lowest-ranked. The Abacus2 result (34.4% versus 70.2%) is evidence against the simple claim that removing operator collisions improves transfer, not a clean causal test of operator shift.
+
+**Which single listed theory predicts the sig0 collapse?** None does so cleanly. If forced to pick, I’d choose **(d), answer-length/start-anchor effects**, as the closest account of a position-specific failure while W5 pooled accuracy remains 70–80%. But the sharper prediction is from a missing factor: **hop-conditioned carry/computation difficulty**. The current evidence does not establish that sig0’s ID is the cause.
+
+## 2. McLeish, and what the NoPE result means
+
+McLeish does **not** falsify (a) for this implementation. Their setup differs in several coupled ways: learned additive significance embeddings rather than rotary-indexed IDs; input injection at every layer; a looped block; and training across all operand-length combinations up to 20 digits before extrapolating beyond that. Their result does challenge a broad claim that significance-based models cannot extrapolate. The most likely load-bearing difference is the **injection-plus-loop combination**: the brief reports addition moving from 92% to near-perfect with those changes, but does not isolate their individual contributions. (Brief: McLeish result.)
+
+The 2.03/3.90% NoPE result is **not yet valid evidence against NoPE as a general approach**. It is evidence that this NoPE arm failed under its tested regime. It could be an implementation or optimization failure, especially given the low accuracy at @2400. The settling check is a matched, same-data/same-compute NoPE run that removes every positional pathway and demonstrates strong in-distribution learning first. If it reaches high training/test accuracy yet still fails frozen-width transfer, that would be meaningful evidence against NoPE **in this arithmetic regime**. (Brief: HR093; Kazemnejad result.)
+
+## 3. Offset verdict and experiment ranking
+
+**Verdict:** I would not make random global significance-ID shifts the lead intervention. They may expose more IDs, but they do not directly train the model to perform the wider computation. The strongest objection is the anchor: if shifting separates the units digit from a stable sig0 representation, it may make the task harder or teach an invariance that evaluation does not need. If all relevant tokens shift together, the digit-to-answer relation may remain intact, but the proposal must specify exactly which token positions shift. Abacus2’s result is not proof against this augmentation; it is a confounded result, not a test of random shifting. (Brief: Abacus2; filler detail.)
+
+Ranked experiments, with thresholds specified in advance:
+
+| Rank | Experiment and decision threshold | Training draw cost |
+|---|---|---:|
+| 1 | **All-widths mixture**, with widths sampled through W12, 3 seeds at @9600. Strong support for a width-free rule if trained W12 ≥90% and frozen W12 ≥80%; weak support if frozen W12 <30%. Report W4 performance too, to detect a tradeoff. | 460,800 draws |
+| 2 | **Injection/loop ablation:** fresh W4 runs with neither, injection only, loop only, and both; 3 seeds each at @4800. The individual mechanism is compelling if it raises frozen W6 to ≥60% without reducing trained W4 below 90%; the combination matters if it clearly beats both single additions. | 921,600 draws |
+| 3 | **Offset augmentation:** 3 seeds at @4800, evaluated frozen through W12. Keep it only if W12 pooled accuracy is ≥50%, improves at least 15 percentage points over a matched W4 baseline, and W4 drops by no more than 5 points. Also ablate whether answer positions shift. | 230,400 draws, plus a matched control if not already available |
+| 4 | **NoPE validity audit:** matched NoPE and abacus controls, 3 seeds each at @4800. Treat NoPE transfer as interpretable only if NoPE first reaches ≥90% in-distribution accuracy. | 460,800 draws |
+| 5 | **Arity × width factorial:** binary and four-term tasks at matched widths, 3 seeds per cell at @4800. Evidence for a distinct arity barrier if four-term training stays below 10% while the matched binary condition exceeds 90%; a width remedy would need to improve four-term results too, not just binary transfer. | 921,600 draws for four cells |
+
+One run costs 38,400 draws per 2,400 steps; costs above use that figure. Evaluation-set draw costs are not included. The first experiment is the cleanest direct test of whether training signal, rather than the W4 representation alone, is the main bottleneck.
+
+The **LSD-first carry-token scratchpad** is a worthwhile follow-up, but I rank it below the mixture and architecture ablations: it changes the task format, so a gain would not by itself explain frozen-width decay in the current format. (Brief: Lee et al. result.)
+
+## 4. Forecasts
+
+These are point forecasts, not confidence intervals:
+
+- **Offset-augmented W4, frozen W12 pooled:** **24%**
+- **Input-injection fresh W4, frozen W6:** **43%**
+- **Looped-block fresh W4, frozen W6:** **56%**
+- **All-widths fresh training through W12 at @9600, trained W12:** **92%**
+- **Probability that some width-free rule is reachable at 100K parameters through these approaches:** **30%**
+
+The all-widths forecast is for *trained* W12 accuracy, not frozen extrapolation. The literature makes injection and looping worth testing, but it does not establish what either will do alone in this model. (Brief: McLeish result.)
+
+## 5. Capacity, arity, and claims to reopen
+
+At 100,032 parameters, a width-free rule is plausible but unproven. The most useful distinction is between **failure to learn a width-specific task** and **failure to transfer after learning it**: train a W12 specialist alongside the mixture at matched compute. If the specialist reaches ≥90% but the mixture or frozen W12 remains poor, that favors a training-signal/generalization bottleneck. If even the specialist cannot reach high accuracy, that raises a capacity or optimization concern. A single failed mixture run would not establish capacity binding.
+
+The four-term wall is **probably distinct from ordinary width decay**: four-term addition is at 0% across arms, while binary width transfer has nonzero and sometimes high accuracy. It may reflect an arity-sensitive format or computation, but the current evidence does not distinguish those from a more general algorithmic limitation. A width fix does **not** imply an arity fix. (Brief: arity wall; subtraction W3 result.)
+
+Three banked interpretations should be treated as provisional:
+
+- **“Untrained IDs cause the decay”:** test with controlled ID exposure that preserves the answer anchor, and separately assess accuracy by significance position and hop bin. The sig0 collapse already shows that simple ID exposure is insufficient as a full explanation. (Brief: fresh W4; hop5 bin.)
+- **“Abacus2 shows collisions are beneficial”:** not established. The falsifiable check is a matched factorial that changes only operator-ID assignment, holding parameter count, training examples, and optimization fixed. (Brief: Abacus2.)
+- **“The model learned a digit-local algorithm”:** not established by pooled accuracy. Test whether accuracy and errors remain stable across significance positions, carry-hop bins, and widths, and whether a trained-width specialist succeeds where frozen transfer fails. The hop-bin contrast and the 4-term wall make the stronger algorithmic claim premature. (Brief: hop5/hop7 bins; arity wall.)
