@@ -1,0 +1,24 @@
+**Steelman:** Haiku’s case for B first is strong: B costs 1× per draw and tests the cheapest intervention before D adds a roughly 2× swap-consistency loss. That gives a useful baseline for deciding whether D is worth its extra cost (R1; O5).
+
+**Kill:** B is not a clean test of repetition alone. The champion samples 3,850 unordered pairs but always renders them in stored orientation; B randomizes orientation as well as changing the pool (O1–O3). The existing SYM of 19.0–34.4% makes orientation a material confound to test—not proof of its cause (HR-087). So B can test whether the combined sampling change helps, but not attribute the result solely to repetition.
+
+1. **Updated ranking and design**
+   - **B first:** use O3’s 6,618-pair pool: 10,000 ordered pairs minus 2,382 primary oriented pairs and 1,000 frozen unseen-test pairs. Bank the 1,000 before training, disjoint from the pool, and match them to the pool’s sum/range distribution. Log per-pair exposure and distinct-pair counts. Define “seen” as exposure ≥1; MEMgap is seen-exact minus frozen-unseen-exact. At 38,400 draws, the pool averages about 5.8 exposures per pair, so repeats are expected; “fresh” cannot mean no repeats.
+   - **D second, after B:** compare B with B + swap-consistency loss. Running B+D first would confound sampling and loss changes; the sequential comparison identifies whether D adds value.
+   - **A third:** worthwhile only as a FLOP-matched follow-up, not ahead of B. I would run **Nsup=16, n=6**, the TRM setting in the recap, and cap it at the same measured FLOP budget as 38,400 champion draws. The stated cost range is 7–42×, implying roughly **5,486 down to 914 draws**; record actual FLOPs and use the corresponding draw count, rather than treating either endpoint as established.
+   - **C fourth:** it targets trace supervision, not the leading sampling/SYM questions; GEN is ~0% and the trace-gen result is 57% (HR-087).
+
+2. **Sequential test, final form**  
+   On the fixed held-out set, record exact accuracy for units, tens, and hundreds every 200 steps. Define each digit’s onset as its first checkpoint at **≥50% of its own final accuracy**. A sequential signature requires **units onset < tens onset < hundreds onset**, with each onset at least one checkpoint apart, **and** early conditional gaps of **≥30 percentage points** for both \(P(\text{tens correct}\mid\text{units correct})-P(\text{tens correct}\mid\text{units wrong})\) and \(P(\text{hundreds correct}\mid\text{tens correct})-P(\text{hundreds correct}\mid\text{tens wrong})\). Call the simultaneous pattern a fail only if all onsets fall within one checkpoint **and** both gaps stay within ±10 pp at every checkpoint. Other outcomes are inconclusive. This preserves Haiku’s warning that parallel carry-lookahead can compute correctly without ordered acquisition (R1; O4).
+
+3. **Updated forecast**  
+   Estimated probability of **MEMgap <10 pp, SYM >90%, and both-carries ≥55%**: **B 0.22; D 0.30; A 0.06; C 0.03.** B’s orientation randomization raises the chance of improved SYM, but >90% remains demanding given 19.0–34.4% now (HR-087). D targets SYM directly, but its added cost is ~2× (R1). These are judgmental forecasts, not measured results.
+
+4. **Data request**
+   - Request per-digit checkpoint curves at 200-step intervals, plus both conditional gaps, for **a1-s53-2400, a1-4800, and i1-4800**, on the **1,200 held-out clusters** specified by Haiku (R1). O4 says those curves are not in the existing receipts, so they cannot be reconstructed from endpoint bins; if checkpoint logs do not exist, collect them on the next run.
+   - For B, report distinct pairs and exposure counts, the exact 6,618/1,000 split, seen-exact and frozen-unseen-exact accuracies, SYM, and both-carries at the matched 38,400-draw budget. If MEMgap falls below 10 pp, keep B as the baseline and test D next; if it remains ≥30 pp, repetition/pool exposure alone is inadequate and move A up. If SYM exceeds 90% and both-carries stays ≥55%, D may not be worth its cost.
+   - Run the A5 random-label control using \((a_{\text{units}},b_{\text{units}})\): **≥75%** voids the carry-probe claim; **≤55%**, alongside the existing 79.8–84.2% parent-carry probe, supports selectivity (HR-086; R1).
+
+**SATISFIED-NO.** Open questions: Does B reduce MEMgap under the frozen O3 split? Does random orientation materially improve SYM? Does D add enough SYM without reducing both-carries? Do checkpoint curves show the sequential signature? Does the A5 control reach ≥75%?
+
+**Sources: parametric-only** (user-supplied recap, O1–O6, and rival R1).
