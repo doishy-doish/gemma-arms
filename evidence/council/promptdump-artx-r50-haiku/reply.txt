@@ -1,0 +1,82 @@
+## Verdict
+
+The largest unpriced item is the ledger. The 100,032 count covers trainable parameters only, and it excludes buffers, optimiser state, verifier code, library entries, and seed search. The seed lottery (about 1 in 4, **UNVERIFIED ESTIMATE** from a handful of seed runs) means every reported success is selection-biased unless failed seeds are charged to the ledger. The weakest harmony claim is **H2 (clock)**, because the banked E3 recurrence sweep was flat, and a halting policy is a recurrence with a different stopping rule.
+
+I re-derived the count from the stated architecture: embedding 13×64 = 832; per layer, QKV 12,288, output projection 4,096, SwiGLU 21,760 + 10,880, and two RMSNorms 128, for 49,152 per layer; two layers 98,304; final norm 64; untied unembedding 832. The total is **exactly 100,032**, which assumes no biases and an untied unembedding. RoPE adds zero parameters, so any learned position table (32×64 = 2,048 parameters, +2.05%) breaks the 100K label unless another part shrinks.
+
+---
+
+## Definitions and contracts
+
+Each tier and label can be gamed in a specific way. The contract column names the measurement that closes the gap.
+
+| Term | Where it can be gamed | Closing contract |
+|---|---|---|
+| **L0 exact-equivalent** | Equivalence is shown only on the training distribution. | Bit-identical logits on a frozen probe set covering W1–W14 and random lengths within ctx32, fp32, same seed. |
+| **L1 superset-at-init** | A zero-init extension is a superset at step 0 but adds capacity and steps. | At matched parameters and matched optimiser steps, banked gates must not regress (E5 s53 W12 ≥91.4%; frozen W5 ≥70.2 at 2400). Measure regression noise across at least 4 seeds before setting the rollback threshold. |
+| **L2 tradeoff** | The trade is declared after results are seen. | Pre-register the traded metric, its direction, and its bar before any run. |
+| **Harmony** | Any ablation can be retold as "matching the symmetry." | Each H needs a predicted sign, an effect size, and a falsifier written before the run. |
+| **Independently** | The verifier, curriculum, tool set, and library are human-authored priors. | A provenance list of every human-authored artifact touched by a solve, each charged to the ledger as a cost. |
+| **100K** | Buffers (RoPE tables, masks), Adam state (about 2× params), library or codebook entries, scratchpad tokens, verifier code. | Report three numbers side by side: trainable parameters (must be ≤100,032 for the claim), persistent buffers and loaded memory in bytes, and training-time optimiser state. Verifier code is reported by byte count. |
+
+---
+
+## Attacking H1–H6
+
+Each harmony claim has a confound or uncounted spend. The control column names the single run that separates the claim from it.
+
+| Hypothesis | Confound or uncounted spend | Single control that kills it |
+|---|---|---|
+| **H1 causality** (LSD-first) | LSD-first changes token layout and answer length along with emission order. | Same tokens and length, MSD-first with identical digit count and a scratchpad of equal length. |
+| **H2 clock** (halting) | Halting adds forward passes that are not in the ledger. E3 was already flat across r1–r4. | Fixed-r at matched total FLOPs versus halting at the same budget. |
+| **H3 feedback** | Per-digit verdicts add supervised tokens, so the gain may be dose. | Terminal-only verdict with an equal count of supervised tokens. |
+| **H4 symmetry** | The sampler change is confounded with the seed lottery (M6 failed on replicate). | At least 4 seeds per arm, arms pre-registered, failed seeds reported. |
+| **H5 objective** | Loss reweighting silently changes effective learning rate. | Matched gradient norm or loss scale. |
+| **H6 ledger** | Uncounted spend includes verifier calls, mining (M4 delta +3.3/+1.9pp, below the 10pp bar, so its cost is unpaid), staged-curriculum extra steps, and the seed search itself. | One ledger row per run, including failed seeds and discarded configs. |
+
+H6 is the meta-hypothesis, and it is currently the one with the most unpaid cost. Every other harmony claim should be re-scored after its spend is charged.
+
+---
+
+## Improving position, losslessly
+
+I chose position because E0 shows the sharpest banked gap: hop5 bins at 100% under true W5 fall to 32.3% (s31) and 60.7% (s53) at W6 format. The three ideas are ranked by prior, and each lists its tier, the contract it preserves, a falsifier, cost, and predicted delta against the 60% bar from E0.
+
+| Idea | Tier | Contract preserved | Cheapest falsifier | Cost | Predicted delta vs bar |
+|---|---|---|---|---|---|
+| **1. LSD-anchored position channel**: a zero-init additive table indexed from the units digit, so it is identity at init. | L1 | E5 mixture gate (s53 W12 ≥91.4%) and frozen W5 ≥70.2. | Eval probe at matched params: if hop5 W6 does not reach ≥60% on both s31 and s53, it is falsified. | +2,048 params (+2.05%), so shrink another part or report over budget. Four training runs. | Hop5 W6 from 32.3/60.7 toward ≥60 (**UNVERIFIED ESTIMATE** of +10 to +25pp on s31). |
+| **2. Random offset position IDs** over a wider range than ctx, following the McLeish-style trained-offset approach. | L2 | None cleanly; it trades in-distribution fit at fixed offsets for transfer. | If s53 hop5 W6 stays below 60%, or W12 in-distribution drops beyond the declared tolerance, the trade fails. | No new params. One run per seed. | Hop5 W6 ≥60 on both seeds (**UNVERIFIED ESTIMATE**). |
+| **3. RoPE base tuned so one rotation period ≈ 10 digit positions.** | L2 | None; it changes the frequency spectrum. | Hop5 W6 unchanged within seed noise across the sweep means dead. | Zero params. Roughly 8 runs (4 bases × 2 seeds). | Small (**UNVERIFIED ESTIMATE**, ≤10pp). Lowest prior. |
+
+Idea 1 is the only one that can be ruled in or out with a banked gate. For scoring, use middle-place accuracy alongside exact match. Lee et al. (2307.03381) show that exact-match 0 is not capability 0, and our W6 middle places already sit at 85–95% even though exact match is 10.8%.
+
+---
+
+## Five curious-engineer questions, ranked by information per cost
+
+These are ordered by how much each answer reprices the rest of the program, weighted by cost.
+
+1. **Is the W6 drop caused by position or by format?** Re-render the same W6 items LSD-first and MSD-first, then score hop5 bins with no training. Cost is near zero. This reprices Idea 1, H1, and the whole position track.
+2. **How many seeds were run, and how many failed?** Reconstruct the ledger from run logs. Cost is zero. This reprices the ~1/4 ignition rate and every seed-based claim.
+3. **Is the frozen +1/+2 decay a capacity limit or a pinning effect?** Take the W13 frozen model, unfreeze embeddings for a few hundred steps, and measure. Moderate cost. It reprices the claim that capacity is not binding.
+4. **Does per-digit verifier feedback beat terminal feedback at equal supervised tokens?** One run per arm. This reprices H3 and the dose confound.
+5. **Where does middle-place accuracy saturate against training steps?** Read the curve from saved logs if they exist. This reprices the time axis of the user's compression theory.
+
+**Killing H2 in one run:** train halting against fixed-r on W6 frozen at matched total forward passes, with compute charged to the ledger. H2 survives only if halting beats the best fixed r by at least 5pp at equal FLOPs. My prediction is no gain (**UNVERIFIED ESTIMATE**), which would be consistent with E3.
+
+---
+
+## Numbers audit and missing questions
+
+Most headline numbers tie to inline evidence. Three do not, or are ambiguous:
+
+- **"~1/4" seed ignition rate**: **UNVERIFIED ESTIMATE**. The evidence shows one success (s31), one dead seed (s53), and one failed replicate (M6). That is too few runs for a rate.
+- **"19.7/6.8" for W6 frozen (E2)**: it is unclear whether these are two seeds or two metrics. The bars (30/60) are given as pairs, so the pairing needs to be stated.
+- **"control 0.000" for W5**: the control's definition is missing. Does it mean the same architecture with no W5 training, and is it the same step budget?
+
+Missing questions the program has not answered:
+- Is the verifier call count included in the cost ledger?
+- Are the step counts (2400, 4800, 9600) per seed, and do they count optimiser steps or sample count?
+- Does ctx48 in E5 change the parameter count or only the attention mask?
+
+*I'm not a lawyer or financial advisor, so nothing here is legal or financial advice.*
