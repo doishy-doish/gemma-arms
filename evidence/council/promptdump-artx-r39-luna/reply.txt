@@ -1,0 +1,34 @@
+## Forecast
+
+- **M6 staged composition passes:** **6%**. Best ternary results are 72.0%, ≤5.5%, and 0–17.5%; frozen ternary inference reached 4.54%. **Falsifier:** both seeds reach ≥90% ternary and ≥50% frozen 4-term after 9,600 steps (153,600 draws/seed).
+- **M7 zero-training W20 frozen ≥50%:** **12%**. The hop7 bin is 75.5% at W12, while the skip12 bin is 71.7% at W14; W20 remains a substantial extrapolation (ctx48 results). **Falsifier:** the ctx96 skip15 bin scores ≥50% at W20; cost 0 draws.
+- **M3 seed53 skip12 reaches ≥85% at W12T:** **45%**. Seed31 reached 91.4%, but reported rerun noise is ±4–5pp. **Falsifier:** seed53 is <85% after the matched 2,400-step run (76,800 draws).
+- **M8 subtraction reaches ≥90% trained at widths ≤3:** **20%**. This adds one vocabulary symbol, with no subtraction result yet. **Falsifier:** the 4,800-step run is <90% (76,800 draws).
+
+## Steelman of R38’s ctx96 forecast
+
+R38’s **35%** is defensible against my **12%**: W15T already reaches 91.3%, and the ctx48 skip12 bin retains 71.7% at W14, so a larger context might preserve useful width-general behavior farther out. The counterweight is that W20 is five widths beyond the largest stated frozen result, and W31 would be a much larger leap. I would move toward 35% if the ctx96 skip15 bin scored ≥50% at W20 on **two seeds**; that directly tests the forecast without training (0 draws).
+
+## Bank
+
+- **M1 — HOLD:** hash audit is still open despite the overlap bound of <0.1pp. **Falsifier:** any hash mismatch; cost 0 draws.
+- **M2 — HOLD:** no hop8 ctx48 W10 +2-gap result is given. **Falsifier:** W10 frozen accuracy <50%; cost 76,800 draws.
+- **M3 — PROMOTE:** run the seed53 replication; seed31 W12T is 91.4%. **Falsifier:** seed53 W12T <85%; cost 76,800 draws.
+- **M4 — PROMOTE:** test whether mining adds value; no random-only comparison is reported. **Falsifier:** mined versus random-only differs by ≤5pp at W7 frozen; cost 153,600 draws total for matched 76,800-draw arms.
+- **M5 — KILL as a standalone run:** ternary results include 72.0% at best and 4.54% frozen. **One-run reversal falsifier:** at 4,800 steps (76,800 draws), both 1×3×2 and 2×2×2 score ≥50%.
+- **M6 — PROMOTE:** it tests the staged route against the ≥90% ternary / ≥50% frozen 4-term target. **Falsifier:** either seed misses either threshold; cost 153,600 draws per seed.
+- **M7 — HOLD:** W20 has no direct result; the nearest supplied frozen results are 75.5% at W12 and 71.7% at W14. **Falsifier:** W20 is <50%; cost 0 draws.
+- **M8 — HOLD:** no subtraction result is supplied. **Falsifier:** trained widths ≤3 score <90%; cost 76,800 draws.
+
+## Two merged improvements
+
+1. **Pair M3 with M1’s audit:** audit the exact seed53 training/evaluation manifests during the replication. **Falsifiers:** any train/eval overlap or W12T <85%. **Cost/delta:** 76,800 training draws plus 0 audit draws; removes overlap as an alternative explanation without another run.
+2. **Embed M5 as M6’s matched control:** compare pure-ternary and staged initialization with the same seeds, data, dose, and evaluation; vary only initialization route. **Falsifier for the staged claim:** either staged seed misses ≥90% ternary or ≥50% frozen 4-term, or its paired ternary advantage is <5pp. **Cost/delta:** 2 seeds × 2 arms × 153,600 draws = 614,400 total; distinguishes a staging effect from seed or dose effects.
+
+## Goal vote
+
+**Own, Haiku-derived formulation:** five independently reported seeds, each capped at 76,800 draws; every seed must reach ≥85% exact on binary pad4, both ternary forms (1×3×2 and 2×2×2), and subtraction at widths ≤3; each task’s frozen next-width score must be ≥50%, and frozen 4-term must be ≥50%. That is 384,000 training draws total. It makes “worst seed” and the per-seed budget explicit while retaining the task coverage and frozen-transfer requirement (Haiku’s 5 seeds, 85%, and 50% thresholds).
+
+## SATISFIED-NO
+
+Remaining questions, with pass criteria: does M1’s audit find **0** mismatches; does M2 reach **≥50%** at W10; does seed53 pass M3 at **≥85%** W12T; is M4’s mined advantage **>5pp**; does M6 meet **≥90%** ternary and **≥50%** frozen 4-term on both seeds; does M7 reach **≥50%** frozen W20; and does M8 reach **≥90%** subtraction at widths ≤3? Sources: parametric-only; these are supplied experimental results, not externally sourced claims.
