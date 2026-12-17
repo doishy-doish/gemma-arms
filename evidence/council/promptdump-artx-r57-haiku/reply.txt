@@ -1,0 +1,39 @@
+FORECAST: Round-3 replay@38400 ternary retention ratio 0.20-0.32 (point estimate 0.27; P(≤0.30) ≈ 0.55). Joint@153600 ternFin 0.90-0.94 (point estimate 0.93; P(≥0.92) ≈ 0.6). The joint curve gained 0.10 from 38400 to 76800, so a further doubling should yield a smaller gain. With 5 seeds per arm, both intervals are wide.
+
+SATISFIED: NO. The replay dose result is internally inconsistent, and one of the trainers that produced it is in the disclosed bug range.
+
+## Verification
+
+I can't check raw logs, so I've verified only the arithmetic I could recompute from the numbers given.
+
+| Claim | Status |
+|---|---|
+| Staged phase-1 ternFin mean of 0.66/0.96/0.86/0.03/0.00 = **0.502** | VERIFIED (arithmetic) |
+| Ternary replay ratios 0.29 @10% vs 0.126 @27% | UNVERIFIED; different budgets (9600 vs 19200) |
+| Joint ternFin means (0.163, 0.5645, 0.796, 0.898) | UNVERIFIED; no raw logs provided |
+| PCGrad paired diff **-0.361**, 8/10 negative | UNVERIFIED |
+| Ignition counts (3/10, 3/10, 5/5, 3/5, 5/5) | UNVERIFIED |
+| GIQ_plain ≈ 0.086 (5-cell mean) | UNVERIFIED |
+
+One issue needs fixing before the replay comparison can be trusted. The bug covers hr116-122. The 27% ternary replay result (ratio 0.126) comes from hr116, so it is in the buggy range. The 10% result (hr113) is outside it. The disclosure says final evals are unaffected, but a retention ratio depends on the snapshot path, so I'd rerun that cell on a fixed trainer before using it. The same applies to the staged phase-1 snapshot values.
+
+The apparent drop in retention from 10% to 27% replay is also probably confounded by budget. It could be real, but a matched-budget run would settle it.
+
+## Saturation: new improvements
+
+I can name three candidates, each with a discounted prediction and a falsifier. I'm not declaring explicit NONE from this seat.
+
+- **Matched-budget replay sweep (10/25/27% at 19200, fixed trainer).** Predicted: ternary retention ratio rises by about +0.05 from 10% to 27%. Falsifier: the 27% ratio is at or below the 10% ratio at matched budget. This tests whether the anomaly is real.
+- **Output-logit distillation from the phase-1 ternary model during phase 2.** Predicted: +0.05 to +0.10 on ternary retention ratio. Falsifier: under +0.03 ternFin gain, which matches your existing threshold.
+- **Separate ternary head or adapter, instead of gradient surgery.** The PCGrad result suggests the interference isn't mainly gradient conflict, so architectural separation is worth testing. Predicted: +0.02 ternFin. Falsifier: under +0.03.
+
+Closure needs the other seats to also respond. I can't call the loop closed from here.
+
+## Open questions
+
+- Were the phase-1 snapshot values and the hr116 replay cell rerun on a fixed trainer?
+- Was sub-batch order in PCGrad randomized each step, or fixed?
+- Are the ternary replay ratios computed on the same tern333 metric at both budgets?
+- Which seeds are counted in each 5-seed arm, and were any excluded?
+
+No retrieval was used, so no retrieval credit applies.
