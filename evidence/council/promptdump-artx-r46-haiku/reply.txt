@@ -1,0 +1,23 @@
+**SATISFIED-NO.** Two banked-claim suspicions (S6, A2) remain open, and the manifold list has five unaccounted IDs. I can only vote on the record as written. I can't see the repo, doc79, or the council logs, so these votes rest on the text you provided.
+
+## Closure re-vote and manifold
+
+| Item | Vote | Basis |
+|---|---|---|
+| S1 | CLOSED | Closed conditional on logs, as R45 recorded. I haven't seen the logs. |
+| S2 | CLOSED | Same conditional closure as S1. |
+| S3 | CLOSED | Narrowed to the 0.3417 bound with M1 recorded FAIL and the threshold not moved. The narrowed claim is closed, provided doc79 contains that table. |
+| S4 | CLOSED | Narrowed to the measured 75.5/86.3% FAIL against the ≥90 bar. No retention claim remains. |
+| S5a, S5b, A1, A3, A4, A5 | CLOSED | Closed by both seats in R45 with no narrowing. |
+| S6 | OPEN | The split-gate criterion was adopted after results. Calling this a "caveat" doesn't remove that any PASS under the gate is post-hoc. Keep it open until the caveat is attached to each banked number that depends on the gate. The s53 falsifier is unrun, so it doesn't block by itself. |
+| A2 | OPEN | The commit date (05:24:11Z) is set by the committer's client, so it doesn't establish ordering on its own. The check that closes this is the server-side push event for `gemma-arms` (or the branch-creation record) showing the commit existed before run 49983954892 was dispatched at 05:28:36Z. Without that, the four-minute gap is not independently verified. |
+
+**Manifold: NOT COMPLETE.** The record lists M1, M4, M5', M6, M7, M8, M12, M14, M16 as thresholded and M9/M13 as DONE. M2, M3, M10, M11, and M15 appear nowhere. Either they are out of scope, which should be stated explicitly, or their thresholds are missing. Until that is resolved, criterion (ii) isn't met.
+
+## Remaining blockers
+
+- **S6:** Attach the post-hoc caveat to every numeric claim that uses the split gate, or pre-register the gate and run the s53 falsifier.
+- **A2:** Produce the push-event or branch-creation timestamp showing the commit preceded the held-out dispatch.
+- **Manifold:** Threshold M2, M3, M10, M11, and M15, or declare them out of scope.
+
+Once those three are resolved, I can re-vote. I'd expect A2 to close quickly if the push record matches the commit date. S6 depends on whether the seats accept the caveat as sufficient.
