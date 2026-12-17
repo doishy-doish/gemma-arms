@@ -1,0 +1,32 @@
+**Forecasts** *(subjective probabilities; each criterion is the stated numeric falsifier)*  
+P(staged composition reaches ternary ≥90% at widths ≤3 **and** frozen 4-term ≥50%): **18%**; falsified by either metric missing its threshold after the specified run.  
+P(joint full-field training from scratch at 76,800 draws beats per-field specialists on both binary pad4 and ternary): **4%**; falsified if it fails to exceed either specialist’s score.  
+P(ctx96 shell + skip-hop from skip15 reaches trained W31 ≥90% within 2 hops): **35%**; falsified by W31 <90% after hop 2.  
+P(borrowed-format subtraction specialist reaches trained widths ≤3 ≥90% at 4,800 steps, with “−” added): **40%**; falsified by any trained width scoring <90%.
+
+**Suspicion audit** *(verdict is about whether the concern follows from this record; falsifiers are proposed tests)*
+
+- **S1 — FOLLOW:** The shell results are strong—hop7 gives W9–W12 = 92.0/89.8/89.4/75.5—but ids 32–47 were never trained, and there is no tail/pad-id control. The numbers support transfer, not its mechanism. **Cheapest falsifier:** zero-training prompt variants at W9–W12; if shifting/padding the tail changes accuracy by <5 percentage points, a tail-id artifact becomes less likely.
+- **S2 — FOLLOW:** Mining uses gold sums as a verifier; yields of 25.0–96.1% show the model supplies candidate pairs, not correctness labels. Calling this wholly self-taught overstates the evidence. **Falsifier:** on a held-out pool, report both candidate yield and the fraction of verifier-approved pairs independently confirmed; any incorrect approved pair falsifies verifier integrity.
+- **S3 — FOLLOW:** Hop eval cells use rng 515000+ and differ from frozen cells, but retention collisions are unresolved; skip-hops have one seed, while rerun noise is ±4–5pp. **Cheapest falsifier:** hash all eval pairs against every mining/retention set; zero overlaps falsifies the collision concern. Replicate skip-hops on seed53; a ≥10pp drop from seed31 would falsify robustness.
+- **S4 — FOLLOW:** There is no stated post-hop9 pad4 retest. HR099 C1’s 86.5–94.5% binary retention is from a hop7 bin after ternary training, not hop9. **Cheapest falsifier:** evaluate existing hop9 bins on 3,850 pad4 cells per seed; ≥90% on both seeds and within 5pp of their pre-hop9 scores falsifies meaningful format forgetting.
+- **S5 — FOLLOW:** The cause is unidentified: HR099 C2 abacus-trace scores 5.5–11.5% binary, while HR096 s17 normal-position joint training reaches 62.5–96% binary pad4 and some ternary cells reach 72%. **Discriminating test:** matched-seed, matched-dose 2×2 ablation of trace format (normal/abacus) and initialization (fresh/hop bin); a ≥20pp format effect with <5pp seed effect would implicate format, not unlucky seed. Cost: 4 arms × 2,400 steps = 153,600 draws.
+- **S6 — FOLLOW:** The fork is incomplete: HR099 weakens route (b), but does not test staged composition or subtraction. **Operational criteria:** “generalist” = two seeds each achieve binary pad4 ≥90%, ternary widths ≤3 ≥90%, and frozen 4-term ≥50%; “specialist procedure” = two seeds reach trained W31 ≥90% within two hops from W15. The terminal hop-chain goal is the latter; neither is certified by current results.
+
+**Most surprising: A1.** Frozen +2 transfer rises from about 6% (hop5→W7) to about 36% (hop6→W8) to about 80% (hop7→W9), while frozen +1 is about 28%, 59%, 85%, then 83%. A plausible mechanism is that successive verified-width training builds a more reusable carry routine, so later training improves extrapolation rather than merely fitting the next width. But hop, yield, and seed change together, so this is not causal evidence. **Self-falsifier:** matched seeds and equal 2,400-step doses; if hop-W+1 training fails to beat hop-W training on W+2 by ≥10pp in both seeds, the proposed mechanism lacks support.
+
+**Data request — zero training:** Score existing hop9 bins on the original pad4 format, using 3,850 cells per seed and report exact-match plus per-width scores. If both seeds score ≥90% and remain within 5pp of their pre-hop9 pad4 scores, format-locking is weakened; if either falls by >10pp, it is supported. This also addresses S4 without spending training draws.
+
+**Improvements manifold** *(ranked by cost; 76,800 draws = 4,800 steps)*
+
+1. **Eval/retention hash audit:** 0 training draws. Falsifier: any eval collision; zero collisions clears this specific leakage risk.
+2. **Hop9 pad4 retest above:** 0 training draws. Falsifier for preservation: either seed <90% or >10pp below baseline.
+3. **Ctx48 tail/pad perturbation:** 0 training draws; ≥2,000 prompts per width W9–W12. Falsifier for robustness: any shift causes >10pp loss.
+4. **Matched A1 dose test:** 2,400 steps per arm (38,400 draws); two arms cost 76,800 draws per seed pair. Falsifier: hop-W+1 does not improve W+2 by ≥10pp in both seeds.
+5. **Trace-format ablation for S5:** 4 × 2,400 steps = 153,600 draws. Falsifier for format dominance: normal vs abacus differs by <5pp while seed/initialization explains ≥20pp.
+6. **Staged composition run:** trace-copy stage, then full ternary from a hop-bin initialization, with 9,600 pure-ternary steps (153,600 draws) at the final stage. Falsifier: either ternary widths ≤3 <90% or frozen 4-term <50% on either of two seeds.
+7. **Subtraction pilot:** add “−”; 4,800 steps = 76,800 draws, two seeds. Falsifier: any trained width ≤3 <90%; success would still require checking unseen-width transfer.
+
+**SATISFIED-NO.** Open questions: whether shell transfer survives tail/pad perturbations; whether eval and retention overlap; whether hop9 preserves pad4; which S5 factor dominates; whether A1 is causal or seed/dose confounding; and whether either proposed terminal goal is reached on two seeds.
+
+**Sources:** parametric-only.
