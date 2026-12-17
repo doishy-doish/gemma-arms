@@ -1,0 +1,16 @@
+FORECAST: Continued W5 failure is the best prediction under these evaluation conditions; the observed zeros do not establish a zero underlying success rate.  
+SATISFIED: YES—for the R64 objections described here, subject to the supplied lab records matching the summary.
+
+**VERIFY:** Parameter count: \(832+832+64=1{,}728\); \(12{,}288+4{,}096+3(10{,}880)+128=49{,}152\); \(1{,}728+2(49{,}152)=100{,}032\). Run-level bound: \(1-0.05^{1/20}\approx0.139\). Coverage grid: each of the five listed classes is \(0/120\) on seed4242, totaling \(0/600\) across those class-by-case evaluations; search-found is also \(0/120\) on seed999. The search set itself is \(0/16\) per seed, or \(0/64\) across four seeds. These are counts, not a confidence interval; the class evaluations may reuse prompts.
+
+1. **Ratify C1v4: AGREE**, on the amendments and scope as summarized. The exact-match definition and per-class grid are clearer than pooled-960 wording. I can’t independently audit the final C1v4 text or the named lab files from their filenames alone, so this is agreement with the supplied description, not a file-level reproducibility sign-off.
+
+2. **Battery complete, including search class: YES**, for the supplied battery: the search was completed across four seeds, with the reported held-out and search-set exact-match results all zero. This supports reporting that class as tested; it does not establish that every conceivable position-ID search has been exhausted.
+
+3. **T1/T2: YES**, retain them as separate, preregistered falsifier triggers. Neither fires on the results supplied. Keep the thresholds and denominators explicit so they remain distinct rather than becoming a combined post-hoc rule.
+
+4. **Scoped coupling-OUT: YES**, for this model scale and evidence. The cited Cho work reports a coupled-RoPE result for a 12-layer model, so it is not a direct test of this 2-layer model; keeping that result scoped rather than generalizing it is appropriate. The bibliographic match and 12-layer result are supported by the paper record. <citation src="11"></citation>
+
+5. **SATISFIED: YES** for the listed R64 requests: separate treatment of the search class, exact-match criteria, per-class coverage, falsifier tiers, and scale-scoped coupling claim are all represented as incorporated. Remaining open: independent reproduction of the lab bundle and confirmation that the final text accurately reflects the records. A spot-check also matches Lee 2307.03381 to *Teaching Arithmetic to Small Transformers* and confirms the cited RoFormer and YaRN records; that does not independently verify the entire targeted review or every source’s treatment in C1v4. <citation src="16"></citation><citation src="7,10"></citation>
+
+6. **Next-wall order: stands**—provenance/reproducibility, then held-out evaluation, then C2 measurement ceiling. **Accept deferral** of the 12-layer training test under the stated ban. **Pre-register the Tier2-at-n60 equation-only test: yes**, provided the preregistration defines exactly what “n60” denotes, the item and seed selection, scoring rule, and trigger before results are examined.
