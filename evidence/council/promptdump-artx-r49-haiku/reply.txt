@@ -1,0 +1,94 @@
+**The units-first collapse is most consistent with a positional-addressing failure, not untrained significance ids, and the offset proposal is the wrong first experiment.** I'm one council seat working only from the brief. I have not run anything, and every claim below is either a banked number or a hypothesis to test.
+
+---
+
+## Q1. Mechanism ranking for frozen-width decay
+
+The key fact is that units is the one digit that needs no carry-in. Its output depends only on operand digits at significance 0, so it is the most local computation in the task. It is also the most-trained id, yet it fails first at hop5 (frozen W6 sig0 at **38.5-43.0%**) while W5 pooled stays near **79.9%**. A failure that hits the simplest, best-trained digit first points to how the model finds its inputs, not to what it computes.
+
+| Rank | Candidate | Predicts units fails first? | Assessment |
+|---|---|---|---|
+| 1 | **Positional addressing: the units source is located relative to the answer start or operator, and that anchor moves with width (b + d combined)** | Yes. Units is emitted at the position furthest from the anchor it depends on. | **Best single theory.** It fits the units-first collapse and the abacus2 result (changing operator ids changed transfer a lot). |
+| 2 | Relative-distance drift in longer sequences (c) | Partly. It predicts decay with length, not specifically with units. | Likely a contributor to rank 1, not a separate cause. |
+| 3 | Carry-chain depth beyond hop-training | No. Units has no carry, so this predicts high-significance digits fail first. | Weakened by the units result. Still relevant for high digits later. |
+| 4 | Untrained high significance ids (a) | No. It predicts high-significance digits fail first. | **Weakest.** Hop7 frozen W9/W10/W11/W12 = **92.0/89.8/89.4/75.5%** reads ids 8-11 that were not trained as digit significance. |
+
+The discriminating test is whether the failure tracks token position or digit content. Operands zero-padded to 6 digits contain only 4 digits of information. If padded-W6 sig0 accuracy stays near **70%+**, the failure is about position span. If it stays near **40%**, the failure is about where the token sits.
+
+---
+
+## Q2. McLeish et al. and whether it falsifies (a)
+
+McLeish et al. do **weaken (a)** as an absolute barrier. Their learned Abacus embeddings were trained only up to 20 digits and still reached up to **99%** on 100-digit addition, so untrained high ids are not fatal in their setup. The most likely load-bearing difference is **input injection**, not the loop or the training mixture. Injection re-presents operand digit identity at every layer, so the model does not have to route the units source through attention over positional offsets. That fits Rank 1 directly. The looped block adds depth (iteration count), and the all-lengths mixture adds coverage, but neither explains why units would fail first. Their reported gain from injection plus loops (**92% to near-perfect**) is also confounded by the loop, so I would not attribute the gain to injection alone.
+
+---
+
+## Q3. Is our NoPE arm valid evidence?
+
+**Not yet.** The NoPE arm (**2.03/3.90%** at @2400) was run for half the steps of the abacus arms (@4800), so the budgets are not matched. The brief also gives no in-distribution W4 accuracy for NoPE, which is the number that separates undertraining from length failure. NoPE also has no explicit positional signal, so significance-from-right cannot be read from position at all. Kazemnejad et al.'s NoPE advantage comes from tasks and formats where causal masking supplies implicit position, so their result does not transfer directly. The settling check is NoPE at **4800 steps** with in-distribution W4 accuracy reported. If in-distribution is **below 60%**, the arm is an artifact. If in-distribution is **90%+** and frozen stays near 2-4%, NoPE is genuinely unsuited to this task.
+
+---
+
+## Q4. Offset-augmentation verdict
+
+**Reject the offset proposal as the first run.** It tests Rank 4, which is the weakest candidate. Its steelman kill is strong: with k drawn from 0 to 8, the true units digit sits at absolute id 0 only **1 in 9** examples, so the model must find units by content or relative cues. That is the same addressing problem, now made harder, and it may lower fresh W4 accuracy below the **93-95%** baseline. Its best use is as a control, and only if the zero-cost probe points to content-length failure.
+
+Ranked alternatives:
+
+- **Input injection (0 extra params):** directly targets the addressing failure. Best first run.
+- **Looped block (0 extra params, weight sharing):** adds depth without parameters. Second run.
+- **LSD carry-token scratchpad:** removes carry chains, but units has no carry, so it helps little with the units failure. Useful for high digits later.
+- **All-widths mixture:** cheap coverage and a necessary control for capacity versus signal.
+
+---
+
+## Q5. Capacity versus training signal
+
+A width-free rule is **representable in principle** at 100,032 params, since the digit rule with carries is simple. The brief does not give a measured capacity ceiling, so I cannot claim it is reachable. The distinguishing measurement is train-set accuracy on an all-widths mixture run to convergence. If training accuracy plateaus **below 80-90%** with flat loss, capacity binds and specialist hops are the right answer at this scale. If training accuracy is **95%+** but frozen widths still decay, the limit is training signal and coverage. My probability that a width-free rule is reachable at 100K params by any listed method is **25%**.
+
+---
+
+## Q6. Arity versus width
+
+**Arity is most likely a distinct mechanism.** Width changes the length of the same format. Arity changes the number of operand blocks and separators, which is a format change. The brief supports this: ternary staged s31 reaches **94.8%** pooled in-distribution yet frozen 4-term is **0%** in every arm. A width fix would not imply an arity fix. The test is training a 2/3/4-term mixture at W4 and checking frozen 4-term accuracy.
+
+---
+
+## Forecasts
+
+| Item | Forecast |
+|---|---|
+| (i) Offset-augmented W4, frozen W12 pooled accuracy | **9%** |
+| (ii) Input-injection fresh W4, frozen W6 accuracy | **30%** |
+| (iii) Looped-block fresh W4, frozen W6 accuracy | **35%** |
+| (iv) All-widths fresh training at W12 @9600 steps, trained W12 accuracy | **45%** |
+| Width-free rule reachable at 100K params by any listed method | **25%** |
+
+---
+
+## Ranked experiments
+
+| ID | Experiment | Draws | Threshold | What it decides |
+|---|---|---|---|---|
+| E0 | Zero-padded W6 operands on the hop5 checkpoint, eval only | 0 (about 2,000 eval items) | Padded sig0 **70%+** means content-length failure. Below **50%** means position failure. | Rank 1 versus Rank 2 |
+| E1 | NoPE at 4800 steps with in-distribution W4 reported | 76,800 | In-distribution below **60%** means artifact | Whether the NoPE result is banked |
+| E2 | Input injection, fresh W4 @4800 | 76,800 | Frozen W6 at least **30%** (about 2x the 16.4% baseline) | Rank 1 mechanism |
+| E3 | Looped block, fresh W4 @4800 | 76,800 | Frozen W6 at least **35%** | Depth versus addressing |
+| E4 | Offset-augmented W4 (control only if E0 shows content-length) | 76,800 | Frozen W12 at least **15%** | Whether the anchor survives shifting |
+| E5 | All-widths mixture W1-W12 @9600 | 153,600 | Train at least **90%** means signal-bound. Plateau below **80%** means capacity-bound. | Q5 |
+| E6 | 2/3/4-term mixture at W4 @4800 | 76,800 | Frozen 4-term at least **20%** | Q6 |
+
+Run E0 and E1 first, since E0 costs nothing and E1 decides whether NoPE stays in the bank. E2 and E3 can run in parallel afterward.
+
+---
+
+## Banked claims to flag
+
+- **NoPE arm (HR093):** budget is unmatched (2400 versus 4800 steps), and in-distribution accuracy is not reported. Check: E1.
+- **Abacus2 reading:** the change removed collisions and also changed every operator id, so it cannot isolate the operator-shift theory. Check: abacus2 with only the '+' id changed.
+- **"Digit-local algorithm" framing:** units is trivially local, but high digits depend on carries, so the framing does not explain the units failure. Check: sensitivity of each output digit to non-adjacent operand digits.
+- **"Units is the most-trained id":** the brief gives no measured training frequency per id. Check: count gradient-bearing examples per id.
+- **Hop labels:** the hop5 versus hop7 comparison may depend on how bins map to widths. Check: the hop-to-width mapping for each bin.
+- **Literature transfer:** McLeish's 20-to-100-digit extrapolation uses loops, so it does not directly support our non-looped arms.
+
+Two facts would sharpen the ranking: whether the hop5 checkpoint can be evaluated on padded inputs at no cost, and what parameter count the looped variant would have under the 100,032 budget.
