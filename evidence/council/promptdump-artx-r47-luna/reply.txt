@@ -1,0 +1,8 @@
+Based on the evidence stated in this brief:
+
+- **S6 — CLOSED.** The caveat is attached to every listed gate-dependent number, and M12’s unrun status is explicitly disclosed; the brief says no gate-dependent PASS may be quoted without the caveat.
+- **A2 — CLOSED.** The R41 runs completed by **05:24:26Z**, before held-out run **49983954892**, created at **05:28:36Z**—a **4m10s** server-side ordering gap. The brief gives the thresholds as hop5-W6 sig0 **≤50%** and hop7-W8 sig0 **≥90%**, with held-out results **36.0/37.5%** and **98.0/99.0%**, respectively.
+- **MANIFOLD completeness — CLOSED.** M2, M3, M10, and M15 are accounted as DONE; M11 is explicitly OPTIONAL / OUT OF SCOPE. The brief also accounts for the remaining manifold items.
+
+**MANIFOLD COMPLETE: YES.**  
+**Final: SATISFIED-YES.** No remaining blocker is identified by the claims in this brief.
