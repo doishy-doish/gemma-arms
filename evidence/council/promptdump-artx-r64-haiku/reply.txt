@@ -1,0 +1,70 @@
+FORECAST: unseen-width exact stays at 0 across seeds and surgeries at this scale, so Tier1 is unlikely to fire. I hold this with high but not certain confidence.
+SATISFIED on C1v3: **NO**. The claim needs an AMEND, mainly to its scope and its literature wording.
+The config arithmetic **PASSES** at 100,032 parameters.
+The battery is not complete because the search surgery has only two evaluated sets, not four seeds.
+Open questions are listed in section 6.
+
+## 1. C1v3 Verdict
+
+The config recomputation is below. Per-layer norms (128 each, 256 total) are already inside the 98,304 layer total, so only ln_f (64) is added separately.
+
+| Component | Stated | Recomputed | Result |
+|---|---|---|---|
+| Token embedding (13×64) | 832 | 832 | **PASS** |
+| Untied head (13×64) | 832 | 832 | **PASS** |
+| Final norm (ln_f) | 64 | 64 | **PASS** |
+| Per-layer matrices (qkv 12,288 + out 4,096 + gate/up/down 3×10,880) | 49,024 | 49,024 | **PASS** |
+| Per-layer norms (ln1 + ln2) | 128 | 128 | **PASS** |
+| Per layer total | 49,152 | 49,152 | **PASS** |
+| Model total (832 + 832 + 64 + 2×49,152) | **100,032** | **100,032** | **PASS** |
+
+The "norms total 320" label is correct only if the 256 per-layer norm parameters are not added again.
+
+The C1v3 verdict is **AMEND**. The statistics check out. The following need rewording:
+
+- **Exact-match definition:** state it explicitly so that "exact" can be checked.
+- **Literature claim:** "No same-scope primary source reports…" is a search-coverage statement. Reword it as "in the sources checked, with dates."
+- **Coupling scope:** limit the claim to the 2L/2H, 64-dim model. The Cho passage is a 12-layer result, so it does not contradict this small-model claim, but it does show coupling helping at larger scale.
+
+The bounds are consistent. The per-seed 0/30 gives a one-sided 95% upper bound of about 9.9%. The pooled 0/120 gives about 2.5%. The run-level 0/20 clusters give about 13.9%, which matches your 0.139. **PASS**, and the claim should be described as an observed bound, not a proof, as you already do.
+
+## 2. Tiers
+
+**Vote: accept both Tier1 and Tier2.** Tier1 (≥1/30 in ≥3 of 4 seeds) is the sharper falsifier. Tier2 (≥3/30 in ≥2 of 3 seeds) is the stronger one. Be aware that with 30 items, a single success is only 3.3%, so requiring multiple seeds is what protects against a one-off fluke.
+
+## 3. Coupling OUT Vote
+
+**Vote: AMEND, not remove.** The Cho passage reports that RoPE plus position coupling generalizes well beyond RoPE alone at 12 layers. Your lab result says coupling surgery does not yield unseen-width exact at 2L/2H. These two findings can both hold, but only if the claim is scoped to the small model.
+
+## 4. Battery Complete Including Search: NO
+
+The search class is informative but not complete. Search raised teacher-forced accuracy on the training set from .146 to .438, but held-out teacher-forced accuracy was only .306, and held-out greedy exact was 0/30 on two sets. Exact match did not improve even though fit did.
+
+C1v3 requires 0/30 under the optimized-ID-search surgery in each of seeds 9201–9204. The report covers two sets, and it does not say which seeds they came from. That leaves the battery open.
+
+## 5. Next Wall Order
+
+1. Run the optimized-ID search on all four seeds (9201–9204) using the same frozen 30-item unseen-width set.
+2. Document the exact-match criterion and how the held-out sets were built.
+3. Reword C1 to scope the coupling claim to the small model and to state the literature-coverage claim with dates.
+4. Run Tier2 with more items per seed (for example, 60) to tighten the upper bound.
+5. Test a 12-layer model in the regime of the Cho passage to mark where the scope boundary sits.
+
+## 6. Data Request and Flips
+
+**Data request:**
+- The per-seed by per-surgery exact counts as a 4×8 grid, with n for each cell.
+- Full search logs for all seeds, including the 18-variable ID assignments.
+- The exact-match definition and held-out set construction.
+- Run-level data for the 28,000-item lab evaluation.
+- Which literature sources were checked, and when.
+
+**Flip conditions:**
+- **C1v3 to REJECT:** any surgery reaches ≥1/30 in ≥3 of 4 seeds (Tier1), or Tier2 fires.
+- **C1v3 to AGREE:** the search grid completes at 0/30 across all four seeds and the wording is amended.
+- **Coupling-OUT flips:** coupling surgery produces nonzero unseen-width exact at this scale.
+
+**SATISFIED: NO.** Open questions:
+- Were the search results run on all four seeds, or only the two sets reported?
+- What exact-match criterion was used?
+- Which literature sources were searched, and on what dates?
