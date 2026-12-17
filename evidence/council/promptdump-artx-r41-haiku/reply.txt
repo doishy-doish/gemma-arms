@@ -1,0 +1,49 @@
+**SATISFIED-NO.** Two banked claims (A2, A3) carry suspicions that no manifold item tests, and the manifold is incomplete. Everything below comes from the world as given. I did not search, so there are no URLs. The forecasts are my judgment from the reported numbers, not measurements.
+
+## Forecasts
+
+| Item | Forecast | Basis in the world |
+|---|---|---|
+| M5' lands FORMAT (≥50%) | **0.40** (INDETERMINATE ~0.35, SEED ~0.25) | Best ternary result is 72.0%, from one seed and one config. No multi-seed ternary evidence exists. |
+| M7 W20 ≥50% | **0.25** | Frozen+1 transfer reaches 83–85% only by hop 7–8. Control frozen W5+ is 0.000 at all doses, and ctx96 is unmeasured. |
+| M6 passes ternary + 4-term clauses | **0.08** | Frozen 4-term is 0 everywhere. Ternary ≥90 on ≤3 seeds needs a jump from a best of 72.0%. |
+| GateA passes incl. s53 per-hop ≥90 after M12 | **0.20** | s53 per-hop is 85.7/85.8. The historical seed-53 gap (W12T 84.1 vs 91.4) suggests the shortfall is systematic. |
+
+GateA contains a logical conflict. Its own falsifier fires if s53 reaches per-hop ≥90. Passing GateA as written therefore requires the falsifier to fire, which means the hybrid gate would be restored.
+
+## Closure votes
+
+| Item | Vote | Reason |
+|---|---|---|
+| S1 | CLOSED | Mod-32 identity and causality hold. The Luna residual is tracked by M7. |
+| S2 | CLOSED | 10,000 items, 0 mismatches on both paths. |
+| S3 | CLOSED-by-bound | Worst-case expected overlap is 0.34 per 1000, an effect below 0.04pp. Exact regeneration is infeasible, and M1 tests the residual. |
+| S4 | CLOSED | Pad4 drift is measured at 75.5/86.3 against ≥90 bars, and it appears in the goal clauses. |
+| S5a | CLOSED | Δ+3.31pp, t~0.94, n=7. Claims stay hedged to variance and efficiency, with no significance claimed. |
+| S5b | CLOSED (failure record) | The ternary failure is banked. Its cause is tested by M5'. |
+| S6 | UNVERIFIABLE | Not defined in the world, and no receipt is present. |
+| A1 | UNVERIFIABLE | Same as S6. |
+| A2 | **OPEN-named** | Units-end was redefined as sig0 after the hop5 data were seen. No manifold item tests a pre-registered definition, so the "cured at hop7" claim could be definition-dependent. |
+| A3 | **OPEN-named** | Fresh abacus-trace binary pad4 is banked at 5.5–11.5%, far below the 75.5/86.3 drift figures. The text does not say whether the "no collapse" claim covers fresh cells. No item tests fresh-trace pad4 under matched draws. |
+| A4 | UNVERIFIABLE | Same as S6. |
+| A5 | UNVERIFIABLE | Same as S6. |
+
+Under the stop criterion, UNVERIFIABLE items block SATISFIED-YES if they are banked claims. I recommend HOLD on A2 and A3 rather than PROMOTE until the tests below run.
+
+## Goal vote
+
+**Split gate (GateA + GateB).** The hybrid gate already fails its own s53 per-hop bar (85.7/85.8 < 90), so it returns FAIL on existing data. The split lets GateA be judged on the binary chain alone.
+
+Falsifier: **if s53 reaches per-hop ≥90 within the cap, restore the hybrid gate.**
+
+## Manifold
+
+**INCOMPLETE.** Three items are missing. The costs below are my proposals and are not in the existing manifold.
+
+- **M13 (A2 definition test):** Pre-register the sig0 definition and recompute it on existing hop5–7 checkpoints using the same draws. Threshold: hop5 W6 sig0 ≤50% and hop7 W8 ≥90% both reproduce. Cost: eval only, 0 training draws, roughly 4,800 eval draws.
+- **M14 (A3 fresh-trace pad4 test):** Run normal and abacus-trace fresh pad4 binary on matched draws. Threshold: reproduce 5.5–11.5% within ±2pp, or retract the "not missing" claim. Cost: 2,400 draws.
+- **M15 (receipts for S6, A1, A4, A5):** Produce receipts or mark the claims as unbanked. Cost: audit only, 0 draws.
+
+## Verdict
+
+**SATISFIED-NO.** Condition (ii) fails until M13–M15 are added and run. Condition (i) fails on A2, A3, and any banked UNVERIFIABLE items. The thresholded tests (M1, M5', M6, M7, M8, M12) do not block under the criterion.
