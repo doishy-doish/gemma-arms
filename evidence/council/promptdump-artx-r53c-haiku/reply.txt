@@ -1,0 +1,50 @@
+**Forecast:** P ≈ 0.25 that at least one improvement is truly lossless and moves a frozen cell ≥10pp at matched budget. The lossless part is provable by construction, but the cell movement is unmeasured, and the frozen-base arity baseline is not banked.
+
+**SATISFIED: NO.**
+
+## Two lossless improvements, one abstention
+
+Both improvements are additive, zero-initialised branches on the frozen W5 base. Neither claims the width cell, so the R52 split holds.
+
+| Item | Mechanism | Ledger (params / runtime bytes / optimiser bytes) | Cells | Predicted delta |
+|---|---|---|---|---|
+| I1: zero-init bottleneck adapter (rank 8, one per layer) | Adds a readout correction that can fix per-place errors without touching W5, which is the base that carries 79.9%@4800 | +2,048 / 0 persistent (transient r=8 activations) / +16,384 | 2, 3 (routed) | Cell 2: +10 to +25pp if the readout is the bottleneck, otherwise about 0. Cell 3: W5 retention exact by construction. |
+| I2: zero-gated loop extension with hard cap K_max=4 | Gives the frozen two-layer block extra shared-weight iterations, gated by scalars that start at zero, so extra compute is used only when it helps | +66 / up to +65,536 (extra KV entries) / +528 | 5, 4 | Cell 5: +10 to +30pp at n=8 if recurrence is what is missing. Cell 4: no prediction. |
+
+### I1: zero-init bottleneck adapter
+
+- **Mechanism:** The frozen model stays as-is, and a rank-8 branch adds a correction to each layer's output. The LoRA paper uses the same pattern, with a random A and a zero B, so the update starts at zero and the model begins as the pretrained one <citation src="11"></citation>.
+- **Losslessness proof:** Let h' = h + U·SiLU(D·h), with U ∈ R^{64×8} initialised to 0. At init, U·(finite) = 0 exactly in IEEE arithmetic, so h' = h and the logits are byte-identical to W5. The gradient ∂L/∂U = δ·SiLU(Dh)ᵀ is nonzero whenever δ ≠ 0, so U learns on the first step.
+- **Audit:** I rejected funding the 2,048 parameters by pruning MLP units. That changes W5, so it is approximate and not lossless. The trade is declared instead: total trainable parameters rise by 2.05%.
+- **Cheapest falsifier (one run, 2 fresh seeds):** Freeze W5, train only U and D on staged 4-term data, and bit-compare W5 logits on at least 500 prompts. **CONFIRM** if the adapter raises frozen-base 4-term accuracy by ≥10pp over the no-adapter baseline on both seeds and reaches ≥50%. **KILL** if the gain is under 5pp on either seed or the bit-compare fails.
+
+### I2: zero-gated loop extension
+
+- **Mechanism:** Extra iterations reuse the frozen block F. Each extra iteration is h_{t+1} = h_t + α_t·F(h_t), with α_t a scalar. The halt score is σ(w·h), with a hard cap at K_max=4 and the output taken at the halting step.
+- **Losslessness proof:** When α_t = 0, h_{t+1} = h_t exactly, so the step-2 output is unchanged. The gradient ∂L/∂α_t = ⟨∂L/∂h_{t+1}, F(h_t)⟩ is nonzero in general. Using a raw scalar rather than a sigmoid avoids a saturated-gate trap, which matches the zero-last-layer logic in Fixup <citation src="2"></citation>.
+- **Bounded cost:** Each extra iteration costs about 2 × 98k ≈ 0.2 MFLOP per token, so two extra iterations add at most about 100% over the two-block baseline. The cache also grows by 8,192 floats per iteration, which gives the +65,536 B worst case in the ledger.
+- **Fix for E3:** The loss uses only the final answer. Supervising pass 1 to the final answer is what produced the invalid E3 form.
+- **Cheapest falsifier (one run, 2 fresh seeds):** Train on 2–5 digits with final-answer loss only, then test at n=8 and n=10. **CONFIRM** if K_max=4 beats K=2 by ≥10pp at n=8 on both seeds, Spearman(steps used, n) ≥0.8, and every α_t ≥ 1e-3. **KILL** if the gain is under 5pp, ρ < 0.3, or any α_t stays under 1e-3 (the path is dead).
+
+### Abstention
+
+I have no third improvement that passes the audit. Cell 4 ("scaffold-ablation flatness") has no operational definition in the spec, so any gate I proposed would be unfalsifiable.
+
+---
+
+## Kill: rollout-consistency
+
+I kill rollout-consistency as currently specified. A loss that ties pass-1 and pass-2 answers can be minimised by a constant output, and it pulls pass 1 toward the final answer, which is the E3 pattern. **One-run falsifier:** add a consistency term with λ=0.5 on 2-digit data, using per-place intermediate targets. **CONFIRM** if intermediate-form validity and final accuracy are both ≥90%. **KILL** if intermediate validity is under 50%, which would reproduce E3.
+
+## Mandatory data request
+
+Evaluate the frozen W5 base, with no adapter, on a held-out 4-term set of 1,000 items stratified by digit count (n=3, 5, 8, about 333 each). Report free-running accuracy and teacher-forced per-place accuracy, then bit-compare I1 at zero against W5 on 500 prompts.
+
+- **Baseline under 40%:** I1 is worth building.
+- **Baseline 40–50%:** I1 must clear 50%, which needs at least +10pp.
+- **Baseline at or above 50%:** cell 2 is already satisfied, so drop I1 for that cell and prioritise I2.
+- **Bit-compare fails:** the lossless claim is broken. Stop.
+
+## Single question
+
+When the frozen base fails 4-term addition, do its errors cluster at the carry between the second and third operands, which I1 could fix, or do they grow with digit count, which points to a recurrence limit that I2 targets?
