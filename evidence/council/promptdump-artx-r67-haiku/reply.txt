@@ -1,0 +1,31 @@
+**Verdict: I can't ratify C1v6 or confirm the SATISFIED criterion, because I don't have those documents.** Nothing in this conversation contains R66, C1v5, C1v6, or the HR140 protocol, so I would be approving text I haven't seen. Paste the full C1v6 text, the HR140 preregistration, and the seed-level data, and I'll review them against what you've written.
+
+## Arithmetic I could check
+
+I checked the numbers you gave me directly. Most hold, but three need clarification before the document is ratified.
+
+| Claim | Check | Status |
+|---|---|---|
+| 0.95^30 ≈ 0.21 | 0.95^30 ≈ 0.215 | **Correct** |
+| 0/30 upper bound ≈ 9.5% | 1 − 0.05^(1/30) ≈ 9.50% | **Correct** |
+| 0/60 upper bound 4.87% | 1 − 0.05^(1/60) ≈ 4.87% | **Correct** |
+| 0/600 upper bound 0.498% | 1 − 0.05^(1/600) ≈ 0.498% | **Correct** |
+| E64 = 100,032 | 832 + 832 + 64 + 2×49,152 = 100,032 | **Correct** |
+| Layer = 49,152 | 12,288 + 4,096 + 3×10,880 + 128 = 49,152 | **Correct** |
+| HR140 pooled +.196 | Mean of the four reported deltas is +0.195 | **Rounding difference**; use the unrounded value or report +0.195 |
+| T2 fires in ~59% of seeds at 10% true rate | 1 − 0.9^30 ≈ 96% chance of at least one hit in 30 trials | **Unverifiable as stated**; see below |
+| HR140 permutation p ≤ 0.00005 | Four seed-level deltas allow only 16 sign-flip arrangements | **Cannot be correct at seed level**; see below |
+
+**The 59% figure.** A naive reading of "10% true rate over 30 trials" gives about 96% for at least one hit, so a reader will see the 59% as a contradiction. The power sentence needs to state T2's firing criterion (for example, a required number of hits or a threshold). Without that, the sentence can't be verified.
+
+**The HR140 p-value.** A sign-flip permutation over four seed-level means has a minimum one-sided p of 1/16 = 0.0625. The reported p ≤ 0.00005 must therefore come from an item-level permutation across the 60 items per seed. The test unit must be named in the document.
+
+**The HR140 divergence result.** Delayed first divergence (steps 0–2) is a different measure from exact-match accuracy. Keep the 0/60 exact-match result separate from the divergence gain so the divergence finding isn't read as an accuracy gain.
+
+## Your three questions
+
+**(a) Ratify:** Not without the text. The power sentence, the pooling rule, and the coupling statement are sound as written, subject to the T2 and p-value fixes above.
+
+**(b) SATISFIED, narrow or broad:** I can't rule on this without your preregistered criteria. My default would be narrow. The 0/N bounds cover exact-match at the tested scale and seeds only, so they shouldn't be generalized.
+
+**(c) Wall order and C2:** Provenance → TF/greedy → C2 is reasonable only if C2 doesn't depend on TF/greedy results. To define a C2 falsifier before running it, state the effect size that counts as a claim, the sample size needed to detect it at your chosen power, and the exact outcome that would count as falsification. If you share the C2 hypothesis, I can draft that falsifier with you.
