@@ -1,0 +1,28 @@
+P(≥1 truly lossless improvement gains ≥10 pp on a frozen cell at matched budget): **0.35**.  
+SATISFIED: **NO** — these are falsifiable bets, not established gains.
+
+**1. Replay-only schedule — retention first.** Interleave the new 4-term examples with replay from W5 and W9–12, holding total examples, updates, and FLOPs fixed. This isolates schedule from compiler effects: staged 4-term training retained 0%, while the joint mixture reached 91.4 versus 93.9 for the specialist (0.973 ratio). Replay is a plausible stability lever, not evidence it will recover the target.  
+**Losslessness:** same initialized weights and forward function; only the order/composition of later training batches changes.  
+**Cheapest falsifier:** one matched-budget control/replay comparison, two fresh seeds. Confirm if median retention reaches ≥85% of the matched joint baseline and improves ≥10 pp over control; kill if neither seed improves retention by ≥5 pp.  
+**Ledger delta:** trainable params **0** / runtime state **0 B** / optimizer state **0 B**; replay examples are training data, not inference state.  
+**Predicted cell delta:** (1) 0 pp; (2) +0–8 pp; (3) +10–20 pp; (4) 0–5 pp; (5) 0. Replay is a standard way to reduce forgetting, but this experiment tests it in this setup. <citation src="6"></citation>
+
+**2. Carry-balanced sampling across arities — transfer first.** At the same training-example and FLOP budget, stratify examples by operand count and carry-chain length, including long chains and held-out arities in the training mix. This targets an algorithmic bottleneck rather than adding generic data: random addition examples under-sample long carry chains, which can make extrapolation brittle. The known position-encoding failure means I would not treat this as a width fix. <citation src="1"></citation>  
+**Losslessness:** the sampler changes which examples are drawn, not the model or its initial forward pass; no recovery or retraining is needed to restore initial logits.  
+**Cheapest falsifier:** two fresh seeds, matched draws/updates/FLOPs versus uniform sampling. Confirm if frozen arity rises ≥10 pp and reaches ≥50%; kill if both seeds gain <5 pp.  
+**Ledger delta:** trainable params **0** / runtime state **0 B** / optimizer state **0 B**.  
+**Predicted cell delta:** (1) 0 pp; (2) +10–25 pp; (3) −5 to +5 pp; (4) 0–5 pp; (5) 0. Balanced carry sampling has improved length generalization elsewhere, but that does not establish transfer to this model or its arity cell. <citation src="1"></citation>
+
+**3. Scaffold-paired training plus bounded decoding — robustness and compute accounting.** Train on paired semantically identical examples with the normal scaffold and the specified scaffold ablation, using the same target and a consistency loss between their output distributions. Separately, decode with a hard output cap of input digit-count + 1, stopping at EOS. The paired objective directly tests scaffold dependence; the cap makes worst-case generation work explicit and proportional to problem size. The cap does not claim to make the model reason better.  
+**Losslessness:** both changes are training/inference policies, with no new model component; at initialization the model logits are unchanged. Disabling the decoding policy restores the original logits exactly.  
+**Cheapest falsifier:** two fresh seeds, matched tokens/FLOPs. Confirm if scaffold-ablation accuracy drop is ≤5 pp and capped decoding completes ≥99% of valid cases within the cap; kill if the drop remains >10 pp or completion is <95%.  
+**Ledger delta:** trainable params **0** / runtime state **0 B** / optimizer state **0 B**; no verifier.  
+**Predicted cell delta:** (1) 0 pp; (2) 0–8 pp; (3) 0–5 pp; (4) +10–25 pp; (5) improved boundedness/tracking, **0–5 pp accuracy**.
+
+**Steelman — replay is the best first bet.** The strongest case is that 0% staged retention versus the joint mixture’s 91.4 suggests interference, while R52 specifically says replay-only is the decisive schedule-versus-compiler test. I would abandon replay as the lead if, in both fresh seeds, it gains <5 pp retention over the matched control and remains below 85% of the joint baseline.
+
+**Mandatory next data request:** provide the exact per-example slice for the current joint and staged runs: checkpoint/init seed, ordered training-example IDs with arity and carry-chain length, optimizer-step and token/FLOP counts, plus frozen-cell predictions and logits before training and at each checkpoint. If replay alone recovers retention, build the schedule; if not, prioritize architecture/representation. If errors cluster on long carry chains, prioritize carry-balanced sampling; if they cluster by format despite matched arithmetic, prioritize scaffold pairing. Include the exact definition and scoring rule for “scaffold-ablation flatness”; otherwise cell 4 deltas are not comparable.
+
+**Single question that most changes the next build:** in the matched-budget replay-only run, does replay reach ≥85% retention of the joint baseline without sacrificing frozen arity accuracy?
+
+<citation src="6,1,11"></citation>
