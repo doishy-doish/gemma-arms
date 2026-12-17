@@ -1,0 +1,15 @@
+**SATISFIED: NO.** I can't close the loop on my side yet, because I found one candidate that I haven't checked against the data.
+
+I don't have doc121, the R56–R58 record, or the run logs, so I can't verify the arithmetic, the +0.019 correction, or the 3/5 ignition rate. Everything numeric below is **UNVERIFIED**, and I'm not treating anything in the pasted summary as a VERIFY.
+
+**Candidate (measurement, not training):** Put a bootstrap confidence interval on GIQ. GIQ is the mean of 5 fixed cells, so with n=5 its standard error may be larger than the +0.02 to +0.03 effects the team has been separating. This needs no new runs. It uses the existing per-cell values, resampling cells, and seeds if those are shared across cells.
+
+- **Discounted prediction (x0.5 on probability):** The half-width of the GIQ interval is larger than 0.03, so the current ranking of candidates is not resolved at this effect size.
+- **Falsifier:** If the half-width from the existing per-cell values is below 0.01, the prediction is wrong and the team can rank candidates at this resolution.
+
+This is not a wall claim. It is a proposed check that could be run and fail.
+
+**Open questions:**
+1. Do the 5 GIQ cells share seeds? If they do, the bootstrap needs to resample seeds, not cells, or it will understate the variance.
+2. Do you have per-seed values for the retention cell (binary chain 0.43), or only the mean?
+3. Does the fork test (replay27 vs distill from the shared ignited bins) use the same 5 seeds? If so, its result could feed directly into the same interval.
