@@ -1,0 +1,44 @@
+FORECAST: 0.30 probability of “satisfied”; VERIFY — \(p\) = forecast probability (unit: probability; source: this seat’s judgment), \(p_0\) = prior forecast 0.35 (unit: probability; source: board’s prior-round line), \(\Delta p\) = subjective adjustment −0.05 (unit: probability; source: this seat’s judgment); stepwise: \(p=p_0+\Delta p=0.35-0.05=0.30\); sanity bound: \(0\le p\le1\). This is a judgment, not an empirically calibrated estimate.
+SATISFIED: NO.
+
+## Ledger audit
+
+**Adapter parameters — CONFIRMED.** VERIFY — \(d=64\) (width, source: board architecture line); \(r=8\) (rank, source: adapter audit target); \(L=2\) (layers, source: board architecture line); each layer has matrices \(D\) of size \(d\times r\) and \(U\) of size \(r\times d\) (dimensions, source: adapter audit target). Stepwise: per layer \(64×8+8×64=1,024\) parameters; across layers \(1,024×2=2,048\). Sanity bound: each layer’s two matrices have equal size, so their combined count is \(2×64×8=1,024\).
+
+**Adapter percentage and cap — CONFIRMED.** VERIFY — \(A=2,048\) added parameters (source: preceding adapter calculation); \(B=100,032\) base parameters and cap (source: board line); stepwise: \(A/B×100=2,048/100,032×100=2.04736\%\), approximately \(2.05\%\); total \(B+A=102,080\); excess \(102,080-100,032=2,048\). Sanity bound: the addition is just over \(2\%\) of the base, consistent with the percentage.
+
+**Adapter optimizer bytes — CONFIRMED, conditional on the stated Adam-state convention.** VERIFY — \(A=2,048\) trainable parameters (source: adapter calculation); \(M=2\) fp32 moment values per parameter and \(F=4\) bytes per fp32 value (source: Adam-state convention implicit in the board’s optimizer ledger); stepwise: \(A×M×F=2,048×2×4=16,384\) bytes. Sanity bound: the board’s full-model ledger uses \(8\) optimizer-state bytes per parameter; \(2,048×8=16,384\) bytes. This is optimizer state, not a claim about total training memory.
+
+**Loop parameter count — UNVERIFIED.** VERIFY — \(P=66\) claimed added parameters (source: loop audit target); component dimensions or parameter list are not supplied, so no sum can be reconstructed. Sanity check: the claim is small relative to the base model, but that does not verify the count.
+
+**Loop KV bytes — arithmetic CONFIRMED; allocation claim conditional.** VERIFY — \(K=8,192\) floats (source: board KV line); \(F=4\) bytes per fp32 float (source: board KV line); \(I=2\) iterations (source: loop audit target); stepwise: \(K×F×I=8,192×4×2=65,536\) bytes. Sanity bound: one listed KV-sized buffer is \(8,192×4=32,768\) bytes, and the claimed total is twice that. This confirms the arithmetic if each iteration needs its own buffer; reuse or other allocation behavior is unspecified.
+
+**Loop FLOP bound — UNVERIFIED.** VERIFY — \(K_{\max}=4\) (source: loop audit target); \(C\) = cost per iteration (not given); \(C_0\) = comparison-pass cost (not defined); under equal per-iteration cost and a one-pass baseline, \(K_{\max}C/C_0=4C/C=4\), not at most \(2\). Sanity check: a four-iteration maximum cannot establish a two-times bound without a different baseline, early-stop guarantee, or measured costs. The stated bound needs its comparison baseline and execution rule.
+
+**Resolving the adapter cap breach.**  
+- **Waiver-as-L2:** VERIFY — \(A=2,048\) adapter parameters; \(B=100,032\) base parameters; \(O=16,384\) adapter optimizer-state bytes (sources: board and calculations above). Stepwise: actual total remains \(B+A=102,080\), while the cap remains \(100,032\); an explicit exclusion of adapter parameters from the cap is therefore required. Sanity check: relabeling does not remove parameters or optimizer state. Verdict: only valid with a documented accounting waiver; not cap-compliant under the literal total-parameter rule.
+- **Fund-by-shrink:** VERIFY — \(A=2,048\) added adapter parameters and \(B=100,032\) base parameters (sources: board and calculation above). Stepwise: remove or reallocate \(2,048\) base parameters, leaving \(B-A=97,984\) base parameters; adding the adapter gives \(97,984+2,048=100,032\). If those removed parameters also had Adam moments, the corresponding state reduction is \(2,048×2×4=16,384\) bytes. Sanity check: net parameter growth is zero. Verdict: cap-compliant arithmetically, but the sacrificed base parameters and resulting behavior need to be specified and evaluated.
+
+## Revision of prior proposals
+
+**Replay: keep.** It is an evaluation-policy change, not a parameter addition. The board’s frozen four-term result is the relevant warning against inferring generalization from trained cases; the replay should test fresh seeds and report each seed separately.
+
+**Carry-balanced sampler: fix.** Keep balancing only within arities already trained. The held-out arity class must remain excluded from both arms; otherwise the comparison changes the frozen-arity question into a trained-arity question. No performance delta is claimed.
+
+**Scaffold pairing: keep, with an operational definition.** VERIFY — “Scaffold” means the teacher-format input plus the prescribed decode policy, with the same examples and scoring in both paired arms (unit: experimental condition; source: this proposed definition). The ablation changes only scaffold availability; all other factors remain matched. Sanity check: this isolates the stated scaffold factor rather than mixing it with data or decoding changes. This pins down what the paired intervention means; it does not predict the outcome.
+
+**Prior cell-three delta: downgrade to UNVERIFIED.** VERIFY — \(\Delta\) = previously claimed improvement of \(10\)–\(20\) percentage points (source: feedback audit); the board supplies a retention threshold but no paired cell-three outcomes, variance, or derivation for \(\Delta\). Stepwise: no supported computation maps the supplied results to that range. Sanity bound: a percentage-point change is outcome-bounded, but that bound does not substantiate this proposed range. Withdraw it as a forecast.
+
+## Final queue vote
+
+- **First: free evaluations (init checksums and adapter bit-compare).** Cheaply resolves initialization and implementation-accounting uncertainty before training.
+- **Next: replay-only fresh-seed evaluation.** Tests whether the result reproduces without changing training policy.
+- **Then: guarded sampler.** Its held-out class stays out of both arms, preserving the frozen-arity interpretation.
+- **Then: loop with floor, cap, and ablation.** The FLOP bound is currently unsupported; instrument actual iterations and compare matched ablations.
+- **Last: adapter.** It breaches the literal cap unless the board approves an accounting waiver or specifies the base parameters to remove.
+
+**Data request:** provide per-example inputs and targets, split and seed identifiers, exact train/evaluation membership by arity, sampler draw logs, model and decoding configurations, scaffold-on/off paired outputs, and the loop’s per-example iteration counts and measured FLOPs. For the adapter, include the target matrices, parameter manifest, optimizer-state accounting, and bitwise initialization comparison.
+
+**Single decisive question:** Will the board define the cap as total instantiated parameters, or explicitly waive adapter parameters from that cap?
+
+LoRA’s paper describes freezing base weights and adding trainable low-rank matrices; that supports the accounting structure, not this experiment’s performance claims. <citation src="3"></citation>
