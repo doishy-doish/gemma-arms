@@ -1,0 +1,25 @@
+Forecasts are subjective, conditional on the registered thresholds and the supplied receipts:
+
+| Item | Probability band | Basis |
+|---|---:|---|
+| M5′ format yields the reversal/indeterminate-band result | **60–75%** | Reversal is already observed: s53 leads at hop5, then trails s31 from W6, with later gaps of 4.4–11.1pp. |
+| M6 staged composition passes | **5–15%** | Ternary composition has failed or been partial throughout, with a best result of 72.0%; frozen four-term transfer is 0%. |
+| M7 reaches W20 ≥50% | **25–40%** | The existing hop results show meaningful capability limits; W20 is beyond the banked W9/W15 results. |
+| GateA passes, including M12 s53 ≥90/hop | **5–15%** | The s53 reversal pattern is unfavorable to that per-hop threshold; pad4 hop9 is 75.5/86.3%, below GateA’s 90% bar. |
+| GateB fully passes | **1–5%** | Its ternary and frozen-four-term thresholds conflict with the banked maxima of 72.0% and 0%; subtraction and W31 also remain unestablished. |
+
+**Closure re-vote**
+
+- **S1, S2, S3, S4, S5a, S5b:** CLOSED-by-evidence, carrying forward the R41 disposition. Their underlying claims and receipts are not separately reproduced in this round, so this is not an independent audit of them.
+- **S6:** CLOSED-by-evidence. The split-gate goal and the s53 falsifier are now operationally defined.
+- **A1:** CLOSED-by-evidence. The hop8 +1/+2 gap is 1.8pp against the <10pp threshold; M4 remains the designated causal test.
+- **A2:** CLOSED-by-evidence. M13 passed both registered checks in both seeds.
+- **A3:** CLOSED-by-evidence for the clarified hop9 pad4 claim, 75.5/86.3%. M14 is the separate, unrun fresh-trace comparison.
+- **A4:** CLOSED-by-evidence. Control frozen W5+ remains 0.000 across doses/seeds, with the stated parity checks.
+- **A5:** CLOSED-by-evidence as a quantified reversal phenomenon; M5′/M12 address its cause.
+
+**Goal:** Confirm **split-gate**: GateA covers the binary chain; GateB tracks capabilities separately. The exact falsifier remains s53 reaching **≥90% per hop within the M12 cap**, which restores the hybrid single gate.
+
+**Manifold:** **COMPLETE for the specified items.** M1, M2, M4, M5′, M6, M7, M8, M9, M12, M13 and M14 are accounted for; M11 is explicitly optional. I would not add an item without a defined claim and threshold.
+
+**Stop criterion:** **SATISFIED-YES**, under the stated rule that unrun thresholded tests do not block satisfaction. No remaining banked-claim suspicion is named in the supplied record; the pending tests are manifold items, not closure blockers.
