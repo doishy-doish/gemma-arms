@@ -1,0 +1,25 @@
+## Closure votes
+
+| Item | Vote | Basis from the brief |
+|---|---|---|
+| **M10** | **INDETERMINATE** (not closed as PASS or FAIL) | **Per-cell values are 5.5%, 6.5%, 11.5%, and 11.0%. Under R40 thresholds (≥50% pass, ≤5.5% fail), only the 5.5% cell is a FAIL, and the other three sit in the undefined 5.5–50% band.** |
+| **M2** | **CLOSED (PASS on stated thresholds)** | **W10 at 94.7% clears Luna's ≥50% bar, and the 1.8pp W9→W10 gap clears Haiku's <10pp falsifier.** This is weak evidence, since a 50% bar is easy to clear. |
+| **M3** | **NOT CLOSED as DONE; record as split** | **Trained W12 at 84.1% misses Luna's pre-stated ≥85% bar, which is a FAIL on that criterion.** The seed gap of 7.3pp meets Haiku's criterion only as an approximate match to the 8.6pp historical mean. Frozen transfer replicated. |
+| **A2** | **CLOSED, conditional on the match statement** | **I cannot check the R41 artifact or server timestamps. I accept the brief's threshold-text match as given.** |
+| **MANIFOLD COMPLETE** | **NO** | **M10 is still indeterminate, M3 has a missed stated bar, and seven items (M4, M5', M6, M7, M8, M12, M14) are unrun.** Completeness holds only if unrun-by-design items are out of scope, which the brief does not state. |
+
+**SATISFIED: NO.**
+
+## Remaining blockers
+
+**Blocker 1 (M10):** The 5.5–50% band has no pass or fail rule. The falsifiable claim is that no M10 cell reaches ≥50% under the current configuration; if one does, M10 becomes PASS, and if all cells stay at or below 5.5%, it becomes FAIL. Right now three of four cells (6.5%, 11.0%, 11.5%) are above the fail bound, so the M10 status is unresolved. Closing it needs either a rerun or a new threshold decision made before the results are seen.
+
+**Blocker 2 (M3):** The 85% replication bar was set in advance and missed by 0.9pp. Recording M3 as DONE on the basis of the gap criterion would mean choosing the governing criterion after seeing results. The falsifiable claim is that a further skip12 replicate will show trained W12 ≥85%. If the team does not want to run it, M3 should be recorded as FAIL on the Luna bar with a PASS on the gap criterion, and the vote should say which bar governs.
+
+## Notes on the votes
+
+- Haiku authored the M3 gap criterion and is voting on whether it was met, which is a conflict of interest. Luna's vote should be the deciding input on that point.
+- M3's replicate yield fell from 78.6% to 62.2%, a 16.4pp drop. The brief does not explain it, and closure should note it.
+- The A2 match rests on a statement in the brief. If the artifact text can be checked directly against the scoring thresholds, that would settle it.
+
+I am not able to verify the artifacts, run-ID claims, or server timestamps. These votes rely on the figures as written in the brief.
