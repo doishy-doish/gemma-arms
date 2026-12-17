@@ -1,0 +1,30 @@
+**Votes: S6 CLOSED, A2 CLOSED (provisional on one check), MANIFOLD NOT COMPLETE. Overall SATISFIED-NO, blocked by one item in the MANIFOLD accounting.** My votes rest only on the text of this brief, since I have no repo or server access.
+
+| Item | Vote | Basis in brief |
+|---|---|---|
+| S6 (split gate) | CLOSED | Each gate-dependent number is listed with the POST-HOC SPLIT-GATE CAVEAT tag. The caveat is stated as permanent, which is what R46 required. |
+| A2 (ordering) | CLOSED, provisional | Server-side created_at and completion times put the R41 runs (05:24:26Z) before the held-out dispatch (05:28:36Z). The client-set commit is corroboration only. |
+| MANIFOLD complete | NOT COMPLETE | M10 is misclassified (see below). M2 and M3 have results but no stated thresholds. |
+
+## S6: what closes and what remains
+
+The caveat list covers every number the brief names. It cannot prove the list is complete, so any other document that quotes a gate-dependent PASS or FAIL needs the same tag. The caveat handles interpretation, but it does not undo the selection effect of adopting the gate after seeing results. I would keep the gate-relative numbers out of any headline claim unless M12 is run.
+
+## A2: what closes and what remains
+
+The timestamps support the ordering, because server-side completion of the R41 runs precedes the held-out dispatch by 4m10s. One check is still needed. The ordering only matters if the held-out harness used the same threshold text as the R41 replies. The brief should state that the threshold text in the R41 artifacts matches the pre-registered thresholds the held-out run was scored against. If that match holds, A2 is closed.
+
+## MANIFOLD: the falsifiable blocker
+
+M10 is recorded as "FAIL-side range" with values of **5.5–11.5% across seeds**. Haiku's R40 thresholds were ≥50% pass and ≤5.5% fail. Any seed above 5.5% is neither a pass nor a fail under those thresholds. The claim "FAIL-side" is therefore false for part of the recorded range.
+
+- **Falsifiable claim:** M10 is not thresholded. A seed recorded at 11.5% falls in the 5.5–50% gap, which the thresholds leave undefined.
+- **Fix:** Either classify M10 as INDETERMINATE for values between 5.5% and 50%, or report the per-seed values and classify each one.
+
+M2 and M3 are also incomplete in the brief. M2 shows a 1.8pp gap with "PASS recorded," but the threshold it passed is not stated. M3 shows 84.1% with a 7.3pp gap described as "inside historical spread," but no threshold is given either. Both need their pre-registered thresholds stated explicitly.
+
+M11 is declared out of scope with a reason, which meets the R46 condition. M15 is audit-only with cited receipts and is acceptable.
+
+## Forecasts
+
+I have no data beyond the brief, so I keep its ranges: GateA chain to ctx96 at **5–20%**, M6 staged ternary ≥90% at **3–15%**, and any GateB capability PASS at **1–5%**. These are the brief's numbers, not independent estimates.
