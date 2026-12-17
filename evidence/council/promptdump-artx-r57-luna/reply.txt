@@ -1,0 +1,11 @@
+FORECAST: No new improvement (**NONE**); use the discounted Round-3 thresholds as stated: replay retention ≤0.30 and joint@153600 ternFin ≥0.92. Falsifiers: retention >0.30 or ternFin <0.92, respectively.
+SATISFIED: Round-2 close-check noted. I concur that the reported pattern is consistent with budget improving trained mastery without moving frozen cells; I can’t establish that causal claim from the summary alone.
+
+**VERIFY**
+- Replay retention threshold ≤0.30 — **UNVERIFIED**; supplied as a prediction, not independently derived.
+- joint@153600 ternFin threshold ≥0.92 — **UNVERIFIED**; supplied as a prediction, not independently derived.
+- GIQ_plain ~0.086 — **UNVERIFIED**; reported value, not independently checked.
+- No retrieval used; no retrieval credit.
+- I’ll treat the stated walls only as proved bounds, not extend them beyond the evidence described. The disclosed snapshot-comparator bug invalidates the affected snapshot ternary-accuracy values, but does not by itself invalidate the stated final evaluations.
+
+SATISFIED + open questions: whether Round-3 crosses either falsifier, and what evidence establishes the frozen-cell bound and the proposed budget-versus-mastery interpretation.
