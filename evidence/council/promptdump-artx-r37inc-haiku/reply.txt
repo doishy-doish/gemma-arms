@@ -1,0 +1,65 @@
+## Forecast
+
+**Frozen bins will not do unseen ternary sums from in-context examples without retraining.** My estimates below are priors from the brief, not measurements. I have not run anything, and the brief gives no no-support baseline, so the "3x baseline" half of each criterion is untestable from what's given.
+
+| Bin | (a) Direct continuation after 2 support examples, ≥50% exact and ≥3x baseline | (b) Accumulator-trace support shown in context, same criterion |
+|---|---|---|
+| D-LSD@4800 | **P ≈ 0.03** | **P ≈ 0.01** |
+| VL-MSD@2400 | **P ≈ 0.04** | **P ≈ 0.01** |
+| TRM-lite | **P ≈ 0.03** | **P ≈ 0.01** |
+
+One-shot subtraction elicitation in the addition-only bin: **P ≈ 0.00**. The vocabulary has no minus symbol, so a negative result cannot be emitted at all.
+
+## Verdict mechanism
+
+The missing piece is a **second-operator parse with a running-total state**. The brief says no bin has ever seen two '+' in one prompt, and all bins use fixed operand slots (HR-089, HR-090). The A-style support "5+4+3=12" is therefore out-of-distribution before the model reaches the query. The likely failure is partial summation: the model sums the first two terms and drops the third. For "1+2+3=", that means emitting 3 instead of 6. The brief has no data to rule this out, which is why the falsifier in section 4 checks for it directly.
+
+Two further gaps follow from the brief. First, the answer width is fixed per regime (HR-089, HR-090), so a single-digit ternary answer has no trained slot. Second, no bin has ever emitted an intermediate total (HR-088 tested only digit-level onsets). Looping the trunk does not supply this: TRM-lite matched VL-MSD within noise (87.77/87.79 vs 88.91/87.71; HR-091), so recurrence over depth is not a substitute for an explicit trace token.
+
+Your curriculum idea is reasonable as a sequence. The brief does not show that the composition step can be reached from the current bins.
+
+## Most surprising anomaly: A1
+
+VL-MSD gets 85.1/83.0 on L4 inside its pad4 format, while natural-format generation for every arm is about 0 (HR-089, HR-090). This suggests that the "length generalization" is bound to the trained slot grid, not to a general digit-width rule.
+
+**Mechanism:** the model learned fixed positional offsets for each operand place (the pad4 slots), and the L1–L4 results reflect those offsets, not carry logic that transfers across widths. Ternary sums would need a third slot that was never trained, so this mechanism predicts failure for the same reason.
+
+**Self-falsifier:** if VL-MSD scores within 5pp on L4 when the test values are held out from training but the width and padding are identical, the mechanism is wrong and the model learned value-general arithmetic within the pad4 grid. If it drops more than 10pp on held-out values, the mechanism is confirmed.
+
+## Cheapest falsifier (no training, existing bins)
+
+Run D-LSD@4800 and VL-MSD@2400 on a 200-item set stratified by operand width (1–4 digits) and value, with three prompt conditions:
+
+1. **No support:** "1+2+3=" alone.
+2. **True-rule support:** "5+4+3=12\n2+7+1=10\n1+2+3=".
+3. **Wrong-rule support (control):** same inputs, but the support answers come from a different rule (for example, a+b+c+1).
+
+**Pass threshold:** condition 2 reaches ≥50% exact, is ≥3x condition 1, and condition 3 falls at least 30pp below condition 2.
+
+**Diagnostic:** count how often outputs equal a+b (partial sum) versus a+b+c. If partial-sum outputs dominate, the parse failure in section 2 is confirmed.
+
+**Data request:** the no-support baseline on ternary prompts for each bin. It changes the 3x criterion from untestable to measurable. Without it, a 50% result could still be a low baseline in disguise.
+
+## Retrain if it fails
+
+A minimal episodic retrain would mix 2-term and 3-term prompts with operand widths 1–4 in the pad4 grid, add an explicit running-total token after each '+', and keep the ctx32 limit (a 3-term trace such as "1+2+3=3,6" fits in 32 characters). Budget: the baseline is 38,400 draws (2400 steps × bs16). A 4x budget is about 153,600 draws. My prior for ternary ≥50% exact after that is **P(pass) ≈ 0.25**, with more weight on the trace variant than on term count alone. These are judgments, not measured values.
+
+## Remaining anomalies
+
+**A2:** 4x4 is 74.0/63.6 against ≥93.6 for L1/L2 cells (HR-090). Per-place accuracy at the worst place is 93.5%, and 0.935^5 = 0.715, which is close to the 74.0 observed. Compounding per-digit error fits the data reasonably well, so capacity is not clearly the cause. The prediction to check is whether 4x4 exact rises when the per-place error is cut, which the brief does not test.
+
+**A3:** Training acquisition is simultaneous (HR-088), but ignited LSD inference uses carry from block 0 (PATCH0 91–100). This suggests inference-time carry works even though training never showed it sequentially. For composition, the transferable piece is probably the carry-transplant mechanism, which would carry a running total across a token boundary. Falsifier: PATCH0 on a running-total position should flip the answer in at least 80% of ignited seeds.
+
+**A4:** VL-LSD tens collapse is seed-dependent: 90.42 (s17) vs 19.32 (s53) at 4800 steps (HR-090), a 71.1pp gap. If the iteration over digits is brittle, iteration over terms should show the same seed split. Falsifier: a seed split of ≥40pp on the ternary cheapest-falsifier set would support this.
+
+**A5:** Looping gave exactly VL-MSD accuracy, so the trunk was not the bottleneck, and the trace token is the likely missing piece.
+
+## Satisfied: NO
+
+Open questions:
+1. What is the no-support ternary baseline for each bin?
+2. Does the model output partial sums (a+b) more often than totals (a+b+c)?
+3. Does VL-MSD keep its L4 accuracy when values are held out but the pad grid is unchanged?
+4. Does the running-total token survive PATCH0-style transplant?
+
+**Sources:** parametric-only. No web search was used. All numbers are from the brief (HR-085, HR-088, HR-089, HR-090, HR-091).
