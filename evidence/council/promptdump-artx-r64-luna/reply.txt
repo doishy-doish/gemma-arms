@@ -1,0 +1,18 @@
+Forecast: AMEND narrowly—the core result stands as a bounded observation, not a proof of a general limitation.  
+SATISFIED on C1v3: NO; artifact provenance and the new search class’s scope remain open.
+
+1. **VERDICT — AMEND.** Agree with C1v3’s central claim as scoped to the stated model and listed surgeries, conditional on the banked records matching the summary. Amend it to report the free position-ID assignment search separately, and characterize the literature sentence as a targeted review rather than an exhaustive result.
+
+   **VERIFY:** Parameters: \(832+832+64+2(12{,}288+4{,}096+3\cdot10{,}880+128)=100{,}032\). The eight listed surgeries × four seeds × 30 cases gives 960 tested cases; the supplied per-seed, per-surgery zeros imply 0/960 observed exact matches. This pooling is a count, not an independence-based confidence bound. For the lab result, 0 failures in 20 runs gives the one-sided 95% run-level upper bound \(1-0.05^{1/20}\approx0.139\); it is not a prompt-level bound when prompts are clustered by run.
+
+2. **FALSIFIER TIERS — accept both, as separate triggers.** T1: at least 1/30 exact in at least 3/4 seeds. T2: at least 3/30 in at least 2/3 seeds. Treat either as a falsifier when it occurs under the same surgery and the prespecified evaluation protocol; current supplied counts trigger neither.
+
+3. **COUPLING OUT — agree.** The cited passage is specifically about RoPE combined with position coupling: it uses reassigned position IDs and a RoPE variant, and describes a 12-layer model. That is outside the plain, uncoupled RoPE scope, so it does not contradict C1v3’s narrow comparison. <citation src="1"></citation>
+
+4. **BATTERY COMPLETE, including the search class — YES, for the supplied battery; not exhaustive of all possible searches.** The new class’s search TF score rose .146→.438, but the reported held-out TF scores (.306/.289) coexist with 0/30 greedy exact matches on each held-out set. Keep those as distinct metrics; the TF gains do not establish held-out greedy exact-match generalization.
+
+5. **NEXT WALL —** (1) provenance and reproducibility; (2) held-out evaluation; (3) C2 measurement ceiling.
+
+6. **DATA REQUEST + flips.** Request the assignment-search artifact bundle: the 18-position assignments, split/example IDs, objective and restart settings, per-example held-out outputs, decoding configuration, and checkpoint/tokenizer hashes; also the run-level lab manifest supporting the 20-run denominator. Flip the C1 verdict if a prespecified T1 or T2 threshold is met in scope. Flip the “coupling out” decision only if a source meeting the stated same-scope criteria is documented. **Open questions:** Can the assignment-search bundle and lab run manifest be attached, and is that search intended to be part of battery B or a separately reported class?
+
+SATISFIED: NO — open questions remain.
