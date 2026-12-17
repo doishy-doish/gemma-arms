@@ -1,0 +1,35 @@
+**SATISFIED: NO.** I don't have the Round-1 runs, the earlier "lethal tests," or the "Luna" and "R55" proposals in this conversation, so I can't give a status update on them, and I can't maintain or withdraw a claim I never made here. If you paste the earlier statements and logs, I'll check them against the numbers you've given.
+
+## Arithmetic checks
+
+I can verify only what follows from the numbers in your message. I can't verify any result against the underlying runs.
+
+- **Chainreplay retention:** 0.276 / 0.948 = **0.291**, which matches the reported ratio.
+- **Joint-run increments:** 0.163 → 0.5645 is **+0.40**, and 0.5645 → 0.796 is **+0.23**. The second gain is about **58%** of the first, so returns are diminishing.
+- **Ignition mean:** The three ternpure ignition values (0.69, 1.00, 0.635) average **0.775**. That doesn't match the reported ternFin mean of 0.495, but those are different metrics, so this isn't a contradiction.
+
+**VERIFY:** the retention ratio and increments are **verified** by arithmetic only. All run-level results are **UNVERIFIED**.
+
+## Round-2 critique
+
+1. **staged@38400:** Round-1 staged-no-reset scored 0/5 headline and ternFin 0, so the prediction that ternary retention is ≤0.10 is not clearly dead. But the budgets differ, and the Round-1 staged run was not at 38400, so it doesn't falsify this item directly.
+2. **jointshuf:** The predicted band is anchored to ternbin at **0.460**, while Round-1 reported ternbin at **0.436**. Please confirm which figure is correct. This is a control, so it is informative only if the band is set before the run.
+3. **jointpc:** A paired +0.03 threshold over banked joint at 19200 is testable. Check that the seeds match the banked runs exactly, since joint at 19200 had 10 seeds and the PCGrad test is planned for 10.
+4. **joint@76800:** The diminishing increments (+0.40, then +0.23) make a further +0.03 gain plausible but not assured. The 0.15 discount is reasonable.
+
+**Dead by Round-1 data:** None of the four items is fully dead. Item 2 was partly informed by the ternbin result, and the C4 dose-monotonicity claim rests on a single comparison with an unstated seed count, so I wouldn't treat it as settled.
+
+## Task (b): saturation
+
+**No new improvement, with a prediction and falsifier, can be named from the information here.** I'm not claiming the search is exhausted. I just can't propose a specific mechanism without the training setup, the loss definitions, and the reasons the binary-share dose-response is non-monotonic. Declaring saturation on that basis would close the loop without a real basis.
+
+## Task (c): wall claims
+
+I have no proved bound in this exchange. Any wall claim based only on the runs above should be **withdrawn** until someone states it as a formal bound.
+
+## Open questions
+
+- Which ternbin figure is correct, 0.436 or 0.460?
+- What were the seed counts and budgets for the C4 dose comparison?
+- What were the earlier "lethal tests," and what did they predict?
+- Can you share the exact PCGrad implementation so the paired comparison can be checked?
