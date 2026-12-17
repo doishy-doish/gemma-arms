@@ -1,0 +1,5 @@
+1. **Closure re-vote:** S1 CLOSED; S2 CLOSED; S3 CLOSED; S4 CLOSED; S5a CLOSED; S5b CLOSED; S6 CLOSED; A1 CLOSED; A2 CLOSED; A3 CLOSED; A4 CLOSED; A5 CLOSED. The held-out A2 results meet both preregistered thresholds.
+
+2. **Manifold: COMPLETE.** Every listed item has an explicit threshold or completion status. M1’s reported 0.3417 exceeds its ≤0.34 threshold, and M16’s banked retention results are below 90%; these are recorded outcomes, not missing thresholds.
+
+3. **SATISFIED — YES** under the stated stop criterion: no banked-claim suspicions remain, and the manifold items are thresholded. Unrun thresholded tests do not block satisfaction under that criterion.
