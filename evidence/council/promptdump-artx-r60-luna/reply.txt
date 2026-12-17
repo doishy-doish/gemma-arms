@@ -1,0 +1,58 @@
+FORECAST: The listed A-series arithmetic is consistent; the main fidelity risks are claims that extend local lemmas to a whole transformer, and the “16 pairs” dimension.
+SATISFIED: I can verify the arithmetic and assess what follows from the statements as written; the Lean file, doc sections, and run URL were not provided, so their contents and CI provenance remain unverified.
+
+### A-series
+
+**VERIFY A1 — arithmetic passes.** The expression evaluates to \(100{,}032\). This checks the arithmetic, not whether the terms faithfully count the architecture’s parameters.
+
+**VERIFY A2 — arithmetic passes.** \(2\cdot2\cdot48\cdot64\cdot4=49{,}152\). Whether that is the intended byte count depends on what the factors represent.
+
+**VERIFY A3 — arithmetic passes.** The terms sum to \(49{,}024\). The equality alone does not establish that these terms capture all the MACs in the claimed computation.
+
+**VERIFY A4 — equality passes.** The fractions sum to \(451/100\).
+
+**VERIFY A5 — equality passes.** Omitting \(100/100\) leaves \(351/100\).
+
+**VERIFY A6 — equality passes.** The fractions sum to \(193/100\).
+
+**VERIFY A7 — equality passes.** \((193/100)/(451/100)=193/451\).
+
+**VERIFY A8 — bounds pass.** \(193/451/5=193/2255\approx0.08559\), so it lies strictly between \(85/1000\) and \(86/1000\). This theorem as stated proves an interval, not a particular rounded point quote.
+
+**VERIFY A9 — equalities pass.** The means are \(553/750\) and \(153/1000\); their difference is \(1753/3000\).
+
+**VERIFY A10 — bounds pass.** \(1753/3000\approx0.58433\), strictly between \(584/1000\) and \(585/1000\). The bound alone does not prove a point quote, though A9 supplies the exact value.
+
+**VERIFY A11 — equality passes.** The mean is \(622/625=0.9952\).
+
+**VERIFY A12 — inequality passes.** \(92/100\le622/625\). This proves a threshold, not a point quote; A11 gives the exact mean separately.
+
+**VERIFY A13 — claims pass.** \((1272/10000-531/10000)/2=741/20000=0.03705\); it is greater than \(3/100\), and it is not less than \(1/100\). These statements verify the specified half-width arithmetic, not the validity of the bootstrap procedure that produced the endpoints.
+
+**VERIFY A14 — count passes.** \(5^5=3125\).
+
+**VERIFY A15 — count passes, conditional on the intended object.** \(\binom95=126\) counts 5-element subsets of 9. If the prose means unordered resamples *with replacement*, this is not the relevant count; the theorem statement would need to match the sampling scheme.
+
+### B-series
+
+**VERIFY B1 — identity is correct under the stated rotation convention; scope is limited.** The displayed formula is the pairwise dot-product identity for the usual 2D rotation convention. By summing it across all rotary pairs, one obtains the unscaled full dot product—provided the vector is partitioned into exactly those pairs and the same position/frequency convention is used. For a 32-dimensional head, that is 16 pairs; for a 64-dimensional head, it is 32. So “sum over 16 pairs” needs the head dimension/convention stated explicitly. It also does not by itself establish a scaled attention score, multi-head computation, or any model-specific score claim.
+
+**VERIFY B2 — consequence is plausible, exact scope unverified.** If B2 is a corollary of B1 with shared pair frequencies and the stated rotation convention, the positional dependence is through \(x-y\). That does not mean the whole attention score depends only on position difference independently of the query and key vectors.
+
+**VERIFY B3 — mathematical consequence is correct under the stated rotation.** A 2D rotation preserves pair norm. Extending this to the full vector requires the norm to be the sum of the component-pair norms, with no omitted dimensions.
+
+### C-series and document-level inference
+
+**VERIFY C1 — statement-level implication is narrow.** If the masked weights are zero outside the causal prefix and the sum is over the same values/weights on that prefix, truncating the sum is valid for \(i<N\). The exact definitions of “masked,” “weighted sum,” and the range indexing are not available here to check.
+
+**VERIFY C2 — denominator consequence is conditional.** If it establishes equality of the softmax denominators over the same unmasked prefix, it supports denominator equality for that attention row. It does not alone establish equality of the normalized weights, attention outputs, or transformer outputs.
+
+**VERIFY whole-transformer padded ≡ truncated — not established by C1/C2 alone.** A suitable induction would compare the two runs layer by layer and show equality of hidden states at every valid position. At each layer, the causal-attention row for position \(i\) must use equal prior-layer states at positions \(0,\ldots,i\), with masked future/padded positions contributing neither to its numerator nor denominator. Then the attention output, residual update, per-token RMSNorm, and per-token MLP must preserve equality. The induction also needs matching valid-token embeddings and positional encodings, the same attention-mask semantics, and any stochastic components disabled or matched. RMSNorm and MLP locality are key: they operate independently at each position. A cross-position operation, changed positions after padding, or a mask/softmax convention that lets padding affect normalization would invalidate the inference.
+
+Thus, **if doc126 §2/§3 asserts full two-block transformer equivalence from only C1/C2, that would overclaim**: the layer/position induction and the locality/architecture assumptions are not contained in the stated lemmas. I cannot determine whether the document actually makes that claim because its text was not included.
+
+### Explicit scope limits
+
+**UNVERIFIED — Monte Carlo, parity, attention-map readings.** The listed Lean statements do not cover the bootstrap Monte Carlo procedure, JavaScript-to-PyTorch empirical parity, or interpretation of attention-map readings. Any prose implying those are Lean-proved would overstate the stated theorem scope. The same applies to the reported 20-theorem count, “no sorry,” Mathlib version, and successful GitHub run: without the source and run URLs, those remain unverified.
+
+**Open questions:** What are the exact Lean theorem statements and definitions? What does doc126 §2/§3 say verbatim? Is the relevant rotary head dimension 32 or 64, and does “unordered resamples” mean subsets or resampling with replacement? **SATISFIED** on the arithmetic and conditional fidelity review; those source-dependent questions remain open.
