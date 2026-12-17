@@ -1,0 +1,56 @@
+FORECAST: **AMEND** on C1v2, because the parameter count does not reproduce from the stated architecture.
+SATISFIED: **NO**, with open items in 1 to 6 below.
+The budget arithmetic and the run-level bound check out, but the 100,032 figure and the "0/30 under every surgery" wording both conflict with the data you supplied.
+I cannot access the hub, the Lean artifact, or the cited paper, so I have not verified any hash, source, or proof.
+
+## 1. VERDICT: AMEND
+
+Arithmetic I recomputed:
+- 12,288 + 4,096 + 32,640 = 49,024 **PASS**
+- 49,024 × 2 = 98,048 **PASS**
+- 98,048 + 832 + 832 + 320 = 100,032 **PASS as a sum**
+- Budget gap ratios .520, .468, .500, .049 **PASS**
+- 0/20 runs at run-level 95% one-sided bound = 1 − 0.05^(1/20) = 0.139 **PASS**
+
+The components do not match the stated config (D32, F170, 2 layers, 2 heads, vocab 13):
+- Embedding is 13 × 32 = 416 per matrix, not 832. The 832 total for tok + head is only correct if they are tied or counted once.
+- Attention is 4 × 32 × 32 = 4,096 **PASS**.
+- A gated MLP with F170 is 3 × 32 × 170 = 16,320. The listed 32,640 equals 3 × 32 × 340, which implies F340.
+- The 12,288 term has no clear derivation from this config.
+- With the stated config, per-layer = 4,096 + 16,320 + 64 norms = 20,480. Total ≈ 2 × 20,480 + 832 + 32 ≈ **41,824** (about 41,408 if tied). That is far from 100,032 **FAIL**.
+
+Either the config or the count is wrong. I cannot check the Lean proof.
+
+## 2. FALSIFIER (one criterion)
+
+I'm choosing **≥3/30 exact-match at unseen width in ≥2 of 3 seeds**. A threshold of ≥1/30 would be easier to trigger by chance, so it is the weaker test. I don't have a definition of "Luna" to compare against, so I cannot converge on that wording without it.
+
+## 3. COUPLING OUT: ABSTAIN
+
+I cannot verify Cho 2405.20671 from here, so I have no basis to vote yes. The claim also depends on the surgery analogue being exact-0, which is itself in the battery I'm questioning. Vote changes to YES once the paper's trained-coupling scheme is confirmed.
+
+## 4. BATTERY COMPLETE: NO
+
+The C1v2 claim says 0/30 under every surgery, but the battery lists **prune30 at 26/30** and **swap at 26/30**. Those are nonzero exact-match results under surgery, so the claim must be scoped or the entries reclassified. Also, "0/30 on seeds 9201–9204" is ambiguous: 0/30 per seed, or 0/120 total?
+
+## 5. NEXT WALL ORDER
+
+1. Resolve the parameter count. Everything else depends on the architecture being correct.
+2. Reconcile the prune30/swap contradiction with the "every surgery" wording.
+3. Confirm the coupling source text.
+4. C2: measurement-ceiling saturation. The gap curve reaches ~0.005 headroom at 153,600, so C2 would be testing a near-ceiling regime. Treat it after items 1 to 3.
+
+## 6. DATA REQUEST AND FLIP CONDITIONS
+
+Requested:
+- The exact config file, with each layer's dimensions and whether embeddings are tied.
+- The Lean artifact name and its statement of the 100,032 result.
+- Per-prompt results for prune30 and swap, and the definition of "bin."
+- The Cho 2405.20671 passage on trained coupling.
+- The definition of the Luna comparison.
+
+Flip conditions:
+- **AMEND → AGREE** if the stated config reproduces exactly 100,032.
+- **Parameter claim → REJECT** if the config yields about 41.8k and no other config reproduces 100,032.
+- **Battery → complete** only if prune30 and swap are reclassified outside "exact-match," or the claim is restated as "0/30 under the listed non-prune, non-swap surgeries."
+- **SATISFIED → YES** only when items 1, 2, and 4 are closed, and item 3 is either confirmed or explicitly dropped.
