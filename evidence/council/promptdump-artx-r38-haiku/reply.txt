@@ -1,0 +1,54 @@
+## Forecast
+
+- **P(staged composition reaches ternary ≥90% at widths ≤3 and frozen 4-term ≥50%): 8%.** Best ternary so far is 72.0% (1x3x2, HR096 s17), 4-term frozen is 0 in every run, and the two-field trace runs reached 0–17.5%.
+- **P(joint from-scratch at 76,800 draws beats per-field specialists on both binary pad4 and ternary): 5%.** Joint binary reached 62–96% in HR096 but only 5.5–11.5% with the abacus trace, while specialists sit near 85–95%.
+- **P(ctx96 shell plus skip-hop from the skip15 bin gives trained W31 ≥90% within 2 hops): 5%.** The skip15 bin is single-seed, and W31 requires a jump of 16 widths, far beyond the largest validated skip of 5.
+- **P(subtraction via borrowed format reaches ≥90% trained widths ≤3 at 4800): 25%.** Adding '-' is required only if outputs can be negative, and a new symbol means new embedding and output rows, so the format is not truly borrowed.
+
+## Suspicion audit
+
+FOLLOW means the suspicion holds and needs a test. STRAYS means the evidence does not support it.
+
+| ID | Verdict | Numeric reason | Cheapest falsifier |
+|---|---|---|---|
+| S1 | **STRAYS** | If significance ids track place count, W9–W12 use ids near width plus a few, well below 32, so the 32–47 table tail is mostly unused. Control's exact-zero W5 shows the table is not what carries transfer. | Zero-training: rerun the hop7 bin at W10 with ids remapped mod 32. A drop below 10% would mean an artifact. |
+| S2 | **FOLLOW** | The verifier is exact gold, so mining is rejection-sampling distillation. The model contributes greedy generation at width W. Frozen W+1 yield is 25.8% at hop4→5, so part of the filter's output already exists before fine-tuning. | Fine-tune on unfiltered random pairs with lengths ≤W+1 at 76,800 draws. If that lands within 5pp of mined at W+1, mining adds nothing. |
+| S3 | **FOLLOW** | Skip-hop claims of 91.4 and 91.3 come from one seed against ±4–5pp rerun noise. Retention draws at W1–3 can hit eval cells. The abacus-vs-control gain (+3.31pp, Δsd 9.29, n=7) gives t≈0.9. | Count retention/eval overlap. Run two more skip-hop seeds; the claim survives only if both reach ≥85%. |
+| S4 | **FOLLOW** | No pad4 binary test on the hop9 bin is recorded. The 86.5–94.5 retention figure came from the hop7 bin. | Inference-only pad4 eval on the hop9 bin, W1–4, n=200 each. Below 85% indicates format lock. |
+| S5 | **FOLLOW** | Seed alone moved ternary from 72.0% (s17) to ≤5.5% (s53) on identical HR096 config, a larger effect than any dose or format change measured. HR099 C1 kept binary at 86.5–94.5 while ternary fell to 0–17.5, so dose alone does not explain ternary failure. | One ternary-only abacus-trace run at 76,800 draws on two seeds. Both ≥50% means dose and MSD/LSD interference are not dominant. Both ≤10% means the trace format dominates. |
+| S6 | **FOLLOW** | Both fork branches failed at the measured dose. (a) joint binary reached 5.5–11.5% under the trace; (b) ternary reached 0–17.5%. The fork does not resolve the seed problem. | See the terminal goal below. |
+
+## Most surprising anomaly
+
+**A1 (frozen +1 and +2 gaps closing with hops)** is the most surprising. The +1 leap rises 28→59→85% and the +2 leap rises 6→36→80%, so the gap narrows with hops rather than staying fixed. My best mechanism is that repeated training on long carry chains teaches a width-general per-place rule, and that rule is what improves at unseen widths. Self-falsifier: if the +1 minus +2 gap at hop8 is not below 10pp on the same seeds, the closure is a seed-selection artifact. A separate check is to train on uniform lengths ≤W+1 with no mined pairs; if that matches the mined bin at W+2, the mining is not the cause.
+
+## Data request
+
+Two zero-training slices can be computed from existing bins:
+1. Hop9 bin, pad4 binary, W1–4, n=200 per width, fixed rng. Under 85% at any width confirms S4 (format lock). Passing means format is not the bottleneck.
+2. Hop7 bin at ctx48, W10, with significance ids remapped mod 32. A drop below 10% confirms S1 as an artifact. No drop clears S1.
+3. Overlap count between retention draws at W1–3 and the eval cells. Any overlap above zero means the measured W1–3 numbers need re-scoring on a deduplicated set (S3).
+
+## Improvements manifold (cheapest first)
+
+1. **Reconcile the control numbers (0 draws).** Table 1 gives control@4800 as seeds 17/53 = 95.51/95.01 (mean 95.26), but the abacus comparison uses control mean 91.00, worst 86.99. Falsifier: any mismatch above 3pp means the comparison is invalid.
+2. **Hop9 pad4 and ctx48 mod-32 evals (0 draws).** Falsifiers as above (85% and 10% thresholds).
+3. **Dedupe retention against eval cells (0 draws).** Falsifier: any overlap at W1–3 forces re-scoring.
+4. **Ternary-only abacus trace, 2 seeds (76,800 draws per seed).** Falsifier: ≥50% both seeds clears trace; ≤10% both implicates trace format.
+5. **Skip-hop replication at W12 direct from hop7 bin, seeds 17 and 53 (76,800 each).** Falsifier: below 85% on either seed kills the skip-hop claim.
+6. **Random-length-only control vs mined, matched budget (76,800).** Falsifier: within 5pp at W+2 means mining adds nothing (S2).
+
+Each of these fits the 76,800-draw budget per run, and items 1–3 cost nothing.
+
+## Satisfied
+
+**SATISFIED-NO.** Open questions:
+- Which control number is correct, 95.26 or 91.00?
+- Does the hop9 bin pass pad4 binary?
+- Do retention draws collide with eval cells at W1–3?
+- Does skip15 replicate beyond seed 31?
+- Does the trace format or seed dominate ternary failure (S5)?
+
+**Terminal goal (falsifiable):** one checkpoint trained at ≤76,800 draws, five seeds, with the worst seed reaching ≥85% exact on widths ≤3 for binary pad4, ternary 1x3x2 and 2x2x2, and subtraction if added. Frozen W(max+1) must be ≥50%.
+
+**Sources:** parametric-only. No web search was run, since the world as described is closed and contains no external context.
