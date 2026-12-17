@@ -1,0 +1,60 @@
+## Bottom line
+
+**SATISFIED-NO.** Criterion (i) holds under the stated rule, but criterion (ii) fails because the GateA pad4 term has no thresholded item, and the M12 falsifier cap is undefined. I judged only from the brief's reported numbers. I could not check the receipts (docs71-79, HR093-HR099), so every vote below assumes those figures are accurate.
+
+---
+
+## Forecasts
+
+- **P(M5' FORMAT): 0.45 (band 0.35–0.55).** The reported seed gaps (s53 leads at hop5, then trails s31 by 4–11pp) make a real rank reversal likely. The brief never defines FORMAT or the INDETERMINATE band, so the biggest delta is that undefined pass condition.
+
+- **P(M6 passes): 0.15 (band 0.10–0.25).** Best ternary composition is 72.0% and frozen 4-term is 0, far below the 90% bar, and M6 also needs a control. The biggest delta is ternary at 72% against a 90% requirement.
+
+- **P(M7 W20≥50%): 0.28 (band 0.20–0.35).** Trained accuracy falls from 96.5% at W9/ctx32 to 91.3% at W15/ctx48, and ctx96 with W20 is well outside the trained range. The biggest delta is doubling context to 96 while also extrapolating to W20.
+
+- **P(GateA passes incl. M12 s53≥90/hop): 0.12 (band 0.08–0.18).** pad4 is at 75.5/86.3% at hop9, and s53 trails s31 by 7–11pp from W6, so M12 would need a reversal of roughly 10pp within the cap. The other GateA terms (frozen+1≥50, per-hop trained≥90) are met on the reported numbers. The biggest delta is s53 reaching ≥90 per hop against its trailing gap.
+
+- **P(GateB fully passes): 0.04 (band 0.02–0.06).** Ternary needs about +18pp over its best result, frozen 4-term needs ≥50 from 0, and subtraction and W31 are not reported. The biggest delta is ternary at 72% versus the 90% bar.
+
+---
+
+## Closure vote
+
+| ID | Vote | Basis |
+|---|---|---|
+| S1–S5b | Abstain | Not defined in the brief, so I cannot vote on them. |
+| S6 | CLOSED-by-evidence | The split-gate is adopted and M12 tests its falsifier. It was chosen after results were seen, which should be recorded. |
+| A1 | CLOSED-by-evidence | The phenomenon is reproduced and the M2 gap is 1.8pp (PASS). Causal attribution is tested by M4, which is unrun. |
+| A2 | CLOSED | M13 passed under a seat-fixed definition with reproduction. The definition changed after the dependence appeared, so this is recorded. |
+| A3 | CLOSED-by-evidence | Scope is limited to hop9 pad4. The 5.5–11.5% fresh failure is tested by M14 (unrun). |
+| A4 | CLOSED-by-evidence | Eval parity is confirmed across three scripts, and the W4 sanity check reproduces. |
+| A5 | CLOSED-by-evidence | Gaps are quantified and tested by M5'/M12. |
+
+No item meets the OPEN rule, because each open question has a manifold item attached. The one caution is A3: "no collapse" must not be read as covering the 5.5–11.5% failure.
+
+---
+
+## Goal
+
+**Confirm the split-gate**, with one amendment. The falsifier says "within M12 cap," but the cap length is not stated anywhere in the brief. It should be fixed as a number of hops before M12 runs, for example "per-hop ≥90 by hop W, for both seeds." If M12 fails, GateA stands as the single gate and the hybrid is not restored.
+
+---
+
+## Manifold
+
+**Not complete.** GateA's pad4 ≥90 term has no thresholded item. M14 tests the 5.5–11.5% reproduction, not pad4 ≥90. Add:
+
+- **M16:** pad4 at hop9, 2 seeds, threshold ≥90% (current 75.5/86.3%), pre-registered before running.
+
+Specified-complete after M16 and the M12 cap. Executed-complete is a separate matter: M4, M5', M6, M7, M8, M12, and M14 are reported as unrun.
+
+---
+
+## Stop criterion
+
+- **(i) Open suspicions about banked claims: met.** None are OPEN-named. Two procedural concerns should stay on record: S6 was adopted post hoc, and the A2 definition changed.
+- **(ii) Manifold complete: not met.** It needs M16 and a defined M12 cap.
+
+**Result: SATISFIED-NO.** It becomes SATISFIED-YES once M16 is added and the cap is fixed, with the caveat that the M4, M5', M6, M7, M8, M12, and M14 receipts are still needed to close the gate.
+
+I did not search, and this assessment is based only on the brief and my own reasoning.
