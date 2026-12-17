@@ -1,0 +1,89 @@
+**FORECAST:** C1 will not ratify as written. An amended version can ratify once the battery is complete and two scope questions are answered.
+**C1 VERDICT:** AMEND. The "no same-scope external evidence" clause is too vague to falsify, and the surgery list is not yet closed.
+**HUB AUDIT:** 5 PASS, 1 FAIL (budget halving), 1 UNVERIFIABLE (parameter count).
+**EXTERNAL:** Cho et al. 2024 CONTRADICTS as-written C1 if position-ID coupling is in scope. Kazemnejad et al. 2023 is OUT-OF-SCOPE, with directional support only.
+**SATISFIED: NO.** Open questions are listed in section 6.
+
+I have no access to the hub, doc130, or R59, so I cannot confirm the run logs or the R59 "EXPLICIT NONE" ruling. I ran no model tests. The PASS/FAIL marks below are arithmetic checks on the numbers you supplied, plus a literature search.
+
+## 1. Verdict on C1
+
+The ceiling is a bound on observed runs, not a universal law, so the wording should say that. Two clauses are the problem. "Every surgery in the agreed battery" cannot be checked until the battery is closed. "No same-scope external evidence contradicts" has no threshold, so no outcome can ever falsify it.
+
+**Proposed amended text:** "For the plain 100,032-parameter RoPE-only decoder (2 layers, 2 heads, D32, F170, left-aligned canvas, no absolute position IDs, no position-ID remapping), frozen unseen-width (+1 digit on both operands) exact-match is 0 in all 20 frozen runs (28,000 prompts) under each listed surgery. This is an observed bound, not a proof, and no primary same-scope source reports at least 10% unseen-width exact-match for RoPE-only addition without position-ID remapping."
+
+The 0.139 run-level bound is the honest figure here. With 20 all-zero runs, the 95% upper bound on the chance that a run shows any success is 1 − 0.05^(1/20) ≈ 0.139. The per-prompt figure of about 1.07×10⁻⁴ (3/28,000) assumes independent prompts, which they are not within a run.
+
+## 2. Audit of hub numbers
+
+| Item | Recomputation | Result |
+|---|---|---|
+| W5 first-token .733 / .833 / .567 | 22/30 = .733, 25/30 = .833, 17/30 = .567 | PASS |
+| GIQ .086, CI half-width 0.0371, n=5 | Implied sd ≈ 0.030 (t₄ = 2.776). Interval ≈ [.049, .123]. Five runs cannot resolve differences below about 0.1. | PASS (arithmetic), but thin |
+| 20 runs / 28,000 prompts | 1,400 prompts per run | PASS |
+| Prune30 binW4 26/30 vs 28/30 | Drop of 2/30 (≈6.7 points) | PASS |
+| W4+1 control 28→0 | Consistent with binW5 0/30 | PASS |
+| Budget .163 / .5645 / .796 / .898 / .995 "halving" | Gaps to 1: .837, .4355, .204, .102, .005. Ratios: .52, .47, .50, **.05** | **FAIL** |
+| Parameter count 100,032 | Attention and MLP weights alone give 29,952 for 2 layers. The remaining 70,080 depends on vocabulary size and on bias/LayerNorm settings, which you did not supply. | UNVERIFIABLE |
+
+The budget series halves cleanly for three steps, then the last gap drops to .005 where halving predicts about .051. Either the fifth point is from a different regime, or the series is mislabelled. Until that is resolved, "budget asymptote" is not supported as a wall.
+
+## 3. Falsifiers
+
+**In-equation lift (any one is enough):**
+- Any surgery scores at least 3/30 exact-match on frozen unseen-width prompts for one seed, and reproduces that in at least 2 of 3 independent seeds.
+- Any surgery shows at least 1 exact-match success in 600 pooled unseen-width prompts, with a 95% lower bound above zero.
+
+**External counterexample (all three scope conditions must match):**
+- **Scale:** a RoPE-family decoder with at most 1M parameters.
+- **Frozen:** unseen width of at least +1 digit, with no training on that width.
+- **Metric:** exact-match only. First-token accuracy does not count.
+- **Mechanism:** the model does not remap position IDs. If it does, the result is in-scope only when the scope is amended to include coupling.
+
+## 4. External evidence
+
+Cho et al. (2024), "Position Coupling," NeurIPS 2024, arXiv:2405.20671 (https://arxiv.org/abs/2405.20671). Trained on 1–30 digit additions, a coupled-position model generalises to 200-digit additions. In an appendix, the authors report that vanilla RoPE fails immediately outside its training lengths, and that RoPE combined with coupling reaches operand lengths of about 100 in a 12-layer model. <citation src="7,5"></citation>
+
+**Grade: CONTRADICTS** if position-ID coupling is in C1's scope, and **OUT-OF-SCOPE** if it is not. The result shows the barrier is tied to uncoupled position IDs, not to RoPE alone. C1 should state which one it means. Your "rope-canon" surgery may be close enough to coupling to count, so this needs an explicit decision.
+
+Kazemnejad et al. (2023), "The Impact of Positional Encoding on Length Generalization in Transformers," NeurIPS 2023, arXiv:2305.19466 (https://arxiv.org/abs/2305.19466). Across reasoning and math tasks, the authors find that RoPE, ALiBi and absolute encodings are poorly suited to length generalisation, and that NoPE does better. <citation src="1"></citation>
+
+**Grade: OUT-OF-SCOPE for the exact addition ceiling.** It uses different tasks and models. It is directionally consistent with a RoPE barrier, and it does not address the NoPE case except to say NoPE does better, which bears on your "no-rope exact 0" result.
+
+## 5. Battery completeness
+
+**Stop rule: COMPLETE = NO.** Activation patching is still pending. The stop rule also needs external support, which is not yet settled (see section 4).
+
+Missing classes:
+- **Position-ID remapping / coupling** (the Cho et al. family). This is the most important gap.
+- **Input format** (reversed operands, zero-padding). Cho et al. note that format changes the result.
+- **Seed and learning-rate variation.** Only one seed (s9201) is named.
+- **Architecture variation.** Only the 2L/2H configuration is tested.
+
+**Next wall order if C1 is false:**
+1. **GIQ noise.** Cheapest to resolve. Increasing n beyond 5 is needed before any effect below about 0.1 can be claimed.
+2. **Budget asymptote.** Fix the halving inconsistency first.
+3. **Shared-head interference.** This needs the ablation and activation-patching results, which are not yet available.
+
+## 6. Data request
+
+**Exact slice:**
+- Per-prompt outputs for binW4, binW5, W5 and the W4+1 control, across all seeds.
+- The 20 frozen-run logs, with width and seed for each.
+- Checkpoint step for joint@153600 s9201.
+- The five GIQ per-run values, plus a definition of GIQ.
+- The five budget points, with the step count for each.
+- Vocabulary size and bias/LayerNorm settings, to verify the 100,032 count.
+
+**Open questions (SATISFIED stays NO until these are answered):**
+1. Is position-ID coupling in or out of C1's scope?
+2. What is GIQ, and can n be raised above 5?
+3. Which step is the fifth budget point, and why does the halving break?
+4. Are the activation-patching results available?
+5. What vocabulary size and bias/LayerNorm settings produce 100,032 parameters?
+
+**What would flip my vote:**
+- Any surgery reaching 3/30 exact-match in two of three seeds: C1 is false.
+- An in-scope coupling or remapping result at 10% or more unseen-width exact-match: C1 is false, or must be scoped to exclude coupling.
+- A confirmed budget series with an asymptote below 1: the budget wall stands.
+- GIQ at n ≥ 20 with a CI excluding zero: GIQ noise is no longer the explanation for the effect.
