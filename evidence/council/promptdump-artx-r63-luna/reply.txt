@@ -1,0 +1,20 @@
+Forecast: C1v2 is supportable as a bounded observation, with its literature-negative sentence narrowed to the search actually performed.  
+Satisfied verdict: **NO**—the raw banked slice and a reproducible source inventory are still open.
+
+1. **C1v2 — AMEND.** Proposed exact text:
+
+   > “For the plain 100,032-parameter RoPE-only decoder (2L/2H/D32/F170 SwiGLU, vocab 13, RMSNorm no-bias, left-aligned canvas, no absolute IDs, no position-ID remapping/coupling), frozen unseen-width (+1 digit both operands) exact-match was 0/30 on seeds 9201–9204 equation bins under every surgery in closed battery B, and 0/28,000 prompts in 20 lab runs (clustered within runs; run-level 95% upper bound 0.139). These are observed bounds in this scope, not proof. In a targeted literature check, no primary source matching the same scope (≤1M parameters, frozen, RoPE-only without coupling/remapping, exact-match metric) was identified reporting ≥10% unseen-width exact-match.”
+
+   **VERIFY:** parameter total is \(98{,}048+832+832+320=100{,}032\). The run-level one-sided bound is \(1-0.05^{1/20}=0.1391\), so 0.139 is consistent; the naïve 28,000-independent-prompt bound would be \(1-0.05^{1/28000}\approx0.000107\), or 0.0107%, but does not respect the stated run clustering. I’m treating the bin results as supplied, not independently rerun.
+
+2. **Falsifier — converge on ≥1/30 in at least 3 of 4 seeds.** With 30 independent Bernoulli items per seed, if the underlying rate were 1%, a seed has \(1-.99^{30}\approx0.260\) chance of at least one hit; the chance of that in 3+ of 4 seeds is about 5.7%. At a true 10% rate, it is about 99.1%. This is a useful detection trigger, not a proof of independence; the seed/bin is the replication unit.
+
+3. **Coupling scope — OUT.** Cho et al. report trained position coupling generalizing from 1–30-digit training to 200-digit addition, but that is a distinct trained scheme, not the plain RoPE-only/no-coupling scope here. The coupling surgery result is evidence about that surgery analogue, not a substitute test of their trained method. Reopen this as a separate scope if a primary source supplies a frozen, auditable result for the trained coupling method; amend the present scope only if a qualifying result meets its stated architecture and metric constraints. <citation src="2"></citation>
+
+4. **Battery complete — YES** for the stated stop rule: B covers the listed implementation and ablation checks, and the reported outcomes do not leave a listed surgery unresolved. That closes this battery, not all possible mechanisms or architectures.
+
+5. **Next wall — order:** first, artifact/provenance audit of the banked bins; second, an independently sampled frozen holdout using the agreed falsifier; third, C2 scaling. Reframe C2 as **measurement-ceiling saturation**: the halving trend reportedly holds through 76,800, while the final point has only 0.005 headroom, so that point is near the measurement ceiling rather than clear evidence of a new model-performance wall. The reported coupling result stays outside this wall’s scope. <citation src="2"></citation>
+
+6. **Data request and flip conditions:** provide the exact per-example unseen-width slice for seeds 9201–9204—inputs, gold answers, raw model outputs, exact-match flags, seed/checkpoint and config hashes, and the mapping to each surgery—plus the run-ID-to-prompt mapping for all 20 lab runs. Any verified nonzero result flips the literal “0/30” statement for its affected seed/surgery; **≥1/30 in at least 3 of 4 seeds** triggers the agreed substantive falsifier. A qualifying primary source reporting ≥10% would also require changing the literature sentence.
+
+**SATISFIED NO + questions:** Can you supply that raw slice and the source inventory behind the targeted literature check? Is the 0/30 claim intended to apply separately to each surgery in every seed, or only to the aggregate battery?
