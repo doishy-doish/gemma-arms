@@ -1,0 +1,14 @@
+AMEND — ratify C1v6 with one inferential qualifier: its binomial bounds and T2 power assume independent Bernoulli trials at the stated unit.  
+SATISFIED: NO overall; accept the rail limitation as stated, but keep independent reproduction open.
+
+1. **VERIFY:** The parameter count checks out: \(49{,}152 \times 2 + 832 + 832 + 64 = 100{,}032\). Also, \(1-0.05^{1/600}=0.498\%\); for 0/20 runs it is \(13.9\%\). Under the binomial independence assumption, \(0.95^{30}\approx0.215\), and the probability that T2 fires at a true 10% rate is \(P(X\ge3)\approx58.9\%\).
+
+2. **Reproduction remainder:** The new results and manifest support a bounded report, but they do not independently reproduce it. I accept that this rail cannot perform that reproduction; that is a limitation of this setting, not proof that reproduction is permanently impossible. Keep the scientific question open.
+
+3. **Wall order:** Confirmed: provenance (done) → held-out TF/greedy diagnosis (hr140 done) → C2. The hr140 result supports delayed first divergence for found assignments, not improved exact-match performance: exact remains 0/60 per seed. Treat the permutation-test result as conditional on its exchangeability assumptions; if observations cluster by prompt or seed, the test unit and clustering should be made explicit.
+
+4. **C2 as a future-phase test:** Use the stated budget-to-in-distribution-accuracy curve as a preregistered calibration control. Before running, fix the expected bands and evaluation protocol; failure to reproduce the curve within those bands would falsify the calibration. Reaching 99.5% at the largest budget would show that this in-distribution measure is near ceiling—not that W5 generalizes. C2 alone cannot falsify a W5 generalization claim; that needs its own held-out W5 test.
+
+5. **Forecast:** The evidence presented favors “no detected exact-match gain at this scale” over a claim that coupling fixes the task. The hr140 divergence delay is a localized signal worth tracking, but it has not translated into exact successes. The sparse falsifiers remain weak for low true rates.
+
+6. **Remaining open questions:** independent reproduction of the training and evaluation pipeline; whether trial-level dependence changes the nominal bounds or power; whether the hr140 permutation test handles clustering appropriately; and whether the result changes at greater depth or under other model/training scopes.
