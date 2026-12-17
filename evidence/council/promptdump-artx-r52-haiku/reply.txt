@@ -1,0 +1,93 @@
+**FORECAST:** P(definition survives this attack) ≈ **0.30** (UNVERIFIED; a judgment call, not a calibrated estimate).
+**SATISFIED:** **NO**, partially. I retrieved no external sources this turn, and two specs are missing (the 3.667 chance baseline and what "A4" refers to). Kills below use runnable falsifiers instead of citations.
+
+---
+
+## 1. Steelman and kill
+
+**Strongest doc110 claim (steelman):** The five failing cells are better explained by a missing *state-with-time* than by "more data or more width." A fixed-depth map has no variable that carries iteration count, so compute cannot scale with problem size, and learning by overwriting the genome cannot retain old skills while absorbing new ones. An explicit recurrent carry that relaxes to a fixed point (the T3 trunk plus a 128-unit carry) makes variable compute and state-tracking directly testable. This is the best form of the argument, and it is a reasonable research bet.
+
+**Weakest load-bearing claim (kill):** "Retention = one writer, no episodic buffer + gated compiler." The project's own data points against the claim that the architecture is the cause:
+
+- Joint mixture W12 **91.4%** vs specialist **93.9%**: a gap of **2.5pp**, or a joint/specialist ratio of 91.4/93.9 = **0.973**. So the same architecture retains almost all capacity when trained on everything at once.
+- Staged 4-term retention is **0%**. A 0% result with only a 2.5pp joint cost points to the *schedule* (sequential exposure without replay), not to a missing timescale.
+- The anomaly A-B asks the same question: "schedule or structure?" The current evidence does not settle it.
+
+**Falsifier (one run):** Train the same 100,032-param transformer on the staged 4-term curriculum with an interleaved replay buffer (10–20% old-term examples), with no carry, no compiler, and no new parameters.
+- **Threshold:** if replay-only retention ≥85% of the joint baseline (≈ ≥ 0.85 × 93.9 ≈ **79.8%** absolute, using the specialist as reference), then the "one writer" explanation fails for cell 3, and the compiler is not needed for retention.
+- **Cost:** one training run per seed, with ≥2 fresh seeds.
+- **Predicted delta:** retention moves from 0% to somewhere in the 80–95% range (UNVERIFIED prediction).
+
+---
+
+## 2. Verdict
+
+- **FORCED:** No. The "8 converging returns" are analogies, not forcing arguments. Each biological example (chemotaxis methylation, P1 neurons, gap junctions, grokking's second clock) shows *a* slow-fast split, not that one is *required* for generalisation at 100K.
+- **RELABEL:** Largely yes. PHYSIOLOGY (fast writable state evolving in-episode, with latches) is the already-adopted **sketchpad** definition (state/step + causal ablation). The COMPILER (offline replay that distils trajectories into weights) is ordinary consolidation or replay. I cannot confirm whether it duplicates R51's A4 without its text. **Unblock:** paste A4.
+- **WRONG:** Partly. The claim that a fixed unroll cannot represent variable compute is not established. Looped or halting transformers exist (UNVERIFIED from memory; I did not retrieve sources).
+
+**Vote: RELABEL.** The physiology half is the sketchpad. The compiler half is not yet operationally defined, and its distinguishing content (a *gated* compiler) is untested.
+
+---
+
+## 3. Five cells, one missing timescale each
+
+| Cell | Claimed missing timescale | Fit |
+|---|---|---|
+| Width (+1 width ≥50%) | Fast medium absent at new width | **Weakest.** Adding a digit place is primarily a position-generalisation problem (RoPE, positional coding, length extrapolation). It is not obviously a state-evolution problem. |
+| Arity | Simultaneous coupling in fast dynamics | Plausible. Coupling across terms needs a shared writable state. |
+| Retention | One writer, no episodic buffer | Contested by the 2.5pp joint result and the replay-only falsifier above. |
+| Scaffold | External physiology, no transfer | Plausible, but this is about export and internalisation, not a timescale per se. |
+| Variable compute | Time compiled in depth | Plausible and directly testable with a halt-on-delta carry. |
+
+**Cell that does not belong: width.** If width is removed, the downstream effect is that the T3 prototype (128-unit carry, 16 episodic integrators, halt on carry-delta) tests nothing about width. The K0–K2 probes do not measure +1 width, so a success on those probes would not close cell 1. Width would then need its own probe (for example, RoPE ablation or a length-extrapolation test at 14 digits), and the "five cells = five timescales" claim would drop to four.
+
+---
+
+## 4. Audit the prices
+
+- **Is retention ≥85% grounded by 91.4 vs 93.9?** Partly. The 0.973 ratio shows that **capacity is not binding** under joint training. It does *not* show that a sequential compiler can retain 85%. The 85% line is not derived from any measurement. It is an allowance of 12pp below the joint baseline and should be labelled as a design target.
+- **Is K2 < 70% the right kill line?** It is arbitrary. The 70% threshold is only meaningful relative to the replay-only control. Also, a single run with one seed cannot kill "compiler theory at 100K." Kill criteria should require ≥2 fresh seeds.
+- **Seeds s31 and s53 are not independent.** Their identical embedding geometry (A-C) means they share lineage, so they cannot serve as replication. Retention numbers from them cannot be averaged as independent evidence.
+- **Arithmetic checks I could complete:**
+  - KV cache: 2 layers × (K and V) × ctx 32 × E 64 = **8,192 floats**. Correct.
+  - Adam ~200,064 floats = 2 × 100,032 (m and v only). Weights and gradients would bring the total to ~400,128. The "~200,064" figure is optimizer state only, so it should be labelled that way.
+  - Embedding adjacency: a random nearest-neighbour is adjacent with probability 2/12 ≈ **0.167**. Observed 5/10 gives one-sided binomial **p ≈ 0.016** (n=10). This is real but weak evidence for local ordinality, with only 10 items.
+  - Embedding chance baseline 3.667: I cannot reproduce this from n=13. Mean |i−j| over distinct digit pairs is (n+1)/3 = **4.67**, and over all pairs including self is ≈4.31. **Unblock:** the formula or sample used for 3.667.
+- **Mismatch to check:** frozen W12 = 75.5% (hop7 bin) and joint W12 = 91.4% vs specialist 93.9% may use different bins or metrics. Do not compare across them until the definitions match.
+
+---
+
+## 5. Three ideas
+
+1. **Kill (retention):** Replay-only control on the same 100K transformer, staged 4-term, ≥2 seeds. **Falsifier:** replay-only ≥85% of joint → drop the compiler from cell 3. **Cost:** ~2 runs. **Predicted delta:** 0% → 80–95% (UNVERIFIED).
+2. **Fund (variable compute):** A T3-style carry with halt-on-delta versus a fixed-depth trunk on problems of increasing size. **Falsifier:** if compute-tracking slope is flat (no correlation between carry steps and problem size), kill the carry claim for cell 5. **Threshold:** Pearson r ≥0.7 between steps and size, on fresh seeds. **Cost:** one architecture, one sweep. **Predicted delta:** UNVERIFIED.
+3. **Kill (evidence quality):** Check init checksums for s31 and s53 at step 0. **Falsifier:** if embedding matrices are identical at init (cosine ≥0.99), the "two seeds" are one seed; if they differ at init but converge to the same geometry by step 4800, the ordinal geometry is a task attractor, which is a different and more interesting claim. **Cost:** near zero. **Predicted delta:** removes or confirms the A-C confound.
+
+---
+
+## 6. Mandatory data request
+
+Exact slice to compute next:
+- The staged 4-term curriculum with and without replay (≥2 seeds), reporting retention as a ratio to the joint baseline on the same bins.
+- Metric definitions for the 91.4, 93.9, and 75.5 numbers.
+- Per-bin free-run accuracy vs carry steps (for K0/K1).
+- Init checksums for s31 and s53.
+- The formula behind the 3.667 chance baseline.
+
+What each outcome changes:
+- Replay-only ≥85%: drops the compiler from retention; the definition loses its main load-bearing cell.
+- Replay-only <30%: supports the "one writer" claim and strengthens the case for a gated compiler.
+- Matching init checksums: the A-C confound is confirmed; s31 and s53 are one seed.
+
+---
+
+## 7. The single question that most changes what we build next
+
+**Does plain interleaved replay on the same 100,032-parameter transformer, with no carry and no compiler, retain ≥85% of joint performance across seeds?**
+
+If yes, the third timescale is not needed for retention, and the T3 prototype should be rebuilt around variable compute and arity alone. If no, the compiler claim survives its first real test and K2 becomes the decisive experiment.
+
+---
+
+**Sources:** None retrieved this turn. All external claims (looped and halting transformers, biological analogues) are from memory and marked UNVERIFIED. Internal numbers are taken from the board as stated; arithmetic above was recomputed from those numbers.
