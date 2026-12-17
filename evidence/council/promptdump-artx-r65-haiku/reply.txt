@@ -1,0 +1,42 @@
+**AMEND. Ratify C1v4 only after the four changes below. The bounds check out, but the run-level 0.139 is not reproducible from what you've given me, and the search result is narrower than the wording suggests.**
+
+## 1. Ratification (a)
+
+Ratify C1v4 as **AMEND**, with these changes:
+
+- **Run-level 0.139:** Either give its derivation (the unit, the aggregation, and the test) or drop it. I can't reproduce it from the per-seed 0/30 results. Four independent 0/30 runs would give an upper bound of about 0.53 at the 95% level, not 0.139.
+- **Search claim:** Reword "search-found 0/30" as a negative result for this specific procedure: 3-pass coordinate ascent over 18 position-ID variables, a teacher-forced objective, and 16 search prompts. It does not show that no identity assignment achieves exact W5 decoding. Local search failing is weaker evidence than exhaustion.
+- **Literature sentence:** I have not verified the six citations or their 2026-12-17 review dates, so attribute that sentence to your review and don't present it as my check.
+- **Item 5 (12-layer test):** Deferral is your decision. Keep it as an explicit limitation in the scope statement, so C1v4 makes no claim about deeper models.
+
+## 2. Battery completeness (b)
+
+**YES**, as specified. The base, canon-shift, coupling, W5-zero, and search-found conditions are all 0/30 on the seed4242 set across seeds 9201–9204, and the search-found condition is also 0/30 on seed999. The 9201-only classes are reported separately. Parity gates pass.
+
+## 3. Satisfaction (c)
+
+**YES** for the narrow claim: none of the tested interventions, including the best search-found identity, yields exact W5 greedy decoding on this 2L/2H model. **NO** for any broader claim that the identity mechanism is fully characterized. The teacher-forced identity scores rose (for example, 9201 from .146 to .438), but exact decoding did not follow, so the gap between identity recovery and exact output is still unexplained.
+
+## 4. Next wall and deferral (d)
+
+I don't have your wall list, so I can't rank it. My suggested rule: prioritize walls that could explain the gap between teacher-forced identity and exact greedy output, since the grid rules out several interventions but not that gap. Treat the item-5 deferral as acceptable only if the scope statement says deeper models are untested.
+
+## 5. Tier 2 pre-registration (e)
+
+**Pre-register it**, with these specifics:
+
+- Primary endpoint: exact/60 per seed, with exactness defined as in your C1v4 text.
+- Bounds: 0/60 gives a one-sided 95% upper bound of about **4.9%** per seed. If you correct across four seeds (α = 0.0125 each), the bound is about **7.0%**.
+- Decide before running: the success threshold, whether results are pooled or per-seed, and what counts as a pass for the search-found condition.
+
+## 6. VERIFY block (recomputed bounds)
+
+| Quantity | Formula | Result | Your figure | Status |
+|---|---|---|---|---|
+| Per-seed 0/30, one-sided 95% | 1 − 0.05^(1/30) | 9.50% | 9.9% (original), 9.50% (hub) | Hub correction confirmed |
+| Pooled 0/120 | 1 − 0.05^(1/120) | 2.47% | 2.5% | Confirmed |
+| Per-seed 0/60 (Tier 2), 95% | 1 − 0.05^(1/60) | 4.87% | n/a | New |
+| Per-seed 0/60, Bonferroni α = 0.0125 | 1 − 0.0125^(1/60) | 7.04% | n/a | New |
+| Run-level 0.139 | not reproducible from given inputs | n/a | 0.139 | **Needs derivation** |
+
+The grid matches your report: 0/30 in every condition on all four seeds, and 0/16 on the search set. I checked the arithmetic but not the underlying experiment outputs.
