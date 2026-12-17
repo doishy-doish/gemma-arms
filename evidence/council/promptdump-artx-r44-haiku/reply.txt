@@ -1,0 +1,34 @@
+**SATISFIED-NO.** I can't cast closure votes on S1 through A5 because I don't have doc79/80 or the hr100 run logs, and the brief gives numbers only for A2. The manifold is nearly complete, but M1 fails its own threshold as written.
+
+## Closure votes (S1–A5)
+
+I have no audit records for these items, so I can't vote CLOSED or OPEN on any of them. Under your rule, OPEN applies only to a banked-claim suspicion with no manifold item covering it, and I can't identify one from the brief.
+
+| Item | What I can verify from the brief | Vote from this seat |
+|---|---|---|
+| S1–S6, A1, A3–A5 | Nothing beyond the claim that R40–R43 audits closed them | **Not cast**: no source material |
+| A2 | Held-out numbers meet the stated thresholds (hop5 W6 sig0 36.0%/37.5% ≤50; hop7 W8 sig0 98.0%/99.0% ≥90) | **Not cast**: the pre-registration timestamp is self-attested, and I can't check that the R41 definition was fixed before the held-out draw |
+
+## Manifold completeness
+
+Every item has a stated threshold, so the form is complete. Three items have problems:
+
+| Item | Problem |
+|---|---|
+| **M1** | Threshold is ≤0.34 pairs/1000, but the worst analytic expected overlap is **0.3417**. That exceeds the limit, so M1 **fails as written**. The value is analytic, not measured, and the pools weren't saved. |
+| **M5'** | Cost line is inconsistent. It lists the rerun at 38,400 plus two extra seeds, then gives "76,800 total." Two extra seeds at 38,400 each would make the total 115,200. |
+| **M4** | Seed-to-init mapping is ambiguous ("hop5s31 respectively hop5s53 bins"), so I can't confirm which init each arm uses. |
+
+M14 also reuses the 5.5% band from M5'. That may be intentional, but the definitions should be confirmed to match.
+
+**Verdict:** COMPLETE in form, not clean. M1 must be recorded as FAIL unless a pre-registered threshold existed before the 0.3417 bound was computed. Raising the threshold now would be a post-hoc change to a standing rule, so I wouldn't do that.
+
+## User criterion
+
+**SATISFIED-NO**, for three reasons:
+
+1. **S1–A5 closure is unverified.** I can't confirm the audit dispositions without doc79/80.
+2. **A2's held-out PASS rests on a self-reported pre-registration.** The threshold-fixing date needs an independent record.
+3. **M1 fails its threshold on the analytic bound.** Since it's a manifold item, it blocks criterion (ii) until it is resolved or formally recorded as a FAIL.
+
+To move this to a SATISFIED-YES vote, I need the doc79/80 disposition text, the R41 pre-registration record with its timestamp, the derivation of the 0.3417 bound, and the cost arithmetic for M5'.
