@@ -1,0 +1,87 @@
+**An AI, in this board's terms, is a frozen function plus the fixed program that runs it, and A1–A10 become testable only once each term is tied to a measured quantity.** Several axioms currently hold by definition, so they cannot be falsified as written.
+
+---
+
+## Ground questions
+
+**G1 (definition).** The testable definition is the triple (W, F, D): frozen weights W, the forward program F (2 layers, 2 heads, RoPE, ctx32), and the decoding loop D that feeds outputs back as inputs. Under this definition, "intelligence" is a measured input-output capability of (W, F, D), and "internal" means "computed inside F with no bits crossing from outside during the episode." A "function" alone is too thin, since it drops the decode loop that A6 and A10 depend on. A "process over time" is too loose to test, because it admits anything.
+
+**G2 (material).** At inference, the system is made of:
+- **Weights:** 100,032 parameters.
+- **Buffers:** RoPE tables and the causal mask.
+- **Context:** the KV cache. For this architecture it is 2 layers × 2 (K,V) × 32 positions × 64 floats = **8,192 floats**, by arithmetic.
+- **Activations:** transient per token.
+- **Optimiser state:** Adam keeps two moments per parameter, so **about 200,000 floats**, by arithmetic (assuming Adam; I have no evidence for the optimiser in use).
+- **Training trajectory and data:** checkpoints, data order, and the addition corpus.
+
+Only the weights (and config) survive export to a frozen file. Lost in export: the optimiser state, the learning rule, the data-order history, and any ability to refine during the episode. Loss of the learning rule is the reason A8 holds, and it is a consequence of the export step rather than a discovery about intelligence.
+
+**G3 (how made).** The designer chose the architecture, objective, data, and size.
+- *Derived from the goal:* RoPE, since NoPE was voided by the in-distribution failure (6.2/10.5%) and position handling is the failure mode in E0; the ctx32 limit, if sized to the task.
+- *Inherited from convenience:* the transformer block with all-to-all attention (A3), next-token prediction (A5), which follows from text abundance, and the 100K size, which follows from the compute budget (UNVERIFIED ESTIMATE that size was not derived from a capability target; no evidence in the brief).
+- *Unknown:* whether the digit vocabulary (13 tokens) was chosen for the task or for convenience.
+
+---
+
+## Axiom why-chains
+
+Each chain runs at least three whys and ends in a terminal marker. Only bedrock or preference terminals are used, and circles are marked as circles.
+
+| Axiom | Why 1 | Why 2 | Why 3 | Terminal |
+|---|---|---|---|---|
+| A1 Fixed unroll | Feedforward depth is fixed at compile time. | The graph must be static to run on a GPU. | Static graphs are cheaper to batch than dynamic ones. | **BEDROCK** (economics) |
+| A2 One residual stream | A single vector per position is the workspace. | Attention reads only from that vector. | The architecture defines the vector as the only state. | **CIRCLE** (A2 restates the architecture) |
+| A3 All-to-all soft attention | Positions communicate through convex blends. | Attention is the default mixing operator. | Mixing was inherited from text models. | **PREFERENCE** (convenience) |
+| A4 One store, one writer | Weights hold all knowledge. | Training is the only write channel. | Inference is frozen by A8. | **CIRCLE** (A8 defines A4's writer) |
+| A5 Next-token objective | The training signal is the next token. | Text is the abundant data source. | Abundance was the constraint. | **BEDROCK** (economics), with a preference flavour |
+| A6 No internal asker | Questioning is delegated to prompts. | No architectural slot exists for it. | Slots were never designed. | **PREFERENCE** |
+| A7 Discrete quantisation | Layers, tokens, and episodes are discrete. | Discretisation simplifies the optimiser. | Simplicity is a choice. | **PREFERENCE** |
+| A8 Frozen inference | Weights do not change in the episode. | Export discards the optimiser. | The export format is a file. | **BEDROCK** (engineering fact) |
+| A9 100K is the size | Buffers, context, and optimiser are excluded. | Those are not in the weights file. | The metric counts file size. | **PREFERENCE** (a definition, not a result) |
+| A10 Scaffold ablation | Remove tools and count the rest as internal. | Self-emitted tokens are kept as "mind". | Tokens are the I/O channel. | **CIRCLE** (see gerrymander below) |
+
+---
+
+## Gerrymanders and honest replacements
+
+- **"Tool."** Defined as anything outside the weights, so internalisation is true by construction. Honest replacement: count external bits consumed per episode and check whether the output is conditionally dependent on them.
+- **"Sketchpad."** Defined as shapeless, transient, and a byproduct, so it cannot be a store. Honest replacement: state written per step, plus causal ablation. If ablating it degrades the answer, it is a workspace.
+- **"Lossless."** Export is called lossless when in-distribution accuracy holds. Honest replacement: a full ledger of what the export drops (see Idea 1).
+- **"Intelligence" (A10).** Self-emitted scratch tokens are counted as internal, yet they are output tokens fed back as input, which is external memory. Honest replacement: classify those tokens as I/O and report the capability with and without them.
+- **"100K."** Excludes context, buffers, and optimiser by definition. Honest replacement: total inference-time bit budget plus training FLOPs.
+
+The user's end-goal ("weights-alone generalisation is sufficient in principle") is a **PREFERENCE**, not a result, and it should be labelled as such in the project record.
+
+---
+
+## Audit of my own definition
+
+My (W, F, D) triple is a CIRCLE at one point: "internal" was defined as "no bits cross during the episode," and the decoder D is itself a bit channel. The chain, traced: internal → no external bits → D passes outputs back → D's feedback is a bit channel → so "internal" must be restated as "no bits cross *except* through a declared, counted channel." I have not resolved this; it is the reason Idea 1 counts channels rather than classifying them.
+
+---
+
+## Ideas (three maximum)
+
+**Idea 1: Full inference ledger (prices A9/A4).**
+- **Mechanism:** report weights + Adam state + KV cache + training FLOPs, not just the 100,032 count.
+- **Cheapest falsifier:** if the context and optimiser terms are negligible relative to the weights, the 100K framing is defensible. The arithmetic above suggests they are not (about 8k context floats and 200k optimiser floats against 100k weights), so the falsifier is likely to fire.
+- **Cost:** a script and a day of work, no training.
+- **Predicted delta:** the reported "size" rises by roughly 3× once optimiser state is included (UNVERIFIED ESTIMATE, derived from the arithmetic above).
+
+**Idea 2: Causal probe of the looped model (interrogates A2/A6).**
+- **Mechanism:** train linear probes on the loop states r1–r4 for addition-relevant information, then ablate them.
+- **Falsifier:** if probes show no information beyond r1, the loops are not a workspace, and the "sketchpad" claim fails.
+- **Cost:** a few GPU hours on the existing looped checkpoint.
+- **Predicted delta:** UNVERIFIED ESTIMATE; I expect the probe to show information growth across loops but not a clean slot structure.
+
+**Idea 3: Retention ablation for A4 (consolidation).**
+- **Mechanism:** rerun the staged 4-term curriculum with interleaved replay of earlier stages.
+- **Falsifier:** if retention stays at 0% with replay, the single-writer account is confirmed as the cause.
+- **Cost:** one training run.
+- **Predicted delta:** UNVERIFIED ESTIMATE; if replay lifts retention materially, A4 is a schedule problem rather than an architectural one.
+
+---
+
+## Question that most changes what we build next
+
+**"Does the 0% retention in the staged 4-term run come from weight overwrite under a single writer, or from the training schedule?"** Idea 3 answers it with one run, and the answer decides whether we invest in an architectural memory mechanism or a curriculum change. Ranked against the alternatives I considered (the E0 position-span test at absolute positions, and the loop probe in Idea 2), this one has the highest information per cost, because a single run separates two causes that the current evidence cannot distinguish.
