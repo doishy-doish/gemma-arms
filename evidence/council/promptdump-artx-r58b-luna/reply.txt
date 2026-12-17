@@ -1,0 +1,54 @@
+FORECAST: Marginal gains likely keep shrinking; the reported 153600 result clears 0.92 on average, but the seed-level spread does not establish a reliable per-seed pass.  
+SATISFIED: Partially—arithmetic checks out where inputs are available; the experiment records, protocol B, and metric lineage remain unverified.
+
+**Round 3/4.** The five listed values average to 0.9952, and all five exceed 0.92.
+
+```text
+VERIFY — arithmetic: (1.000 + 0.998 + 0.982 + 0.999 + 0.997) / 5 = 0.9952; 5/5 values ≥ 0.92.
+UNVERIFIED — doc124, the underlying runs, and the reported 5/5 headline were not independently checked.
+```
+
+The paired +0.097 versus 76800 and the budget increments cannot be checked without the underlying paired results at each budget.
+
+```text
+UNVERIFIED — +0.097 paired mean; +0.40/+0.23/+0.10/+0.097 budget increments.
+```
+
+**Dose.** The reported conditioned means recompute to 0.737 and 0.153; their difference is 0.584 to three decimals. The unconditional +0.264 cannot be recomputed from the supplied figures.
+
+```text
+VERIFY — arithmetic: (0.109 + 0.946 + 1.157) / 3 = 0.7373; (0.113 + 0.237 + 0.109) / 3 = 0.1530; difference = 0.5843.
+UNVERIFIED — underlying seed measurements, ignition conditioning, and unconditional paired +0.264.
+```
+
+**Distill.** 0.814 − 0.687 = +0.127, so the stated <+0.03 falsifier is not triggered by that aggregate. The matched-ignition seed differences are +0.072 and −0.034; their average is +0.019. That supports the label “not falsified, not established”: the aggregate gain does not demonstrate a matched-ignition gain.
+
+```text
+VERIFY — arithmetic: 0.814 − 0.687 = 0.127; (1.018 − 0.946) = +0.072; (1.123 − 1.157) = −0.034; two-seed mean difference = +0.019.
+UNVERIFIED — source runs, seed9202’s +0.450 attribution, and whether phase1 denominators differ as stated.
+```
+
+**Frozen bound.** You can state an exact bound over the observed sample, not a general or proved bound: if \(F_r\) is the number of fourFrozen failures in run \(r\), then \(\max_{r=1,\ldots,20} F_r=0\) for those reported runs. That does **not** prove \(F=0\) for future runs, other prompts, or a broader domain. Without protocol B’s definition and assumptions, “proved bound” is too strong; call this an observed zero across 20 runs/28,000 prompts.
+
+```text
+VERIFY — arithmetic: 20 runs × 1,400 prompts/run = 28,000 prompts, assuming 1,400 per run.
+UNVERIFIED — the run logs, prompt accounting, and protocol B’s scope/assumptions.
+```
+
+**Bug audit.** Both quotients are arithmetically consistent at the stated precision: 0.126 and 0.46. The claim that snapshot accuracy was never involved—and that `snapshot finalAcc` is the valid field—is a data-lineage claim, not something the quotients establish.
+
+```text
+VERIFY — arithmetic: 0.071 / 0.5645 = 0.12577… → 0.126; 0.018 / 0.039 = 0.4615… → 0.46 (two decimals).
+UNVERIFIED — metric-field lineage and the stated snapshot/finalAcc audit.
+```
+
+**GIQ.** Keep the official 0.086 cell as-is: 0.43/5 = 0.086. Don’t replace it with 0.147. The latter is a separately calculated conditional value (0.737/5 = 0.1474), and, as you note, it includes continued phase2 training and values above 1. It is not the same estimand as the official binary-chain retention figure. If useful, add it as a clearly labeled, non-comparable supplemental result.
+
+```text
+VERIFY — arithmetic: 0.43 / 5 = 0.086; 0.737 / 5 = 0.1474 → 0.147.
+UNVERIFIED — the official GIQ record and the definitions/measurement pipeline for both metrics.
+```
+
+**Saturation: NONE.** I don’t have a defensible new implementation to propose from these results. Discounted effect credited: 0—not an estimate that a future intervention’s true effect is zero. A concrete falsifier for this “none” call would be a new, preregistered intervention that beats matched replay by at least +0.03 paired mean under matched ignition and budget, with the gain not coming solely from seed9202.
+
+**Open questions:** What exactly does protocol B require for a “proved bound”? Can you provide the paired per-seed budget results and the metric-field lineage for the bug audit? No external sources or URLs were used, so there is no retrieval credit.
