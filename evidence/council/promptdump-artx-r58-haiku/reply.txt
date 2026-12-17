@@ -1,0 +1,33 @@
+FORECAST: none. I have no prior predictions in this conversation, so I can't score any against falsifiers. SATISFIED: NO. I can verify the arithmetic, but I can't adjudicate the R57 loop or declare EXPLICIT NONE without the protocol and receipts.
+
+**The arithmetic in your summary is internally consistent.** I recomputed each figure from the numbers you gave, but I have not seen the underlying documents.
+
+### VERIFY block
+
+- **Bug-range ratio:** 0.071 / 0.5645 = 0.1258, which rounds to 0.126. ✓
+- **Second ratio:** 0.018 / 0.039 = 0.4615, which rounds to 0.46. ✓
+- **27% dose mean:** (0.109 + 0.946 + 1.157) / 3 = 0.737. ✓
+- **10% dose mean:** (0.113 + 0.237 + 0.109) / 3 = 0.153. ✓
+- **Paired dose difference:** 0.737 − 0.153 = 0.584. ✓
+- **Distillation paired mean:** (−0.030 + 0.450 + 0.069 + 0.214 − 0.068) / 5 = 0.127. ✓
+- **Joint@153600 mean:** (1.000 + 0.998 + 0.982 + 0.999 + 0.997) / 5 = 0.9952. ✓
+- **Unconditional paired difference:** 0.687 − 0.423 = 0.264. ✓
+- **GIQ values:** 0.43 → 0.086 and 0.737 → 0.147 both imply a scale factor of 0.2. ✓ This is consistent, but the scale factor itself isn't something I can check.
+- **Matched-ignition distillation vs. replay:** seeds 9203 and 9204 give differences of +0.072 and −0.034, mean +0.019. "Identical" overstates this. The gap is small but not zero, and with n=2 it can't establish equivalence.
+
+### Points I'd flag
+
+- **The conditioned dose result rests on three seeds.** Seed 9202 collapses at both doses, and the 27% mean is pulled up by two seeds with ratios above 1. Those ratios include continued training, so they don't isolate retention. The GIQ value of 0.147 inherits that contamination, so I wouldn't treat it as a clean improvement over the 0.086 binary cell.
+- **The distillation gain comes from one seed (9202),** where the phase-1 denominators differed (0.27 vs. 0.78). Without that seed, there's no clear gain.
+- **I can't adjudicate GIQ.** Whether 0.147 counts as an official result depends on the protocol's rules for conditioning and continued training, which I don't have.
+
+### Saturation ask
+
+I can't name a new implementable improvement with a calibrated prediction, because I don't know the codebase, the prior falsifiers, or what has already been tried. I also can't give EXPLICIT NONE as a seat-level verdict, since I haven't taken part in these rounds. If you paste the protocol's loop-closure criteria and the list of rejected candidates, I can review a specific proposal against them.
+
+### Open questions
+
+- Does the protocol count conditioned runs as official evidence, or only unconditional ones?
+- Should continued-training ratios above 1 be excluded from the retention metric, or reported separately?
+- Is the 0.2 GIQ scale factor fixed by the protocol, or is it a per-cell calibration?
+- What would it take to run more seeds on the 27% vs. 10% conditioned comparison, given that n=3 is the current limit?
