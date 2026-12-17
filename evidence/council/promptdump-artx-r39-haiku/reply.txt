@@ -1,0 +1,51 @@
+## Forecasts
+
+**M6 is about 4%, M7 about 18%, M3 about 35%, and M8 about 15%.** Each row gives the reasoning before its number.
+
+| Item | Reasoning | Band | Point |
+|---|---|---|---|
+| M6: staged composition passes terminal thresholds | The best trace-initialized ternary score is ≤17.5, and frozen 4-term has been 0 in every trace-format run. Passing requires a roughly five-fold ternary jump plus a first nonzero frozen 4-term score on both seeds. The only normal-format fresh ternary run that reached 72% did not replicate on seed 53 (≤5.5%), so seed fragility is as large as the format effect. | 2–8% | **4%** |
+| M7: ctx96 zero-training W20 frozen ≥50% | On ctx48, frozen hop7-bin scores fall from 92.0 at W9 to 75.5 at W12, and the trained skip-hops decline further (83.3 at W13, 71.7 at W14). W20 sits five widths past the trained W15 point, and no ctx96 frozen score exists yet, so the ctx48 decline rate is the best proxy. That proxy projects well under 50. | 10–30% | **18%** |
+| M3: skip12 seed53 replicates ≥85% W12T | Seed 53 trails seed 31 on every trained hop from W6 to W9, by 4.4, 8.2, 11.1, and 10.7 points (mean ≈8.6). Seed31's W12T is 91.4, so applying the mean gap gives about 83, with ±4–5pp rerun noise. Passing requires a smaller-than-usual gap. | 25–45% | **35%** |
+| M8: subtraction ≥90% on all trained widths ≤3 at 4,800 steps | There is no subtraction data. Adjacent evidence shows format changes move scores by 50+ points (abacus trace 0–11.5 versus normal 53–96). A borrow format with a new minus token is an untested format, and "every trained width ≥90" is an all-or-nothing gate. | 10–25% | **15%** |
+
+## Steelman of the rival's ctx96 forecast
+
+The rival's ctx96 forecast (35%) is the one I disagree with most, since I put the 2-hop W31 goal near 8%. The strongest version of their case is that the ctx48 ceiling is a context limit rather than a training-width limit. Mined yield at W15 is still 74.6%, so the data pipeline is not starved, and doubling the context roughly doubles the room the model has for carry chains. If decay is driven by fitting the current width, more context could slow it. Evidence that would move me to their number is a frozen ctx96 W20 score of ≥50% (M7) plus one seed31 skip-hop from W15 to W23 reaching trained ≥90%. Even then, W31 in two hops means eight-width hops, while every observed skip so far has been three widths.
+
+## Verdicts and kill
+
+**KILL M5 as specified.** The planned 2×2 at 4,800 steps costs about 307,200 draws, and it uses one seed per cell. The existing data already shows a seed effect of about 66 points (HR096 normal fresh: 72.0 on seed 17, ≤5.5 on seed 53), so one seed per cell cannot separate format from seed. The one-run falsifier is a 2,400-step rerun of HR096 normal-fresh on seed 53 (38,400 draws). If it reaches ≥50% at 1x3x2, format is the explanation, and a replacement 2×2 with two seeds per cell is justified. If it stays ≤5.5%, seed dominates and the 2×2 should not be run.
+
+**Other items:**
+- **M1: PROMOTE.** It costs zero draws and is the gate for trusting M3 and M7.
+- **M2: HOLD.** The "+2gap" metric is not defined in the record, so it cannot be falsified yet.
+- **M3: PROMOTE**, with the change in improvement 2 below.
+- **M4: PROMOTE.** It is the only control that tests whether mining adds anything.
+- **M6: HOLD.** It costs about 153,600 draws and depends on the trace-format question.
+- **M7: PROMOTE.** It is eval-only.
+- **M8: HOLD.** Run a 2,400-step pilot before committing 76,800 draws.
+
+## Improvements
+
+1. **Hash audit plus tail/pad re-score (zero training draws).** Hash every eval pair against the mining and retention sets, and re-score hop7-bin W9–W12 on ≥2,000 prompts per width with the tail shifted by 16 ids and pad ids remapped. The falsifier is any eval collision, or any width dropping more than 5pp under the shift. The change is to M3 and M7 credibility: a failure would invalidate their current numbers before any training is spent.
+
+2. **Seed31 control alongside the seed53 replicate (76,800 draws).** Run skip12 on both seeds at the same mining dose instead of seed 53 alone. The falsifier is a seed gap of ≥10pp at W12T. This moves M3 sharply: a gap ≤3pp would lift it to about 80%, and a gap ≥10pp would drop it to about 10%.
+
+## Goal vote
+
+- **Luna generalist** is falsifiable but not sufficient. A pass says nothing about the width chain, so it cannot certify the terminal goal.
+- **Luna specialist (W31 in two hops from W15)** is falsifiable and sufficient for the chain, but it requires about eight-width hops, which no run has shown.
+- **Haiku** is falsifiable but costs about 384,000 draws across five seeds, and its worst-of-five ≥85% gate is fragile given the observed seed gap. It also tests subtraction, which has no pilot.
+- **Own amendment (vote for this):** certify when two seeds each reach trained W31 ≥90% on binary pad4 and on ternary at every trained width ≤3, within four hops from W15. Every hop must reach ≥90% trained, frozen Wmax+1 must reach ≥50% at each hop, and final-checkpoint pad4 retention must be ≥90%. Any hop failing either threshold falsifies it.
+
+## Satisfied
+
+**SATISFIED-NO.** The remaining open questions are:
+
+1. Is the 8.6pp mean seed gap (W6–W9) a seed effect or a mining-yield effect? Per-seed yields are needed.
+2. Does ctx96 frozen decay at W16–W24 match ctx48 (M7)?
+3. Does a borrow-format subtraction transfer from the adder at all (M8 pilot)?
+4. Is the verifier integrity confirmed on a held-out pool? S2 has not been run.
+5. Is the A1 frozen-transfer gain causal, or confounded by seed and dose? The rival's matched-dose test has not been run.
+6. Does hop9 preserve pad4? R-2 reports drift of 10–20pp and calls it "no collapse." That drift exceeds the rival's own >10pp format-lock threshold on some widths, so the question is not closed.
