@@ -1,0 +1,6 @@
+- **M10:** CLOSED as **THRESHOLDED, INDETERMINATE**, with one fail-bound cell. The 5.5% cell meets the ≤5.5% fail bound; 6.5%, 11.5%, and 11.0% are indeterminate under the stated thresholds. No cell passes the ≥50% threshold.
+- **M2/M3 accounting:** CLOSED. M2 passes both stated criteria: W10 is 94.7% against Luna’s ≥50% bar, and the W9-to-W10 gap is 1.8pp against Haiku’s <10pp criterion. M3 has a split outcome: trained W12 at 84.1% misses Luna’s ≥85% bar by 0.9pp, while the 7.3pp seed gap meets Haiku’s ≈8.6pp criterion; frozen W13/W14 transfer is recorded as replicated.
+- **A2:** CLOSED. The R41 threshold text matches the thresholds applied to the held-out results, and the stated run-completion and dispatch times preserve the required ordering.
+- **MANIFOLD complete:** YES. The remaining items are recorded as failed, thresholded and unrun by design, done, or optional/out-of-scope as specified.
+
+**SATISFIED-YES.** No remaining blocker is identified by the claims in this brief.
