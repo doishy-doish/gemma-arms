@@ -1,0 +1,5 @@
+1) **Closure re-vote:** S1 CLOSED (conditional on logs); S2 CLOSED (conditional on logs); S3 CLOSED (narrowed claim; M1 failure recorded); S4 CLOSED (narrowed claim; M16 failure recorded); S5a CLOSED; S5b CLOSED; S6 CLOSED (post-hoc adoption remains a permanent caveat); A1 CLOSED; A2 CLOSED (timestamp independently verified); A3 CLOSED; A4 CLOSED; A5 CLOSED.
+
+2) **Manifold: COMPLETE.** M1 and M16 have recorded FAIL outcomes; those do not leave the manifold incomplete.
+
+3) **SATISFIED-YES** under the stated criterion: no open banked-claim suspicions remain, and the manifold is complete.
