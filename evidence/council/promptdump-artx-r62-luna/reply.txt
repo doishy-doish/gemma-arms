@@ -1,0 +1,77 @@
+**FORECAST:** Provisional sample-bound wall only—not a universal ceiling.  
+**C1 SATISFIED:** **NO**; the evidence supplied is finite, and the stated battery is incomplete.  
+**1. VERDICT — AMEND.** Proposed wording:
+
+> “For the specified 100,032-parameter RoPE-only decoder (2L/2H/D32/F170 SwiGLU, left-aligned canvas, no absolute positions), the supplied joint@153600, seed9201 ledger reports 0/30 exact matches on binW5 (+1 digit on both operands). This is an observed result on the stated evaluation, not proof that exact-match remains zero under every surgery or across runs. No retrieved external primary study matches this architecture, training setup, frozen status, width shift, and exact-match evaluation closely enough to establish a same-scope counterexample.”
+
+The internal figures below are from your supplied ledger; I can’t independently verify the banked bins or its scope from this conversation.
+
+## 2. Falsifiers
+
+**In-equation surgery lift:** On a fixed, paired, banked +1-digit-both-operands slice of 30 prompts, **at least one net additional exact match** over the unmodified baseline (≥1/30, or 3.33 percentage points) falsifies a zero-result claim for that surgery. Validate the answer against the banked label; don’t treat first-token changes as exact-match lifts.
+
+**External same-scope counterexample:** Require a frozen model, with no post-evaluation changes, matching the stated 100,032-parameter architecture and training/data regime; evaluate +1 digit on both operands using exact match on a held-out slice. **≥1/30 valid exact matches** is a counterexample to a literal zero claim; the same result on two independently frozen checkpoints would make it a replicated counterexample. A study that differs in architecture, positional scheme, task format, training regime, or metric is not same-scope evidence.
+
+### VERIFY
+
+```text
+binW4:       28/30 = 93.33%
+tern333:     30/30 = 100%
+fourW3:      12/20 = 60%
+binW5:        0/30 = 0%
+W5 baseline:  0.733 ≈ 22/30
+ROPE-CANON:   0.833 ≈ 25/30
+wrong-dir:    0.567 ≈ 17/30
+W4 +1-shift:  28 → 0 (−28 correct answers on the stated count)
+ROPE-RESET:   28 → 0 (−28)
+PRUNE30:      26/30 = 86.67%
+GIQ CI width: (0.1272 − 0.0531)/2 = 0.03705 ≈ 0.0371
+```
+
+Those calculations check the arithmetic only; they do not verify the ledger. If the reported 0/28,000 is treated as 28,000 independent Bernoulli trials, the one-sided 95% upper bound is approximately \(1-0.05^{1/28000}=0.000107\), or **0.0107%**. That bound is not valid as stated if prompts are clustered or otherwise dependent across the 20 runs.
+
+## 3. External evidence
+
+These primary papers are relevant, but **neither is same-scope evidence** under the criteria above:
+
+- **OUT-OF-SCOPE — “Transformers Can Achieve Length Generalization But Not Robustly” (2024), arXiv:2402.09371.** It reports addition length generalization with particular data formats and positional encodings, and notes substantial seed sensitivity. It bears on broad claims about transformer length generalization, but does not match the stated model and evaluation scope. <citation src="11"></citation>
+- **OUT-OF-SCOPE — “The Impact of Positional Encoding on Length Generalization in Transformers” (2023), arXiv:2305.19466.** It compares decoder-only models using RoPE and other positional schemes across reasoning and math tasks; its abstract reports that common encodings including RoPE are not well suited to length generalization in those settings. It does not establish this equation’s +1-digit exact-match result or a universal distance-addressing barrier. <citation src="18"></citation>
+
+So the retrieved literature offers **general context**, not a verified same-scope contradiction or proof of C1. I’m not printing full URLs here; the arXiv identifiers and linked citations identify the papers.
+
+## 4. Battery completeness
+
+**Vote: NO, incomplete for the stop rule.** From the ledger, results are supplied for no-RoPE, INT8, prune10/30, rope-reset, and some rope-shift conditions. The following are missing or not adequately specified:
+
+- **Truncation** and **KV-cache** results.
+- Separate **positive- and negative-direction RoPE shifts** with exact-match outcomes; the listed shift figures are first-token metrics.
+- **Head ablation** and **MLP ablation**.
+- **Activation patching**, which is marked pending.
+
+The stop rule also requires every surgery to be **at or below baseline on exact match**. First-token figures such as 0.733, 0.833, and 0.567 cannot establish that condition. On the current information, the stop rule is not met.
+
+## 5. NEXT WALL
+
+If C1 is false or not ratified, I’d order the proposed ladder:
+
+1. **Budget-saturation asymptote** — first, because the supplied budget sequence is the most direct candidate for a distinct ceiling; its underlying per-budget measurements and definition of “increments” still need to be pinned down.
+2. **GIQ n=5 noise ceiling** — next, because the reported CI half-width is 0.0371 and only five seeds are cited; this is noisy evidence, not a stable ceiling.
+3. **Shared-head interference** — third. The “any head change kills all formats” statement is attributed to doc126 in your prompt, but I can’t inspect or validate that document here.
+
+No direct model testing or training now. Only equation tests on already-banked bins, and only after the ceiling wording is ratified.
+
+## 6. DATA REQUEST
+
+The exact slice needed is: **banked binW5, joint@153600, +1 digit on both operands, frozen checkpoint/seed manifest, same 30 held-out prompts and labels, with per-prompt exact-match outcomes for baseline and each named battery surgery.** Include the checkpoint hash, surgery definitions, prompt-to-run mapping, and clarify whether the 28,000 prompts are independent or clustered across runs.
+
+- **Any validated exact match under a surgery where baseline is 0/30:** flips the literal zero claim for that surgery.
+- **0/30 for every fully specified surgery on that slice:** supports only the observed sample-bound statement; it does **not** establish “every surgery” or a population-wide barrier.
+- **Missing surgery outputs or unmatched prompts:** leaves the stop rule open.
+
+**SATISFIED NO — exact open questions:**
+1. Do the 28,000 prompts and 20 runs refer to the same binW5 +1-digit evaluation, or are they separate evaluations?
+2. What are the frozen checkpoint hash, exact held-out prompt/label files, and prompt-to-run mapping?
+3. What are the exact truncation, KV-cache, positive/negative shift, head-ablation, and MLP-ablation definitions and exact-match outcomes?
+4. Does activation patching remain pending, and what banked-bin outputs would count for that surgery?
+5. Are the reported 0.733/0.833/0.567 shift values strictly first-token metrics, and what are the corresponding exact-match results?
+6. Are the 28,000 prompts independent, or clustered within the 20 runs?
