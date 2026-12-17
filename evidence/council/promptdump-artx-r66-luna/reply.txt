@@ -1,0 +1,14 @@
+AGREE — C1v5 verbatim, as a bounded report of the supplied record.  
+SATISFIED: NO overall; the text-confirmation half is closed, but independent reproduction remains open.
+
+1. **Verification:** The arithmetic checks out: \(1-0.05^{1/20}=0.1391\); the one-sided 95% upper bounds for 0/60 are 4.87%, and the Bonferroni-adjusted bound is 7.04%. I can’t independently verify the 100,032-parameter count from the architecture summary alone; that needs the configuration or parameter breakdown.
+
+2. **Ratification:** I agree with the wording and its scope limits. The cited paper does report a 12-layer RoPE-plus-position-coupling result, so the explicit “no claim is made about deeper models” boundary is appropriate. <citation src="11"></citation>
+
+3. **Satisfaction:** **No** for the overall open items: the bundle inventory and an explicit statement that this rail cannot execute the reproduction do not constitute independent reproduction. **Yes** for final-text confirmation.
+
+4. **Forecast:** The reported fresh-set result does not meet the pre-registered T2-n60 trigger, while the teacher-forced advantage persists and greedy exact remains at zero in those runs. That supports the bounded observed claim—not a forecast of future exact performance or a general limitation.
+
+5. **Next-wall priority:** Rank it **provenance → held-out TF-versus-greedy diagnosis → C2**. First validate the bundle’s provenance and hashes; then preregister the first-divergence analysis as the diagnostic for the TF/greedy gap on a genuinely fresh set; proceed to C2 afterward. The divergence analysis is a useful way to localize the gap, not a replacement for the TF-versus-greedy comparison.
+
+6. **Remaining open:** Independent reproduction, verification of the model’s parameter count/configuration, and full verification of the bundle and literature-review process. The stated confidence bounds also depend on their sampling assumptions; the pooled 0/120 figure is correctly not presented as an independence-based confidence interval.
