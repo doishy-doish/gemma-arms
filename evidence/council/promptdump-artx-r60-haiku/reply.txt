@@ -1,0 +1,50 @@
+FORECAST: all checkable arithmetic matches its stated theorem, the rope identity is correct as a per-pair identity, and the dispute is not settled by the arithmetic alone. SATISFIED: YES for the arithmetic, NO for the dispute and the broader prose claims.
+
+## Arithmetic recomputation
+
+| Claim | My recomputation | Status |
+|---|---|---|
+| afters_sum = 451/100 | 98+99+76+100+78 = 451 | VERIFIED |
+| dropped = 351/100 | 451 − 100 = 351 | VERIFIED |
+| finals_sum = 193/100 | In thousandths: 790+385+310+310+135 = 1930 → 193/100 | VERIFIED |
+| ratio = 193/451 | (193/100)/(451/100) = 193/451 | VERIFIED |
+| 85/1000 < 193/451/5 < 86/1000 | 193/2255 ≈ 0.08559; 2255×0.085 = 191.675 < 193 < 193.03 ≈ 2255×0.0856 < 2255×0.086 | VERIFIED |
+| dose means 553/750 and 153/1000 | (109+946+1157)/3000 = 2212/3000 = 553/750; (113+237+109)/3000 = 459/3000 = 153/1000 | VERIFIED |
+| dose diff = 1753/3000 | 2212/3000 − 459/3000 = 1753/3000 | VERIFIED |
+| 584/1000 < 1753/3000 < 585/1000 | 584/1000 = 1752/3000; 585/1000 = 1755/3000 | VERIFIED |
+| joint mean = 622/625 | (1+0.998+0.982+0.999+0.997)/5 = 4.976/5 = 0.9952 = 622/625 | VERIFIED |
+| 92/100 ≤ 622/625 | 0.92 ≤ 0.9952 | VERIFIED |
+| bootstrap halfwidth = 741/20000 | (1272−531)/10000 / 2 = 741/20000 = 0.03705 | VERIFIED |
+| 3/100 < 741/20000 and not 741/20000 < 1/100 | 0.03 < 0.03705; 0.03705 ≥ 0.01 | VERIFIED |
+| 5^5 = 3125 | 3125 | VERIFIED |
+| C(9,5) = 126 "unordered" | 126 is the count of multisets of size 5 from 5 types (stars and bars, C(5+5−1, 5)), i.e. unordered *with replacement*. Without replacement it would be C(5,5)=1 of the same set. | VERIFIED as a number; the label "unordered" needs "with replacement" to be correct |
+| parameter total 100032, KV bytes 49152, MACs/layer 49024 | Statements are not in your summary | UNVERIFIED |
+
+Two notes on the table. 49152 = 48×1024 is a plausible KV-byte figure, but I cannot confirm it against the model config. The 49024 MAC figure is 128 less than 49152, which may be coincidence or a real relationship, so check it against the layer definition.
+
+## (2) Does afters_sum/dropped_term settle the 4.51-vs-3.51 dispute?
+
+Only partly. Both sums are correct for the sets they cover: 451/100 includes the 100/100 term, and 351/100 excludes it. The theorems show the arithmetic is not the source of disagreement. The actual question is whether the 100/100 entry belongs in the average at all, which is a methodological decision (for example, whether a saturated or ceiling score is a valid observation or should be excluded as a ceiling effect). A kernel-checked sum cannot decide that. A fair settlement needs the prose to state the inclusion rule before the numbers, and it should report both figures with the rule that produced each.
+
+## (3) Does rope_dot prove "scores depend only on relative distance"?
+
+The per-pair identity is correct. Expanding rotations of (e1,o1) by x and (e2,o2) by y gives e1e2(cx·cy+sx·sy) + o1o2(sx·sy+cx·cy) + (e1o2 − o1e2)(sx·cy − cx·sy), which equals (e1e2+o1o2)cos(x−y) + (e1o2−o1e2)sin(x−y). The sign of the sine term depends on the rotation convention, so the implementation must use the same convention, or the sine term flips.
+
+The statement alone does not yet prove the relative-distance claim. Three steps are missing from the one-line summary:
+- The angles must be specialized: x = m·θᵢ and y = n·θᵢ for query position m and key position n, with frequency θᵢ per pair.
+- Dependence on m−n then follows because the identity uses only x−y.
+- The claim about "sum over pairs" needs the score to be stated as a sum over frequency indices i of these per-pair terms, with the same θᵢ on both sides. The one-line theorem covers a single adjacent pair only.
+
+With those three steps added, the conclusion follows. Without them, the theorem proves a rotation identity, not the position-invariance property.
+
+## (4) Prose in doc124–126
+
+I cannot read those documents from here, so this is UNVERIFIED. Check each prose claim against these rules. Any sentence that claims the Lean proofs establish model correctness, settle the disputed average, or prove invariance for the full attention mechanism (rather than the single-pair identity and the masked-sum truncation) is stronger than the statements above. Also note that a kernel-checked proof only certifies the stated Lean proposition. Fidelity depends on whether the Lean statements match the English meaning, which is your job to confirm, not the kernel's.
+
+## Open questions
+
+- Does the 100/100 entry have a documented inclusion rule, and what is it?
+- Which rotation convention does the implementation use, so the sine sign matches?
+- Does the formal score sum over all frequency indices, and is θᵢ identical for query and key?
+- Where is the parameter total, KV bytes, and MAC count defined, so they can be checked?
+- Is "unordered" in the resample count meant as with replacement?
