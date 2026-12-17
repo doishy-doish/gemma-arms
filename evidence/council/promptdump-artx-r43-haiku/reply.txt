@@ -1,0 +1,47 @@
+**Verdict: SATISFIED-NO.** Only one banked-claim suspicion is still open (A2), and the manifold is not complete because several items lack thresholds.
+
+## Closure vote
+
+| Item | Vote | Basis / manifold test |
+|---|---|---|
+| S1 ctx48 tail artifact | **CLOSED** | Mod-32 accuracy is identical (92.0/89.8/89.4/75.5), and ids ≥32 are causally invisible. |
+| S2 verifier | **CLOSED** | The 10,000-item audit found 0 mismatches. |
+| S3 eval overlap / noise | **CLOSED** | The overlap bound (0.34 pairs/1000, <0.04pp) closes it. Exact regeneration (M1) is infeasible, so the bound carries the closure. |
+| S4 pad4 drift | **CLOSED** | Drift is measured at 10–20pp with no collapse. Retention is gated by M16. |
+| S5a abacus vs control | **CLOSED** | Δ+3.31pp with t≈0.94 is not significant, and the claims are already hedged. |
+| S5b ternary cause | **CLOSED** (covered by M5') | The cause is not yet established. M5' is the discriminator and is unrun. |
+| S6 goal definition | **CLOSED** (covered by M12) | The falsifier was committed in advance. The post-hoc adoption caveat is a disclosure, not a testable claim. |
+| A1 hop-closure rise | **CLOSED** (covered by M4) | Causal attribution waits on M4. |
+| A2 units-end | **OPEN** | The definition was fixed after the phenomenon was seen. The record does not show that M13 used held-out runs, and no manifold item tests generalization. It closes at zero cost if M13 is confirmed held-out. |
+| A3 fresh abacus-trace failure | **CLOSED** (covered by M14) | Matched fresh normal-vs-abacus runs are pending. |
+| A4 control exact zero | **CLOSED** | Parity was verified. |
+| A5 seed rank reversal | **CLOSED** (covered by M5'/M12) | Quantified, with the cause pending M5' and M12. |
+
+## Manifold status
+
+The manifold is **not complete**. Items with no threshold:
+
+- **M1** (hash regeneration): no threshold, and infeasible because the mined pools were not saved. Exact missing item: replace it with a pre-registered threshold of "overlap ≤0.34/1000," cost 0.
+- **M4** (mining vs random, 153,600 draws): threshold undefined.
+- **M6** (staged composition, 614,400 draws with control): threshold undefined.
+- **M7** (ctx96 eval-only, 0 draws) and **M8** (subtraction pilot, 76,800 draws): thresholds undefined. M7 and M8 are also not mapped to any listed suspicion.
+- **M14** (fresh matched pad4, 76,800 draws): threshold undefined.
+
+Done: M9 and M13. Unrun but thresholded: M5', M12, M16 (banked FAIL).
+
+## Forecast bands
+
+These are judgment bands from the banked numbers, not measured results.
+
+- **s53 reaches per-hop ≥90 within the 153,600-draw cap (M12 falsifier fires): 10–25%.** Reasoning: s53 trails W6+ by 4.4–11.1pp, the best ternary composition is 72.0%, and frozen+1 plateaus at 83–85%. The ceiling pattern suggests the trained hops land in the 80s, not the 90s.
+- **M16 pad4 ≥90 at the final checkpoint, 2 seeds: 15–30%.** Reasoning: the current hop-9 result is 75.5/86.3%, so the gap is +3.7 to +14.5pp.
+- **M5' resolves S5b to a single cause: 30–40%.** Reasoning: the INDETERMINATE band (5.5–50%) is wide, so a clean discriminator is less likely than not.
+
+**Biggest delta: pad4 at hop 9, 75.5% against the 90% bar, a 14.5pp gap on the seed-1 measurement.** It is the largest numeric shortfall in the record, and it is already banked FAIL. Even if M12 succeeds, GateA cannot pass on current checkpoints unless M16 also passes, so the M12 falsifier alone is not decisive for adoption.
+
+## Stop criterion
+
+- **(i) Zero open banked-claim suspicions:** not met. A2 is open, and it is not covered by any run item.
+- **(ii) Manifold complete:** not met. Thresholds are missing on M1, M4, M6, M7, M8, and M14, and M5', M12, and M16 are unrun.
+
+Unrun thresholded tests do not block under (i), but the missing thresholds and the A2 question do.
