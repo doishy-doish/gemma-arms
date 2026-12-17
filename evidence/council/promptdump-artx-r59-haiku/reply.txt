@@ -1,0 +1,27 @@
+**FORECAST:** With only 5 seeds, any seed-level bootstrap will stay wide, with a half-width near 0.03 to 0.04. Resampling 5 seeds with replacement yields only 5^5 = 3,125 distinct resamples, so 200k reps adds Monte Carlo precision but no new information. The interval is limited by seed count, not reps.
+
+**SATISFIED:** Partly. I can check the arithmetic in your numbers, but I can't see the run, the JSON file, or the earlier R56–R58b turns, so I can't confirm the results or the predictions attributed to me.
+
+---
+
+## VERIFY
+
+- **Half-width 0.0371 (CI [0.0531, 0.1272]):** VERIFIED for arithmetic only. (0.1272 − 0.0531) / 2 = 0.0371.
+- **95% CI [0.0531, 0.1272] from 200k seeded reps:** UNVERIFIED. I have no access to the bootstrap output.
+- **Official GIQ 0.0856:** UNVERIFIED. Using the per-seed after→final values you listed, sum(finals) / sum(afters) = 1.93 / 3.51 ≈ 0.550, and dividing by 5 gives ≈ 0.110, not 0.0856. This may reflect a different definition of the statistic, but I can't reconcile it from what you've given me.
+- **Per-seed retention values (9201–9205):** UNVERIFIED. I'm treating them as stated inputs.
+- **Ternary supplemental GIQ 0.147, half-width 0.105:** UNVERIFIED.
+- **"Prediction confirmed; falsifier not met":** UNVERIFIED. I have no record of the earlier prediction or falsifier.
+- **Luna status (EXPLICIT NONE x3) and fork-test bins (9202rep, 9203rep, 9204rep, 9204dist):** UNVERIFIED.
+- **Midpoint vs. point estimate:** The CI midpoint is about 0.090, versus the point estimate of 0.0856. That gap is normal for a skewed percentile bootstrap, so it isn't an error on its own.
+
+---
+
+## Close ask
+
+My answer is **EXPLICIT NONE**. I can't name a grounded improvement without the rejected-stack list, the GIQ formula, and the pipeline details. If you paste the R58b prompt's list and the formula, I'll propose one with a discounted prediction and a falsifier.
+
+**Open questions:**
+- What exact formula produces 0.0856 from the per-seed values?
+- Is the bootstrap resampling seeds only, or seeds nested with prompts?
+- Does the fork test use the same matched-replay baseline as the +0.03 falsifier?
