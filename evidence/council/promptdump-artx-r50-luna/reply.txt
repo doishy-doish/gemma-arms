@@ -1,0 +1,41 @@
+## Verdict on H1–H6
+
+- **H1, causality/order:** plausible for a streaming arithmetic algorithm, not established by matching output order to information flow. Addition is especially sensitive to whether carries travel with the chosen digit order. A sequence model can also learn a different internal strategy than the surface order suggests.
+- **H2, clock/uncertainty:** weakest operational claim. “Halting tracks uncertainty” needs a specified uncertainty signal, calibration target, and cost metric. A confidence score can be miscalibrated while appearing useful.
+- **H3, feedback granularity:** “verifier granularity matches revision granularity” is vague until a revision is defined—one digit, one carry, one line of proof? Feedback can be correct but unhelpfully localized.
+- **H4, symmetry:** sampler symmetry does not ensure the learned representation respects the corresponding algebra. Commutativity in the data distribution is not proof of an internal commutative operation.
+- **H5, objective:** “grades what clock/verifier reward” is too underspecified to falsify as written. Name the measured reward and clock before claiming alignment.
+- **H6, ledger:** a useful accounting rule, not yet a mechanism. It becomes testable only with a fixed budget boundary: include tool calls, verifier execution, retries, memory, and training/search compute.
+
+**Cheapest falsifiers for the weakest two:** For H2, compare confidence-triggered extra computation with a fixed-compute policy and a randomized policy, matched on total verifier calls; if confidence does not improve verified solves per call, reject the clock claim. For H5, keep the model and budget fixed, but train/evaluate once with the current objective and once with a simple objective explicitly scoring the verifier’s per-place errors; if the latter does not improve the bar metric without harming retention, the proposed alignment has no evidence. These are estimates of experiment cost: one paired seed may be cheap, but seed-lottery evidence argues for replication.
+
+**One-run kill shot for H2:** Run a held-out set with matched compute allocation across confidence-adaptive, fixed-budget, and shuffled-confidence halting. Record verified exact-match, per-position accuracy, and total calls. If adaptive halting fails to beat both controls on verified solves per call—or merely shifts errors to unscored positions—H2 is falsified for this setup.
+
+## Missing parts and transplant calls
+
+The missing architectural node is a **typed state/contract layer** between engine, verifier, and tools: define what a state means, what each tool may change, what counts as a valid revision, and what evidence is retained. Also absent is a **proof-artifact and provenance edge**: a result should carry the checker, assumptions, transformations, and resource spend needed to reproduce its validation. “No human in the loop” makes explicit tool failure handling and termination conditions part of the design, not deployment polish.
+
+- **Streaming recurrent cell:** not L0: it changes the computation and training dynamics. A zero-gated recurrent branch can be **L1 at initialization** if the old path remains exactly available, but the scan itself is not free, and learning its state update is an empirical tradeoff. More steps do not imply the model learned the right state abstraction. The supplied loop-recurrence failure does not directly test a recurrent scan over input digits.
+- **JEPA latent prediction:** **L2** here. The cited I-JEPA work predicts representations of image target blocks from image context; that is not evidence for a useful proof-state latent or exact mathematical reasoning. Its setup includes context/target encoders and a predictor, with the target encoder updated by EMA—substantial new machinery, not a drop-in free objective. cite9
+- **Vector-symbolic binding:** exact invertible permutations can be **L0** as reversible bookkeeping, but learned bindings are not automatically exact unbindings; VSA families differ in binding and inverse properties, and some unbinding is approximate. A learned, width-64 VSA module is **L2** until capacity and interference are measured on the actual state/task distribution. cite2
+- **MTP auxiliary heads:** inference-only, ignored heads preserve the old model, and a zero-gated added branch could be **L1 at initialization**. Training the shared trunk with future-token losses is **L2**: it changes the objective. The paper reports benefits in much larger language/code models, not evidence that this 100K addition setup clears its bars. cite13
+
+## Three lossless improvements: observer/regression harness
+
+All three preserve the trained engine and its outputs (**L0**); they improve the quality of decisions about changes, not model capability. Predicted task-score delta is therefore **0 pp** absent a model change; no claim that any existing bar is crossed.
+
+1. **Score by failure mode, not only exact match.** Track exact answer, each digit/place, carry-sensitive positions, format validity, and width/arity separately. Cheapest falsifier: rescore the already-held-out examples. Cost: evaluator work, negligible model compute. Delta vs bars: 0 pp task accuracy; may expose that “0% exact” hides useful partial skill, as the banked evidence already warns.
+2. **Make rollback gates multi-objective.** Require no regression beyond a prespecified tolerance on taught widths, widened formats, and retention tasks—not only the new target. Cheapest falsifier: run the gate on the known catastrophic-retention checkpoints. Cost: extra evaluation. Delta: 0 pp model score; better chance of rejecting regressions before promotion.
+3. **Separate discovery from confirmation.** Freeze a held-out confirmation set and report seed-level results, not just the best seed/checkpoint. Cheapest falsifier: apply the protocol to the staged-curriculum results already described. Cost: reserve examples and replicated runs. Delta: 0 pp; expected reduction is in false “bar passed” declarations, not task accuracy.
+
+## Contract attacks and the five repricing questions
+
+**Contract attacks:** “L0 exact-equivalent” must specify bitwise output versus same distribution versus same verified result. “L1 superset” needs an explicit fallback path and must count added parameters, memory, and runtime. Rollback protects deployment weights, not the evidence or compute spent to find them. The regression harness must also prevent tuning on the final test set. Finally, a verifier is only authoritative relative to its formalization, assumptions, and trusted implementation.
+
+- **Why:** What is the smallest target capability that would count as progress toward open mathematics—verified lemma, proof search, or independently checked theorem?
+- **Where:** Which failure is actually binding now: representation/position span, algorithm acquisition, tool interface, proof search, or verification?
+- **What:** What exact end-to-end artifact must the engine produce, and what independent checker accepts it?
+- **When:** At what point does the agent stop, retry, or declare failure, and how is that decision calibrated against verified success?
+- **How much:** What is the fixed budget for parameters, data, training compute, tool calls, wall-clock, and verifier/search cost—and which of these is the stated bar?
+
+The harmony claim I would kill first is **H2**: the matched-budget, shuffled-confidence run above tests whether “uncertainty-aware halting” earns its complexity rather than merely spending compute where the score happens to be high.
