@@ -1,0 +1,63 @@
+**FORECAST:** Cell (3), joint retention ≥85%, is the most likely to fail if the sampler's holdout is not clean. I put that at roughly 40% that it clears, with cell (2) the most likely to hold.
+**SATISFIED:** Partly. I can verify the board arithmetic below, but I don't have the text of Luna R53 or my earlier I1/I2 proposals, so I can't audit or revise them word-for-word. Claims about them are marked UNVERIFIED.
+
+---
+
+## Board arithmetic (VERIFY)
+
+**V1: KV cache.** Variables: 8,192 floats, 4 bytes per float (fp32). Steps: 8,192 × 4 = 32,768. Sanity: 32 KiB is plausible for a small cache. **COMMIT: 32,768 B.**
+
+**V2: Adam state.** Variables: P = 100,032 parameters, 2 moment states per parameter (m, v), 4 bytes each. Steps: 2P = 200,064 floats; 200,064 × 4 = 800,256. Sanity: about 2× the weight+state ratio expected for Adam. **COMMIT: 800,256 B.**
+
+**V3: Adapter cost.** Variables: rank r = 8, model width d = 64, two adapted matrices (assumed; the 2,048 figure implies this). Per matrix: r(d_in + d_out) = 8 × 128 = 1,024. Two matrices: 2,048. Total: 100,032 + 2,048 = 102,080, which is 2.05% over the 100,032 base. Caveat: zero-initializing one factor doesn't reduce the parameter count. **COMMIT: 2,048 params, breaches cap by 2,048.**
+
+**V4: Embedding chance baseline.** Variables: n = 10 digits. Steps: (10 + 1)/3 = 3.667. Arithmetic checks out, and n = 10 matches the R52 correction. But the formula's derivation and metric (mean rank? expected count?) are not stated. **COMMIT arithmetic only. Metric definition: UNVERIFIED.**
+
+**V5: I2 FLOPs (F4 fix).** Variables: baseline B = one forward pass through the 2-layer stack = 2 layer-applications. Gated loop with Kmax = 4 over the same stack = 8 layer-applications. Steps: 8 / 2 = 4×. Sanity: a 2× bound holds only if Kmax = 2, or if the baseline is defined as 4 layer-applications. **COMMIT: worst case 4× baseline, with the baseline defined as one 2-layer pass.** Actual cost depends on the average halt depth, which must be measured.
+
+**V6: Halt floor (F3 fix).** Variables: minimum iterations k_min, gate = linear d → 1 (64 weights + 1 bias = 65 params). Steps: if k_min = 1, every token pays at least 1× baseline. If k_min = 2, every token pays at least 2×. Gate cost: 65 params, which is itself a cap item (100,032 + 65 = 100,097, still over the cap if the adapter is also included). **COMMIT: floor = k_min × B; gate = 65 params.**
+
+---
+
+## Luna R53 audit
+
+**Replay (zero-ledger claim): fails.** Replayed examples cost zero parameters but not zero compute or storage. Storage = N_examples × tokens × bytes per token, and none of those values are given. The ledger should report compute and bytes, not just params. **Verdict: FIX.**
+
+**Carry-balanced sampler: holdout issue.** If the sampler balances carry examples using examples that also appear in the retention evaluation, the retention numbers are contaminated. I can't confirm the split from the text I have. **Verdict: KILL until holdout disjointness is shown in writing.**
+
+**Scaffold-pair + cap (zero-ledger claim): fails on definition.** "Scaffold" is undefined, so I can't audit it. If the pair adds any parameters, the cap breach from V3 applies. **Verdict: FIX (define scaffold, then re-run the ledger).**
+
+**Predicted gains (cell 3 +10–20pp, cell 2 +10–25pp, cell 4 +10–25pp):** Can't check without the run data. Treat them as hypotheses.
+
+---
+
+## Revised I1 and I2
+
+**I1 (rank-8 zero-init adapter): FIX, not keep.** Two options to clear the 2,048-param breach:
+
+- **Waiver-L2:** Request an explicit cap waiver of 2,048 params. Simple, but it breaks the stated cap.
+- **Shrink-fund:** Cut MLP hidden width 170 → 162 in both layers. Per layer, a bias-free MLP has 2 × 64 × 170 = 21,760 params; at 162 it has 2 × 64 × 162 = 20,736. Saving per layer: 1,024. Two layers: 2,048, exactly the adapter cost. Caveat: this assumes bias-free MLPs and needs a full recount of the 100,032 base, which I can't do without the architecture details.
+
+**I2 (gated loop, Kmax = 4): FIX.** Restate with the baseline defined (V5: worst case 4×). Add the halt floor (V6: k_min × B). Add the 65-param gate. Keep only if the measured average depth gives an acceptable cost and the floor is applied at matched iterations.
+
+---
+
+## Queue vote
+
+| Rank | Item | Ledger cost | Gate before running |
+|---|---|---|---|
+| 1 | Free evals (re-run existing checkpoints, add metric definition for V4) | 0 params, 0 bytes | None |
+| 2 | K2 replay-only | Storage only, must be reported | Replay ledger written with bytes |
+| 3 | Guarded sampler | 0 params, compute reported | Holdout disjointness proven |
+| 4 | I2 loop | 65 params + up to 4× FLOPs | Baseline defined, floor applied |
+| 5 | I1 adapter | 2,048 params | Waiver or shrink-fund priced and approved |
+
+---
+
+## Data request and decisive question
+
+**Request:** The full text of Luna R53 (especially the sampler split and the scaffold definition), the architecture config (to recount the base for the shrink-fund option), and the metric definition behind the 3.667 chance baseline.
+
+**Decisive question:** Will the team accept a cap waiver of 2,048 params, or do you want the MLP shrink (170 → 162) that keeps the cap intact but may cost some capacity?
+
+Sources: none retrieved. All figures come from the board and feedback in your message, and the arithmetic is shown inline above.
