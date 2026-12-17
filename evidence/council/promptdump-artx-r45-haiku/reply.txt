@@ -1,0 +1,35 @@
+## Verdict: SATISFIED-NO
+
+**I can't cast these votes as CLOSED or OPEN.** I have no access to the run logs, commits, or audit scripts, and I have no record of earlier rounds, so I can't confirm the R41 commit timestamp or the hr-run numbers. I can check the arithmetic and internal consistency, and those checks turn up real problems. I'm also not weighing the Luna SATISFIED-YES verdict, since it rests on the same unverified evidence.
+
+## Item-by-item votes
+
+| Item | Vote | Reason |
+|---|---|---|
+| S1 ctx48 tail | CLOSED, conditional | The causal-mask argument holds if the ids≥32 tokens sit only after the answer tokens. The accuracy figures need the run log to confirm. |
+| S2 verifier | CLOSED, conditional | The check design is sound (independent methods, 10,000 items). The 0-mismatch result needs the audit output to confirm. |
+| S3 eval overlap | **OPEN** | M1 records 0.3417 against a ≤0.34 threshold, which is a FAIL. "CLOSED-by-bound" contradicts that. Either the item is FAIL or the threshold is revisited, and the brief rules out the second. |
+| S4 pad4 drift | **OPEN** | "No collapse" is scoped to hop9 bins, but the measured values (75.5%, 86.3%) fail the ≥90 bar in M16. A 10–20pp drop is a real degradation, so the claim is narrower than the data supports. |
+| S5a abacus Δ | CLOSED | t = 3.31/(9.29/√7) ≈ 0.94, which is not significant. The claim is already hedged to variance and efficiency. |
+| S5b ternary cause | CLOSED as a tracked question | The cause is explicitly unresolved and the discriminator M5' is defined. It is not a banked claim. |
+| S6 split-gate | **OPEN** | The criterion was adopted after the results were seen. The disclosure is good, but a post-hoc gate can't support a closure on its own. |
+| A1 hop-closure | CLOSED | The phenomenon is measured with a passing gap test. The cause is tracked as M4. |
+| A2 units-end | CLOSED, conditional | The held-out execution passes both thresholds. The pre-registration claim depends on a commit timestamp that someone with repo access needs to check. |
+| A3 abacus failures | CLOSED as measured | Scope is limited to hop9, as stated. |
+| A4 control zeros | CLOSED | Consistent across three scripts with W4 parity. |
+| A5 seed reversal | CLOSED as quantified | The gaps are reported and the cause is tracked in M5'/M12. |
+
+## Manifold
+
+**The manifold has thresholds for every item**, including M1 recorded as FAIL-as-written and M16 recorded as FAIL. The corrected costs check out: M5' is 115,200 draws (38,400 × 3), M14 is 76,800 (38,400 × 2), and M4 is 153,600 (38,400 × 4). The M14 line has a garbled "2400 steps" fragment that should be cleaned up. I'd call the manifold complete under criterion (ii).
+
+## Remaining banked-claim suspicions
+
+Under criterion (i), these four block SATISFIED-YES:
+
+1. **S3 contradicts M1.** A closure is claimed on a bound that the manifold records as failing.
+2. **S4 scope versus M16.** "No collapse" is claimed while the pad4 results sit below the threshold.
+3. **S6 is post-hoc.** The split-gate criterion was chosen after seeing results, so it can't serve as evidence for the gating decision.
+4. **A2 depends on an unverified commit.** The pre-registration claim needs its timestamp checked before it can be treated as banked.
+
+Resolving the first two means either recording the S3 and S4 claims as FAIL or narrowing them to what was measured. The last two need a check against the repo and a pre-registered decision rule for any future gating.
