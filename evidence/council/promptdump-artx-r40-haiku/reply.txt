@@ -1,0 +1,61 @@
+**SATISFIED-NO.** The hybrid goal already fails on numbers in the world, not just on untested clauses. Seed 53's trained hops are **85.7% (W8) and 85.8% (W9)**, below the ≥90% bar, and the pad4 retest is **75.5/86.3%**. This analysis uses only the supplied world, so it is parametric and cites no web sources.
+
+---
+
+## Forecasts
+
+| Question | Probability | Basis |
+|---|---|---|
+| M5' reversal implicates format (s53 rerun ≥50% at 1x3x2) | **~10%** (band 5–15%) | Prior s53 at 1x3x2 was ≤5.5%, and the 66pp seed effect points to seed. |
+| M6 staged passes ternary and 4-term clauses | **~3%** (band 2–6%) | Best fresh ternary is 72.0 (s17, 1x3x2), s53 is ≤5.5, no ternary run reached 90, and frozen 4-term is 0 everywhere. M6 is also gated on M5', so its prior depends on that outcome. |
+| M7 frozen W20 ≥50% (skip15, ctx96) | **~15%** (band 12–18%) | Skip12 frozen falls from 79.4 (W13) to 70.8 (W14). Continuing that slope from W14 crosses 50% around W17, so W20 needs a much flatter decay. |
+| Hybrid goal certified within budget | **~1%** (band 0–3%) | It needs both seeds to pass seven clauses, and s53 already misses the per-hop bar. |
+
+**Design flaw in M5':** the rule defines only ≥50% (format) and ≤5.5% (seed). Results between 5.5% and 50% fall in no category. Add an INDETERMINATE band and two more seeds at 1x3x2 (76,800 draws) to resolve it.
+
+---
+
+## Closure audit
+
+| ID | Suspicion | Verdict | Evidence or exact missing test |
+|---|---|---|---|
+| S1 | ctx48 tail | **CLOSED** | Mod32 gives identical accuracy, so ids ≥32 are causally invisible after the answer. |
+| S2 | Verifier | **OPEN-named** | Gold is program-computed, but no number shows it was checked against an independent addition. Test: 0 draws, 10,000 items compared to Python integer addition, threshold 0 mismatches. |
+| S3 | Eval integrity | **OPEN-named** (minor) | The overlap bound is analytic (<0.1pp), and mined pools were not saved. Test: M1 regeneration, 0–38,400 draws. |
+| S4 | Pad4 drift | **CLOSED** as measured | Drift is 10–20pp with no collapse. Failing the ≥90 bar is a goal issue, covered under S6. |
+| S5 | Cause | **OPEN-named** | The paired Δ of +3.31pp (4/7 seeds, t≈0.94) is not significant. Test: 8 paired seeds at 2400, 38,400 draws per arm. |
+| S6 | Goal | **OPEN-named** | See section 3. |
+| A1 | Hop closure | **OPEN-named** | s31 passes ≥90 through W8, but s53 is 85.7/85.8 at W8/W9 and 84.1 at W12. Test: s53 hop-chain rerun, threshold ≥90 per hop. |
+| A2 | Units-end | **OPEN-named** | The world gives no number for this, so it cannot be voted closed. It needs a definition before it gets a test. |
+| A3 | Fresh abacus-trace binary fail | **OPEN-named** | Only the ternary HR099 "~0" is reported, so the binary fresh cell is missing. Test: 2400, 38,400 draws, threshold ≥50% to pass and ≤5.5% to fail. |
+| A4 | Control exact zero | **CLOSED** | The control arm reaches 91.00 and 95.26 at 4800 on the same pipeline, so the eval is not broken. |
+| A5 | Seed rank reversal | **OPEN-named** | The reversal is real (s53 leads at W5, 91.9 vs 90.0, then trails from W6). Its cause waits on M5'. |
+
+---
+
+## Steelman and verdict
+
+The strongest rival formulation is that the goal should be one mechanism claim: abacus significance ids produce frozen transfer (79.9 vs 0 across doses and seeds, with M3 replicating the seed gap). On this view, ternary, 4-term, W31, and subtraction are different capabilities. Bundling them into one gate lets a capability failure hide a positive binary result. The rival's best point is that a conjunction of seven clauses at two seeds turns one bad seed into a failure of the whole claim, which is what is happening now with s53.
+
+**Verdict: KILL the hybrid as a single gate and PROMOTE the split.** Gate A covers the binary chain (pad4 ≥90, per-hop trained ≥90, frozen+1 ≥50, both seeds). Gate B tracks the capability clauses separately. The kill falsifier is that s53 reaches per-hop trained ≥90 within the same cap as s31; if it does, the hybrid is viable and should be restored. The split's own falsifier is that s53 still cannot reach ≥90 after M5'. In that case the binary chain is seed-dependent, and Gate A should become a per-seed distribution claim rather than a pass/fail.
+
+---
+
+## Manifold completeness
+
+The manifold is **not COMPLETE**. Add these:
+
+- **M9 (verifier audit):** 0 draws, 10,000 items, threshold 0 mismatches (S2).
+- **M10 (binary fresh abacus-trace):** 2400, 38,400 draws, threshold ≥50% pass and ≤5.5% fail (A3).
+- **M11 (power test):** 8 paired seeds at 2400, 38,400 draws per arm, threshold paired Δ with CI excluding 0 (S5).
+- **M12 (s53 hop chain):** cost within the 153,600 cap, threshold ≥90 per hop (A1).
+- **M5' fix:** add INDETERMINATE band 5.5–50%, cost 76,800 (see above).
+- **A2:** needs a definition before a cost can be assigned.
+
+---
+
+## Satisfied
+
+**SATISFIED-NO.** Open suspicions remain on banked claims: S2, S3, S5, S6, A1, A2, A3, and A5. The remaining work is thresholded tests, but criterion (i) fails, so the stop criterion is not met.
+
+*This is an analysis of the supplied experimental log, not a verified result. Probabilities are judgment-based estimates from the listed numbers.*
