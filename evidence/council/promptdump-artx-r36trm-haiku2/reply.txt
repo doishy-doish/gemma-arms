@@ -1,0 +1,87 @@
+## Ranking: run B first
+
+| Rank | Arm | Mechanism | Cost per draw |
+|---|---|---|---|
+| 1 | **B** (silent i1 + sampling change only) | Isolates whether the 50 to 62pp MEMgap comes from repeated operand pairs. Same architecture and loss as the champion, so any change is attributable to data. | **1x** (matched draws = matched FLOPs) |
+| 2 | **D** (B + LSD-first answer order) | Writing the units digit first makes each later digit a function of already-emitted digits, so the carry chain becomes causal in decoding order. Output-order change only, no extra compute. | **1x** |
+| 3 | **A** (TRM-style latent recursion + infinite stream) | Adds iterative refinement with deep supervision, which could help if the 100K-param net lacks depth. Its gain is confounded with the sampling change. | **7 to 42x** |
+| 4 | **C** (trace fix) | Keeps the 3,850-pair stream, so it inherits the memorization gap. Attacks trace generation (57%), which is a secondary bottleneck. | ~1x plus per-token loss |
+
+**Fairness unit:** matched FLOPs (forward plus backward), with draws reported alongside. Matched draws gives A 7 to 42x more compute and makes any A win uninterpretable. At matched FLOPs, A gets roughly 900 to 5,500 draws. Run B and D at both units, since they cost the same.
+
+---
+
+## Most surprising anomaly: A5 (carry decodable, units readout at chance)
+
+**Mechanism:** the 79.8 to 84.2% carry probe on the raw parent likely decodes operand presence (for example, whether a+b≥10 is a function of digits already linearly present), not a computed carry. The units-digit readout is chance (14.8%) because the parent lacks the nonlinear step that combines carry with the digit.
+
+**Self-falsifier:** train a small MLP on the raw operand digits alone to predict carry, with no residual access. If it reaches **≥78%**, the probe is decoding operands and A5 is explained. If it stays **<60%**, the carry is genuinely present and the readout gap is real, which would falsify the operand-presence explanation.
+
+---
+
+## Falsifier table (pass / fail per arm)
+
+| Metric | Pass | Fail | Champion reference |
+|---|---|---|---|
+| MEMgap | <10pp | >25pp | +50 to +62pp |
+| SYM | >90% | <70% | 19 to 34% |
+| TOGGLE | ≥75% | ≤55% | 26.2 to 53.8% |
+| PATCH | block0 ≥30% and block1 ≥55% | block1 <40% | block0 4 to 17%, block1 54 to 55% |
+| GEN | ≥30% | <5% | ~0% |
+| Both-carries | ≥55% | <50% | 60.3% |
+
+Note on SYM: it measures agreement, not correctness. A model at 60% both-carries accuracy can only reach 90% agreement if its errors are symmetric, so a SYM pass also requires that its errors coincide across orientations.
+
+**Stream constraint:** 10,000 ordered pairs over 38,400 draws gives at most about 3.8 draws per ordered pair without replacement. "Never repeat" is therefore impossible at this budget. B changes repetition from about 10x per unordered pair to about 3.8x per ordered pair, not to zero. The held-out 1,200 clusters must also be excluded from the pool, which shrinks it further.
+
+---
+
+## Sequential-acquisition test
+
+Measure at every 400 draws (96 checkpoints, cheap at 100K params):
+- P(units correct)
+- P(tens correct | units correct) and P(tens correct | units wrong)
+- P(hundreds correct | tens correct)
+- PATCH and TOGGLE onset for each digit position
+
+**Sequential signature:** the units curve crosses 90% first, and P(tens | units wrong) stays near chance while P(tens | units correct) rises. Causal onset (TOGGLE and PATCH) is ordered units, then tens, then hundreds, with a lag of at least one checkpoint interval between them.
+
+**Simultaneous signature:** all digit curves cross thresholds within one checkpoint interval, and P(tens | units wrong) ≈ P(tens | units right).
+
+Your observation has a caveat. The silent answer provides no intermediate supervision, so the model is not required to acquire digits in order. Ordering is only expected under D (LSD-first), which is why D is the cleanest test of the sequential hypothesis.
+
+---
+
+## Data request
+
+Compute on arm B, 5 seeds, per-digit exact for units, tens, and hundreds on the 1,200 held-out clusters, both orientations, every 400 draws. Also report the stream's distinct-pair count and the exclusion list.
+
+| Outcome | What it changes |
+|---|---|
+| MEMgap <10 and SYM >90 under B | Data was the cause. A's extra compute is unjustified unless B stalls below 55%. |
+| MEMgap still >25 under B | Repetition is not the whole cause. Raises A (recurrence) and points to capacity. |
+| Both-carries ≥55 but SYM <70 | Symmetry is format-keyed. Fix via canonical operand ordering before any architecture change. |
+| Units curve crosses 90% before tens, with P(tens\|units wrong) near chance | Sequential acquisition is present. Promote D. |
+
+---
+
+## Forecast: P(MEMgap <10 AND SYM >90 AND both-carries ≥55)
+
+- **B: 0.25.** Directly removes the most likely cause, but the 3.8x repetition floor limits how far MEMgap can fall.
+- **D: 0.15.** Output order may help the carry chain, but SYM and MEMgap depend on the stream, which D leaves unchanged.
+- **A: 0.15 at matched FLOPs, 0.30 at matched draws.** The matched-draws number is inflated by compute and is not a fair comparison.
+- **C: 0.03.** Keeps the memorizing stream, so MEMgap stays above 10pp.
+
+**Outcome that would change the ranking:** if B's MEMgap stays above 25pp, A moves to first, because repetition is then not the cause and recurrence or depth becomes the next hypothesis.
+
+---
+
+## Status
+
+**SATISFIED-NO.** Open questions:
+1. The size and exclusion list of the 3,850-pair stream, and whether it overlaps the held-out clusters.
+2. Per-digit curves for tens and hundreds, which the world does not provide.
+3. Whether the SYM denominator includes only items where both orientations are in training.
+4. The TRM figures (87.4%, 5M params, 16 supervision steps) come from the world's summary of arXiv:2510.04871. I have not fetched that paper in this turn.
+
+**Sources:** parametric-only, plus the arXiv:2510.04871 reference provided in the world (TRM, 2025), which I did not independently verify.
