@@ -1,0 +1,54 @@
+FORECAST: No defensible numeric extrapolation to 38,400 steps; the late transitions make continued gains plausible, not established.  
+SATISFIED: NO — the board lacks the matched comparisons needed to settle the causal claims.
+
+**C1 — DEMOLISH as an established claim; retain only as a testable hypothesis.** The board reports 3/10 headline ignitions in joint training and 0/15 in staged pure-ternary runs. Those results are suggestive, but they do not isolate binary co-training: there is no reported, matched ternbin 80/20 versus ternpure comparison. A plausible mechanism is that binary-task gradients help shape representations useful to ternary addition; the same outcomes could also reflect other differences in training setup or run variation.
+
+> **VERIFY — reported ignition rates**  
+> **Variables and units:** \(J=3\) joint headline ignitions out of \(N_J=10\) runs; \(P=0\) staged pure-ternary ignitions out of \(N_P=15\) runs.  
+> **Arithmetic:** \(J/N_J=3/10=0.30=30\%\); \(P/N_P=0/15=0=0\%\).  
+> **Sanity bound:** Each rate is between 0% and 100%.  
+> **COMMIT:** Reported rates are 30% and 0%; they are not a causal estimate of binary co-training’s effect.
+
+**C2 — DEMOLISH as an established claim.** The board gives no controlled optimizer-reset-versus-state-carryover comparison: **zero reported contrasts**. Resetting could discard useful optimizer moments, or avoid carrying stale moments across a task switch; without a matched contrast, neither mechanism establishes that reset materially hurts.
+
+> **VERIFY — reported reset contrasts**  
+> **Variables and units:** \(R\) = number of reported controlled reset-versus-carryover contrasts.  
+> **Arithmetic:** The board lists no such comparison, so \(R=0\).  
+> **Sanity bound:** A count of reported contrasts cannot be negative.  
+> **COMMIT:** Zero reset contrasts reported; no effect size is established.
+
+**C3 — DEMOLISH as a demonstrated continuation claim; the 38,400-step outcome is unknown.** The board’s joint ternary-final means are 0.163 at 9,600 steps and 0.5645 at 19,200. That supports a large gain over that interval, while the reported late crossings make it plausible that some learning continues late. Neither fact determines what happens after 19,200: gains could continue, plateau, or reverse.
+
+> **VERIFY — change between reported joint checkpoints**  
+> **Variables and units:** \(A_{9.6}=0.163\) and \(A_{19.2}=0.5645\), ternary-final mean at 9,600 and 19,200 steps, respectively.  
+> **Arithmetic:** \(0.5645-0.163=0.4015\) mean-score points.  
+> **Sanity bound:** The difference is positive and below 1, assuming the reported means use a 0–1 score.  
+> **COMMIT:** The reported increase through 19,200 is 0.4015; it does not estimate the gain from 19,200 to 38,400.
+
+**C4 — DEMOLISH the simple “more replay means more retention” claim for these observations.** The reported retention ratio falls from 0.20 at a 10% replay share to 0.126 at 27%. One possible mechanism is that increasing replay changes the effective training mix in ways that hurt the target task; these two points do not identify the cause or establish the full dose-response curve.
+
+> **VERIFY — observed change across the two replay settings**  
+> **Variables and units:** \(r_{10}=0.20\) and \(r_{27}=0.126\), retention ratio at 10% and 27% replay share.  
+> **Arithmetic:** Absolute change \(=0.126-0.20=-0.074\). Relative change from the 10% setting \(=-0.074/0.20=-0.37=-37\%\).  
+> **Sanity bound:** Both reported ratios are between 0 and 1; the change is negative because 0.126 is less than 0.20.  
+> **COMMIT:** Retention is 0.074 lower, a 37% relative decrease between these reported settings; that contradicts a monotonic increase in this pair of observations.
+
+**C5 — CONFIRM the scope correction; DEMOLISH any universal wall claim.** The board reports frozen-width plain-format exact accuracy of 0 over 40,000+ pooled examples and separately reports 79.9% for an abacus fresh-+1 result. Those are different settings and do not settle each other. The frozen-width result is an empirical result for the tested setup, not a proof that encoding must change. Likewise, 0/15 pure-ternary ignitions describes one recipe’s observed runs; it does not prove pure-ternary ignition impossible.
+
+I withdraw “wall” language for both cases. I have no proved bound of the form “for all allowed models or recipes, variable \(X\) is at most/below \(Y\).” The observations establish only the outcomes reported for the tested runs and configurations.
+
+**One improvement beyond the list — test gradient-conflict mitigation on the shared model.** My discounted forecast is a **+0.03 absolute ternary-final score difference** for conflict-mitigated joint training versus ordinary joint training, with a **30% probability** of meeting or exceeding that effect. This is a weak, falsifiable hypothesis—not a claim that the method is already better. The mechanism is that reducing opposing task-gradient components could preserve useful shared learning without letting one task dominate.
+
+> **VERIFY — discounted forecast**  
+> **Variables and units:** Hypothetical prior effect \(E=0.20\) absolute score points; hypothetical prior probability \(p=0.60\). The user-specified discounts are 0.15 for effects and 0.5 for probabilities. The prior inputs are unverified estimates, not observations.  
+> **Arithmetic:** \(E_d=0.20\times0.15=0.03\) score points; \(p_d=0.60\times0.5=0.30=30\%\).  
+> **Sanity bound:** The discounted effect is smaller than the hypothetical prior effect; the probability is between 0% and 100%.  
+> **COMMIT:** Discounted forecast: +0.03 score points; 30% probability. **UNVERIFIED** until tested.
+
+**Falsifier:** Run 20 seed-matched pairs, with compute and task mix held constant. Reject this improvement claim if the mean paired ternary-final difference is **below +0.03**. That tests the forecast threshold directly; the seed count and threshold are proposed design choices, not measured results.
+
+**Most lethal experiment against the current stack direction:** a compute-matched, seed-matched comparison of joint training against the strongest staged recipe, evaluated on the same held-out task and with the same ignition criterion. I would abandon joint training as the base if, across 20 paired seeds, staged training both exceeds joint training’s mean ternary-final score by **at least 0.10** and produces **at least 5 more ignitions out of 20**. That result would directly challenge the premise that joint training is the better foundation, rather than merely showing that one component needs tuning.
+
+**Sources:** No external retrieval; this assessment uses only the board supplied in the prompt. No retrieval credit.
+
+SATISFIED: NO — **open questions:** Does matched ternbin 80/20 outperform ternpure? Does optimizer reset change staged outcomes? What happens at 38,400 steps? Does retention recover or decline at other replay shares? Does gradient-conflict mitigation clear the +0.03 threshold?
