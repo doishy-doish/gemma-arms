@@ -1,0 +1,16 @@
+1) **Closure re-vote:** S1, S2, S3, S4, S5a, S5b, S6, A1, A2, A3, A4, and A5: **CLOSED**. No banked-claim suspicion remains untested by the manifold.
+
+2) **MANIFOLD: INCOMPLETE.** Remaining listed items:
+- M1 hash regeneration: **0–38,400 draws**; noted infeasible post hoc, with the bound standing.
+- M4 mining-vs-random: **153,600 draws**.
+- M5′ reversal rerun: **76,800 draws**; indeterminate band **5.5–50%**, with two extra seeds.
+- M6 staged composition: **614,400 draws**, with control.
+- M7 ctx96 evaluation, W16–24: **0 draws**.
+- M8 subtraction pilot: **38,400–76,800 draws**.
+- M12 s53 chain: **153,600 draws**; four hops, each trained to **≥90%**, with frozen+1 **≥50% per hop**.
+- M14 matched fresh normal-vs-abacus pad4: **76,800 draws**.
+- M16 pad4 retention retest after M12/future hop training: **0 training draws**; **≥90% each of two seeds**. Current result remains FAIL at 75.5/86.3%.
+
+M11 is optional; M9 and M13 are done. The supplied record does not specify pass thresholds for every remaining item.
+
+3) **SATISFIED-NO** — the manifold is not complete.
