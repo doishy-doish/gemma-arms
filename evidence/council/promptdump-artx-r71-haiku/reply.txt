@@ -1,0 +1,72 @@
+**FORECAST:** At matched seed stream and learning rate, the JS-vs-GH gap at T1 shrinks to within seed noise (about ±10 counts). **SATISFIED: NO.** Several headline comparisons rely on mismatched denominators, confounded arms, or a rank claim stronger than the numbers support.
+
+## 1. Attribution
+
+No single factor is proven. The strongest contrast in the data is an interaction, not a main effect. At T1 with the identity schedule, Adam beats NorMuon (id-adam 28 vs id-normon 13). With the staggered schedule, NorMuon beats Adam (stag-normon 28/21 vs stag-adam 0). So "optimizer" only matters relative to schedule, and the stag-adam 0 result is the cleanest optimizer contrast you have.
+
+Seed variance is already comparable to the gap. The stag s9202 arm gives 13/11/30, against 28/21/44 for the stag-normon arm at s9201. That is a swing of about 15 counts from the stream alone.
+
+Rate comparison, using own44/own55 columns as I read them (please confirm the mapping):
+- GH T1 stag-normon: 28/44 = .64 and 21/55 = .38
+- JS wave-1 T1: 8/20 = .40 and 7/20 = .35
+
+That is not ">>". The raw counts 28 vs 8 are inflated by different denominators. The JS wave-1 vs hr149 ordering is also not supported, because hr149 used SIG+Adam (a different optimizer) and a different lr (.003).
+
+The JS polar reportedly matches the trainer's truncated SVD, which argues against polar exactness as the main gap.
+
+**Proving contrast:** Run both implementations with identical seeds (9201, 9202, and at least three more), identical lr, and identical arm definitions. Report pooled rates with confidence intervals, at least 3 seeds per arm.
+
+**Falsifier:** If JS reproduces GH's rate on the GH seed set, the implementation gap is not real. If GH with the cubic polar drops to roughly .40, the polar is the factor.
+
+## 2. T2 rank hypotheses
+
+The evidence:
+- **pos1 at .983** shows the SIG positions work for at least the first column, which weakens H2 (SIG wrong for trace) as a general explanation.
+- **L1H0 attends to the previous newline at .995** at pos4. This is a near-deterministic head.
+- **L1H1 correct-tens at .226/.234** is weak.
+- **Logit lens L0 7/60 vs L1 4/60** is a difference of 3 out of 60, which is not meaningful on its own.
+
+Ranking: **H0 (newline lock) leads**, because the prevNL head is almost saturated. H0 and H1 can both be true, since the lock may be what blocks a digit circuit from forming.
+
+**Discriminating training-side test:** Retrain the same arm, same seeds and steps, with the loss on digit columns pos4/7/10 upweighted about 8×, and nothing else changed.
+
+Predictions:
+- **H3 (dose):** pos4 teacher-forced accuracy rises above .3, TF-exact becomes nonzero, and L1H0 prevNL stays high. Upweighting helps without breaking the lock.
+- **H0 (newline lock):** pos4 stays below .15 while L1H0 prevNL stays above .9.
+- **H1 (no circuit):** pos4 stays low, the tens head stays below .3, and the lens is unchanged.
+- **H2 (SIG wrong):** no change from baseline.
+
+On the TF-exact check: .8108^17 ≈ .028, which predicts about 1.7 of 60 exact matches. Observing 0 has probability about .18, so it is not a contradiction. The independence model is simply the wrong null. A per-position product, using pos4/7/10 at about .067/.083/.117 and the remaining 14 positions at about .96 (implied by the .81 average), gives about 3.6e-4, or about 0.02 expected in 60. Zero is what the per-position model predicts. This assumes the 17 scored positions match your mechanism description, which is unverified.
+
+## 3. Polar: truncated vs completion
+
+**Rank-13 argument:** The gradient for W is a sum of δ_t x_tᵀ, so its row space lies in span{x_t}. If the ln1 input spans 13 vectors, the rank is at most 13. Three caveats:
+- **"Exactly 13" is overstated.** σ13 ≈ 1e-8 is far above f64 machine epsilon (≈2e-16). Rank 13 is a tolerance claim (roughly 1e-6 relative), not an exact one. Check the index convention too: if σ is 1-indexed, σ13 is the 13th singular value and the rank claim changes.
+- **Embeddings change every step**, so the spans differ across steps and the EMA momentum's row space is a union that could exceed 13. Observing rank 13 implies either frozen embeddings or near-constant directions. Check principal angles across steps.
+- **Which matrix?** 13+51 = 64 suggests a 64×64 matrix. A fused qkv is 192×64, so specify which weight is being decomposed.
+
+**Truncated vs completion:** For a polynomial iteration with p(0) = 0 (such as the cubic), zero singular values stay zero. The update is confined to the 13-dim gradient span, which is the truncated polar. A full-SVD polar (UVᵀ) assigns unit singular values to the 51 null directions, so the completion injects 51 unit-norm update directions with no gradient support. That is the real difference.
+
+Does it matter for learning? Plausibly, because the completion adds off-span update that the data never asked for. **Prediction:** completion is neutral or harmful. Test it by matching arms and measuring off-span update norm alongside TF accuracy.
+
+**Restricted 13-dim polar:** Sound and cheaper, provided the rank is guaranteed. Working in the thin factorization costs roughly O(d·r²) against O(d³) per iteration. For d=64, r=13 that is about 11k vs 262k multiply-adds per step, but the real speedup depends on your implementation, so benchmark it. Add a runtime guard: if the 14th singular value exceeds the threshold, fall back to full. **Scope:** this likely applies only to blk0 qkv. Deeper blocks receive richer inputs and are probably not rank-13 (unverified).
+
+## 4. Registry
+
+| Claim | Status | Correction |
+|---|---|---|
+| 100,032 params decomposition | UNVERIFIED | No per-tensor breakdown given. Provide one. |
+| 638 + 325 = 963 ms | Verified | Polar is about 66% of step time. |
+| Parity: logits ≤8e-14, grad ≤1.6e-9, polar ≤5.8e-16 | Reported, not re-run | Accept as reported. |
+| GH T1 stag-normon 28/21 ">>" JS 8/7 | Not proven | Denominators differ (44/55 vs 20). Rates are .64/.38 vs .40/.35. |
+| JS wave-1 "<" hr149 | Not proven | Different optimizer and lr. Denominators differ (27/51 vs 8/20). |
+| "Rank exactly 13" | Overstated | Tolerance-based. Confirm index convention. |
+| "Trainer truncated SVD matches" | UNVERIFIED | No numbers shown. |
+| ".81^17 vs TF-exact 0" | Wrong null | Independence predicts about 1.7 of 60. Per-position predicts about 0.02. |
+| L0 7/60 vs L1 4/60 | Not significant | Difference of 3 of 60. |
+| "Seed variance large" | Unquantified | Stream swing of about 15 counts is seen. Need N ≥ 3 seeds per arm. |
+| Stag arms 0 @300–600, ignite @1000 | Reported | 1500 sits near ignition, so small schedule shifts move the readout. |
+| L1H1 correct tens .226/.234 | Metric unclear | Define what is being measured. |
+| stag-normon ".172" | Meaning unknown | Label the field. |
+
+What would help most: the column definitions for the wave tables, the JS wave-1 lr, and the rank-by-step data for the embedding spans.
