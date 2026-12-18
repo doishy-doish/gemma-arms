@@ -1,0 +1,42 @@
+FORECAST + SATISFIED
+
+**VERIFY**
+- Parameters: \(832+832+64=1{,}728\). Each block has \(128+12{,}288+4{,}096+3(10{,}880)=49{,}152\); two blocks add \(98{,}304\). Total: **100,032**.
+- Timing: \(638+325=\mathbf{963}\) ms/step. \(1{,}500\times0.963=\mathbf{1{,}444.5}\) seconds, or **24.075 minutes**.
+- Quintic-vs-exact relative Frobenius error **0.218: UNVERIFIED**; no matrices or measurement procedure were supplied. Likewise, the **10–100×** speed claim and **3×** HVP claim are **UNVERIFIED** without benchmarks.
+
+**1. C1–C3: bit-exactness verdicts**
+
+| Claim | Verdict | Conditions and concrete failure cases |
+|---|---|---|
+| **C1: Worker-sharded per-item gradients, centrally summed in fixed item order** | **Conditionally confirmed** | It can match a serial **per-item** reference bit-for-bit if each item runs the identical forward/backward operations, its result is stored by item index, and the central reduction adds those results in the reference’s exact order. Do not sum worker partials: grouping changes floating-point association. A concrete failure is serial accumulation `(((g0+g1)+g2)+g3)` versus workers returning `(g0+g1)` and `(g2+g3)`, then adding the partials. Also not equivalent to a serial **batched-kernel** reference if that kernel uses a different reduction order; batched and per-slice calculations are not generally bitwise identical. PyTorch documents this same distinction for batched versus individual matrix operations. <citation src="4"></citation> Keep weights fixed until all gradients are collected, and reproduce loss scaling and any randomness per item. Arrival order and scheduling do not matter if results are indexed and reduced in fixed order. |
+| **C2: Reuse polar-matmul scratch buffers** | **Conditionally confirmed** | Reuse is bit-exact if it changes allocation only: same operands, loop/reduction order, and writes, with every read preceded by the same value being written. It fails if a buffer aliases an input/output, retains stale entries because not all elements are overwritten, or a refactor changes tiling or accumulation order. The “same summation order” condition is essential; buffer reuse alone does not guarantee it. |
+| **C3: Cache RoPE trigonometry** | **Conditionally confirmed within a fixed runtime** | Reuse yields the same downstream values if the cached entries come from exactly the same angle bits and the same engine/runtime call would have returned the same `Math.cos`/`Math.sin` results. It fails if angle construction differs, positions are keyed incorrectly, or results are compared across engines or runtime versions: ECMAScript does not require transcendental functions such as `Math.cos` to have identical precision across implementations. <citation src="1"></citation> |
+| **Cross-cutting edge cases** | **Mostly not holes under normal JS semantics; still test them** | Ordinary JavaScript `Number` arithmetic must preserve the specified result of each separate operation, so a JIT cannot silently contract observable `a*b+c` into a fused multiply-add with a different result. That does **not** protect code that changes operation grouping, uses a different primitive/backend, or changes reduction order. Scheduling alone is harmless if there are no shared concurrent writes. For strict bitwise comparison, reject or explicitly handle non-finite values; NaN payload bits are not a useful portable equivalence criterion. Preserve and test signed zero if it is in scope. |
+
+“Bit-exact” needs a named reference: the worker scheme can match a serial **per-example reduction**, but that does not establish equality with the existing **batch-16 implementation**. Floating-point addition is not associative, and operation order can change results. <citation src="4"></citation>
+
+**2. Speed paths, ranked by practical risk-adjusted priority**
+
+The gains below are qualitative; no speedup is verified from the supplied timings. “Exactness risk” means risk of differing from the current JS result, not risk of mathematical correctness.
+
+| Rank | Path | Likely gain | Exactness risk | Build cost | Assessment |
+|---:|---|---|---|---|---|
+| **1** | **C2 — scratch-buffer reuse** | Low–moderate | Very low if operation order is preserved | Low | Best first experiment: small change, easy to compare bit-for-bit, and may reduce allocation/GC overhead. |
+| **2** | **C1 — worker-sharded per-item gradients** | Potentially high | Low–moderate under the stated constraints | Moderate | Worth testing after the buffer change. Exact against the serial reference only if the reference uses the same per-item computation and reduction sequence. |
+| **3** | **C3 — cached RoPE trig** | Low, workload-dependent | Very low within a fixed runtime; cross-runtime risk | Low | Cheap if trig is material; likely not the main speed lever unless profiling says otherwise. |
+| **4** | **C4 — analytic HVP** | Potentially high if HVP is a major cost | Moderate numerical/definition risk | Moderate–high | Likely a better-defined HVP than finite differences, but the claimed 3× is unverified and it is not bit-identical to finite differences. |
+| **5** | **C5 — f64 Torch/JAX plus BLAS/SVD** | Potentially very high; **10–100× unverified** | High versus JS bitwise results; lower versus the same mathematical target | High | Strong candidate for a faster numerical implementation, not a bit-exact replacement. |
+| **6** | **C6 — keep JS oracle, port stack to Torch workhorse** | Potentially very high after porting; **unverified** | High until parity is tested | Very high | A sound longer-term architecture, but not a quick speedup. A trainer limited to f32/Adam does not implement the stated f64/SIG/NorMuon stack as described. |
+
+**Single path first: C2.** It has the cleanest “same computation, less overhead” hypothesis and the lowest cost of proving or disproving exactness. Benchmark it; don’t assume allocation is the bottleneck. If it barely moves step time, C1 is the next experiment.
+
+**3. JS oracle vs. Torch/JAX**
+
+Bit-exactness matters when the requirement is identical serialized state or replay across runs, such as regression goldens, deterministic debugging, or a strict reference implementation. It is not normally required just to optimize the same mathematical objective. In that case, object-level equivalence with declared tolerances—plus matching loss, gradients, optimizer update, and convergence behavior—is usually the useful standard.
+
+An f64 Torch/JAX implementation using a different BLAS reduction or SVD should not be expected to match JS bits. PyTorch explicitly notes that mathematically equivalent floating-point operations may not be bitwise identical across operation forms, releases, or platforms; its linear-algebra results can also vary with backend and conditioning. <citation src="4"></citation>
+
+**Recommendation: keep both, but make their roles explicit.** Keep the JS implementation as the reference while the faster implementation is brought up. Port and test the actual f64/SIG/NorMuon behavior—not merely the available f32/Adam trainer—and compare on fixed inputs: forward outputs, loss, gradients, polar factors, optimizer state, and multi-step trajectories. Once the port meets predeclared tolerances and training-level acceptance tests, use it as the workhorse. Keep the JS oracle if it remains valuable for debugging; replace it only if maintaining two implementations costs more than that reference value.
+
+**4. SATISFIED: are the classifications correct as stated? NO.** C1–C3 are not unconditional bit-exactness guarantees; they are **conditional transformations** that can preserve bits under the constraints above. C4 can target the same mathematical HVP, but it is not the same floating-point object as a finite-difference estimate, and the speed claim is unverified. C5 can target the same real-arithmetic polar factor under appropriate assumptions, but its computed result is not bit-exact to JS and “object-exact” does not mean a finite-precision SVD returns the exact real answer. C6 is a reasonable split only after the custom optimizer and position logic are actually ported and validated.
