@@ -1,0 +1,39 @@
+FORECAST: A task-basis, nonlinear reduced-order system-ID model is the best route; none of A–F, as stated, is yet validated for ignition forecasts.  
+SATISFIED: NO—not quite: cross-intervention holdouts are the right test, but the pass/fail score and tolerance still need to be preregistered.
+
+**VERIFY**
+- Parameters: \(832+832+64+2(12{,}288+4{,}096+3\cdot10{,}880+128)=100{,}032\).
+- GIQ ceiling: \(1/0.0856\approx11.68\).
+- Fresh coexistence rate: \(54/60=0.90\).
+- Dose: \(1{,}500\times16=24{,}000\) items.
+
+### 1. Route ranking by observable
+
+Rankings below prioritize **prediction at unobserved points or interventions**, not just fitting the supplied observations. B means the nonlinear gradient-flow/forward-layer route as proposed.
+
+| Observable class | A–F ranking | Why |
+|---|---|---|
+| 1. Dose curves and ignition | **B > C > E > F > A > D** | B can represent nonlinear feature formation; C can in principle, but finite-width effects are a concern. E may fit the observed dose curve best, but that alone does not explain or predict a new intervention. |
+| 2. Frozen width+1 and retention | **B > C > F > A > D > E** | These require modeling how training and representation change with width; F is useful only while its local linearization remains adequate. |
+| 3. Gradient alignment | **A > B > F > C > D > E** | This is directly a local-gradient/geometric quantity; a quadratic model is a natural fit. |
+| 4. MLP width gate and tied embeddings | **B > C > A > F > E > D** | Width-dependent plasticity calls for a training-dynamics account. Local curvature may explain a measured gate but is less reliable for extrapolating it. |
+| 5. Tied-loop iteration destruction | **D > B > C > A > F > E** | D is suited to the forward map and its repeated composition; B can model it as an autonomous field. Neither route’s result follows from the reported counts alone. |
+| 6. Warm optimizer comparison | **B > A > F > C > E > D** | Optimizer-specific trajectories favor B. A can help rank local preconditioners, but that does not establish the outcome after 3,000 steps; F is limited by linearization departure. |
+
+**Ignition specifically:** B can reproduce discrete format formation in principle if it retains nonlinear, feature-changing dynamics and is identified from suitable trajectories. C may also do so in principle, but its asymptotic assumptions are a substantial risk at width 64. A and F are local approximations; they can estimate slopes or flag departure from a tangent regime, but do not by themselves predict the resulting format. D can represent a formed function without explaining how training forms it. E can interpolate an ignition curve, but that is not a mechanistic cross-intervention forecast.
+
+### 2. What the existing data identify
+
+The supplied results identify **constraints on measured outcomes at sampled conditions**, not a unique set of B-style PDE coefficients. For example, they constrain success rates at specified doses, one retention ratio, a gradient cosine, width comparisons, loop-count outcomes, and an optimizer-probe comparison. They do not determine a continuous trajectory between checkpoints, the internal state variables that govern transitions, or coefficients for unmeasured interventions.
+
+The minimal defensible parameterization from these summaries is therefore an **observable-level response table** indexed by format, dose, architecture/intervention, and optimizer, with seed-level uncertainty. A compact surrogate could posit latent coordinates such as W4 competence, W5 competence, retention, and plasticity—but those are modeling choices, not quantities identified by the current summaries. The exact replica establishes that the stated outcomes can be reproduced; it does not make the underlying reduced dynamics identifiable.
+
+### 3. Missing route and cheapest discriminating measurement
+
+The missing route is **task-basis nonlinear reduced-order system identification**: project checkpoints, updates, and activations onto a small set of format-relevant coordinates, then fit a nonlinear state-space model with optimizer state and explicit transition/gating behavior. This is a more practical conversion than identifying a high-dimensional layer PDE, while retaining the possibility of ignition. It can combine B’s dynamics with D-like format coordinates; it is not just a dose-curve fit.
+
+The cheapest useful measurement is a **checkpointed trajectory around the transition**: save matched-seed SIG runs at intermediate steps bracketing the reported onset and coexistence, and record format-specific probe margins plus projections of parameter updates or activations onto the format basis. That tests whether a small state captures the onset before spending on many new arms. The actual checkpoints and seed-level observations are necessary to fit numerical forecasts; the summary statistics alone cannot supply them.
+
+### 4. Matching criterion
+
+Cross-intervention prediction with preregistered numerical forecasts is the right core criterion, and the proposed split is meaningful. But **as written, it is not yet a complete pass/fail criterion**: specify the score, acceptable error or calibration threshold, how seed variability enters it, and whether all held-out arms are scored jointly. Keep the stated interventions genuinely held out; don’t tune the model after seeing their outcomes. A within-curve fit should not count as success.
