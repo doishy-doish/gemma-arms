@@ -1,0 +1,70 @@
+**promptdump-artx-r74-luna**
+
+### VERIFY
+
+- **Loop wall cost:** \(35/22=1.59\): about **59% more wall time per arm** than the 22-second baseline. **PASS** (arithmetic from supplied estimates).
+- **Joint ignition:** \(1000-920=80\) steps earlier than T1-single. **PASS** (arithmetic from supplied fits; not an independent fit verification).
+- **Joint fresh44 pair:** sorted \(\{45,46\}\) has a two-run median of **45.5**. **PASS** (arithmetic; this is not a robust multi-seed median).
+- **Untrained-loop result, retention rates, and ceilings:** recorded as supplied; I can’t independently verify experimental receipts from this prompt. **NOT INDEPENDENTLY VERIFIED.**
+
+## Q1 — Together or not?
+
+My expected-utility ranking is below. These are hypotheses, not established results; the falsifiers are pre-registered pass/fail thresholds, not claims about likely outcomes.
+
+| Rank | Combination | Prediction and mechanism | Falsifier |
+|---|---|---|---|
+| 1 | **Joint/replay + loop** | Best bet for retention: replay keeps old formats present while the loop learns repeated refinement. But the loop’s repeated transformations could still overwrite the old behavior; replay is not a guarantee. | **Falsified as a retention improvement** if tern retention is still 0 in all 5 seeds after the switch. |
+| 2 | **MTP + replay for retention** | Plausible modest retention help if the shared \(t+2\) target reinforces behavior present in replay. Risk: it teaches a neighboring prediction target, not necessarily the tern behavior you care about. | **Falsified** if fewer than 3/5 seeds show nonzero tern retention at the fixed post-switch checkpoint. |
+| 3 | **Loop + shared-head MTP at each pass** | More likely to help early optimization than width generalization. Per-pass prediction losses can reward shallow shortcuts; the bank already shows format interference and a dead loss-weighting attempt, so I would not assume auxiliary losses improve the algorithm. | **Falsified as a width win** if the trained-width-matched fresh44 median rises by at least 3 points but the first wider tier loses at least 3 points. |
+| 4 | **Filter + loop** | Neutral-to-risky initially. The measured curvature came from the non-looped model; recurrence changes the gradient distribution and likely the curvature bands the filter would use. | **Falsified as a useful optimizer** if matched-seed dose-to-criterion improves by at least 20% at equal wall time. |
+| 5 | **Loop + filter inside the polar step** | Highest implementation and attribution risk. Polar shaping plus an additional spectral transform may distort the update twice; the existing negative-curvature finding already rules out blind Newton-like sign use. | **Falsified as harmful/neutral** if equal-wall dose-to-criterion improves by at least 20% across 5 seeds without losing more than 2 fresh44 points. |
+
+The joint result is evidence that *some* combinations can improve ignition, but QK-norm hurting the joint arm, T2 format interference, and dead digit weighting argue against stacking auxiliaries on the strength of an attractive mechanism alone.
+
+## Q2 — Best single addition: **(d) retention-by-replay**
+
+Choose **replay via existing `--arms`**, keeping old-format examples in the stream. It targets the starkest measured failure—0/60 tern retention—without adding parameters or introducing a new optimizer or architecture. With a fixed batch/token budget, it should be close to zero extra compute; log wall time to confirm rather than assuming that. Replay is a well-established way to approximate interleaved learning and reduce forgetting, though that literature does not establish the effect size for this task. <citation src="1,2"></citation>
+
+**Runner-up: MG5-v2 loop.** It is the more direct probe of width generalization, but it costs an estimated 35 seconds versus 22 seconds per arm, and the untrained-loop test is a strong warning that added depth alone does not work. Replay is the better next decision because it tests a known, severe failure at lower experimental cost. If retention is no longer the priority, the loop becomes the next architecture experiment—not a result to infer from the failed untrained loop.
+
+For replay, my falsifier-ready prediction is **nonzero tern retention in at least 3/5 seeds** at the preregistered post-switch checkpoint, with the same token/update budget as control. If it remains 0/5, I would reject simple replay as sufficient and then test whether retention requires a teacher or a different replay schedule.
+
+## Q3 — Binding bottleneck and relevant methods
+
+The binding bottleneck is **retention under new training**, not the own44 ceiling. A ceiling near 24–26 limits eventual performance, but retention at **0/60** means the system is losing an already-learned capability during continued training. Seed chaos makes effect-size estimates unreliable, but it cannot explain away a uniformly zero retention cell. The existing GIQ cell at 0.4279 is a reason to investigate conditions, not evidence that the tern retention problem is solved.
+
+Two methods directly relevant at this parameter scale:
+
+- **Interleaved replay:** Keep old-format examples in the training stream while training on the new format. This adds no model parameters and can be tested using the existing arms. The method’s general rationale and evidence base are strong, but its success on this particular task remains unknown. <citation src="1,2"></citation>  
+  **Test:** matched seeds, same total tokens and updates; compare tern accuracy before the switch and at fixed checkpoints afterward, alongside fresh44. Evidence of a useful improvement would be nonzero retention in at least 3/5 seeds without a fresh44 loss greater than 2 points.
+
+- **Train the loop as a loop:** Weight-shared depth recurrence is a recognized architecture: the Universal Transformer repeatedly applies a shared transition over depth, decoupling parameter count from the number of computation steps. That supports the *method to test*, not a prediction that MG5-v2 will work here—especially given your untrained-loop failure. <citation src="6"></citation>  
+  **Test:** train the loop from initialization; compare against the plain model at the same delivered parameter count and report both trained-width accuracy and a fresh width curve. A loop that improves only trained-width accuracy does not demonstrate wider generalization.
+
+The spectral-filter route is less ready: the supplied curvature measurement says the Hessian is indefinite, so a sign-blind Newton step is unsafe. Structured Kronecker approximations such as Shampoo are computationally more tractable than full-matrix preconditioning, but the existence of such methods does not validate your proposed filter or its measured spectrum on the loop. <citation src="12"></citation>
+
+## Q4 — Measurements that would change decisions
+
+1. **Ignition distribution:** For each seed, record the *first step* at which the model meets the fixed criterion on fresh44; report the median and the fraction igniting by 1500 steps across at least 5 seeds. Cost: the extra cost is mainly running the seed-matched arms; the existing 22-second/arm estimate gives roughly 110 seconds for five baseline arms. This decides whether the joint arm’s apparent 80-step advantage is repeatable or seed noise.
+
+2. **Retention-under-switch trajectory:** Measure tern accuracy on a fixed held-out set immediately before the switch and at fixed post-switch checkpoints. Report absolute accuracy and retention ratio \(R_t=A_t/A_{\text{pre-switch}}\), plus the trajectory area over the same checkpoint window. Cost: evaluation-only forwards at checkpoints; no new training parameters. This decides whether replay is genuinely preserving old behavior or merely shifting one endpoint.
+
+3. **Fresh width-span curve:** At each width, report accuracy on a fixed fresh held-out set; define span as the **largest width tier** whose accuracy meets the preregistered criterion (for example, at least 44), and also show the full curve rather than just the maximum. Cost: evaluation grows with the number of width tiers and examples, but does not require a new training arm. This decides whether MG5-v2 is worth its higher wall cost. The current bank does not give enough information to assign an absolute span value.
+
+## Q5 — Tighter rinse-repeat cadence
+
+The current cycle risks spending too much time debating several bundled mechanisms before measuring the simplest open failure. Tighten it to:
+
+1. **Before sending an arm:** register one primary claim, one falsifier threshold, one secondary metric, seed count, and a matched compute budget.
+2. **Send one treatment plus its control:** change one intervention only; keep data, stopping rule, and scoring set fixed.
+3. **Score on fixed checkpoints:** report per-seed receipts, not only a pooled summary; retain step count and wall time.
+4. **Decide mechanically:** if the threshold passes, run a small confirmation batch; if it fails, mark the arm dead or revise the mechanism before another run.
+5. **Update the registry immediately:** store config, seed list, checkpoint, evaluation set/version, raw per-seed scores, and wall time. Keep “observed,” “inferred,” and “forecast” separate.
+
+For the immediate replay trial, skip another council round: preregister the 3/5 retention threshold, run replay and matched control, then decide. Reserve the next council for interpreting those receipts or choosing the loop experiment.
+
+### FORECAST
+
+For the chosen **replay** item: **ignition step \(s^*=920\)**; **fresh44 median 46**; **span change 0 width tiers**. The span forecast is a *change from the current baseline*, not an absolute width, because the bank provides no current width-span curve. These are forecasts—not measured outcomes. The expected result is retention improvement without an ignition or span change.
+
+**SATISFIED: NO.** The current stack is not decision-grade for picking an architecture build: its single-seed noise is large, the ignition comparison is not yet a robust multi-seed distribution, and span is not yet measured. It is decision-grade enough to run the low-cost replay test, but not enough to claim that the loop or filter is the next winning build.
