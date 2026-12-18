@@ -1,0 +1,6 @@
+model=tinfoil/gemma4-31b
+reasoning=low
+tools=true
+prompt_file=scratch/duck-council-promptdump-artx-r74-gemmaping.md
+prompt_bytes=2355
+reply_bytes=1054

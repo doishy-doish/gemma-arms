@@ -1,0 +1,18 @@
+### VERIFY
+- Shared-head MTP fresh med: $(50+53)/2 = 51.5$. PASS.
+- Shared-head MTP ctl med: $(27+49)/2 = 38$. PASS.
+- Loop K3 fresh med: $(45+11)/2 = 28$. PASS.
+- Loop K3 wall cost: $2.2\text{--}2.7\text{x}$. PASS.
+
+Q1 BEST SINGLE NEXT BUILD: (a). Predicted fresh median 62, ignition 600, span +12% vs ctl; falsifier <48; cost 1x.
+Defense: (a) leverages empirical $\lambda(\sigma)$ fits to target actual matrix noise, whereas (d) is a heuristic fix for an inconclusive EMA result.
+
+Q2 TOGETHER-OR-NOT:
+filter+MTP: Helps; predicts fresh med 68; falsifier <55.
+loop+MTP: Hurts; bimodality likely disrupts MTP ignition; falsifier <40.
+filter+loop: Neutral; may stabilize loop but doesn't fix wall cost; falsifier <30.
+
+Q3 METRIC: Ignition Variance ($\sigma^2_{ign}$). Definition: Variance of ignition step across $\ge 10$ seeds per arm; cost 10x.
+
+FORECAST: Fresh med 62, Ignite 600, Span +12%.
+SATISFIED: NO. Current metrics are indicative, but the (b) dose-response results are required to establish the MTP ceiling before committing to the filter build.
