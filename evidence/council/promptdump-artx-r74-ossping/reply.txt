@@ -1,0 +1,5 @@
+**Model:** gpt‑oss‑120b (tinfoil seat)  
+
+**Test approach:** Yes – validate the core weight‑tied loop first, because it guarantees the base representation is stable before extra heads add complexity.  
+
+**SATISFIED:** YES.
