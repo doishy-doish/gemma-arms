@@ -1,0 +1,77 @@
+## VERIFY
+
+*Arithmetic checks on the supplied data only; I can’t independently inspect the receipts or recompute model fits without the raw files.*
+
+- **PASS** — NoQK fresh mean: \((36+49+49)/3=44.67\), median \(49\). QK fresh mean: \((43+44+49)/3=45.33\), median \(44\). Thus the median delta is \(-5\), while the mean delta is \(+0.67\).
+- **PASS** — Ignition counts: QK \(3/3\) by step 1000; noQK \(1/3\).
+- **PASS** — Lion test count: \(3\) learning rates × \(2\) seeds = \(6\) arms, all with fresh44 and own44 at zero.
+- **PASS** — \(2 \times 13.57=27.14\), so the stated ±1-SD band is about 27 points wide.
+- **PASS** — F4’s actual \(49\) is inside the stated \([29,54]\) interval.
+- **FAIL — not independently recomputable here** — Sim v3’s LOO MAE/SD, regression weights, and the receipt-level measurements. I treat those as supplied results, not independently verified results.
+
+## Q1 — QK ruling
+
+For **final held-out performance**, keep QK **off by default for both single-format and joint** for now. The single-format evidence is mixed: QK improves the mean by only \(0.67\), loses \(5\) points on the median, and damages warm-start function at step 0. Its clear win is earlier ignition, which matters if the program’s objective is *time to a usable checkpoint*, not final accuracy. Joint+QK has a direct negative result, so there is no case to enable it there.
+
+The governing default metric should be **final fresh44 across seeds**, with the median as the robustness-focused decision statistic and the mean reported alongside it. Ignition time is a secondary metric unless the task explicitly values early usability. I would not let sim v3’s \(+9\) QK coefficient override the contradictory measured endpoints.
+
+**Falsifier:** run QK from fresh initialization. My point prediction is **fresh44 median 49**—roughly a tie with noQK, but without the warm-function destruction cost. A preregistered median of **54 or higher** would be enough to reconsider QK for single-format work.
+
+## Q2 — Lion mechanism
+
+My ranking is:
+
+1. **Sign-diffusion during anneal:** plausible explanation for repeated zero learning across rates.
+2. **Missing per-coordinate adaptivity or polar preconditioning:** also plausible; the current evidence does not separate it cleanly from sign-diffusion.
+3. **Clip × sign interaction:** less likely, since positive global rescaling does not change the instantaneous sign; history mixing could still matter.
+4. **LR-scale semantics:** least likely, given the Adam control at the same learning rate, clip, and schedule.
+
+This ranking is a working hypothesis, not a mechanism established by the results.
+
+**Falsifier:** for Lion at id-pos/no anneal, my prediction is a **fresh44 median of 40** over two seeds. A median **at or below 10** would falsify the predicted anneal-specific rescue and shift weight toward a broader Lion–regime incompatibility. Results between 11 and 39 would be inconclusive with only two seeds.
+
+## Q3 — Sim and trust audit
+
+The v3 fit is not decision-grade for ranking arms: the joint coefficient is near zero despite joint results around 45–46, and its shrinkage reverses the practical ordering. Use the measured joint results and corrected trajectory forecasts for near-term choices; retain v3 as a weak prior, not the arbiter.
+
+A ±1-LOO-SD band is too broad to earn trust on its own. At about 27 points wide, it can make weak predictions look successful. I would revise L1 to require:
+
+- A **prospective point prediction** and a fixed score band, no wider than **±5 points** (10 points total), or a narrower calibrated band if available.
+- The entire band must exclude a preregistered **trivial/nonlearning region** for that task.
+- **Three consecutive eligible held-out hits**, with no skipped failures; report calibration and error as well as the hit count.
+
+F4’s \(49 \in [29,54]\) is a **numerical hit**, but the interval is too wide to be strong evidence. If F4 was enrolled in the same prospective protocol, count it as one hit—not three. A ledger showing zero qualifying hits is consistent only if F4 was excluded under a predeclared eligibility rule; it should not be described as a miss.
+
+## Q4 — S3 buffer reuse
+
+Bit-identical output is a sound gate, but **reuse must preserve calloc’s zero-initialized semantics**. Either zero each reused region before any possible read or prove every element is written before its first read. Preserve the L1/L0 aliasing contract, and make each thread’s pool private or otherwise race-free.
+
+Add a **poison/canary gate**: before reuse, fill buffers with NaNs or a recognizable poison value; run the same tests and require outputs to match the zero-initialized reference. Any poison reaching an output, gradient, or loss reveals an unwritten read. Run this across item orderings and OpenMP thread counts, in addition to the bit-identical goldens.
+
+A **10–25% wall-time reduction is plausible but not assured**. If forward/backward is about 30% of a step, that range requires removing a substantial fraction of its overhead. Polar work limits end-to-end gains on NorMuon arms, so measure wall time on representative optimizer arms rather than extrapolating from allocation counts.
+
+## Q5 — Queue by intelligence gain per compute-minute
+
+1. **Trajectory marks through 3000 on joint+T1** — high value if attached to an already planned run. Falsifiable forecasts: **F1 = 47** and **F6 = 45** at their specified endpoints.
+2. **Lion id-pos/no-anneal** — prediction: **fresh44 median 40**; median **≤10** falsifies the predicted rescue.
+3. **QK fresh-init** — prediction: **fresh44 median 49**; median **≥54** would overturn the current single-format default.
+4. **MTP auxiliary heads** — provisional prediction: **+3 fresh44 points** versus a matched no-aux control; a gain **≤0** falsifies that hypothesis. This is a low-confidence prior because no MTP result is supplied.
+5. **Exact Kronecker GN** — provisional prediction: **at least 20% fewer steps to criterion** at matched final score; improvement **under 10%** falsifies the practical-efficiency claim. Low confidence absent a measured comparison.
+6. **S3 buffer reuse** — prediction: **15% end-to-end wall-time reduction**; a reduction **under 10%** falsifies the claimed worthwhile speedup.
+
+## FORECAST
+
+Updated F1–F6 point forecasts, incorporating the supplied S1/S2 evidence:
+
+| Future | Forecast |
+|---|---:|
+| F1: joint3000 | 47 |
+| F2 | 47 |
+| F3: jointFresh | 17 |
+| F4: T1stag s9203 noQK | 49 observed; pre-run band was \([29,54]\) |
+| F5: T2wd8@3000 | 3 |
+| F6: joint s9203 | 45 |
+
+These are point forecasts, not calibrated narrow intervals; the S1/S2 evidence does not justify pretending the uncertainty is small.
+
+**SATISFIED: NO.** Sim v3 plus the current trust protocol is not decision-grade for choosing arms by itself. It can inform hypotheses, but defaults should follow held-out measurements and preregistered, narrow, nontrivial prediction bands.
