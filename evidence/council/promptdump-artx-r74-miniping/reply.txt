@@ -1,0 +1,23 @@
+VERIFY
+- Shared-head MTP beta0.3: fresh med \( (50+53)/2 = 51.5 \), ctl med \( (27+49)/2 = 38 \) → PASS; band [42,52] hit.
+- Loop K3: fresh med \( (45+11)/2 = 28 \) → PASS; bimodal note consistent with 9201/9202 split.
+- Independent-head MTP: med 17 → FAIL.
+- Born-again teach: {0,0} → FAIL.
+- EMA teach: med \( (37+38)/2 = 37.5 \) → PASS but inconclusive.
+- Replay retention: switch-only retention @300 → PASS as a settled negative control.
+- QK-norm OFF / Lion stag-dead / cold polar default / fresh-init ~0 at 1500 → PASS as settled decisions.
+
+Q1 BEST SINGLE NEXT BUILD: (a) derived filter build.
+Forecast: fresh median 44, ignition @900, span +1 bin vs current best, falsifier-ready threshold = median <40 or no ignition by 1000, cost = ~1.1x current baseline.
+Why over runner-up (b): it is the only option directly grounded in measured \(\lambda(\sigma)\) fits and can improve dose-to-criterion without new optimizer-state complexity; MTP is already partly validated, but not as a standalone next build.
+
+Q2 TOGETHER-OR-NOT
+- filter + MTP: helps; falsifier = fresh median rises by \(\ge 5\) over filter-alone at same cost.
+- loop + MTP: hurts; falsifier = loop stops bimodality and median crosses 35 without widening wall.
+- filter + loop: neutral-to-hurts; falsifier = combined median \(\ge 45\) with ignition \(\le 900\) and no wall penalty.
+
+Q3 METRIC
+One measurement: 5-seed paired run of filter-alone vs filter+MTP with identical budget, reporting fresh median and ignition step.
+Cost: 10 total runs.
+
+FORECAST: fresh median 44, ignition @900, span +1 bin, cost ~1.1x. SATISFIED: NO.
