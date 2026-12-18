@@ -1,0 +1,64 @@
+## Verdict: build the loop next, and treat the metric stack as not yet decision-grade
+
+**Pick (a), the MG5-v2 loop with K=3.** It is the only queued item that changes what the network can compute at fixed parameters, which is the thesis. The other items mostly change how quickly or stably the existing model learns.
+
+### VERIFY block
+
+| Check | Result |
+|---|---|
+| Parameter count vs. hidden=64, vocab 13 | **PASS (plausible).** Embedding ≈ 832, two layers with 4x MLP ≈ 98k, plus norms and biases ≈ 100k, close to 100,032. |
+| Joint vs. single ignition (s*=920 vs. 1000) and ceilings (own 21.8 both) | **PASS (internal).** Figures are consistent with the banked summary. |
+| Fresh medians {46, 45} and the 3000-step convergence (46 vs. 47) | **PASS (as stated).** No raw per-seed logs were provided, so I cannot re-derive these medians. |
+| Seed SD 15–20 vs. n=60 medians | **FLAG.** With SD ~15–20, the standard error of a median across 60 seeds is roughly 2–3 steps. Differences under ~5 steps are not separable. |
+| 22s/arm vs. K=3 loop cost | **Estimate.** Three tied passes roughly triple per-layer compute, so expect about 50–60s/arm unless the implementation shares work. |
+| tern retention 0/60 | **PASS (as stated).** A zero count with n=60 means the true rate is probably under about 5%, with a 95% upper bound near 6%. |
+
+I did not run a web search for this answer, so the literature mentions below are from memory and unverified.
+
+## Q1: Together or not
+
+| Pair | Verdict | Mechanism | Falsifier (number) |
+|---|---|---|---|
+| loop + MTP | **Helps (mild)** | Deep supervision on loop states and t+2 prediction both add dense gradient. Shared head is +0 params, so capacity competition is limited. | Loop+MTP fresh44 median is not at least 2 steps better than loop alone, or ignition s* is not at least 30 steps earlier than loop alone. |
+| replay + loop | **Helps** | Replay targets the tern-retention wound (0/60). A looped model reuses weights across passes, so it may overwrite earlier skills more. | Tern retention stays at 0/60 with replay, or rises by fewer than 6/60. |
+| filter + loop | **Neutral** | The filter reduces polar cost but does not change what the loop computes. Its benefit is wall-clock, not accuracy. | Filter arm wall-clock per arm is not below 0.7x of unfiltered, or median moves by more than 3 steps. |
+| MTP + replay | **Neutral** | They act on different axes: MTP changes the training signal, replay changes the data mix. Little interaction expected. | Tern retention changes by more than 3/60 or median by more than 3 steps when combined, relative to either alone. |
+
+## Q2: Best single addition
+
+**Pick (a): MG5-v2 loop, K=3, with input injection, deep supervision at 0.2/0.3/0.5, and the blend parameter a ramped from 0 to 1 starting from L0 initialization.**
+
+- **Predicted ignition s*:** about 950 (range 900–1,010). Deep supervision may delay early ignition slightly relative to the joint baseline of 920.
+- **Predicted fresh44 median:** about 47 (range 44–50).
+- **Cost:** about 2.5x wall-clock per arm (roughly 50–60s at 1500 steps), with +0 parameters.
+
+**Runner-up: (b) shared-head MTP.** It is cheaper and likely shifts ignition by a similar amount, but it does not add depth or reuse. It leaves the span thesis unaddressed. If the loop fails, MTP is the fallback.
+
+## Q3: Binding constraint
+
+**The binding constraint is that span cannot be increased at fixed parameters without a training signal for reuse.** An untrained loop degrades (W4 drops 28→10→2 over iterations), so depth from reuse only works when the loop is trained as a loop. Retention (0/60) is a secondary open wound, and seed variance (SD 15–20) limits how well any comparison can be read.
+
+**Research-backed direction (from memory, unverified):** Recurrent-depth language models trained with truncated backpropagation through a variable number of iterations (Geiping et al., 2025, on latent recurrent-depth reasoning), along with looped-transformer work on length generalization. Both support training the loop with iteration-specific supervision rather than only the final output. Please check the exact titles and IDs before citing them.
+
+**100K-scale test:** At 100,032 params, compare K=1 (matched parameters) against K=3 (matched FLOPs and matched parameters) with n=60 fresh seeds each. Report ignition step and fresh44 median, and use a bootstrap CI on the median. Decide on span only if K=3 beats K=1 at matched FLOPs by at least 5 steps with non-overlapping CIs.
+
+## Q4: One metric that would change a decision
+
+**Definition:** Kaplan–Meier survival curve of ignition time across seeds, treating seeds that have not ignited by step 1500 as censored, with the median and 25th percentile reported along with the curve.
+
+**Cost:** Near zero. It uses existing 1500-step runs with evaluations logged every 50 steps.
+
+**Decision it flips:** Right now, arms are ranked by median ignition. Two arms with equal medians can differ sharply in tail (for example, one ignites reliably and the other has 10% of seeds that never ignite). The survival curve would show that. It would change the choice between joint training and single-task training, and it would flag whether MTP's apparent speedup is real or caused by a few early seeds.
+
+## FORECAST (Q2)
+
+- Ignition s*: **950** (900–1,010)
+- fresh44 median: **47** (44–50)
+- Wall-clock per arm at 1500: **55s** (50–60s)
+- Falsified if: median ≥ 51, or s* ≥ 1,010, or no seed ignites by 1500 in more than 2 of 44 runs.
+
+## SATISFIED: NO
+
+The metric stack is not yet decision-grade. The main median comparisons are within the noise of the seed SD, the tern retention result is a binary zero with no confidence bound, and no tail or censoring measure is reported. Adding the survival curve and bootstrap CIs on medians would make the stack decision-grade.
+
+*Stamp: promptdump-artx-r74-haiku*
