@@ -1,0 +1,42 @@
+**SATISFIED: NO.** The literal 100x GIQ target is unreachable under the 1.0 cap, and the component wins don't add up to a both-widths result.
+
+## Verification
+
+| Check | Value | Result |
+|---|---|---|
+| Parameter count | 832 + 832 + 64 + 2×49,152 | **100,032**, matches |
+| Cap ceiling | 1 / 0.0856 | **11.68x**, matches |
+| Literal target | 0.0856 × 100 = 8.56 | Exceeds the 1.0 cap, so **impossible** |
+| Component ratio | 0.88 / 5.8e-6 | **≈151,700x** (quoted as ~151,000x, which is fine) |
+| Fresh W5 rate | 54 / 60 | **0.90**, matches |
+| Retention gain | (1.0 − 0.4279) / 5 | **+0.114 GIQ**, matches |
+| Pure-width gain | 0.83/5 and 0.90/5 | **+0.166 to +0.180**, matches if the cell currently scores 0 |
+
+The retention arithmetic only holds if the 0.4279 cell is the sole nonzero cell in the mean of five. Confirm that before quoting +0.114 externally.
+
+## 1. Accept the component scoreboard under the 11.68x cap, or redefine GIQ?
+
+**Don't redefine GIQ.** The component numbers are real, but they measure one width's exact-match rate and loss, not the GIQ the user set as the goal. Swapping the metric after the target proved unreachable is moving the goalposts. Report the component 100x as a separate, labeled result and keep GIQ at 0.0856. The honest headline is that the best GIQ achievable under the cap is 11.68x, and the current result is about 0.086, with W5 solved and W4 lost in every W5-learning run.
+
+## 2. Dedicated pure-width final: scaffold-by-training or legitimate?
+
+**It is legitimate only if the protocol defines the cell as a per-width specialist.** In that case, train it, report it as a specialist, and keep the 100,032-parameter budget per model. It becomes scaffolding if the cell is meant to be one model across widths, or if the specialist is initialized from weights that were selected because they score well on that same cell.
+
+Two cautions regardless of the answer:
+- **Selection bias:** The 54/60 fresh figure appears to be the best of several checkpoints. Pre-register one checkpoint, then report it with its confidence interval. At n=60, 0.90 has a wide interval, and picking the best mark inflates it.
+- **Disclosure:** State that the cell is a separate model and that W4 is zero in it.
+
+## 3. Missed equation-testable levers, ranked by estimated effect
+
+Estimates are rough and depend on the W4 failure mechanism, which the data hasn't isolated.
+
+1. **Distillation from a frozen W4 teacher (highest expected value).** Exact-match is brittle, and the W4 collapse looks like a sharp-target problem. Using the W4 model's soft logits as an auxiliary loss on the mixed stream gives W4 a dense signal rather than a yes/no target. This directly targets the retention cell, worth up to **+0.114 GIQ** if W4 recovers near 1.0.
+2. **Gradient conflict projection (PCGrad-style or orthogonal projection).** Your W4 and W5 gradients may be pointing in opposing directions. Projecting out the conflicting component during the W5 update is cheap to test, and it is a more targeted fix than EWC, which failed at lam30.
+3. **Width-conditioned low-rank adapters with a shared base.** Keep the total at 100,032 by reallocating parameters. Give each width its own small adapter, which avoids the single-file interference seen in runs 1–9. This is the strongest candidate for a true both-widths model, but it has to be evaluated under the same parameter count.
+4. **Mixture-ratio and learning-rate sweep on the 50/50 stream.** Run 1 already shows the stream holds W5 while W4 falls. A sweep over the W4 share (for example 70/30 in W4's favor) and a lower learning rate is low-cost and might find a stable point, though runs 3 and 9 suggest the gain is small.
+
+Lever 1 is the one I'd test first, because it targets the cell that accounts for most of the recoverable GIQ.
+
+## 4. SATISFIED YES/NO?
+
+**NO.** The component result is a genuine advance on exact-match for W5, but the GIQ target is unattainable under the cap, W4 is still zeroed in every W5-learning run, and the retention cell has no replica yet. Satisfaction should wait for a both-widths result or an explicitly agreed change in the success criteria, not a redefinition of GIQ.
