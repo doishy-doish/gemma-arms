@@ -1,0 +1,63 @@
+## VERIFY
+
+I can check arithmetic implied by the prompt, but can’t independently audit the cited registry or training logs from this summary.
+
+- **PASS:** Joint fresh scores average \((46+45)/2=45.5\) out of 60.
+- **PASS:** The stated T1 fresh44 dose change, 44→54, is a gain of 10 examples.
+- **PASS:** Held-out MAE exceeds in-sample MAE by \(15.1-8.5=6.6\); corrected LOO MAE is 2.7 higher than the in-sample MAE.
+- **PASS:** The stated warm-stag result is zero successes in both groups: 0/30 and 0/60.
+- **FAIL — not independently verifiable:** The arm counts, training outcomes, simulator coefficients, LOO statistics, and pre-registered forecasts. The underlying arm-level data and logs aren’t included here; I treat them as supplied evidence, not independently verified measurements.
+
+## Q1 — Next simulator
+
+Choose **(b), a per-format dose-response trajectory model**. The main limitation of the current ridge is not just noisy feature weights: a final-dose snapshot cannot estimate *when* arms ignite, and it struggles with interactions such as joint training and fresh initialization.
+
+A modest model could estimate item-level success as a function of log dose, format, and a small set of arm features, with format-specific dose slopes and partially pooled seed/arm effects. For example, estimate a shared curve plus format offsets and slopes, then add only a few pre-specified interactions such as joint × fresh-init. Predict both expected fresh44/60 performance at each dose and the dose at which an arm crosses the criterion.
+
+With 43 arms, I’d target roughly **8–12 effective coefficients**, with shrinkage; I would not fit a large free interaction matrix. That is enough to estimate a few dose trends, but not enough to identify many format-by-position-by-init interactions reliably. The compute bill is essentially data extraction and a small regression fit; no new model training is required if the 300–1500-step marks already exist. It predicts ignition timing and dose-to-criterion—quantities the current feature-ridge cannot infer from final scores alone.
+
+## Q2 — Hypothesis ranking
+
+These are evidence-weighted guesses for improvement over a matched 1500-step joint baseline of about 45–46 fresh examples. The gains are uncertain, especially for unmeasured interventions.
+
+| Rank | Hypothesis | Expected gain | One falsifier number |
+|---:|---|---:|---|
+| 1 | Joint @3000 | +7 to +9 | A matched 3000-step result **below 49/60** |
+| 2 | Joint T1+T3 only | +3 to +5 | A 1500-step result **below 48/60** |
+| 3 | Frontier loss-guided sampling | +2 to +4 | A matched result **at or below 46/60** |
+| 4 | EMA soft self-teacher, α=.3 | +1 to +3 | A matched result **at or below 45/60** |
+| 5 | Multi-op trunk, compared with and without it | 0 to +3 | The multi-op arm is **below 48/60** |
+| 6 | Homotopy-order permutations | 0 to +2 | Best permutation is **at or below 46/60** |
+| 7 | Snapshot retention teacher | Near zero or negative | A matched stag result **above 48/60** would falsify the expectation of little benefit |
+
+The ranking above the bottom two is low-confidence: the supplied evidence directly supports joint training and dose continuation, but does not establish gains for frontier sampling, EMA teaching, or a multi-op trunk. The snapshot result is a particularly weak basis for dismissing *all* teacher variants: `tern=0` in stag arms is not the same intervention as EMA soft self-teaching.
+
+## Q3 — Challenge to F1–F6
+
+- **F1 joint3000: 36 looks too low.** The stated joint arms already score 45–46 at 1500. The T1 dose example gains 10 from 1500 to 3000, though it cannot be transferred literally to joint training. I’d forecast **53/60**.
+- **F2 joint-T1T3 1500: 32 looks low.** Full joint is already 45–46; removing T2, which currently contributes no exact solutions and may add interference, should not be assumed to drop performance. I’d forecast **50/60**.
+- **F3 joint fresh-init 1500: 15 is plausible but uncertain.** The fresh-init failure evidence argues against expecting the seed-stable joint result to transfer unchanged. I’d use **18/60**.
+- **F4 T1 stag cold s9203: 30 is plausible, but not a stable point estimate.** The two cold-seed results span 29–54, so seed variation is large. I’d use the midpoint-like estimate **42/60**, with a very wide uncertainty band.
+- **F5 T2wd8 3000: 15 is probably too high.** The weighting change improved teacher-forced loss but not greedy exact performance at 1500, and the proposed representational explanation remains. Extra dose might help, but I would not forecast a large recovery from the loss change alone. I’d use **3/60**.
+- **F6 joint s9203: 32 looks low relative to the two reported joint seeds.** I’d forecast **45/60**, while allowing substantial single-seed variation.
+
+**Most likely wrong:** F1, because 36 is below the reported 1500-step joint scores. That is a direct tension between the forecast and the measured condition, unless F1 differs in a material way not specified here. F4 is the least precise because its two cited seed outcomes vary so widely.
+
+## Q4 — Missing driver
+
+A strong omitted candidate is the **joint × fresh-initialization interaction**. The list includes joint stability and fresh-init failure separately, but the corrected simulator description also suggests that the joint effect is unstable across model versions and that fresh initialization is strongly negative. The joint-FRESH arm is therefore not safely predicted by adding those two main effects. It needs its own estimate—or a deliberately wide uncertainty interval—before using F3 to choose an arm.
+
+## FORECAST
+
+Fresh44/60 point forecasts, with broad uncertainty because the simulator’s corrected LOO error is 11.2 and seed variation is material:
+
+| Future | Forecast |
+|---|---:|
+| F1 joint3000 cold | **53/60** |
+| F2 joint T1+T3-only 1500 | **50/60** |
+| F3 joint fresh-init 1500 | **18/60** |
+| F4 T1 stag cold s9203 | **42/60** |
+| F5 T2wd8 3000 | **3/60** |
+| F6 joint s9203 | **45/60** |
+
+**SATISFIED: NO.** The corrected simulator is useful for prioritizing hypotheses, but not decision-grade for choosing arms: its held-out error is large, joint-effect estimates are unstable, and the joint × fresh-init interaction is not resolved.
