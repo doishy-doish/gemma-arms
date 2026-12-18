@@ -1,0 +1,50 @@
+**Verdict: NO. The criterion is not satisfied, and no route yet reproduces ignition.** Route B is the only one that can represent a threshold, but its parameterisation and held-out predictions are not in place.
+
+## VERIFY block
+
+- **Parameters:** 832 + 832 + 64 + 2×49,152 = **100,032**. Correct.
+- **Inverse GIQ:** 1/0.0856 = **11.68**. Correct.
+- **Pass rate:** 54/60 = **0.90** is arithmetically correct, but it does not match the inputs. W4 28/30 plus W5 0/30 is 28/60 ≈ 0.47. The joint run is listed as 27+26, which is 53, not 54. The fresh count is 51/60 (0.85). The 54/60 figure needs its source reconciled before it is used in a score.
+
+## Route ranking by target
+
+| Route | SIG ignition @600 | Joint W4+W5 @1500 | Identity W5=0 @48k | cos = -0.046 | Loop counts 10/2/1 | Muon vs Adam warm @600 |
+|---|---|---|---|---|---|---|
+| A: quadratic/GN local | Cannot. Linearisation has no escape from a plateau. | Cannot | Partial | Good for a one-step cosine | Weak | Weak |
+| B: flow ODE + layer PDE | Possible, if the reduced field has a saddle-node or pitchfork near the observed onset | Possible | Good, if the identity case is the fixed point | Indirect | Good, via fixed-point stability | Possible, through a separate effective rate |
+| C: mean-field/Wasserstein | Weak at d=64, where finite-size corrections are roughly 1/64 ≈ 0.016 | Weak | Weak | Weak | Weak | Weak |
+| D: Fourier closed form | No. Forward-only, with no optimiser dynamics. | No | Partial | No | Good for static counts | No |
+| E: per-format scaling laws | Descriptive only. Interpolates 300/600/1500 without a mechanism. | Descriptive | Descriptive | No | Descriptive | Good as a fitted offset |
+| F: tangent-kernel warm fine-tune | No by construction. Lazy regime excludes departure, and departure is ignition. | No | Partial | Partial | No | Partial |
+
+Route B is the only candidate that can make ignition a bifurcation rather than a fitted curve. Route E can score the Muon/Adam gap but cannot explain it.
+
+## Q1: Which routes reproduce ignition?
+
+Only **B**, and only if the layer PDE reduces to a field with a threshold. A, D and F are linear or static in their core assumptions, so they cannot produce an escape from a plateau. C is a valid limit, but at d=64 its corrections are too large relative to the effects being measured.
+
+## Q2: Minimal determined parameterisation
+
+With a few hundred banked scalars, a determined model needs about **4 to 6 parameters**:
+
+- one effective rate per optimiser (Adam, Muon, NorMuon)
+- one SIG kernel gain
+- one bifurcation offset, which sets the onset time
+- the retention coefficient (fixed at 0.4279)
+- one noise scale for the batch-16 stochasticity
+
+Fit these only on identity and Adam at ≤600 steps. Then predict SIG@1500, Muon, and loop counts before opening the held-out data. More parameters than this will likely fit the banked scalars without predicting anything.
+
+## Q3: Missing route and discriminating measurement
+
+The missing route is **stochastic escape**. The batch-16 setting and the ignition timing suggest that minibatch noise drives the escape from the saddle, and none of A–F include this. The cheapest discriminating measurement is a **batch-size sweep (16 vs 64) at fixed steps on SIG**, with 10 or more seeds per arm, recording the ignition time distribution. Noise-driven escape predicts a timing spread that scales with the batch size. A deterministic route predicts a narrow spread that does not change.
+
+## Q4: SATISFIED with criterion?
+
+**NO.** The reasons are:
+
+1. No pre-registered held-out predictions are shown.
+2. The joint pass count does not reconcile (53 vs 54, with 28/60 from the component runs).
+3. The stochastic route is absent, so the one route that could reproduce ignition is not tested against noise.
+
+If you share the pre-registration file and the reconciled run counts, I can check the scoring against the criterion.
