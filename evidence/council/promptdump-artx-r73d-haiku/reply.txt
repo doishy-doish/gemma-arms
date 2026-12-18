@@ -1,0 +1,79 @@
+**SATISFIED: NO.** Sim v3 is not decision-grade for trust L1. Its errors are about the same size as the effects it is meant to rank. Stamp: promptdump-artx-r73d-haiku.
+
+## VERIFY
+
+| Check | Recomputed | Result |
+|---|---|---|
+| QK T1 noqk fresh {36,49,49} median | 49 | **PASS** |
+| QK T1 noqk fresh mean | 134/3 = 44.67 | **PASS** (quoted 44.7) |
+| QK T1 qk fresh {43,44,49} median | 44 | **PASS** |
+| QK T1 qk fresh mean | 136/3 = 45.33 | **PASS** (quoted 45.3) |
+| Lion denominators, 6 arms | 6×10 = 60 fresh, 6×5 = 30 own | **PASS** |
+| Joint+qk fresh {25,37} mean | 31.0 vs joint {46,45} mean 45.5 | **PASS** (direction: qk hurts joint by about 14.5 on means) |
+| F4 interval [29,54] contains actual 49 | 29 ≤ 49 ≤ 54 | **PASS** (but "40-wide" does not match the 25-point span, so the label is ambiguous) |
+| Sim LOO MAE 11.48 vs SD 13.57 | Band ±13.6 ≈ 1 SD of the sim's error | **PASS** (arithmetic only) |
+| Corrected doc175 vs sim v3 | Errors: F1 12.2, F3 3.2, F5 11.5, F6 12.9 | **FAIL for decision-grade** (see Q3) |
+
+The doc175 list (47/47/17/3/45) has five values for six slots. I have assumed F1=47, F2=47, F3=17, F5=3, F6=45, with F4 unlisted. Please confirm that mapping.
+
+---
+
+## Q1: QK-norm
+
+**Ignition is a mechanism signal, not a default-on criterion.** Median and mean are the outcome metrics, and they disagree: median favors noqk (49 vs 44), mean favors qk (45.3 vs 44.7). Both gaps are well inside the noise of 3 seeds per arm.
+
+- **Governing metric (pre-register this now):** median fresh44 as primary, with mean and ignition step reported as secondary. Median is the right primary because the noqk arm has a bimodal shape ({36,49,49}), so the mean is pulled around by which seed hits the 49 mode.
+- **Default on for single-format?** No. Not yet. The evidence supports "qk ignites more reliably," not "qk performs better."
+- **Joint hurt:** The joint+qk result (31 vs 45.5 on means, n=2 each) is the most concerning number. It should block qk from any joint default until retested.
+- **Falsifier arm:** single-format stag NorMuon, qk on vs off, 10 seeds each, fresh44 median. If the median gap is under 5 points, or qk loses on median, qk stays off by default.
+- **My number:** about 0.35 probability that qk beats noqk on fresh44 median at 10 seeds.
+
+## Q2: Lion
+
+**Mechanism ranking (most to least likely):**
+
+1. **Sign-diffusion during the staggered RoPE anneal.** Sign updates ignore magnitude, so they can keep moving weights in directions the annealing schedule is trying to freeze. This fits the fact that Adam, with the same anneal, works.
+2. **Learning-rate scale.** Lion usually needs a learning rate several times smaller than Adam's. If all three tested lrs sit above the working range, the result is a lr artifact. Check whether the grid spans a 10× range below Adam's lr.
+3. **Clip × sign.** Lower than it looks. A global clip scales every element by the same factor, so sign(g) is unchanged. Clip only matters if it is per-tensor, and then it still doesn't change signs within a tensor. Worth verifying in code, but unlikely to be the cause.
+4. **No adaptivity.** This is a description of Lion, not a cause. It only matters through mechanisms 1 and 2.
+
+**Lion id-pos (no anneal) prediction:** I expect partial recovery. My number: about 0.6 probability that Lion id-pos shows at least one fresh44 hit in 60 seeds-steps. Median fresh44 likely in the 20s to low 30s.
+
+**Falsifier:** A Lion lr sweep spanning 10× below Adam's lr, without anneal, that fails to reach Adam's fresh count. If that happens, the anneal is not the main cause and the lr grid should be revisited first.
+
+## Q3: Sim v3 and trust
+
+**The ±13.6 band is not too wide for trust L1.** Its width matches the sim's own residual error (LOO MAE 11.5, SD 13.6). The real problem is that the sim's errors are comparable to the effects it ranks. The qk effect (+9) is smaller than the MAE, and the joint effect (-0.46) is effectively zero. A model that cannot resolve a 9-point effect should not be trusted to rank arms.
+
+**Sim v3 vs corrected doc175 errors:** F1 off by 12.2, F5 off by 11.5, F6 off by 12.9. These are all near the full MAE, so the sim is not just noisy; it is systematically off on the joint arms.
+
+**Re-forecasts (point, 80% interval):**
+
+| Item | Sim v3 | Doc175 corrected | My forecast | Notes |
+|---|---|---|---|---|
+| F1 joint3000 | 34.8 | 47 | **41** [28, 54] | Sim and doc disagree; weight the doc more |
+| F2 jointT1T3 | — | 47 | **45** [31, 57] | No sim value; anchored on doc |
+| F3 jointFresh | 13.8 | 17 | **15** [4, 28] | Both sources agree closely |
+| F5 T2wd8@3000 | 14.5 | 3 | **9** [-3, 20] | Largest disagreement; low confidence |
+| F6 joint s9203 | 32.1 | 45 | **40** [27, 52] | Sim underpredicts joint arms |
+
+**F4 count:** The sim's F4 prediction (40-wide [29,54]) contained the actual 49, so it is a hit on coverage. But the stated width does not match the interval, so the label needs fixing before this counts as evidence.
+
+**SATISFIED: NO.** Sim v3 is useful for flagging which arms to test, not for deciding which arms to ship.
+
+## Q4: S3 buffer reuse
+
+- **Risks:** Per-thread pools can create data races if a buffer is returned to a pool while another thread still reads it. Reuse can also leak stale values into the next step, which may not change results on one seed but will break bit-identity under different thread scheduling. Pre-registered bit-identity is a strong claim and this is exactly what can break it.
+- **Canary gate:** Yes. Require a bit-identical check on a canary run for every commit, plus a thread-sanitizer run, before any wall-time number is accepted.
+- **Wall -10 to -25%:** Plausible only at the low end. The model is tiny (100k params), so per-step time is probably dominated by Python overhead and kernel launches, not allocation. My estimate is 5 to 15%. A reduction under 5% with allocation under 10% of profiled step time would falsify the buffer-reuse benefit.
+
+## Q5: Next experiments, ranked
+
+1. **Marks-to-3000:** Cheap, and it resolves the largest sim disagreement (F1). Falsifier: if marks-to-3000 does not reduce the F1 spread between sim and doc, the sim is wrong about the joint arms regardless of the mark count.
+2. **Lion id-pos (no anneal):** Cheap, and it isolates the anneal confound. Falsifier: Lion id-pos still hitting 0/60 means the anneal is not the cause.
+3. **QK fresh-init:** Moderate cost, and it tests whether the qk ignition advantage survives a change in initialization. Falsifier: if qk ignition disappears under fresh init, the advantage was an init artifact.
+4. **S3 buffer reuse:** Moderate cost, with a canary gate. Falsifier: bit-identity fails on the canary, or wall reduction is under 5%.
+5. **MTP:** Unknown payoff and cost. I'd defer it until the anneal and QK questions are settled, since MTP would add a new confound.
+6. **Kronecker GN:** Highest cost, and no current evidence it addresses the open questions. Last.
+
+I'm not a lawyer or financial advisor, so none of this should be read as a legal or financial recommendation.
