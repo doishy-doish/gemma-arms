@@ -1,0 +1,68 @@
+## Verdict: v2 is not decision-grade for choosing the next arms
+
+**Short answer: SATISFIED = NO.** The v2 simulator can flag coarse regime differences, but it can't reliably pick the next arm, because its error is about as large as the gaps between candidate arms.
+
+### VERIFY (recomputed from your numbers)
+
+| Check | Result |
+|---|---|
+| Denominators: 0/30 own44 and 0/60 fresh44 (warm stag); 18/30, 25/30 own44; 29/60, 54/60 fresh44 (cold T1) | PASS, all within denominators |
+| own55 cold counts (11, 26) | UNVERIFIABLE, own55 denominator not given |
+| Single-T1 fresh 29/54 matches cold s9201/s9202 fresh44 values | PASS |
+| Joint fresh 46 and 45 (seeds 9201/9202) vs single 29/54 | PASS, joint is about +16 to +17 over the same-seed single arms |
+| Simulator arm counts: 24 in-sample + 19 held-out = 43 = v2 | PASS |
+| LOO MAE 11.2 vs SD 13.7 (ratio 0.82, consistent with roughly Gaussian errors) | PASS |
+| Held-out MAE 15.1 vs warm-stag errors of 25–31 | UNVERIFIABLE without the per-arm residuals; plausible only if warm arms are a minority of the held-out set |
+| tern60 = 0/60 in all stag arms | PASS (no denominator conflict) |
+
+The main problem is structural, not arithmetic. The model was fit on 24 arms that mostly predate the cold-polar change, so the largest regime shift in the data is one it learned from a small, confounded subset. Its errors on warm-stag arms (predicted 25–31, actual 0) are a bias, not noise.
+
+### Q1. Which math tool next: (b) dose-response trajectory / ignition-step model
+
+The dominant behavior in these results is bimodal and timing-dependent: arms either ignite or don't, and joint runs ignite around 1000 steps. A ridge scaling law (a) on 43 arms with ±13.7 error can't separate a 15-point effect from noise. A trajectory model fits what matters directly.
+
+- **Estimable form:** per-arm accuracy curve p(s) = A · σ((s − s*) / τ), where s* is the ignition step, τ the transition width, and A the ceiling. Fit hierarchically across arms, with s* regressed on polar mode, anneal end, and loss.
+- **Data bill:** eval every 100 steps out to 3000 for each key arm, on the 60-item fresh set. Minimum is 3 seeds per arm, roughly 30 checkpoints each. Most of this is compute on existing configurations, not new arms.
+- **Falsifier:** if fitted s* doesn't move when you change the claimed driver (e.g., cold vs warm polar), or if the sigmoid residuals exceed binomial noise (about ±0.065 at p = 0.5 with n = 60), drop the model.
+
+### Q2. Ranking by expected dose-to-criterion gain
+
+These rankings are priors, not measurements. The falsifiers are the thresholds at which I'd drop each candidate.
+
+| Rank | Candidate | Expected gain (prior) | Falsifier |
+|---|---|---|---|
+| 1 | joint@3000 | Highest. Joint already reaches 45–46/60 at 1000 steps, and ignition is the observed bottleneck. | Falls if fresh < 50/60 at 3000 on either seed, or if gains stop by 2000 |
+| 2 | joint-T1T3 | Moderate-high. Adds T3 chains to the joint setup, but T3 is less measured. | Falls if the T1T3 joint is below the T1-only joint on the same seeds |
+| 3 | joint-fresh | Moderate. Fresh-set joint is the measured condition. | Falls if either seed is below 45/60 |
+| 4 | EMA soft teacher | Uncertain. Might help retention through the anneal. | Falls if tern60 stays 0/60 or fresh does not beat cold T1 (29/54 and 54/60 mean ~41.5) |
+| 5 | snapshot retention teacher | Uncertain. Targets the anneal retention loss. | Falls under the same retention threshold as EMA |
+| 6 | multi-op trunk | Low-moderate. Untested here. | Falls if fresh < 41.5 mean |
+| 7 | frontier sampling | Low. Doesn't address the observed ignition or anneal failure. | Falls if it doesn't beat the cold-T1 mean on fresh |
+
+### Q3. Corrected F1–F6 predictions
+
+Several simulator predictions conflict with arms already measured.
+
+- **F1 (joint@3000 = 36):** Joint arms already measured 45–46 at 1000 steps. A prediction of 36 at 3000 is below the current measurement, which suggests the simulator is treating joint as single-T1. **Likely too low.**
+- **F2 (jointT1T3 = 32):** Same issue, below the measured joint floor. **Likely too low.**
+- **F3 (joint-fresh = 15):** The joint measurements are 45–46 on fresh. A prediction of 15 would imply joint training collapses on the very set where it works. **Most likely wrong** in absolute terms.
+- **F4 (T1stag s9203 = 30):** Cold stag runs measured 29 and 54 fresh. 30 is within the range, but it is the wide-spread case, so the single number is weak.
+- **F5 (T2wd8@3000 = 15):** Greedy exact was 0/60 and 3/60 on the digit probe, so 15 would be a large jump. Also likely too high.
+- **F6 (joint s9203 = 32):** Below the measured joint floor of 45–46. **Likely too low.**
+
+### FORECAST
+
+My own forecasts, with ranges, for the fresh-44 dose-to-criterion outcomes:
+
+- **F1 joint@3000:** about 47 (range 40–54)
+- **F2 joint-T1T3:** about 44 (range 38–52)
+- **F3 joint-fresh:** about 46 (range 40–52), against the simulator's 15
+- **F4 T1stag s9203:** about 40 (range 29–54), with cold polar
+- **F5 T2wd8@3000:** about 5 (range 0–10)
+- **F6 joint s9203:** about 45 (range 40–50)
+
+The pattern: joint arms cluster at 44–47, single-T1 stays wide, and T2 remains weak under greedy decoding. If the joint arms come in below 40, the ignition story is wrong and Q1's model should be the first thing to test.
+
+### SATISFIED: NO
+
+The simulator's MAE of 11.2 is about a fifth of the 60-point scale, and it is larger than the gaps between several candidates (e.g., joint vs joint-T1T3). Its two biggest errors are systematic: it treats joint runs like single-T1 runs, and it was trained mostly on pre-cold-polar arms. Use it only to flag regimes. Choose the next arms from measured joint results and the Q1 trajectory fits.
