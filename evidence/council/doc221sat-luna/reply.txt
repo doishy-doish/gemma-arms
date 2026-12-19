@@ -1,0 +1,5 @@
+100032 parameters; E64; n=60.
+
+Not saturated: the missing mechanism is an **explicit arithmetic-unit inductive bias**—for example, constrained/sparse addition and multiplication units, rather than a generic KAN or tree architecture. Such units have been studied for arithmetic extrapolation, but I found no direct evidence establishing their advantage at this exact 100k-parameter setup. <citation src="14"></citation>
+
+SATISFIED NO
