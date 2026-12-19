@@ -1,0 +1,66 @@
+| Quantity | Value | Basis |
+|---|---|---|
+| S1ctl sorted values | 0, 0, 38, 46 | Input {0,38,46,0} |
+| S1ctl median | **19** | Mean of middle two: (0+38)/2 |
+| S1ctl fresh60 ≥35 | **2 of 4** | 38 and 46 pass |
+| S1ctl rate | **50%** | 2/4 |
+| S1ctl mean | 21 | 84/4 |
+| S1ctl population SD | **≈21.19** | √449, with deviations −21, −21, +17, +25 |
+| cw3000 control median | 58 | Sorted 31, 57, 58, 58, 60; middle value 58 |
+| cw3000 control rate | 80% | 4 of 5 pass (58, 57, 58, 60) |
+| Adopted train cells | 6 | 3 (opw3) + 2 (S1rep) + 1 (nurture) |
+| Adopted builds | 0 | Flag-bundle build deferred |
+
+## Q1: Adopted-plan inputs
+
+**The adopted-plan inputs are confirmed.** The S1ctl median is **19** and the rate is **50%**. The control median of **58** is also confirmed. The parameter budget (≤100,032) cannot be verified from the given dimensions alone, because the architecture formula is not provided.
+
+The S1ctl spread is the important finding. The population SD (≈21.19) is larger than the median, so one seed per condition cannot separate a real effect from seed noise on this evidence. That matters for Q4.
+
+---
+
+## Q2: Beat attempt
+
+**The only feasible strict beat is fewer train cells with all six goals kept.** Two of the three rubric routes are closed:
+
+- **More goals:** all six goals (G1–G6) are already covered, so a seventh goal would need a new claim, not a relabeled one.
+- **Fewer builds:** the adopted plan already has **0** builds, so "<1 build" cannot be beaten.
+
+The candidate is a **5-cell plan**: opw3@4500 ×3 seeds {9205, 9223, 9401}, S1rep ×1 {9208}, and nurture loop4lr9228bin +1500@lr0.0005 ×1. The dose curve, G5 control, eval-only clamp jobs, bign300, and free CKA on 188 dumps are unchanged.
+
+| Goal | Served by (5-cell plan) | Falsifier | S11 forecast (my prior, not data) |
+|---|---|---|---|
+| G1 span | opw3 ×3 vs S1ctl | Span-up not seen on ≥2 of 3 opw3 seeds vs control median 19 | Median above 19: 65%; at or below 19: 35% |
+| G2 dose | trajMarks criterion step, all runs | Any run never reaches own55≥18 | All 6 runs reach criterion: 80%; 5 of 6: 15%; fewer: 5% |
+| G3 employment | Eval-only clamp on/off pair | Clamp on/off difference within the seed spread | Measurable gap: 50%; no gap: 50% |
+| G4 subtraction | S1rep ×1 vs S1ctl | Single-seed gap smaller than S1ctl SD (≈21.19) | Gap larger than SD: 30%; smaller: 70% |
+| G5 nurture | Nurture loop vs cw3000 control median 58 | Nurture median not above 58 | Above 58: 45%; at or below 58: 55% |
+| G6 representation | CKA on existing 188 dumps | Not computable on the dumps | Computable: 95%; not: 5% |
+
+**Caveat:** G4 is the weak point. Going from 2 replicates to 1 removes the seed check that the S1ctl spread shows is needed. This plan wins on the rubric's cell count but gives up statistical power on G4. The chair should decide whether that trade is acceptable.
+
+---
+
+## Q3: Rejected alternative
+
+**The strongest alternative I rejected is the Luna 9-cell G6-build plan.** It is rejected because it has one build where the adopted plan has zero, and 9 cells where the adopted plan has 6. Both count against it under the rubric. Its build cost is the reason the flag-bundle was deferred in the first place.
+
+---
+
+## Q4: Weakest adopted-plan assumption and kill-test
+
+**The weakest assumption is that one S1 seed is enough for the G4 subtraction, and the adopted plan's S1rep ×2 replicate is what protects it.** The S1ctl spread (SD ≈21.19 against a median of 19) suggests seed noise is large.
+
+The cheap kill-test is free: use the existing 188 dumps to estimate within-condition seed SD for S1 conditions. If that SD exceeds half the expected effect, the single-seed plan fails G4 and the adopted 6-cell plan stays.
+
+A second, cheaper check is for G2: confirm from the opw3 pilot logs that all runs reach own55≥18. If any run does not, the dose goal loses coverage in both plans.
+
+---
+
+## Q5: Satisfied with the adopted plan?
+
+**I am not satisfied with the adopted plan as maximal.** I found a feasible 5-cell plan that keeps all six goals. It is only a conditional beat, because it fails if the G4 kill-test shows single-seed noise is too large. Adoption should wait for that test.
+
+**Verdict: BEATEN (conditional on the G4 kill-test). SATISFIED: NO.**
+
+*I'm an AI, not a statistician, and the S11 probabilities above are my own estimates rather than measured results.*
