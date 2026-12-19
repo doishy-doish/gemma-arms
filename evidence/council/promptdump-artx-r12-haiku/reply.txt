@@ -1,0 +1,38 @@
+VERIFY: delivered params = 100,032; E=64, H=2, D=32, F=170, V=13; fresh60 n=60 items. I'm working from your brief and can't check these numbers or the banked results myself.
+
+## 1. Next step after wave 29
+
+**Run the checkpoint-continuation retention test on the ignited bins (loop4ws 9228 and 9223).** Ignition is established, but no retention data exists yet. The ws0.35 threshold refinement adds less, since the scale threshold is already bracketed between 0.25 and 0.5.
+
+- **Instrument:** fresh60 accuracy at checkpoints during low-lr continuation, plus per-unit participation and drop logged at each checkpoint.
+- **Falsifier:** fresh60 falls back below the W27 ignition criterion within the continuation window, or the 9223 bin's ignition doesn't reproduce.
+- **Seed set:** 9228, 9223, and at least three fresh seeds, so the result isn't specific to one initialization.
+
+## 2. V3.1 and ignition styles
+
+**Per-unit part+drop is the right core, but "employed" should depend on style.** A diffuse ignition (loop4) and a sparse single-point-of-failure ignition (ws) can both show part-drop correlations of .52–.74 while meaning different things. Use a concentration index on drop, such as top-k share of drop:
+
+- **Diffuse:** employed when drop is spread across many units, so a multi-unit criterion applies.
+- **Sparse SPOF:** employed when the top unit accounts for most of the drop, and the baseline-≥20 requirement applies.
+
+**Intervention:** clamp the top-participation unit (set it to its mean activation) in the ws0.25_9228 cell.
+
+- **Control:** clamp a random unit with matched participation.
+- **Falsifier:** if clamping the top unit doesn't reduce fresh accuracy even though drop predicted 58/58 dependence, the drop measure is invalid for this style.
+- **Seeds:** 9228, 9223, and one new seed.
+
+## 3. Is mul ignition solved?
+
+**Not yet. Ignition is reproducible across levers, but its robustness isn't established.** Several gaps remain:
+
+- **Sample size:** n=60 gives roughly ±12 percentage points of uncertainty near 50% accuracy, which is too wide to separate close cells.
+- **Seed variance:** five or more levers rescuing the dead set says the dead set is recoverable, not that ignition is stable across seeds.
+- **Retention:** nothing yet shows ignited units stay ignited under continued training.
+- **Held-out generalization:** fresh60 is the only evaluation set referenced.
+- **Scope of the subtraction result:** closed at 100k means only at this parameter count.
+
+Remaining value is in retention, consolidation, and the employment structure, with seed replication as a prerequisite.
+
+## 4. Satisfied?
+
+**NO.** The missing items are seed replication of ignition (at least five seeds per style), a held-out evaluation larger than n=60, and the retention result from item 1. Any of these could change the next build.
