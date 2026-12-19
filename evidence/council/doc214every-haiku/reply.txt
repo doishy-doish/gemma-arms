@@ -1,0 +1,45 @@
+## Verdict: SATISFIED: NO
+
+Training every approach at once does not meet the council's bar. With a 60-item eval and a fresh ceiling of roughly 47 to 53 of 60, the run can't tell you which component did the work or whether the components interfere with each other.
+
+## Verification
+
+I can't read your trainer, so I can't independently confirm the checksum or the eval setup. As you stated them, the checksum is **100032 parameters** and the held-out set is **E64 with n = 60**. Those numbers are consistent with the banked fresh ceiling of about 47 to 53 of 60. Please confirm both against the trainer's own output before relying on them.
+
+## Missing approaches for addition-to-multiplication at 100k
+
+The inventory covers positional schemes, output formats, loop depths, optimizers, and EMA/snapshot tricks, but it leaves out several things that matter for multiplication:
+
+- **Scratchpad or partial-product formats.** Multiplication is much harder than addition without intermediate steps. Writing out partial products and carry digits explicitly is probably the single largest missing lever.
+- **Curriculum over operand length.** Ramping from short to long operands is absent from the inventory and is standard for length generalization.
+- **Per-column index hints.** Explicit digit-column indices are a different mechanism from the stagger, signal, and ID positional schemes already listed.
+- **No positional encoding (NoPE) as a control.** Without it you can't tell whether any positional scheme is helping at all.
+- **Operand-alignment or padding conventions.** Right-aligning or zero-padding operands changes what the positional scheme has to learn.
+- **Data-mix ratio across lengths.** The share of long-operand examples in training is a separate dial from format choice.
+
+## Top 3 build candidates by evidence strength
+
+| Rank | Candidate | Why it ranks here | Caveat |
+|---|---|---|---|
+| 1 | **Position coupling (2405.20671) / Abacus (2405.17399)** | Both target digit-aligned positions for arithmetic, and coupling reports generalization from 1 to 30 digit training up to 200 digits. | The results are for addition, and your stagger, signal, and ID positions only partly overlap with these schemes. |
+| 2 | **ALGA right-to-left autoregression (2406.00075)** | It reports 2-digit training generalizing to 1000 digits at 100%, and it matches your reversed format (T2). | Those results are for addition. Your T2 may already capture part of the benefit, so the marginal gain is unclear. |
+| 3 | **Looped transformers for length generalization (2409.15647)** | It is directly relevant to your K1 to K4 loop inventory. | Depth looping may help more with iterated computation than with the digit-wise carry structure multiplication needs. |
+
+Your own banked result, EMA-slow ignition at 9 of 10, is already a positive signal. Adding more training tricks on top of it is lower priority than testing it against a clean baseline.
+
+## Biggest flaw in the coverage hypothesis
+
+Yes, dilution is a real problem, but the deeper flaw is confounding. With everything trained together, a gain or a loss cannot be traced to any one component, and a component that hurts could be masked by one that helps. The 60-item eval makes this worse. At around 0.8 accuracy, the binomial standard error is about 5 items, so most differences you'd see between configurations are within noise. The tern result of 0 of 60 is also a warning: round-robin mixing with a format that fails outright may be actively pulling the shared weights in a bad direction.
+
+## Forecasts per build candidate
+
+These are my estimates from the evidence above, not measured results.
+
+- **Position coupling / Abacus:** build first. It is the most promising positional change, and a clean ablation against the current stagger, signal, and ID schemes is cheap.
+- **ALGA right-to-left:** build second, but only as a direct comparison with T2 on the same eval. Skip it if T2 already matches it.
+- **Looped length generalization:** skip for now. It overlaps heavily with the K1 to K4 loop sweep already in the inventory.
+- **Scratchpad partial products (not in the inventory):** build first alongside the positional work. It is probably the largest single gain for multiplication, and it is missing entirely.
+- **Curriculum over operand length:** build after one baseline is locked in.
+- **Ternary format (T3) and the full round-robin mix:** skip until the single-format baselines are in place.
+
+A practical next step is to lock one baseline, then change one factor at a time against it, with the eval enlarged beyond 60 items so differences of a few items become visible.
