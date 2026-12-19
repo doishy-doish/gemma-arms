@@ -1,19 +1,52 @@
-The decision-relevant signal is the **in-domain gate**, not the prior floor-level ThinkAct results: those tested a different bundled intervention. Reversal is a clean, testable change, and prior arithmetic work gives it a rationale—but not a guaranteed win for this 100k-parameter finetuned model. In particular, findings across formats and training setups do not justify treating “reverse helps” as universal. <citation src="1"></citation>
+## Q1 — Recompute
 
-**Critic.** Steelman **B (dose):** 600 updates may simply be too little to move the weakest addition slice; a direct 2,400-step run tests that explanation without changing the target format. I would still kill the broad claim that self-generated think-refine-act is the next fix: the corrected follow-up was negative, and trace supervision learned formatting without arithmetic. STaR’s result does not rescue that claim: it bootstraps from usable correct rationales, a condition the floor-level TinyLM results do not establish. <citation src="11"></citation>
+Using the S11 bins, I interpret “rate” as the fraction of cases with span-up **at least 30%**. Sorted values are \(20,49,52,56,58\), so the median is \(52\). Four of five values are at least 30%, giving a rate of \(4/5=0.8\).
 
-**Improved design.** Run A as a strictly paired, format-only experiment: same frozen parent, training examples, token budget, seeds, optimizer, and evaluation set; only reverse the answer digits. Preserve per-seed results and separately report units-digit accuracy, invalid-output rate, and both orientations. The falsifier is a reversed arm that fails to beat direct on the preregistered fresh in-domain exact-match set. Cost is 3 seeds × 2 arms × 600 updates = **3,600 update-equivalents / 57,600 target positions**. CPU-minutes cannot be computed from the supplied receipts; at 1 second/update it would be **60 GH CPU-minutes**, scaling linearly with measured seconds/update. Forecast versus the direct arm: **+3 percentage points**, below the promotion bar.
+| Measure | Calculation | Result |
+|---|---|---:|
+| Rate | \(4/5\) values are \(\ge 30\%\) | 0.8 |
+| Median | Middle of \(20,49,52,56,58\) | 52% |
 
-| Decision | Preregistered rule |
-|---|---|
-| **PROMOTE** | In-domain paired delta ≥ **+5 pp**, 95% CI lower bound > 0, positive on at least 2/3 seeds, and invalid-output rate no more than 1 pp worse. |
-| **HOLD** | In-domain delta > 0 but promotion criteria are unmet; keep the result exploratory and do not expand the recipe. |
-| **KILL** | In-domain delta ≤ 0, or invalid-output rate is >2 pp worse. |
+If “rate” uses a different threshold in the annex, that threshold isn’t included here; the median is unaffected.
 
-**Power arithmetic.** With 512 paired units, two-sided α=.05 and 80% power, the approximate minimum detectable paired difference is \(2.8\sqrt{q/512}\), where \(q\) is the discordant-pair fraction. At the maximum discordance ceiling \(q=1\), that is about **12.4 pp**; the approximate threshold for mere 5% significance at that ceiling is **8.7 pp**. Lower discordance makes the detectable absolute effect smaller, but the actual \(q\) is not supplied—so a modest effect may remain invisible.
+## Q2 — R13 vs. doc312 practice
 
-**Mini-forecast.** For reversed A at 600 steps, I predict **12–25% in-domain exact**, with **55% probability** of beating direct on the gate. The single measurement that would change this forecast most is the **reversed-minus-direct units-digit accuracy delta**: units are the known bottleneck, so a clear units-slice gain would move the exact-match forecast upward.
+These ratings assume R13 actually shares controls and uses interpretable contrasts within one gated candidate. Without that, batching can make attribution worse.
 
-**Satisfaction: NO.** Exact CPU-minute cost needs measured seconds/update; exact primary-test power needs the fresh in-domain test-set size and sampling plan. These are the open questions.
+| Dimension | R13 vs. one-question waves | Reason |
+|---|---|---|
+| Cells | Better, conditionally | Shared controls can avoid duplicating cells across separate waves. |
+| Wall-clock | Better, conditionally | One gated candidate avoids serial build/roll cycles. |
+| Attribution | Worse unless contrasts are isolated | Multiple toggles in one candidate can confound effects and interactions. |
+| Falsifiability | Better | Pre-registered, per-question falsifiers make “what would disprove this?” explicit. |
 
-**Vote / unconditional flip:** My vote is **run A; do not revive ThinkAct or spend 2,400 steps on B yet**. I flip to promoting reversal if the preregistered result meets every PROMOTE threshold; I flip against it if the result meets KILL.
+## Q3 — One-wave design
+
+Use **one parameter-capped, gated candidate**—at most 100,032 parameters, no MoE—with clamp, opw3, and S1sub flags represented as distinct arms in the same build. Evaluate all arms on the same predeclared unseen-case panel. Record span-up, dose-to-criterion, and nodes employed/recycled for every cell. Include matched controls so each effect is a contrast, not a comparison across unrelated runs.
+
+The distributions below are **planning forecasts**, not measured results. They represent the probability that unseen-case span-up lands in each bin; each row sums to 100%.
+
+| Open question | Cells / contrast in the wave | Endpoint | Pre-registered falsifier | S11 forecast: <30% / 30–60% / >60% |
+|---|---|---|---|---:|
+| Does clamp employment help on existing bins? | Clamp-off and clamp-on at cold1500 and cold4500, matched to the same cases | Clamp-on minus clamp-off span-up; dose-to-criterion and node counts as cost measures | No positive paired span-up change on either bin, or any gain requires exceeding the parameter cap | 50% / 35% / 15% |
+| Does opw3 at 4500 extend the dose response? | Matched opw3 and control at 4500, with the existing 1500 anchor | Span-up at 4500 and change in dose-to-criterion | No improvement over the matched control at 4500, or the extension fails to reduce dose-to-criterion | 30% / 45% / 25% |
+| Does S1sub replicate? | S1sub and matched S1 control on the same unseen cases | Replicated span-up and dose-to-criterion | S1sub fails to beat its matched control, or the effect does not reproduce across the predeclared cases | 45% / 40% / 15% |
+
+Each condition also yields both the span-up and dose-to-criterion readouts, so the wave tests more than one claim per cell. Keep the contrasts and falsifiers fixed before unblinding; otherwise the saved wall-clock comes at the cost of attribution.
+
+## Q4 — Efficiency audit
+
+These are **candidate** inefficiencies visible in the supplied receipts; I can’t confirm they are distinct from doc314’s I1–I8 without seeing that list.
+
+| Candidate inefficiency | Receipt pointer | Why it matters |
+|---|---|---|
+| Clamp implementation appears to have incurred cost without a consuming evaluation | `cad927fb` (clamp in base lineage); supplied note says consuming wave was never run | The feature was present in the lineage, but no stated experiment estimates its effect. |
+| Serial build/roll progression may impose avoidable wall-clock | doc312 practice (one-question waves, serialized builds); lineage `c9294c0e → cad927fb → 744fb563 → e15ad110` | If each stage required its own gated build, a shared, well-contrasted candidate could reduce serial overhead. |
+
+## Q5–Q6
+
+**Q5: NO.** The unused clamp and serial progression are enough to withhold satisfaction; the supplied evidence does not establish an efficiency gain on unseen cases or dose-to-criterion.
+
+**Q6: Weakest/misapplied wisdom receipt:** fractional-factorial screening, if treated as confirmation rather than screening. It can help combine factors, but aliased effects or interactions would undermine attribution here unless the chosen contrasts make them estimable. Its use should guide the wave design, not substitute for a clear per-question falsifier and interpretable matched comparisons.
+
+**SATISFIED: NO — Flip condition:** change to YES only when a single gated, within-cap wave gives attributable, replicated unseen-case span-up or dose-to-criterion gains, while accounting for nodes employed/recycled.
