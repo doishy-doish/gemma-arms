@@ -1,0 +1,28 @@
+**Verification:** I’m taking the setup as **100,032 parameters**, trained from scratch, with **E64, n=60**. The wave-1 figures—MTP 0.3 near the top, loop-4 working, and roughly 52–54/60—are your reported results; I can’t independently verify them from the prompt.
+
+### Missing mechanisms worth adding
+
+The list is broad, but I wouldn’t call it saturated. I’d add these:
+
+- **Abacus-style digit-significance embeddings**, plus **input injection** at recurrent steps. Position coupling is related, but this is a distinct implementation to test. Abacus-style embeddings combined with input injection and looping have shown strong length-generalization results in addition experiments; that’s promising evidence, not a guarantee for your exact setup. <citation src="1"></citation>
+- **Index hints and random spacing** as separate format ablations. They’re not quite the same as reversing, coupling positions, or using multiple formats.
+- **Explicit per-step supervision across loop depth**: supervise intermediate recurrent states, not just the final output or a fixed number of passes. Adaptive-depth looped Transformers have improved length generalization on arithmetic and other iterative tasks. <citation src="3"></citation>
+- **Output-parallel or position-wise prediction heads** as an alternative to purely autoregressive digit generation. This tests whether serial decoding, rather than the learned arithmetic, is limiting accuracy.
+- **Train-on-shorter, evaluate-on-longer length splits** as a first-class experimental axis, with exact-length and carry-chain breakdowns. Same-length test accuracy does not establish length generalization; small-transformer arithmetic studies have found that extrapolation to longer operands remains difficult. <citation src="7"></citation>
+- **Ablations of supervision and format**, not just adding more: test whether scratchpad/state labels improve the learned procedure or merely make the training target easier. Intermediate-step supervision has helped sample efficiency, but extra tokens and noisy intermediate labels can also be costly. <citation src="6"></citation>
+
+### What I’d cut or demote
+
+I wouldn’t spend the next wave on the whole combinatorial list. For a 100k-parameter, 60-example evaluation, I’d **demote** CRT/Turing-program decomposition, NTM/SSM/KAN/tree-recursion alternatives, multi-base and many-operator expansion, and tool routing. Those are separate research directions or substantially different solver setups—not the cleanest way to improve this tiny model’s arithmetic score.
+
+I’d also stop broad optimizer sweeps for now: keep the best-supported optimizer setup fixed and use the budget on repeated seeds and targeted ablations. Don’t cut majority vote or a verifier entirely, but treat them as evaluation-time add-ons; they can obscure whether the model itself improved.
+
+### Three builds to fire next
+
+1. **Best-current baseline, repeated across seeds:** MTP 0.3 + loop-4 + the strongest existing format. First establish whether the reported 52–54/60 is stable; then vary only MTP weight or the auxiliary-loss schedule. This is the highest-priority run because it starts from your own best evidence.
+2. **Position/recurrence ablation:** Hold the data and training fixed; compare current coupling against Abacus-style significance embeddings, then add input injection to the stronger variant. Keep loop-4 fixed initially so the result isolates the change. Position-aware embeddings and looping have direct arithmetic length-generalization support. <citation src="1,4"></citation>
+3. **Explicit algorithm-state supervision:** Use a compact, exact per-column carry/state target with staged supervision across passes; compare against the same run without those auxiliary targets. Measure exact-match accuracy and errors by carry pattern, not only aggregate score. Reversed formatting and accurate intermediate steps have helped small transformers learn arithmetic, though the gain should be tested at your parameter scale. <citation src="6,14"></citation>
+
+**Forecast:** I’d expect the best near-term gain from a controlled combination of your current winning setup with a position/recurrence ablation—not from adding more task families or model classes. I would not forecast a specific score without comparable multi-seed results.
+
+**SATISFIED: NO.** The list is extensive, but several meaningful mechanisms and evaluation controls remain untested.
