@@ -1,0 +1,29 @@
+**Not saturated.** Three mechanism families are missing from the enumerated axes, so my answer to the saturation check is **SATISFIED NO**.
+
+**VERIFY:** I restate the configuration as **100,032 parameters** and **E64 n=60**. The prompt does not define E64 or n, so I can't confirm them beyond repeating them. If E64 means embedding dimension 64 and n is the training operand length, that should be stated in the round notes.
+
+## (1) Missing mechanisms
+
+The enumeration covers positional schemes, formats, tokenization, passes, optimizers, teaching, data, architecture, selection, and decomposition. It does not cover these three:
+
+- **Teacher distillation.** Logit or attention-map distillation from a larger model, or from a RASP-compiled or hand-built model, is not listed. It is a distinct signal from the "teach" axis, which concerns the training target and schedule rather than a teacher's soft outputs.
+- **Outcome-reward RL fine-tuning.** Policy-gradient or GRPO-style updates that use a verifier's exact-match reward after supervised pretraining are missing. This differs from the "refinement+verifier" selection axis, which works at inference time and does not change the weights.
+- **Cross-task transfer or mixed pretraining.** Multi-task training with related algorithmic tasks such as sorting, counting, or copying, so that carry-like computation is shared, is not listed. The data axes cover curricula within arithmetic but not transfer from other tasks.
+
+A minor candidate is sparse routing (MoE keyed by digit position). It is a weaker gap and could be folded into "column-shared."
+
+## (2) Top-5 builds for addition to multiplication at 100k
+
+These are ranked by evidence strength for multiplication specifically, from my own knowledge of the literature rather than a fresh search. Multiplication is harder than addition because long-range dependencies between partial products are hard to learn from the answer alone, so the ranking favors intermediate supervision.
+
+| Rank | Build | Why it ranks here | Main risk |
+|---|---|---|---|
+| 1 | Reversed format with partial-products scratchpad, plus per-step loop supervision | Small-transformer studies found that reversed operands with explicit scratchpad steps made multiplication learnable, where direct answers failed. Per-step supervision targets the long-range dependencies. | Longer sequences raise compute cost at 100k. |
+| 2 | Operand-masked loss with per-digit-state auxiliary targets (teach axis) | Supervising carries and intermediate digit states directly addresses the same dependency problem as rank 1, without changing the output format. | The auxiliary targets need careful design so they don't conflict with the answer loss. |
+| 3 | Abacus or index-hint positional embeddings with reversed format | Strong length-generalization evidence on addition. Aligning digit positions should carry over to the operand alignment that multiplication needs. | Gains on addition may not fully transfer to two-operand products. |
+| 4 | Refinement plus verifier with majority vote at inference | Cheap and model-agnostic. It raises exact-match accuracy without retraining, so it is useful as a measurement layer for the other builds. | It does not teach the model the algorithm, so it hides failures rather than fixing them. |
+| 5 | RASP-compiled initialization | Gives a known-correct starting point that helps length generalization and works as a diagnostic upper bound for what the architecture can represent. | Compiled circuits can be brittle, and training may drift away from them. |
+
+Tool routing is useful as an exact baseline for reporting, but it does not test whether the model learned arithmetic, so I would not count it toward the five.
+
+Before the round, I'd ask the council to confirm what E64 and n=60 refer to, so the rankings can be checked against the right setup.
