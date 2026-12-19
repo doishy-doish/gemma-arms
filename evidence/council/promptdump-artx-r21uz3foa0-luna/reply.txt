@@ -1,0 +1,9 @@
+| Question | Audit result |
+|---|---|
+| **Q1 — Parameter count** | **Confirmed:** \(832+64+832+2(64+12{,}288+4{,}096+64+10{,}880+10{,}880+10{,}880)=100{,}032\). It exactly meets the stated cap. |
+| **Q1 — S1ctl population SD** | **Not independently recomputable:** the annex’s four observations are not included. If the stated \(21.19\) is correct, then \(16\text{ pp}<21.19\text{ pp}\). That confirms the chair’s numerical comparison, but by itself does not establish statistical power or prove that a single-seed test cannot resolve G4; that depends on the specified decision rule and test design. |
+| **Q2 — Strict beat** | **None demonstrated in the supplied record; none can be ruled out.** The claimed resource bounds rule out a beat that requires more goals, fewer than six cells, or fewer than zero builds, but do not establish that no same-budget plan can strictly outperform the adopted plan. The annex, goal definition, falsifier, and meaning/evidence for “S11” are missing, so I cannot provide a valid S11 receipt. |
+| **Q3 — Rejected alternative** | The only alternative identified here is the five-cell plan with a single S1rep. The supplied chair receipt says it fails G4 because the required \(16\) pp is below S1ctl’s \(21.19\) pp population SD. That is a **conditional kill**, not an independently verified one without the annex and decision rule. |
+| **Q4 — Maximality** | **Not established.** The adopted plan saturates the stated cell/build constraints, but that alone does not prove it is maximal on the other goals. |
+
+**Final: UNBEATEN on the evidence supplied; SATISFIED NO** — “unbeaten” here means no valid strict beat was shown in this record, not that maximality was verified.
