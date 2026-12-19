@@ -1,0 +1,9 @@
+delivered params = 100,032; E=64, H=2, D=32, F=170, V=13; fresh60 n=60 items.
+
+1. **Next-lever ranking:** (1) ema999+lr05 combo, testing the known levers’ interaction; (2) ema999@4500, already queued on resistant 9228; (3) ema0.9999; (4) init-scale; (5) homsteps-at-mul; (6) S2 borrow-trace. Treat the combo as a hypothesis, not an established win. Run the combo and 4500 dose as separate arms before combining more changes.
+
+2. **“Employed”:** Keep participation floor **and** a nonzero causal drop; matched-content correlation alone is insufficient. Measure the drop at the downstream readout, so effective coupling is captured in the causal test—not as a raw-weight criterion. Report per-seed distributions and flag a single-point-of-failure when gains depend on one seed. **Instrument:** paired intervention/ablation measuring downstream readout change, alongside participation. **Falsifier:** participation passes but the per-seed causal-drop distribution remains zero (or fails the preregistered minimum); the current block-1 median-zero result already rejects matched-partner content as sufficient.
+
+3. **Seed set:** Use paired runs on 9220, 9227, 9223, and 9228; these are the named run IDs, not confirmed random-seed IDs. Keep fresh60 (60 items) as the held-out item set. Actual seed IDs are missing and should be recorded before comparison.
+
+**SATISFIED? NO.** Wave24’s 9228 probe, the warm-addition/init confound, and the S1-vs-S2 decision can still change the next build/wave.
