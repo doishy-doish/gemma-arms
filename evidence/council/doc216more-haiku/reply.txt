@@ -1,0 +1,42 @@
+**SATISFIED: NO.** The council question is only partly answered. I have not verified the 12 external arXiv IDs or run anything, so the ranking below is reasoning from your banked results, not measured outcomes.
+
+**VERIFY (as you stated):** checksum 100032 parameters; E64 evaluated on n=60. I'm restating your values, not independently checking them.
+
+## Approaches not in your list
+
+Each of these targets a mechanism that your trainer axes (position, format, loop, optimizer, teacher, MTP) don't cover.
+
+| # | Mechanism | Why it might help at 100k | Axis not covered |
+|---|---|---|---|
+| 1 | **Tokenization: digit-split vs. chunked (base-10^k) vs. single-token numbers** | Changes how many digit-steps a carry must cross and how much work each token does. | Tokenization |
+| 2 | **Carry-chain-length upsampling** | Trains on the rare long carry/borrow chains that dominate errors on held-out lengths. | Data sampling distribution |
+| 3 | **Inverse-operation augmentation** (a−b=c ⇔ a=b+c; a÷b=q ⇔ a=q·b+r) | Gives subtraction and division data from addition-type triples, sharing circuits. | Data design |
+| 4 | **Auxiliary carry-bit heads** (supervise hidden carry state, not only output digits) | Forces an explicit carry representation the output loss alone may not produce. | Objective |
+| 5 | **Partial-product supervision for ×** | Adds intermediate targets for the digit-by-column products, so multiplication decomposes into learnable steps. | Objective |
+| 6 | **Column-shared weights** (one small block applied per digit column, with a column index) | Hard-codes the column-wise structure of addition as an inductive bias. | Architecture |
+| 7 | **Cyclic / Fourier digit embeddings** | Puts digit values on a circle, which suits mod-10 carries and is known to help modular-arithmetic grokking. | Embedding init |
+| 8 | **Residue-number decomposition** (train mod-p tasks, reconstruct via CRT) | Splits the problem into smaller modular tasks that may generalize better than full integer outputs. | Task decomposition |
+| 9 | **Sharpness-aware or flatness-seeking optimizers** (SAM) | Targets flat minima, which may matter for the grokking-style generalization jump. | Optimizer (beyond normon/filt/lion/adam) |
+| 10 | **Operator curriculum** (+ first, then −, then ×, then ÷) | Reuses addition circuits for subtraction before adding harder operators. | Task ordering |
+
+## Top 3 builds, by evidence strength
+
+1. **Replicate and extend emaslow ignite.** This is the only banked effect with a comparison (9/10 vs. 3/10). A one-sided Fisher exact test on those counts gives p≈0.01, but with 10 runs per arm the estimate is fragile. Add seeds before anything else.
+2. **Carry-chain-length upsampling (item 2).** The fresh ceiling of 47–53/60 suggests the model fails on the hard cases, which this targets directly. It is cheap, needs no architecture change, and can be tested against the existing ceiling.
+3. **Inverse-operation augmentation (item 3).** It is also cheap, and it addresses the operators (− and ÷) where the most headroom likely sits. It has no in-house evidence yet.
+
+The external papers closest to these (ALGA right-to-left autoregression, the algorithmic scratchpad with curriculum paper) have **zero in-house evidence** here, so they rank below the banked result even if they look promising on paper.
+
+## Approaches I would cut
+
+- **Ternary format (T3):** Cut. It scored 0/60, so it is a clear failure at this scale, not just a weak result.
+- **Multi-token prediction (mtp/imtp):** Likely harmful for arithmetic. Predicting digits ahead of their carries are resolved pushes the model toward guesses that the carry logic then has to undo. This is a reasoned concern, not a measured result.
+- **Turing-program approach (2407.03310) and KAN grokking acceleration (2405.16658):** Not harmful, but poor cost-to-evidence ratios at this size. The Turing-program approach needs a large compiler effort, and KAN adds parameters and tuning burden to a 100k model.
+
+## FORECAST
+
+- **Build 1 (emaslow replication with more seeds):** Most likely to hold up. I'd expect the effect to survive with more seeds, though its size is uncertain.
+- **Build 2 (carry-chain upsampling):** Plausible gain on the hard cases, and I'd expect it to lift the 47–53/60 ceiling somewhat. The size of the lift is uncertain.
+- **Build 3 (inverse-op augmentation):** Most likely to help subtraction and division, with the least certainty.
+
+Treat these as directional judgments. Each needs the runs you describe before it counts as evidence.
