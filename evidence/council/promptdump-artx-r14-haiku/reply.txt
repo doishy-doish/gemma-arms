@@ -1,0 +1,38 @@
+VERIFY: delivered params = 100,032; E=64, H=2, D=32, F=170, V=13; fresh60 n=60 items. I'm taking these from your receipts and can't check them against the row-files.
+
+## 1. Method and next experiment
+
+**Yes, adopt replication-first.** Seed sd of 10–19 pts is about 2.6–4.9x the ~3.9-pt item noise at n60, so more items can't settle a verdict that seeds are driving. More seeds can.
+
+**Run the coup factorial {stag, coup} x {ws025, plain} x 5 seeds (20 cells).** The mul waves never tested position coupling, and it is the only candidate that changes the mechanism rather than the sampling. Run the cold-track audit alongside it as a cheap check.
+
+- **Instrument:** `--pos coup` on mul. For each cell, record the ignition rate across 5 seeds, the per-seed ignition flag, median, and seed sd, all scored on fresh60.
+- **Falsifier:** coup does not beat stag by at least 0.4 in ignition rate, or coup's seed sd is no lower than stag's. Five seeds only detect large effects, so a smaller true effect would be missed.
+- **Seed set:** 9223, 9205, and 9228 (hardest pooled, most discriminating), plus two seeds drawn at random before any run. Record the draw first.
+
+## 2. Re-ranking under the variance decomposition
+
+| Lever | Variance it targets | Rank | Reason |
+|---|---|---|---|
+| Coup (position coupling) | Mechanism: mean and seed sd for mul | **1** | Only lever that could change the mechanism; affordable at 5 seeds |
+| Clamp (as defined in r13) | Seed-driven ignition | **2** | Acts on the dominant term; needs 5 seeds to test |
+| bign (n300) | Item noise, 3.9 to about 1.7 pts | **3** | Shrinks the smallest term; only useful once seed count is fixed |
+
+Under this decomposition, r13's order (n300 before clamp) is reversed. Clamp is worth more than bign, and coup is worth more than both.
+
+## 3. Effective measurement resolution
+
+- **Item sd:** about 3.9 pts at n60, roughly 1.7 at n300.
+- **Seed sd:** 10–19 pts per config.
+- **Prior waves (1 seed per cell):** a cell gap under about 2x seed sd (roughly 20–38 pts) cannot be resolved.
+- **Proposed 5 seeds per cell:** the standard error of a cell median is seed sd / √5, about 4.5–8.5 pts. A two-cell gap then resolves at roughly 12–24 pts.
+
+**Downgraded claim:** I don't have the w24–32 claim text, so I can't name one with confidence. The class most exposed is any single-seed, median-fresh ranking of mul configs in w24–32 with a gap under about 20 pts. Send the exact wording and I'll name the specific claim.
+
+## 4. SATISFIED
+
+**NO.** Missing items:
+- (a) the exact w24–32 claim text, to name the downgraded item;
+- (b) a smoke-test confirmation that `--pos coup` runs on mul;
+- (c) the cold-track audit result;
+- (d) the pre-registered seed draw for the two random seeds.
