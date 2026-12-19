@@ -1,0 +1,9 @@
+VERIFY: delivered params = 100,032; E=64, H=2, D=32, F=170, V=13; fresh60 n=60 items.
+
+1. **After W27, prioritize loop4lr mul-consolidation.** Instrument matched checkpoint trajectories: fresh60 marks at the same training steps, plus a delayed/post-training retention readout; compare against the best matched mul baseline. Seed set: **9223 and 9228**, paired with identical controls. Falsify if loop4lr does not improve the paired fresh-mark result **and** retain the gain at the delayed readout. W27’s ws results could change this ranking, so don’t lock the follow-on before seeing them.
+
+2. **Accept subtraction closure for now.** Neither plain nor borrow-trace subtraction earns another slot ahead of mul work. Reopen only for a materially distinct encoding/co-training intervention that beats a preregistered subtraction baseline on held-out seeds and fresh60, with the gain persisting—not merely a new format name or isolated mark.
+
+3. **V3 is suggestive, not settled.** Wave24’s participation/drop/coupling separation and correlations support the account, but correlation patterns do not establish that the proposed decomposition predicts outcomes beyond this wave. Missing: an independent, preregistered test of the combined v3 measures against later fresh-mark and retention outcomes, with the SPOF call made before seeing results.
+
+4. **SATISFIED? NO.** W27 results could change the next build, and v3 still needs that out-of-wave validation.
