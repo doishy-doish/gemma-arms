@@ -1,0 +1,11 @@
+VERIFY: delivered params = 100,032; E=64, H=2, D=32, F=170, V=13; fresh60 n=60 items.
+
+Q1. W33′ stag+ws025: mean = (59+57+58+58+59)/5 = 58.2; population SD = √[(0.8²+1.2²+0.2²+0.2²+0.8²)/5] = √0.56 = 0.748, or 0.7 to one decimal. [doc296]
+
+Q2. Unsupported: “A … 20 cells, no build” is not established by the annex; the stated design implies 15 cold cells, but the warm-control cell count/build status is not documented here. [UNVERIFIABLE-FROM-ANNEX] Row-file claims: UNVERIFIABLE-FROM-ANNEX.
+
+Q3. Against A: dose at 1500 and 3000 reportedly gives the same ignition-step distribution, so spending 20 cells on dose may map margin rather than resolve recovery; the cold 31 result could be seed variance. [doc249; doc297] The unrun W5 span is closer to the stated thesis and has been delayed. [UNVERIFIABLE-FROM-ANNEX] **Rank:** B > C > A. Instrument: gated W5 width test, paired against W4; use seeds 9223, 9205, 9228 plus two fixed manifest seeds [first three: doc295; remaining two: UNVERIFIABLE-FROM-ANNEX]. Prediction: W5 median ≤57; falsifier: median ≥60 across five seeds. [ceiling: docs252–297; prediction/falsifier: my forecast]
+
+Q4. Against my ranking: W5 may require a gated build, while the cold 31 result and 4/5 cold+ws025 result leave meaningful cold-condition uncertainty that A could test. [doc297; UNVERIFIABLE-FROM-ANNEX]
+
+Q5. NO — W5 result is missing; instrument: run the gated W5 test and record five-seed outcomes. [UNVERIFIABLE-FROM-ANNEX] Flip receipt: a documented W5 median ≥60 would overturn my B-first ranking. [my criterion]
