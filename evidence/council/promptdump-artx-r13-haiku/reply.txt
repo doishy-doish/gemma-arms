@@ -1,0 +1,32 @@
+I can't verify the delivered-parameter line (100,032; E=64, H=2, D=32, F=170, V=13; fresh60 n=60). I have no access to the wave logs, so I'm treating your receipts as given. If any figure is wrong, the rankings below could change.
+
+## Q1: Next build ranking
+
+| Rank | Option | Instrument | Falsifier | Seed set |
+|---|---|---|---|---|
+| 1 | (a) n=300 held-out, eval-mode build | Fresh-item accuracy with 95% CI, pre-registered threshold bin | Any bin's CI still spans the 50% line, or the 0.25–0.35 threshold window doesn't narrow | New seeds 9306+, disjoint from 9301–9305 and 9228/9223 |
+| 2 | (b) clamp top unit | Fresh-set drop with top unit clamped vs. unclamped | Fresh unchanged after clamp, which invalidates the concentration account for sparse style | Same 9301–9305, plus 9306+ once (a) exists |
+| 3 | (c) existing flags only | None new | None | None |
+
+**(a) is the prerequisite for (b).** At n=60 the margin is about ±12.6pp (1.96·√(0.25/60)), so "fresh unchanged" can't be distinguished from a real 10pp drop. The clamp falsifier only becomes decisive at n=300 (about ±5.7pp). W30 and W31 settle that the effect replicates and persists. They don't settle its size, its threshold location, or whether the clamp changes fresh accuracy beyond noise.
+
+## Q2: Is mul ignition at 100k settled?
+
+**As a directional phenomenon, yes; as a quantified claim, no.** Replication (4/5 on fresh seeds) and retention (4/4) make "ws0.25 ignition at 100k reproduces and survives continued training" hard to dismiss. The n=60 held-out still blocks any claim about magnitude, the threshold location, or a specific accuracy gain.
+
+**Decisive measurement:** an n=300 fresh-seed held-out with a pre-registered threshold bin and CI, run across at least 8 seeds. If the ignition-vs-non-ignition gap holds with a CI excluding zero, the phenomenon is settled at that resolution.
+
+## Q3: Concentration covariate and clamp priority
+
+**Keep concentration reporting-only for v3.1.** Promoting top1/top17 drop share to a formal component before the clamp test is causal risks fitting the metric to the outcome you already see. Pre-register it as a predictor now, and promote it only if the clamp shows the top unit drives the drop.
+
+**Enlargement goes first, then clamp.** The clamp is the stronger test of mechanism, but its falsifier is only valid with enough power. Run n=300 in the next wave, then clamp against it in the wave after. If budget allows, run both in the same wave with the clamp judged against the n=300 CI.
+
+## Q4: SATISFIED?
+
+**NO.** Three items could still change the next build:
+- The n=300 fresh-seed held-out (blocks the threshold and magnitude claims).
+- The clamp-top-unit result (determines whether concentration is causal).
+- The per-position S2 error analysis, which is unrun and could show whether the drop is positional rather than concentration-driven.
+
+I'm not a lawyer or financial advisor, so this isn't a substitute for specialist review if the results inform a commercial or regulatory decision.
