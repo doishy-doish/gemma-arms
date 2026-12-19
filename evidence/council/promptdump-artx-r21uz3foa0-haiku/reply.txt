@@ -1,0 +1,47 @@
+**Q1: The NPARAM sum is exact at 100,032, but I can't recompute the S1ctl popsd because the four seed values aren't in the brief.** The chair's kill-test holds on the arithmetic. The G4 conclusion also holds, and it's stronger than the chair stated.
+
+## Q1: Verification of the chair's kill-tests
+
+| Check | Recomputed | Claimed | Result |
+|---|---|---|---|
+| Non-block terms (tok + ln + head) | 832 + 64 + 832 = **1,728** | 832 + 64 + 832 | **Confirmed** |
+| Per-block sum | 64 + 12,288 + 4,096 + 64 + 10,880 × 3 = **49,152** | same terms | **Confirmed** |
+| Two blocks | 2 × 49,152 = **98,304** | 2 × (…) | **Confirmed** |
+| NPARAM total | 1,728 + 98,304 = **100,032** | 100,032 | **Confirmed exact** |
+| S1ctl popsd | Needs the four raw seed scores | 21.19 | **Cannot verify** |
+| Sample SD (n−1) for comparison | 21.19 × √(4/3) ≈ **24.5** | not stated | Larger, which strengthens the G4 point |
+| Seeds per arm to resolve a 16pp effect at SD 21.19 (80% power, α = 0.05) | d = 16/21.19 ≈ 0.755, n ≈ 2(2.8)²/0.755² ≈ **28 per arm** | 2 replicates | **Shortfall of about 14×** |
+
+The per-block terms match a layout of 64-dim attention with 2 heads of 32, a 64×64 output projection, and three 64×170 matrices, which is consistent with E64, H2, D32, and F170. I'm confirming the sum against the listed terms, not checking the architecture against an annex I haven't seen.
+
+The G4 logic holds. An effect of 16pp is smaller than the seed SD, so a single seed per condition can't separate it from noise. Two replicates don't fix this either, since resolving the effect takes roughly 28 seeds per arm.
+
+---
+
+## Q2: No feasible strict beat of the adopted plan
+
+I couldn't find a strict beat that meets your feasibility rules. The obvious candidate is to fix G4 by spending the two S1rep replicates more effectively, but no within-budget version resolves G4. Getting 80% power needs about 28 seeds per arm, and the plan has 2 replicates. Replacing the 2 replicates with 2 other cells also fails, because it drops the only G4 test and changes the goal set.
+
+The remaining options are the ones you already excluded (more goals, fewer than 6 cells, or builds below 0), or they rely on intermediate bins or clamp-as-train, which you have ruled invalid.
+
+**Falsifier:** A plan that resolves G4 at 80% power within 6 cells and 0 builds would have to show at least 28 seeds per arm for the G4 comparison, and I've shown the adopted plan can't provide that. If the annex shows a much smaller SD than 21.19, the conclusion could change, so that would be the test to run.
+
+**S11 (the stated check):** The G4 result stays unresolved under the adopted plan, and no feasible alternative resolves it either.
+
+---
+
+## Q3: UNBEATEN, with the strongest rejected alternative
+
+**Verdict: UNBEATEN.** The r20u Haiku BEATEN verdict was conditional on the G4 kill-test, and that condition now fails, so the BEATEN verdict doesn't stand.
+
+**Strongest rejected alternative:** Keep the 6 cells and 0 builds, but reallocate the two S1rep replicates into a larger S1 seed set. This is the most natural alternative, and it's rejected because about 28 seeds per arm are needed, which exceeds the budget inside the 6-cell limit.
+
+**Killing receipt:** Seeds per arm needed (≈28) ÷ replicates available (2) ≈ 14×. The G4 test can't be resolved within the plan's constraints.
+
+---
+
+## Q4: Is the adopted plan maximal?
+
+Within your stated bounds, I found no feasible strict beat, so the plan is maximal on the narrow question you asked. This covers only the feasible options I could identify, and I didn't have the full annex or every criterion, so I can't rule out an option I didn't consider.
+
+**Final verdict: UNBEATEN, SATISFIED YES (narrow scope).** The adopted plan doesn't resolve G4 at this budget, and the brief should say so explicitly rather than claim G4 is tested.
