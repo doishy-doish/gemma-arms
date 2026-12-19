@@ -1,0 +1,61 @@
+**As written, doctrine205 is not ready to adopt.** Two items are already practiced under new labels, three are unfalsifiable without numeric tests, and H4 carries the largest risk of false hits.
+
+Verification: the banked claim checksum is **100032**, and the fresh set is **n=60 items**. The 59-job matrix is a separate figure, and I've kept the two distinct. I'm taking the banked measurements as given, not re-deriving them.
+
+---
+
+## Audit by item
+
+| Item | Already practiced? | Falsifiable as written? | Measured harm risk |
+|---|---|---|---|
+| H1 | Partly. EMA-slow and lr tuning already run side by side in the matrix. | **No.** "Specced alongside" has no threshold. | Low. The matrix is cheap, but a representation quota could crowd out tuning that is still binding, such as anneal600. |
+| H2 | Partly. Filt2's 3/3 fresh-set confirmation is already separate from exploration. | **No.** "Highest-information" is never measured. | Medium. A rigid exploration/confirmation split could starve confirmation of portfolio hits like lr-halving. |
+| H3 | Partly. Close-outs already decide runs. | **Partly.** The falsifier and expiry have no numeric form, and "re-examined" has no defined output. | Medium. A short expiry could kill slow-signal lines like EMA-slow before they replicate. |
+| H4 | **Yes.** lr-halving 5/5 was already scored as a portfolio hit. | **Only once a line is fixed before dispatch.** It is not as written. | **High.** Many arms with a loose line inflate hits. |
+| H5 | Likely. Close-outs probably already include narrative reflection. | **No.** Paragraph quality cannot be tested. | Low harm, but high risk of becoming ritual. |
+| A1–A3 | **Yes.** Receipts, bit-exactness, parallel matrix runs, and miss-logged ledgers are in use. | Yes. | None identified. |
+| A4 | Mostly not. | Mostly yes as a ban on difficulty ranking, but "the machine has no excuse" is rhetoric, not a test. | Low to medium. Ignoring cost entirely could waste runs on hopeless hard seeds (ctl9206-10 at 0/5). |
+
+---
+
+## Operational tests that fix the unfalsifiable items
+
+- **H1:** Each wave manifest must contain at least one representation arm, or a written reason none is informative. The audit counts violations.
+- **H2:** Each arm logs a pre-dispatch estimate of how well it discriminates between two live hypotheses. The realized split is recorded after the wave. The exploration share is capped as a fixed fraction of wave jobs, set at dispatch.
+- **H3:** Each commitment record needs three fields: a threshold on a named set (for example, "≤2/5 ignite on fresh n=60"), an expiry counted in waves, and a required disposition. The audit fails if any commitment is open past expiry.
+- **H5:** Replace the paragraph with an assumptions ledger. Each row has the assumption, a named check that could fail it, and its status.
+
+---
+
+## Where H4 could do measured harm
+
+The trainer is deterministic, so a rerun reproduces the same number. Replication has to come from new seeds or fresh items, not repeated runs. A wave of many arms, each with a 5/5 line, will pass by chance more often than the line suggests, and the wave hit then gets counted as a belief change. The EMA-slow result (9/10 vs 3/10, n=10 per group) also fails on hard seeds (0/5), so it should not be treated as settled.
+
+The fix has three parts:
+- Fix each line before dispatch.
+- Count the arms per wave.
+- Use the controls as the null.
+
+A portfolio hit should count as a belief change only after it replicates on the fresh set, following the Filt2 pattern. The clause "gates lock beliefs, never gate trying" is sound, but it must not let untested arms accumulate with no expiry.
+
+---
+
+## One lossless improvement to the weakest item (H5)
+
+**Class: structural (measurement format, not a new rule).** Replace the frame paragraph with a fixed assumptions ledger. Each row states an assumption, a named check that could fail it, and a reversal condition. Status is re-scored at every close-out. This is lossless because every assumption the paragraph would have carried is still stated, now with a test attached.
+
+**Reversal:** If five consecutive close-outs produce no status change in any row, collapse the ledger back to a single line.
+
+---
+
+## Forecast
+
+- **H1:** adopt-amended (add the manifest check)
+- **H2:** adopt-amended (pre-registered information estimate and a fixed exploration cap)
+- **H3:** adopt-amended (numeric falsifier, expiry in waves)
+- **H4:** adopt-amended (fixed line, multiplicity count, fresh-set replication); reject as written
+- **H5:** adopt-amended (assumptions-ledger form); reject as written
+- **A4:** adopt-amended (rank by expected information, with cost only as a budget constraint)
+- **A1–A3:** adopt-all
+
+**SATISFIED: NO** for doctrine205 as written. It would become YES with the amendments above.
