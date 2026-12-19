@@ -1,0 +1,88 @@
+**SATISFIED: NO.** The loop reruns one-question waves on small samples, and one of its lineage's gates rests on a clamp that was never tested. The wave35 median recomputes correctly, but the reported rate of 0.8 cannot be checked from the annex.
+
+## Council r18 audit
+
+Stamp: **r18**
+
+| Question | Result | Status |
+|---|---|---|
+| Q1 wave35 cold1500 recompute | Median **52** confirmed; rate **0.8** not recomputable without the pass threshold | Partly verified |
+| Q2 R13 vs doc312 practice | R13 is **better** on wall-clock and falsifiability, **worse** on attribution | Scored |
+| Q3 batched wave design | Three questions in one 8-cell gated candidate, 40 runs | Proposed |
+| Q4 extra inefficiencies | Two named beyond I1–I8, with receipts | Identified |
+| Q5 satisfaction | **NO** | Stated |
+| Q6 weakest receipt | Fractional-factorial screening (2303.05811) | Identified |
+
+---
+
+## Q1: Wave35 cold1500 recomputation
+
+**The median is 52, which matches the annex. The rate of 0.8 cannot be confirmed because the annex does not state the pass threshold.**
+
+| Step | Work | Result |
+|---|---|---|
+| Sort values | 20, 49, 52, 56, 58 | Five observations |
+| Median | Middle value | **52** (matches) |
+| Mean (for reference only) | (20+56+49+58+52)/5 | 47 |
+| Rate at threshold t | Count of values ≥ t, divided by 5 | Depends on t |
+| Threshold needed for 0.8 | Must satisfy 20 < t ≤ 49 | Only the 20 fails |
+| If t lies in (49, 52] | 52, 56, 58 pass | Rate becomes **0.6**, not 0.8 |
+
+The rate claim is therefore consistent only with a threshold between 21 and 49. The annex should state that threshold explicitly. The parameter budget (E64 H2 D32 F170 V13 ≤ 100,032) also cannot be verified from these dimensions alone, because the formula for the parameter count is not given.
+
+---
+
+## Q2: R13 versus doc312 practice
+
+**R13 wins on wall-clock and falsifiability, and loses on attribution. The loss on attribution comes from confounding when several flags ship in one build.**
+
+| Dimension | doc312 (one question per wave, serialized builds) | R13 (≥2 questions per cell, flags batched in one gated candidate) | Verdict |
+|---|---|---|---|
+| Cells | One question means few cells per build, and each wave repeats setup | Several questions share one cell grid | **Better** for R13 |
+| Wall-clock | Each question needs its own build and gate cycle | One build and one gate cycle covers all questions | **Better** for R13 |
+| Attribution | Each effect traces to one flag | Effects from several flags can interact inside one candidate | **Worse** for R13 |
+| Falsifiability | Often unplanned, with thresholds set after results | Each question carries a pre-registered falsifier | **Better** for R13 |
+
+**Flip condition:** If a pilot batch shows interaction effects larger than the main effects, or if one failed flag rolls back the whole batch, the serialized doc312 practice is the better choice.
+
+---
+
+## Q3: One wave answering three questions at once
+
+**The design is a 2×2×2 factorial over clamp, dose, and S1 substitution: eight cells at five seeds each, for 40 runs in one gated candidate.** The S11 distributions below are my subjective priors, anchored to the annex values. They are not measured data.
+
+| Question | Cells | Endpoint | Falsifier (pre-registered) | S11 prior: <30% | S11 prior: 30–60% | S11 prior: >60% |
+|---|---|---|---|---|---|---|
+| Q-A: clamp employment on existing bins | Clamp on vs off, on cold1500 fresh seeds | Median and count of passes out of 5 | Clamp-on median does not exceed clamp-off by at least 5 points | 0.45 | 0.40 | 0.15 |
+| Q-B: opw3 dose extension to 4500 | opw3 at 1500 vs 4500, same seeds | Passes out of 5 | Fewer than 2 of 5 pass at 4500 | 0.55 | 0.35 | 0.10 |
+| Q-C: S1sub replication | S1 control vs S1 substitute, fresh seeds | Median, with all four or five values reported | Substitute median does not exceed control median (19) | 0.40 | 0.45 | 0.15 |
+
+Each distribution sums to 1. The modal bin alone would leave out the spread that matters for deciding whether to ship each flag.
+
+---
+
+## Q4: Inefficiencies beyond I1–I8
+
+**Two inefficiencies stand out that doc314's list may not cover. I cannot see the I1–I8 text, so overlap is possible.**
+
+| Inefficiency | Receipt | Why it matters |
+|---|---|---|
+| Unvalidated clamp in the base lineage | Lineage cad927fb, clamp row (consuming wave never run) | The base carries a clamp that was never tested, so every descendant inherits an unverified dependency |
+| Wave36 evaluations cannot separate arms at n=5 | Wave36 direct opw3 {6,0,28,0,0} versus curr eval3 (all 0) | Five seeds with no interval cannot tell a real zero from noise, so the "all 0" result carries little weight |
+| Median hides a bimodal result | Wave37 S1ctl {0,38,46,0}, median 19 | The median 19 is never an observed outcome, and the two zeros and two high values describe two different behaviors |
+
+---
+
+## Q5: Is the current loop efficient enough?
+
+**NO.** The loop ships gated lineages whose base clamp was never run, and it reports medians and rates from five-seed cells without intervals. Both weaken what each wave can actually show.
+
+---
+
+## Q6: Weakest or misapplied receipt
+
+**The weakest receipt here is fractional-factorial screening (2303.05811).** Its usual advantage depends on sparsity, meaning only a few main effects matter and interactions are small. This loop combines dose, clamp, and lineage effects, which are likely to interact (for example, the opw3 result depends on the dose). Applying the screen as-is could hide exactly the interaction that matters. I have not checked what the paper assumes, so this judgment rests on the general method rather than the paper's text.
+
+---
+
+**SATISFIED: NO.** Flip condition: the loop would count as satisfied if the clamp were validated on its own wave before any lineage inherits it, and every cell reported at least five seeds with a stated threshold and spread.
