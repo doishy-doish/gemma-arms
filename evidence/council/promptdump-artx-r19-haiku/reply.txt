@@ -1,43 +1,88 @@
-## 1. Critic: one rival reading and one killed claim
+## Q1: wave37 S1ctl recomputed from the annex values
 
-The strongest rival reading is that v3 treats the range shift as common-mode across arms. It is not. Under MSD output (arm2), the hundreds digit is emitted first and must already encode a carry from the lower columns. Under LSD output (arm3), each carry is emitted one token after the column that produces it. Moving from 00–49 to 50–99 pushes many more items into the "hundreds-required" stratum, which is where the two output orders diverge most. The shift is therefore an interaction with format, not a shared offset. The receipts fit this picture: in-domain hundreds are 2282/2282 under MSD, so the bottleneck is the units digit (about 21–24%). Arm3 moves units to first position, which helps there, but it may cost accuracy on hundreds-required items. Under this reading, the headline delta is set by the stratum mix.
+**S1ctl median = 19 and rate = 0.50, matching the annex.** The rate is 2 of 4 seeds at or above 35.
 
-**Killed claim:** "Paired identical set; range shift hits all arms; contrast clean." As written, the claim fails because the aggregate delta depends on stratum weights that v3 never fixes. The one-run falsifier is to score the arm2 and arm3 checkpoints on the same 2400 items reweighted 50/50 between hundreds-required and the rest. If the sign of the delta flips, or the promote-level gain disappears, the headline number reflects composition rather than format. The fix is to pre-register the stratum weights, report per-stratum deltas, and forbid reweighting after firing.
+| Seed | fresh60 | ≥35? | Deviation from mean (21) | Squared deviation |
+|---|---|---|---|---|
+| 1 | 0 | no | −21 | 441 |
+| 2 | 38 | yes | +17 | 289 |
+| 3 | 46 | yes | +25 | 625 |
+| 4 | 0 | no | −21 | 441 |
 
-I did not run web searches for this review. The 2307.03381 format is taken from your text and I have not re-verified it, so I am not adding a Sources list.
+- **Median:** sorted values are 0, 0, 38, 46, so the median is (0 + 38) / 2 = **19**.
+- **Rate:** 2 / 4 = **0.50**.
+- **Population SD:** mean = 84 / 4 = 21, sum of squares = 1,796, variance = 1,796 / 4 = 449, so **SD ≈ 21.2**.
+- **Cross-check on wave35 @1500:** values {20, 56, 49, 58, 52} sort to a median of **52** and a rate of **0.80** (4 of 5 at or above 35). Both match the annex.
 
-## 3. Satisfaction: open questions remain (NO)
+With n = 4, a rate of 0.50 has a very wide interval. It cannot distinguish a real 30% rate from a real 70% rate.
 
-Five questions are still open:
+**Parameter budget (100,032):** I cannot verify this from the fields given. The count depends on layer count, bias terms, tied embeddings, and positional-embedding handling, none of which are specified. I have not verified the figure.
 
-1. **The 2400-item set is not census-verified.** The census covered only 00–49 pairs. Pairs with at least one operand in 50–99 total 7,500 ordered pairs (10,000 minus 2,500), so n=2400 is feasible in principle. The set must still exclude HR-079's 90–99 eval items and all prior eval receipts. This check belongs at staging, but it has not been done.
-2. **Stratum weights are not pre-registered** (see the killed claim above).
-3. **The bootstrap unit and seed rule are unspecified.** It is unclear whether the CI is item-level within each seed or pooled across seeds, and whether "≥2/3 seeds positive" uses per-seed CIs or point estimates.
-4. **Discordance is assumed, not measured.** The 1.55pp half-width uses d=0.15. Arm3 and arm2 make different errors, so d could be higher. At d=0.30 and n=2400, the half-width is about 2.2pp. That still clears a 5pp bar, but the margin narrows.
-5. **Invalid-rate definition for reversed output is missing.** The rule needs an explicit definition of an invalid arm3 output (for example, wrong digit count after reversal).
+---
 
-Two further validity threats are worth noting. First, the in-domain train accuracy is 9.7%, so the model is underfit. The arms may differ mainly in how fast they learn in 600 steps, not in what they can represent. Second, the HR-080 completion rate (8/218) means arm3 needs the same per-digit scoring rule as arm2 for missing or extra digits.
+## Q2: Incumbent wave38 bundle vs. my maximal plan
 
-## 4. Forecast
+Step counts below assume S1 replicates run at 1,500 steps, since the annex does not give their length.
 
-- **Arm3–arm2 delta:** most likely between **−2pp and +4pp**, with a median near **+1pp**. Baselines near the floor compress the range, and a +5pp gain would be roughly a 50% relative improvement on a 10% base.
-- **P(PROMOTE):** about **10%**.
-- **The single delta that would change this:** the arm3–arm2 delta on the hundreds-required stratum. If it is at least **+8pp** and the mixed-stratum delta is non-negative, P(PROMOTE) rises to roughly 40%. If it is at or below zero, the aggregate win is unlikely to survive the reweighting falsifier.
+| Dimension | Incumbent (wave38) | My plan | Verdict for my plan | Flip condition |
+|---|---|---|---|---|
+| G1 span evidence | Partial: eval on ws bins, no guaranteed unseen split | Unseen probe set plus random-init baseline | Better | Flips to same if the incumbent's ws bins are proven unseen |
+| G2 dose-to-criterion | Not covered | Checkpoint sweep at 1,500 / 3,000 / 4,500 | Better | Flips to same if no intermediate checkpoints were saved |
+| G3 employment (clamp) | Eval-only paired test; clamp never used in training, so employment is untested | 3 clamp-on training seeds plus paired on/off eval | Better | Flips to worse if clamp-on training crashes at build gate |
+| G4 subtraction status | Not covered | Subtraction probes on existing checkpoints | Better | Flips to same if probes cannot be format-matched to addition |
+| G5 nurture vs. discard | Covered by T4 warm-continue | Covered by T4' with a matched-step control | Same | Flips to better if the control is dropped |
+| G6 representation | Free CKA on 188 dumps | Same free CKA plus a random-init control | Same | Flips to better if the control shows no added value |
+| Train cells | 9–10 | 6 | Better | Flips to same if a 4-seed S1 replicate is required |
+| Builds / gates | Clamp build, opw3, loop4lr continuation | Clamp build, opw3 (shared); CKA and probe scripts need no training | Same | Flips to worse if probe scripts need a new build gate |
+| Wall-clock (est. steps) | ~30,000 | ~18,000 | Better | Flips to same if eval time dominates training time |
 
-## 2. Vote: HOLD
+Summary: my plan is better on five dimensions, the same on two, and worse on none.
 
-**Vote: HOLD. Do not fire yet.** The threshold structure is sound, but the prereg has open questions that change the result.
+---
 
-**Thresholds (unchanged):**
-- **PROMOTE:** delta ≥ +5pp, paired-bootstrap 95% CI lower bound > 0, positive in at least 2 of 3 seeds, invalid rate no more than 1pp worse than arm2, and units-digit slice CI lower bound ≥ −2pp.
-- **KILL:** delta ≤ 0, or invalid rate more than 2pp worse.
-- **HOLD:** everything else. This explicitly includes a delta between 0 and +5pp, and an invalid rate 1–2pp worse, which passes neither promote nor kill.
+## Q3: Beat-it proposal
 
-**Amendments required before firing:**
-1. Run the census on the 50–99 set at staging, and confirm disjointness from the train manifest, HR-079, and the retained-218 and 00–49 novel sets.
-2. Pre-register stratum weights and per-stratum reporting.
-3. Specify the bootstrap as item-level within each seed, and define the seed rule as the sign of each seed's CI.
-4. Define the arm3 invalid-output rule.
-5. Log per-arm train-set accuracy, so the underfitting question can be checked.
+My plan uses six training cells, all other evidence comes from evaluation or analysis of existing checkpoints and dumps, and each goal has a falsifier and an S11 distribution. The distributions are my judgment-based priors and are not derived from data. Each row sums to 100%.
 
-These amendments are cheap. The nine jobs run in about 12 minutes of wall time, so the delay costs little.
+| Cell | Purpose | Cells | Baseline it is compared against |
+|---|---|---|---|
+| A: opw3 + clamp-on @4500, 3 seeds | G2, G3 | 3 | wave35 @4500 rate 1.0 (existing) |
+| B: S1 fresh replicate, 2 seeds @1500 | Resolves wave37 S1ctl (0.50, n=4) | 2 | wave37 S1ctl |
+| C: loop4lr warm-continue +1500 @lr 0.0005, then eval at opw3 | G5 | 1 | fresh m2loop4lr (wave28, fresh37) |
+
+### Per-goal falsifiers and S11 distributions
+
+| Goal | Falsifier | <30% | 30–60% | >60% |
+|---|---|---|---|---|
+| G1 span on unseen probes | Unseen-probe span ≤ random-init baseline | 45% | 35% | 20% |
+| G2 dose-to-criterion | Rate flat between 1,500 and 4,500 steps | 30% | 40% | 30% |
+| G3 clamp employment | Clamp-on rate equals clamp-off paired rate on the same checkpoint | 40% | 35% | 25% |
+| G4 subtraction | Subtraction probes at chance level | 70% | 20% | 10% |
+| G5 nurture vs. discard | Warm-continue does not beat matched-step fresh model | 35% | 40% | 25% |
+| G6 representation | Drift in pass1-vs-pass4 CKA indistinguishable from random-init control | 30% | 40% | 30% |
+| Cell S1 replicate (rate of 2 seeds ≥35) | Replicate rate below 0.50 | 35% | 40% | 25% |
+
+These bins are the forecast distributions. They are not point predictions.
+
+---
+
+## Q4: Confounds and the controls that kill them
+
+| Goal | Confound that could fake success | Control cell that kills it |
+|---|---|---|
+| G1 span | Memorization or overlap with training bins, since the disk-scan cells may have been seen | Held-out generated probes from the same distribution, plus a random-init model (should score 0) |
+| G2 dose | Rate gains driven by LR schedule rather than steps | Constant-LR run at matched total tokens |
+| G3 clamp | Clamp masking errors after the fact, so the gain is a filter artifact | Paired clamp-on vs. clamp-off on the same checkpoint, plus clamp applied to a random-init model |
+| G4 subtraction | Format or tokenization mismatch making probes look like failures | Subtraction probes matched to addition format, with a format-only control |
+| G5 nurture | Gains from extra steps alone, not from the prior run | Matched-step fresh model at the same lr, plus a noise-task continuation of the same length |
+| G6 CKA | Norm or scale changes driving drift, since linear CKA is scale-invariant but other metrics are not | CKA on a random-init model and on shuffled-input activations |
+
+---
+
+## Q5: Is the incumbent satisfactory as maximal?
+
+**SATISFIED: NO.** My plan covers the same six goals with 6 training cells instead of 9–10, and it adds a real clamp-employment test that the incumbent lacks.
+
+**Flip condition:** I revert to the incumbent if the clamp-on pilot (one seed of cell A) fails the build gate, or if the other seat shows that the incumbent's ws bins are verifiably unseen and cover G4. The flip also requires the other seat to return UNBEATEN on its own review, as the council rules require.
+
+I'm not a lawyer or financial advisor, so this note does not apply here. The research-planning caveat is that all S11 distributions are my judgment priors and should be updated after the pilot.
