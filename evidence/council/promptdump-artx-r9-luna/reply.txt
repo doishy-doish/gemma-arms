@@ -1,0 +1,11 @@
+Delivered params = 100,032; E=64, H=2, D=32, F=170, V=13; fresh60 n=60 items. I can’t independently verify these figures; I’m restating the values you supplied.
+
+1. **Teacher-rate sweep** — highest priority: it is the queued, controlled mechanism test. Compare EMA 0.9 vs 0.999 on dead seeds **9220, 9223, 9227, 9228** and ignited seeds **9201, 9202, 9221, 9229**, holding other settings fixed. Falsifier: no rate-by-seed-set interaction in fresh60 or causal-drop profiles.
+2. **Fix audit-K4 and collect per-pass stats** — best missing trajectory instrument. Falsifier: dead and ignited trajectories remain indistinguishable pass-by-pass until their outcome split.
+3. **Per-unit gradient attribution** — test whether active-but-inert dead-bin units receive useful learning signal. Falsifier: attribution does not separate dead from ignited units or predict causal drops.
+4. **Hungarian unit matching** — check whether CKA’s cross-seed comparison hides meaningful correspondences. Falsifier: matched representations preserve the same dead/ignited separation.
+5. **Init-scale axis** — plausible, but less targeted to the observed active-yet-inert pattern.
+
+2. **Not as a complete doctrine.** Participation-weighted causal drop is a useful cohort-level measure, but an ignited-only median misses rare, highly causal units. If the dead-bin isolated-unit result (−13, per your note) is reproducible, it also means “dead” cannot mean “no employed nodes.” Keep the median metric, but report per-seed and tail effects too.
+
+3. **NO** — the teacher-rate result and a functioning K4 per-pass audit could still change the next build/wave decision.
