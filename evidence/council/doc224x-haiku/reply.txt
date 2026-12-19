@@ -1,0 +1,44 @@
+## Verification and forecasts
+
+I can restate your values, but I can't check them against your run logs. As given: **delivered params = 100032**, **E = 64**, and **fresh60 eval n = 60**.
+
+Without wave-3 results, these are priors from your wave-1 and wave-2 numbers, not forecasts from data.
+
+| Wave-3 config | Ignite or dead | Likely fresh60 band | Reasoning |
+|---|---|---|---|
+| Reversed output (ALGA-style) | **Ignite** (about 65%) | 48–56 | Reversed output puts the least significant digit first, so carries are emitted in the order they are computed. This is the most likely arm to match or slightly beat the current ~52–55 ceiling. |
+| Multiplication, plain | **Dead** (about 70%) | 0–20 | A 2-digit by 2-digit product is a 4-digit output with several interacting carry chains, and nothing in the current stack targets that. |
+| Multiplication, per-digit partials | Uncertain, leaning dead | 15–45 | Partial products turn one hard task into several addition-like subtasks, so partial success is plausible. |
+| Coup position mode | Likely no change | 44–52 | Sharing the same coordinate across operands is a positional change, and pos-sig already died. |
+| Composition (add→mul warm start) | Uncertain | 25–50 | This is the most informative arm. If warm start beats matched fresh multiplication, that is evidence for transfer, which is a different claim from ceiling movement. |
+
+**My pick is reversed output.** It has the highest prior probability of ignition and is a plausible ceiling candidate. Composition is the most informative arm, but I'd rate it less likely to produce a clean result.
+
+## What breaks the ceiling versus reliability
+
+Reliability is the fraction of seeds that find a working solution. The ceiling is the accuracy of the solution a seed finds. Lr-halving, EMA, and looping all smooth optimization, which explains why they move reliability and not the ceiling. A ceiling-breaker has to change which functions the model can represent or which data it sees.
+
+Mechanisms not on your list:
+
+1. **Explicit digit-wise scratchpad with carry tokens.** The model writes one column at a time and carries an explicit state. This turns a long carry chain into a sequence of local steps, which is a depth-limit fix. The tradeoff is that the output format changes, so results are not directly comparable.
+2. **Carry-length curriculum or hard-example oversampling.** Measure accuracy by longest carry chain in the eval. If the failures concentrate in long-carry cases, the ceiling is a rare-case coverage problem, and oversampling those cases targets it directly.
+3. **Inference-time loop extension.** Train with K4 and evaluate at K6 or K8, and optionally use adaptive halting. If accuracy keeps rising past the trained K, the ceiling is about compute depth at inference, not about training.
+4. **Weight-decay and long-horizon regime sweep.** Double steps was flat, so this is a different axis. Test whether the model is memorizing the training distribution rather than learning the rule, using a strong weight-decay setting.
+
+Mechanism 1 is the most likely ceiling-breaker. Mechanism 3 is the cheapest to test.
+
+## Ternary pos-id anomaly
+
+Treat it as **unproven**. Binary is low while ternary60 is {44, 30, 33, 30}, which is an odd pattern for a single config. Three confounds to rule out first:
+
+- **Eval-distribution mismatch.** Ternary eval items may have a different digit-length or carry profile than binary.
+- **Overlap with training data.** Check that the ternary eval items are not in the training set.
+- **Format leakage.** A tokenization or padding difference could make ternary easier in some configs.
+
+**The decisive test:** run the baseline and pos-id configs on the same ternary eval with at least 20 fresh seeds. Report paired differences with bootstrapped confidence intervals. Then control for carry profile by reporting accuracy within matched carry-length buckets. If the anomaly survives both controls, it is signal. Binomial noise at n = 60 is large: near 90% accuracy, the standard error is about 4 points, so 52 versus 55 is not a meaningful gap by itself.
+
+## Is the mechanism list saturated?
+
+**SATISFIED: NO.** The missing mechanisms are the explicit scratchpad with carry tokens, carry-length curriculum or hard-example oversampling, inference-time loop extension, and the weight-decay regime sweep.
+
+VERIFY 100032 / E64 / n60 present (restated from your message, not checked against logs). Forecasts: reversed = ignite, 48–56; mul-plain = dead, 0–20; mul-partials = uncertain, 15–45; coup = likely no change, 44–52; composition = uncertain, 25–50. SATISFIED: NO.
