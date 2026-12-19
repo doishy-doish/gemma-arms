@@ -1,0 +1,17 @@
+**Checksum:** 100032. **E64:** n=60. I’m repeating those as supplied; I can’t independently inspect the trainer or run log.
+
+**1) Coverage gap to add:** explicit *multi-level positional coupling* for multiplication: give corresponding digit-significance positions across operands a shared coordinate, and distinguish the positions involved in partial products and carries. Your `sig` mode may already cover some of this; the gap is whether it implements this richer, task-structured alignment rather than a single significance tag. Position coupling has shown length generalization for addition and Nx2 multiplication, while another study reports gains on addition and multiplication from custom formats and positional encodings. Neither establishes performance at 100k digits. <citation src="2,21"></citation>
+
+**2) Top three build candidates, ranked by evidence strength:**
+
+| Rank | Candidate | Evidence and forecast |
+|---|---|---|
+| 1 | Multi-level position coupling for multiplication | **Build first.** Closest match to the task: published results cover arithmetic length generalization and Nx2 multiplication, though at far shorter lengths than 100k. <citation src="2,30"></citation> |
+| 2 | Abacus-style per-number significance positions, with randomized offsets | **Build first if your `sig` mode lacks the randomized per-number offset.** Abacus embeddings report strong addition generalization, but that evidence is less direct for multiplication. <citation src="12"></citation> |
+| 3 | Explicit intermediate steps for multiplication, paired with a small loop/pass ablation | **Build after the positional tests; skip as an all-at-once bundle.** Scratchpads and looped/adaptive computation have evidence on arithmetic tasks, but the cited results don’t establish a benefit for your exact setup or 100k target. <citation src="30,6"></citation> |
+
+**3) Biggest flaw in “everything at once”:** yes, dose dilution is a real risk—but the deeper issue is that “orthogonal” methods may interact or conflict. Round-robin formats, multiple position schemes, and extra passes can each reduce the training signal available to any one route, while making it hard to tell what caused a gain or regression. Your banked results make this especially worth testing rather than assuming synergy: the ternary condition is at 0/60, while other conditions vary. A cleaner comparison is to hold the token/update budget and evaluation fixed, then add one change at a time; combine only candidates that win individually.
+
+**Forecast:** multi-level position coupling — **build first**; Abacus-style randomized significance positions — **build first if not already covered by `sig`**; multiplication scratchpad plus loop/pass change — **skip as a bundle; test later as a controlled ablation**.
+
+**SATISFIED: YES**
