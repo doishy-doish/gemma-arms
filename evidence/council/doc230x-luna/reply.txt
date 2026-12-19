@@ -1,0 +1,36 @@
+**Record check:** delivered params = **100,032**; **E = 64**; fresh-60 evaluation, **n = 60**. I’m treating the results you supplied as the record; I can’t independently audit the runs.
+
+### 1. Ternary anomaly
+
+Three mechanisms are plausible; they make different predictions:
+
+- **Operand-slot binding:** raw position IDs may give the model a stable way to distinguish the first, second, and third operands. The stag scheme may preserve a useful bias for binary addition but blur or alter that role distinction in ternary chains. Test a controlled position-ID remapping at evaluation while holding the token sequence fixed, then train/evaluate with operand-order permutations. A sharp, selective loss under remapping supports position-dependent slot binding.
+- **Position/loop phase alignment:** raw IDs may align operand locations with the four recurrent passes, while stag positions shift or alias that alignment for three operands. Run a factorial sweep of position scheme × loop count × arity, with equivalent examples and matched compute. If changing loop count rescues stag specifically on ternary, that supports a phase-mismatch account.
+- **Format-specific shortcut:** raw IDs may enable a ternary-format shortcut rather than a transferable arithmetic procedure; stag may instead regularize the binary task. Test unseen operand orderings and lengths, and intervene on the suspected positional features (for example, ablate or patch them). Strong in-distribution scores that collapse under those changes would argue against a general carry algorithm.
+
+The decisive evidence is a **causal position intervention with matched examples**, not just another seed or carry-bucket breakdown. The binary result is an important control: the mechanism should explain why the same configuration reverses its advantage across formats.
+
+### 2. When output-order and position mechanisms transfer
+
+Transfer depends on whether the output order and position scheme match the task’s computational structure: where the relevant carry information flows, how output digits align with input positions, output length, sequence padding, and whether the model must generate digits autoregressively. It also depends on training coverage of lengths and formats, and on whether positional signals remain consistent between training and evaluation. Strong external priors are useful hypotheses, but the wave-3 results say those priors did not predict this regime.
+
+In a new regime, I’d first measure **exact accuracy by output digit and carry-chain length**, then compare learning curves across output orders on the *same examples* and at matched compute. I’d also test length transfer and inspect whether errors cluster at particular digit positions or after long carry propagation. Those measurements tell you whether the bottleneck is serialization/alignment, length generalization, or arithmetic itself before you invest in another position mechanism.
+
+### 3. Ceiling candidates, ranked
+
+By expected diagnostic value and plausibility for this model scale:
+
+1. **Carry-state supervision** — directly supervises the likely hidden bottleneck and gives a clear test of whether better carry computation improves final answers.
+2. **Carry-token scratchpad** — makes intermediate state explicit, but adds sequence and format dependence.
+3. **Arithmetic units** — potentially strong inductive bias, but a bigger architectural change and harder to attribute.
+4. **Distillation** — can transfer a stronger procedure, but depends on teacher quality and may conceal whether the student learned the underlying computation.
+5. **Cross-task pretraining** — potentially broad benefits, but less targeted and more confounded.
+6. **Outcome-reward RL** — sparse feedback and high variance make it the least diagnostic next step here.
+
+**Build next: carry-state supervision.** Falsify it with a compute-matched fresh-control comparison on preregistered hard holdouts: if auxiliary supervision improves carry-state accuracy but does **not** improve held-out exact-answer accuracy, reject the claim that carry-state supervision breaks this ceiling. If it improves neither, reject the implementation or supervision signal itself.
+
+### 4. Saturation
+
+Reliability appears saturated **for the current regime**, and loop extension is already falsified by the flat K=1–8 result. The ceiling-candidate list is **not** saturated: the listed alternatives have not yet been tested in a way that establishes them as failures.
+
+**VERIFY: 100032 params / E64 / fresh60 eval n=60. Ranked pick: carry-state supervision; falsifier: improved supervised carry-state accuracy without a held-out exact-answer lift in the compute-matched test. SATISFIED: NO — reliability and loop extension are settled, but the ceiling-candidate list is not saturated.**
