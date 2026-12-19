@@ -1,0 +1,30 @@
+**VERIFY:** delivered params = 100,032; E=64, H=2, D=32, F=170, V=13; fresh60 n=60 items. I'm taking these as stated and can't check them against your build.
+
+## Q1: Ranking the next levers for 9228
+
+**Ranking:**
+
+1. **ema999@4500 on 9228 (wave24).** It's already queued, it tests the same lever past its last working dose, and it gives a clean dose-response read. *Falsifier:* fresh60 ignitions stay ≤22 at 4500, which rules out teacher-rate for 9228 and moves the search to other levers.
+2. **init-scale.** It's the only untested lever class that acts on the starting state, which matters if dead bins are set at init. *Falsifier:* no ignitions at any tested scale, with the effect size reported per seed.
+3. **ema0.9999.** It's the extreme of a lever that already works, so run it only if ema999@4500 shows a monotone gain. Otherwise it's just more of the same.
+4. **ema999+lr05 combo.** It tests whether the two levers add. Because lr alone already failed on 9228, I'd rank this below the new lever classes.
+5. **homsteps-at-mul.** Low priority until one of the above moves 9228.
+6. **S2 borrow-trace.** Hold it until the cold-init probe in wave24 clears the warm-addition confound. Until then, the S1 falsification isn't clean, and S2 would inherit the same confound.
+
+**Seed set for all arms:** the fresh60 items (n=60), with seeds paired across arms and the same initialization seeds reused. Report per-seed distributions, not only medians.
+
+## Q2: Does "employed" survive P-m1?
+
+**Partly.** The v2 definition (participation floor plus causal drop) measures whether a unit is active and whether ablating it reduces output. P-m1 shows that in dead bins, causal drop follows participation rather than matched content, so the definition captures participation well. It does not capture function. A unit can participate and cause a drop while feeding a readout that ignores it, or it can be a pass-through.
+
+**Recommendation:** add a coupling term, namely the downstream readout weight or sensitivity of the output to that unit's activation. Keep the SPOF flag, which is independently useful. Also require the block0 result to replicate, since block0 is weak at 2/1 and can't support the claim alone. Under this definition, a unit is employed only if it passes the participation floor, shows a causal drop on most seeds, and carries nonzero downstream coupling.
+
+## Q3: SATISFIED?
+
+**NO.** Missing before the next build or wave can be settled:
+
+- The wave24 result for ema999@4500 on 9228.
+- The cold-init probe result, which gates both S2 and any reading of the init-scale results.
+- The coupling term added to "employed," with block0 replicated.
+
+The sidecar references (1806.02891, 2612.08289, 2409.15827) are useful background for method design, but they aren't evidence for any of these results and shouldn't be cited as support.
