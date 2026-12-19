@@ -1,0 +1,72 @@
+**Verification:** The delivered trainable parameter count is **exactly 100032** (E=64, H=2, D=32, F=170, V=13), with NPARAM pinned by the suite test counts. **fresh60** is `armSetBin(arm,4,60,seed2026)`, a fixed set of **n=60** items. **loopK** means **K sequential passes over the same 2 blocks**. I'm taking the 100032 pin from the suite as given, since I can't recompute it without the block layout.
+
+---
+
+## 1. Mapping passes to reasoning layers
+
+**Pass-as-depth is a usable analogy at K=4, but weight sharing weakens it.** With tied weights, every pass applies the same map, so differences between passes can only come from the evolving state, not from different functions. The analogy is therefore closer to iterated dynamics than to a stack of distinct layers. It is still testable if you define per-pass statistics before looking at the data.
+
+**Per-pass mean|hid| alone cannot separate preserve, reorganize, and settle.** Two passes can have the same magnitude while doing very different things. Use these statistics instead:
+
+| Role (hypothesis) | Predicted signature per pass | Statistic |
+|---|---|---|
+| Preserve/route (pass 1) | Small change from the input state, and the input structure largely survives | Relative update ‖h₁ − h₀‖/‖h₀‖; similarity of h₁ to the embedding |
+| Reorganize (middle passes) | Large change in *which* units are active, with little change in overall norm | Spearman rank correlation of per-unit mean|hid| between consecutive passes; fraction of units whose activation rank moves |
+| Settle (pass 4) | Updates shrink toward a fixed point | ‖h₄ − h₃‖/‖h₃‖ small; logit-lens entropy on targets falls |
+
+Two controls matter here. First, the **same** per-pass numbers must be compared for ignited and dead seeds, since the role of a pass could differ between them. Second, an untied K=4 model would change the parameter count, so you can't isolate weight sharing at 100032 without also changing capacity. Treat that comparison as a confounded one.
+
+---
+
+## 2. The PRH vs. circuit-universality split
+
+**Your falsifiable read is sound in direction but underspecified.** CKA(ignited, ignited) > CKA(dead, dead) on fresh60 is a testable claim, with three problems:
+
+- **Dead seeds may have near-zero activation variance.** CKA is ill-conditioned there, so a low score may reflect noise, not divergence. Set a variance floor before running, and report the dead-unit fraction alongside every CKA value.
+- **Sample size is small.** With n=60 items, CKA needs bootstrap confidence intervals over items. Group comparisons also rest on only a few seeds (the lr result is 2 of 4 dead seeds rescued), so treat the result as preliminary until you have more seeds.
+- **Add a cross-group control.** CKA(ignited, dead) should be lower than CKA(ignited, ignited). Without it, a high within-group score could reflect shared initialization or shared training data rather than ignition.
+
+**The two hypotheses make different predictions at different levels, which lets you separate them:**
+
+- **PRH capacity (scale → convergence):** Kill this if increasing capacity at fixed task does not raise cross-seed similarity among ignited seeds, or if convergence is equally high for dead seeds. The second result would show that convergence tracks something other than ignition.
+- **Circuit universality (specificity → resemblance):** Kill this if, after permutation matching of units across ignited seeds (e.g., Hungarian matching on per-unit activation correlations), unit correspondences are no better than a matched-random baseline, even when the population-level CKA is high. That pattern would keep a subspace-level similarity while killing the unit-level universality claim specifically.
+- **The CKA comparison itself** kills neither hypothesis. If CKA(I,I) ≤ CKA(D,D), that only refutes the link "ignition produces convergence."
+
+The banked papers (2612.09309, 2612.12233, 2606.03990, 2602.16740) are based on titles and abstracts only, so I'm not treating their findings as verified. The Rosetta-neuron result, which says populations diverge with scale, is the most direct counterpoint to the PRH reading, and it should be read in full before you rely on it.
+
+**Complete ignorance note:** Audit v1 outputs only pooled mean|hid|, so **no CKA can be computed from current outputs**. True CKA requires the per-item activation dump (audit v2), which hasn't been built. The falsifiable read in question 2 is currently untestable.
+
+---
+
+## 3. Mechanisms and instruments for node specialization
+
+**"Employed" needs an operational definition before any test.** A reasonable one is that a unit is employed if its activation variance across held-out items exceeds a set floor **and** ablating it changes the output by more than the noise level. Without both conditions, a unit can look active while contributing nothing.
+
+**Missing instruments:**
+
+- Per-unit selectivity (which inputs drive each unit), not just magnitude.
+- Per-unit ablation curves, to see whether the function is concentrated in a few units or spread across many.
+- Per-unit gradient attribution, since gradlog currently gives only a global norm.
+- A unit-level time trace of when each unit goes dormant, to separate units that never activated from units that died during training.
+- A check that dead-seed failures are truly unit death and not train/fresh decoupling. If dead-seed units behave the same on training and fresh items, the problem is elsewhere, possibly memorization.
+
+**Top 3 next builds/tests, ranked:**
+
+1. **Audit v2 per-item activation dump.** This is a prerequisite for CKA, selectivity, and participation statistics. *Falsifier:* if dead-set units show selectivity and variance matching ignited-set units, then unit employment is not what separates the two groups, and the specialization story needs to change.
+2. **Per-unit ablation on existing checkpoints, ignited vs. dead.** Zero each unit in turn and measure the change in fresh60 loss against a random-unit-set null. *Falsifier:* if ablation effects on ignited seeds are no more concentrated than the random-set null, reject the claim that the ignited function is carried by specialized units.
+3. **ReDo, in the order you already set.** Run the ignited-seed falsifier first, then the dead-set pilot. *Falsifier for the ignited run:* if fresh60 drops on a live seed, stop before touching live seeds. *Falsifier for the dead-set pilot:* if fresh60 does not rise, or the dormant fraction returns to its prior level within the run, reject ReDo as a rescue. Gradlog can run alongside item 2 at low cost.
+
+---
+
+## 4. Is the position list satisfied?
+
+**NO.** The list is missing:
+
+- A pre-registered threshold for the CKA difference, plus bootstrap intervals over the 60 items.
+- A variance floor for dead-set CKA.
+- The per-pass statistics from question 1 defined in advance, so they can't be chosen after seeing results.
+- A cross-group CKA control.
+- A dead-unit vs. memorization test for the train/fresh decoupling.
+- An untied-weights control, or an explicit statement that the depth analogy is untested.
+- More seeds per group. Four is too few for group-level claims.
+- Verified findings from the banked papers, rather than titles and abstracts.
