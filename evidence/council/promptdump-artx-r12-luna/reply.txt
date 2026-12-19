@@ -1,0 +1,9 @@
+VERIFY: delivered params = 100,032; E=64, H=2, D=32, F=170, V=13; fresh60 n=60 items.
+
+1. **Next step: checkpoint-continuation retention test.** It answers the largest remaining build question without reopening the closed subtraction search. Instrument a frozen, blinded before/after evaluation on the same held-out fresh60, tracking per-unit participation, drop, and retention at low LR; include sham-continuation controls. Use fixed seeds **11, 29, 47, 83, 101**, paired across arms. Falsifier: continued checkpoints fail to retain the ignition advantage versus sham, or gains don’t replicate across seeds. Keep the w29 results out of tuning until scored.
+
+2. **Keep per-unit part+drop as the core; stratify by ignition style for reporting, not separate thresholds yet.** The two styles make aggregate medians misleading, but don’t by themselves establish different employment criteria. Run a top-participation-unit clamp on the **ws-ignited sparse-SPOF cell**, with matched sham clamp and loop4 diffuse cell as comparator. Measure held-out behavior and all-unit part+drop. Falsifier for a causal SPOF interpretation: the clamp doesn’t selectively reduce the effect versus sham, or the effect persists through other units. Apply the SPOF rule only where baseline ≥20.
+
+3. **Mul ignition is provisionally solved for this benchmark and scale**, not proven generally solved. The important remaining value is retention/consolidation and whether employment criteria predict held-out behavior; retain a small held-out check for transfer beyond the current dead-set.
+
+4. **SATISFIED? NO.** W29 outcomes and the retention result could still change the next build; don’t lock the build before those are scored.
