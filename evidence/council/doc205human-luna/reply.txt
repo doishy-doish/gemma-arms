@@ -1,0 +1,29 @@
+## Audit
+
+**Checksum:** 100032. **E64:** fresh set, n=60.
+
+1. **Already practiced, at least in part**
+   - **H4:** Portfolio-level scoring is already evidenced: EMA-slow pooled results are 9/10 versus 3/10, and lr-halving is recorded as a portfolio hit. That does not establish that exploration and confirmation are kept separate, or that gates never prevent a trial.
+   - **H3:** Some commitments appear to have pass/fail outcomes and dispositions: hom150 and hom1200 failed their tested lines, loopK2 is marked dead, and Filt2 is confirmed fresh 3/3. No evidence establishes the required falsifier-plus-expiry registry or close-out review.
+   - No supplied measurement demonstrates H1, H2, or H5 as a standing practice. The matrix and the varied arms are not, by themselves, proof of those doctrines.
+
+2. **Operational tests for the underspecified items**
+   - **H1:** Before dispatch, require each wave’s record to name at least one representation leap, its observable pass line, and any tuning arms. Audit the record: a tuning-only wave fails compliance.
+   - **H2:** Before dispatch, record the highest-information arm, the competing hypotheses it distinguishes, and what outcome would favor each. At close-out, check whether the result actually separates those hypotheses; revise the information rationale if not. Keep exploration and confirmation counts separately labeled.
+   - **H3:** Maintain a dated commitment register. Each live entry must have a falsifier, an expiry date, and a status. At every close-out, record fired, extended with a new expiry, or retired; any expired or unreviewed entry fails.
+   - **H4:** Define each leap’s pass line before its confirmation run. Score the portfolio hit only if at least one predeclared leap passes; also report each arm’s result and the number of attempts. Audit that gates affect belief or confirmation status, not whether a trial may be launched.
+   - **H5:** Require a short, dated frame-audit paragraph at each close-out that names the current frame, evidence for or against it, and any resulting change—or explicitly records “no change” with a reason. Missing paragraph fails.
+
+3. **Potential measured harm**
+   - **H1:** Requiring a leap in every wave could add weak, poorly isolated arms and dilute the scarce confirmation budget.
+   - **H2:** “Highest-information” can become a subjective label or slow dispatch if it requires elaborate justification. Use a brief, predeclared rationale rather than a scoring bureaucracy.
+   - **H3:** Expiry can retire slow-moving but valuable ideas by calendar rather than evidence. Extensions should be allowed, but require a reason and a new date.
+   - **H4:** An “any one passes” portfolio hit can hide a high miss rate and encourage trying many arms until one lands. Preserve per-arm results and attempt counts alongside the portfolio score.
+   - **H5:** A mandatory paragraph risks becoming ritual overhead without changing decisions.
+   - **A4:** Ignoring effort and difficulty as ranking criteria can waste scarce compute or close-out time. Keep them out of the scientific-value ranking, but allow them as explicit feasibility constraints.
+
+4. **One improvement to the weakest item**
+   
+   **H5 — class: observability; reversal:** Use a fixed three-part close-out note: frame, evidence that could change it, and decision made (including “no change”). This makes the audit testable with minimal writing. If it repeatedly produces no decision-relevant information, reverse the paragraph requirement and retain only the logged frame change or “no change” entry.
+
+**FORECAST:** H1 adopt-amended; H2 adopt-amended; H3 adopt-amended; H4 adopt-amended; H5 adopt-amended; A4 adopt-amended. **SATISFIED: YES.**
