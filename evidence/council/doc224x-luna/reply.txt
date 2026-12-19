@@ -1,0 +1,22 @@
+**Run spec restated:** delivered params = **100032**; **E=64**; fresh60 eval **n=60**. I’m treating score bands as correct answers out of 60 and the supplied run summary as the evidence; the wave 3 results are still pending.
+
+| Wave 3 configuration | Forecast | Fresh60 band |
+|---|---|---:|
+| Reversed output | **Likely to ignite.** Least-significant-digit-first output should make carry-dependent generation more natural, though it may mostly shift reliability rather than raise the ceiling. | **47–55** |
+| Multiplication, plain | **Likely dead or weak.** It asks the model to learn multi-digit multiplication without an explicit decomposition. | **20–38** |
+| Multiplication, partial products | **Borderline; best multiplication bet.** Decomposition should help, but learning to combine the partial products may remain a bottleneck. | **35–50** |
+| Coup position mode | **Likely to ignite.** Aligning operand significance directly seems better matched to the task than arbitrary position signals, but the gain may be modest. | **44–53** |
+| Addition → multiplication composition | **No confident transfer win.** I expect the warm start to land around **30–45**, with roughly **0–4** points over matched-dose fresh multiplication—not a reliable ceiling break. |
+| Loop4 + reversed output | **My single pick.** It combines the strongest stated reliability improvement with a plausible reduction in the output-order burden. | **49–56** |
+
+These are directional forecasts, not calibrated probabilities. The main uncertainty is whether the remaining misses are systematic arithmetic errors or scattered failures.
+
+For breaking the **ceiling**, I’d prioritize **explicit carry-state supervision**: train auxiliary predictions for each column’s carry and output digit, while retaining the normal answer loss. That gives the network an inspectable intermediate algorithm, rather than merely more optimization pressure or a better initialization. It is most promising if errors cluster around carry transitions; if they do not, it may add little. A second buildable mechanism is **error-slice curriculum**: identify which carry patterns or operand classes fail, then oversample those cases while preserving coverage of the rest. That can raise the ceiling only if the misses are concentrated in learnable slices; otherwise it mainly changes reliability.
+
+The other listed mechanisms are not equally likely to move the ceiling. Distillation or outcome-reward RL could improve it if they provide better signal on the failing cases, but neither guarantees that. Cross-task pretraining may help if it transfers the relevant arithmetic representation. By contrast, SWA and ordinary reliability-oriented interventions are more naturally expected to reduce variance than to fix a systematic error boundary. At this scale, I’d first inspect errors by carry pattern, digit position, and output formatting before committing to a mechanism.
+
+The pos-id ternary result is **a hypothesis, not yet a reliable signal**. Decide it with a replicated, paired-seed factorial test: compare pos-id on/off and binary/ternary on the same semantic additions, matched for training examples and steps; evaluate on separately generated, balanced examples; and verify the parser/scorer independently. A repeatable position-mode × representation interaction across seeds would support a real format-specific effect. If the gap disappears under matched examples or corrects after scorer checks, it was likely an artifact.
+
+**SATISFIED: NO.** The mechanism list is not saturated. Explicit carry-state supervision and error-slice curriculum are missing candidates; I’d test carry supervision first, with the error breakdown determining whether it is well targeted.
+
+VERIFY 100032/E64/n60 present, each forecast, SATISFIED NO.
