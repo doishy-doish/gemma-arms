@@ -1,0 +1,46 @@
+## Audit
+
+**Parameter cap: not verified.** `E64 H2 D32 F170 V13` is not enough to establish a total parameter count: the layer count, projection/bias conventions, embedding and output-head tying, and any added representation parameters are unspecified. Require a per-checkpoint parameter manifest showing **≤100,032**, including the representation-flag build. The supplied record also does not give enough information to verify node employment/recycling or actual wall-clock time.
+
+**Wave37 S1ctl recomputation:** values sorted: `{0, 0, 38, 46}`. Median = `(0 + 38) / 2 = 19`. Rate at `>=35` = `2/4 = 50%`. Mean = `21`; population SD = `sqrt(1796/4) = sqrt(449) ≈ 21.19`.
+
+The reported wave35 mul rate rises from 0.8 at 1500 to 1.0 at 4500, but that alone does not establish dose-to-criterion-down on unseen cases. Wave36’s width results are also not evidence of that: the 1500 direct-opw3 values are `{6,0,28,0,0}`. The supplied record does not report fresh60 outcomes for the proposed wave38 tests.
+
+## Q2. Incumbent versus revised plan
+
+My revised plan uses **9 training cells**: T1 paired-dose probe, 3; T2 subtraction probe/control, 3; T4 warm continuation, 1; T5 representation comparison, 2. T3 remains a zero-training-cell paired evaluation. T5 uses one build artifact with the representation flags toggled; it does not split out the effect of each flag.
+
+| Dimension | Incumbent | Revised plan | Better/worse/same; flip condition |
+|---|---|---|---|
+| Goals covered | Tests G1–G5; free CKA analysis gives descriptive representation drift, not a doc245 flag comparison. Clamp is eval-only. | Tests G1–G6; adds a controlled doc245 flag comparison and retains clamp eval. | **Better**, if G6 means testing the named flags. **Same** if descriptive CKA alone counts as satisfying G6. |
+| Training cells | 9–10 stated. | 9. | **Better or same**. Flips to worse if the incumbent needs only 9 and the revised plan acquires an extra cell. |
+| Builds/gates | No doc245 build specified; several evaluation/training gates. | One additional representation build artifact; paired controls and parameter-cap gate. | **Worse on build count**; better on causal coverage. It flips if the incumbent already includes an equivalent controlled flag build. |
+| Wall-clock | Not supplied. | Likely lower only if the 9-cell plan’s paired evals/build do not cost more than the removed training cell(s). | **Indeterminate**; flips to better if measured end-to-end runtime is lower, worse if build/eval overhead erases the cell savings. |
+
+## Q3–Q4. Revised plan: forecasts, falsifiers, and confounds
+
+These are **subjective forecast distributions**, not measured results. Each row distributes 100% probability over the eventual held-out pass fraction meeting the `>=35` criterion; use fresh60 where applicable and the specified ws-bin set for the clamp comparison.
+
+| Goal / planned test | Forecast: `<30%` | Forecast: `30–60%` | Forecast: `>60%` | Falsifier |
+|---|---:|---:|---:|---|
+| G1 span evidence: T1 evaluates matched 1500/4500 runs on unseen cases. | 25% | 50% | 25% | No longer unseen span is reached while maintaining the criterion rate. |
+| G2 dose-to-criterion: T1 has one paired seed at 1500 and 4500, plus a second 4500 run. | 35% | 45% | 20% | The paired run does not reach criterion at a lower dose on the same unseen evaluation. |
+| G3 clamp employment/reuse: T3 on/off paired evaluation on the same ws bins. | 50% | 35% | 15% | Clamp path is not actually invoked, or the on-condition fails the predeclared usefulness/non-regression gate. |
+| G4 subtraction: T2 has two fresh S1rep runs and one matched S1ctl control. | 35% | 45% | 20% | Neither fresh S1rep run reaches `>=35`, or its result is indistinguishable from the control under the predeclared comparison. |
+| G5 nurture versus discard: T4 evaluates the same checkpoint before and after warm continuation. | 40% | 40% | 20% | Continuation does not improve the held-out result, or worsens it beyond the predeclared tolerance. |
+| G6 representation: T5 compares baseline and the combined doc245 flags under one build artifact. | 55% | 35% | 10% | The flags fail to improve the held-out result against the matched baseline. This tests the **bundle**, not individual flags. |
+
+| Goal | Confound that could fake success | Control in the plan |
+|---|---|---|
+| G1 span | Different case mix or leakage into the evaluation set. | Same blinded, unseen evaluation set and criterion for the paired T1 dose runs. |
+| G2 dose | Seed variance or comparing unlike tasks could look like a dose effect. | T1’s same-seed 1500/4500 pair; treat the second 4500 run as replication, not as another paired comparison. |
+| G3 clamp | Apparent effect from changed evaluation conditions, or a clamp path that is configured but never used. | T3 runs on/off against the same bins and checkpoint, with invocation telemetry. |
+| G4 subtraction | Seed luck or a general task/evaluator change could be mistaken for subtraction-specific performance. | T2 includes a matched S1ctl cell and two S1rep runs under the same evaluation protocol. |
+| G5 nurture | A different starting checkpoint or evaluation set could explain the change. | T4 compares the same checkpoint before and after continuation on the same held-out cases. |
+| G6 representation | Seed or training variance; combined flags could mask which component matters. | T5 uses a matched baseline/flagged comparison and the same held-out cases. The single-build constraint leaves component-level attribution unresolved. |
+
+The revised plan is strictly better in **goal coverage per stated cell budget** if G6 requires a doc245 flag test: it adds that test while using 9 cells against the incumbent’s stated 9–10. It does not prove that the flags work, and its small paired samples make several results exploratory. Enforce the parameter manifest gate before counting any run as valid.
+
+## Q5
+
+**SATISFIED: NO.** Flip to **YES** only if Q3 is judged **UNBEATEN by both seats**, with the parameter cap, cell count, and goal definitions verified.
