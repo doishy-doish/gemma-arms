@@ -1,0 +1,18 @@
+VERIFY: delivered params = 100,032; E=64, H=2, D=32, F=170, V=13; fresh60 n=60 items. Ignition = fresh>=35.
+
+**Q1.** Warm+ws025: pre-w33 6/7 + w33 5/5 + w34 5/5 = **16/17 (94.1%)**. Cold: w33 cold-m2/cold-t1 1/2 + w34 cold+ws 4/5 = **5/7 (71.4%)**. I treated “w33 cold” as the explicitly labeled cold-m2 and cold-t1 cells; if “stag-plain” belongs in that pool, the prompt doesn’t specify it. SD convention: **sample SD (n−1)**; the supplied cell data don’t allow recalculating the pooled SD.
+
+**Q2.** Unsupported by these datapoints: **C1–C11, C13, C15, C17, C21–C27**. The listed fresh60 cells do not test those claims or establish their scope. **C16** is only thinly supported by these samples; **C14** has a local n=26 result, not evidence of broader validity. C18/C19/C20 have corresponding observations, but “all 0,” 57, and 0 are small-sample evidence, not settled conclusions.
+
+**Q3. Ranked catches.**
+1. **Thin n as settled:** C19/C20—cold-m2 **1/1 ignition**, cold-t1 **0/1**; C18—coup **0/10**. These are suggestive, not conclusive. C14—loop4lr **26/26**, still one scan.
+2. **Scope exceeds shown evidence:** C16—warm **16/17** versus cold **5/7**; this does not establish generalization. C13 has no matched stack comparison among the listed cells.
+3. **Log/receipt gap:** C22 says gate-passed/roll-held, but the logs identify v20big only as peeked-success with fields unverified; **no flip receipt is named**. Cannot verify these refer to the same gate.
+4. **Stale pointers:** docs295–297 and doc234 are pointers only here; their contents/version status are **UNVERIFIABLE**. Doc234’s stage burned waves 6/8, but no link to a specific ledger claim is shown.
+5. **Contradiction:** **none conclusively established** from the supplied values alone.
+
+**Q4.** Provisional bins: seat-alone ≥ senior: **<0.3**; pair+chair ≥ senior: **0.3–0.6**; pair+chair > senior: **<0.3**. No direct comparative outcome data are supplied. I can’t determine whether these moved from r16 because its numbers aren’t in this record.
+
+**Q5.** Best case for the ledger: the fresh60 samples are generally high in warm+ws025, coup is 0/10, and the logs report verified PASS+ndiff0 for v20ws/v20s2/s1. My catches may be too strict if the cited docs contain replicated evidence or define “settled” appropriately; that evidence isn’t present here.
+
+**Q6. NO.** Improvement remains unsettled; missing item: a named, verifiable flip receipt linking the comparison to the claimed council improvement.
