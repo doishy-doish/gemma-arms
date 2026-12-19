@@ -1,0 +1,22 @@
+VERIFY — delivered params = 100,032; E=64, H=2, D=32, F=170, V=13; fresh60 n=60 items.
+
+**Q1.** Cold values: mean \(264/5=52.8\). Population SD \(=\sqrt{120.16}\approx10.96\); sample SD \(=\sqrt{150.2}\approx12.26\). Thus doc297’s claimed SD 11 is consistent with **population** SD rounded to an integer, not sample SD. [UNVERIFIABLE-FROM-ANNEX: doc297 itself]
+
+**Q2.** “Persona conditioning necessary” is unsupported by the tables as described: the outcomes listed don’t establish necessity. The separate method claim is not enough to verify it here. [UNVERIFIABLE-FROM-ANNEX: docs295–303]
+
+**Q3.**  
+- Blind tables: **KEEP**, but require stated conventions and source-level evidence; blindness helps limit interpretive bias. [UNVERIFIABLE-FROM-ANNEX: R15 prompt]  
+- Annex set: **AMEND**—define each item, provide accessible evidence, and resolve the cad927fb/c9294c0e discrepancy. [UNVERIFIABLE-FROM-ANNEX: docs295–301]  
+- Q1: **KEEP**; test arithmetic and convention explicitly.  
+- Q2: **KEEP**; require a specific unsupported claim and distinguish table evidence from other evidence.  
+- Q3: **AMEND**; define sweep targets, ranking criteria, and how uncertainty is scored.  
+- Q4: **AMEND**; specify a fair against-self comparison and evidence standard.  
+- Q5: **AMEND**; define “satisfied” and what counts as a flip receipt.  
+**Verdict: ACCEPT-WITH-AMENDMENTS**—the outline promotes auditing, but the supplied skeleton is underspecified for rivaling expert review. [UNVERIFIABLE-FROM-ANNEX: R15 prompt]
+
+**Q4.** Subjective probability distributions, conditional on the supplied summary (bins in requested order):  
+(i) Alone matches senior: **60% / 30% / 10%**. For: text-first/SSR claims. Against: numeric elicitation collapse and thin seat evidence. [doc303; UNVERIFIABLE-FROM-ANNEX]  
+(ii) Two seats + chair ≥ senior: **40% / 40% / 20%**. For: complementary review could catch errors. Against: no validated aggregation result; ensemble cap is not proof of quality. [doc302; UNVERIFIABLE-FROM-ANNEX]  
+(iii) Panel + chair > senior: **30% / 40% / 30%**. For: potential error correction. Against: no direct comparative benchmark; correlated errors remain possible. [UNVERIFIABLE-FROM-ANNEX]
+
+**Q5. NO.** The prompt names c9294c0e as the alleged flip receipt, but I can’t verify it or settle the alone/together comparison without the underlying evidence and a blinded benchmark against senior review. [UNVERIFIABLE-FROM-ANNEX: R15 excerpt, docs300–301]
