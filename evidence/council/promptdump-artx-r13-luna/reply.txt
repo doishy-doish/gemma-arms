@@ -1,0 +1,9 @@
+delivered params = 100,032; E=64, H=2, D=32, F=170, V=13; fresh60 n=60 items.
+
+1. **Rank: (b) clamp-top-unit intervention, (a) n=300 held-out eval, (c) existing-flag only.** Clamp first to test causality; n=300 next to tighten item-generalization estimates. Instrument (b): preregistered clamp vs sham/control, recording top1/top17 drop share and fresh-item ignition/retention. Use fresh seeds **9401–9405**; falsifier: if clamping the top unit leaves fresh outcomes unchanged, the drop-share account is invalid for sparse style. For (a), use 300 new items in eval mode across those seeds; falsifier: the effect fails the preregistered threshold or is inconsistent across seeds. It would narrow the item-level uncertainty (roughly ±12pp at n=60 to about ±5pp at n=300), which W30 retention and W31 seed replication do not measure.
+
+2. **Ignition is supported as a replicated, retained phenomenon, not settled as broadly generalizable.** W31’s **9301–9305** results include a low outlier (18), and held-out evidence remains n=60. Decisive next measurement: replicated eval-mode performance on **300 fresh items**, with uncertainty and seed-level results reported.
+
+3. Keep top1/top17 concentration **reporting-only** until the intervention tests whether it is causal. Yes, the clamp falsifier has priority over enlarging the held-out set: it can change the mechanism claim; n=300 mainly sharpens generalization.
+
+4. **SATISFIED? NO** — the clamp result and n=300 held-out measurement could change the next build/wave; per-position S2 error analysis also remains open.
