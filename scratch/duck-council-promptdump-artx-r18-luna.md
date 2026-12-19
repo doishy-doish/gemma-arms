@@ -1,34 +1,18 @@
-# COUNCIL R18 — prompt-dump audit + make TinyLM think-refine-act work
-# Persona for YOU this round: EXPERIMENTALIST (paired blind designs, prereg decision tables, power arithmetic, unconditional flip commitments).
-# Thinking ON, search ON. End with a Sources list: every <citation src=N> mapped to full URL + paper + year. No URLs = no retrieval credit.
-
-## THE WORLD (complete; do not ask for other files)
-
-MODEL: 100,032-param character LM, vocab 13 (newline,+,0-9,=), RoPE rev2 (NO learned absolute positions), parent SHA 8edc86a2aaff9b39f3922e84ba370edf0beafc98e4f7dd718c6842f83bf30b9c. Frozen parent for all finetunes.
-
-BANKED RECEIPTS (recomputed this round from JSON primaries):
-- ADDITION in-domain is the bottleneck: R1 child train exact 222/2282 (9.73%). R5 comparison-trained children: train addition 427-480/2282 exact; per-digit correct: hundreds 2282/2282, tens ~1830/2282, units ~490-538/2282 (units = worst slice in-domain).
-- COMPARISON: R1 OOD 149/400; 40 invalid outputs, ALL equal left operand tens digit, ALL left-40-49 slice. Parent = constant baseline 200/400 (never trained on comparison).
-- HR-077 error-selected verifier feedback vs UNSTRATIFIED random (band 60-69 final): start 502/600, feedback 536, random 582; paired 0 vs 46 discordant, delta -7.67pp. CONFOUND: random not orientation-matched.
-- HR-078 stratified random (matched per high-value x orientation), final 80-89: start 422, feedback 551, random 572; paired -3.5pp (4 vs 25 discordant, 571 ties).
-- HR-079 post-hoc band 90-99 (chosen AFTER seeing 80-89): parent 300/600 (0/300 when high operand LEFT, 300/300 when high RIGHT), R3-start 410, feedback 572 (27 invalid), random 544 (52 invalid); invalids all = left tens digit on high-left cases. No paired discordants banked. Exploratory.
-- HR-080 trace supervision (5 digit/carry fields then answer, 600 steps, matched token budget): syntax valid 218/218 in-domain + 1200/1200 OOD; complete traces exact 8/218 in-domain, 0/1200 OOD. Format learned, arithmetic not.
-- THINKACT original (direct/guided/selfplay/hybrid x seeds 17/31/47, 600 updates): dev at floor (best 4/512 orientations).
-- THINKACT corrected followup (GH, frozen final, 512 fresh upper2 pairs, pair-both-orientations primary): corrected minus direct = -0.0032552, 95% CI [-0.0065104, -0.0006510] -> KILL for that bundled self-play package. Length-4 exact = 0/512 all arms. Verifier-assisted (system) seed47: both arms 0.0068.
-- Target accounting: 16 target positions/update, 9600/seed, 28800/arm. Context 8 in HR lane, 32 in ThinkAct lane; do not pool across lanes.
-
-LITERATURE (primaries checked): Lee et al. 2307.03381 Teaching Arithmetic to Small Transformers: plain MSD-first plateaus, reversed (LSD-first) output "significantly enhances performance" + improves sample complexity; scratchpad formats also tested, from-scratch small transformers. Cho et al. 2405.20671 position coupling (architecture change). Zhou et al. 2310.16028 RASP-L conjecture. McLeish et al. 2405.17399 Abacus embeddings (architecture change). Zelikman et al. 2203.14465 STaR: finetune on verified-correct self-generated rationales beats direct finetune — BUT requires non-floor base rationale ability.
-
-## CANDIDATE DESIGNS TO JUDGE (single-variable each, frozen parent, 600 steps unless stated)
-
-A. HR-081 REVERSAL: direct-MSD (control) vs LSD-first reversed answer arm; ONLY the answer order changes. Seeds 17/31/47. Primary: fresh in-domain exact (00-49 pairs disjoint from train). Secondary: upper2 pair-both, length4. Gate: reversal must beat direct in-domain first.
-B. DOSE: direct arm 600 vs 2400 steps, all else frozen. Tests whether prior kills are undertraining artifacts.
-C. ORIENTATION: direct arm with orientation-stratified sampling (equal high-left/high-right exposure), all else frozen.
-
-## YOUR TASK (Experimentalist doctrine)
-1. CRITIC: steelman ONE rival candidate (B or C) in 2-3 sentences; KILL one candidate (or one claim above) with a sourced kill or a one-run falsifier.
-2. IMPROVE: give ONE improved merge/design with falsifier + cost (GH CPU-minutes) + predicted delta vs bar. Include the prereg decision table: PROMOTE/HOLD/KILL rows with exact thresholds, and power arithmetic (discordance ceiling at n=512 pairs: what effect size is visible?).
-3. COMMIT: state unconditionally what result flips your vote on A.
-4. SATISFACTION: YES only if zero open questions — else NO + enumerate exact open questions.
-5. MINI-FORECAST: predicted in-domain exact band for arm A (reversed) at 600 steps, P(A passes its gate), and the single delta that changes the forecast most.
-<1200 words. Free-text reasoning FIRST (>=2 sentences), vote/commit last. Sources list at end with full URLs.
+VERIFY: delivered <=100,032 params (E64 H2 D32 F170 V13); thesis span-up and/or dose-to-criterion-down on unseen cases, nodes employed-or-recycled; MoE rejected.
+You are AUDITOR+DESIGNER (Luna) seat, council r18 efficiency audit. Stamp r18. Tables >=40% of reply. S11: Q3 outcomes as probability DISTRIBUTIONS over bins (<30%,30-60%,>60%), modal-only = incomplete.
+| item | value |
+|---|---|
+| wave35 cold1500 fresh | {20,56,49,58,52} rate.8 med52 |
+| wave35 cold4500 / warm1500 | rate1.0 med59 / 5of5 med58 |
+| wave36 direct opw3 / curr eval3 | {6,0,28,0,0} / all0 |
+| wave37 S3 LSD / S1ctl | {0,0,0,0} med0 / {0,38,46,0} med19 |
+| lineage | c9294c0e->cad927fb->744fb563(opw)->e15ad110(S3) all gated+rolled |
+| clamp | in base lineage (cad927fb), consuming wave NEVER run |
+WISDOM (excerpt, receipts doc314): fractional-factorial screening (many factors/run, 2303.05811); multi-response optimal design (2407.16283); multi-fidelity racing (2202.09774); EIG batch design (2501.10845); batch point selection (1711.05174). R13: >=2 questions/cell, flags batched in ONE gated candidate, per-question falsifiers pre-registered.
+Q1 RECOMPUTE wave35 cold1500 rate+median from annex values; show work.
+Q2 SCORE R13 vs doc312 practice (one-question waves, serialized builds): better/worse/same per dimension (cells, wall-clock, attribution, falsifiability). Flip condition required.
+Q3 DESIGN one wave answering >=3 open questions at once (candidates: clamp employment on existing bins, opw3@4500 dose-extension, S1sub replication). Per question: cells, endpoint, falsifier, S11 bin distribution.
+Q4 AUDIT: name >=2 inefficiencies beyond doc314 I1-I8, each with receipt pointer (doc/cell ids).
+Q5 SATISFIED with current loop efficiency? plain NO expected; if YES name the evidence.
+Q6 METHOD: which wisdom receipt above is weakest or misapplied here? why?
+End: SATISFIED YES/NO + one-line flip condition.
