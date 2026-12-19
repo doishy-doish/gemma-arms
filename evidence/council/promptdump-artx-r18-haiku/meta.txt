@@ -2,5 +2,5 @@ model=claude-haiku-5-5
 reasoning=low
 tools=true
 prompt_file=scratch/duck-council-promptdump-artx-r18-haiku.md
-prompt_bytes=4642
-reply_bytes=7636
+prompt_bytes=1899
+reply_bytes=5598
