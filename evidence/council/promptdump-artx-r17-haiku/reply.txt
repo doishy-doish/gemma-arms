@@ -1,0 +1,52 @@
+**VERIFY: params 100,032; E=64, H=2, D=32, F=170, V=13; fresh60 n=60 are UNVERIFIABLE here.** I have no receipt for them, only your annex. I applied ignition as fresh≥35.
+
+## Q1: Recomputed rates
+
+- **Warm-ws025: 16/17 = 0.94** (Wilson 95% ≈ 0.73–0.99). Pre-w33 m2ws025 is 6/7 (only the 18 fails), w33 stag+ws025 is 5/5, and w34 warm+ws is 5/5.
+- **Cold pooled: 5/7 = 0.71** (≈ 0.36–0.92). This is w33 cold-m2 (57 yes) and cold-t1 (0 no), plus w34 cold+ws 4/5 (31 fails).
+- **Sensitivity:** if the coup x10 (all 0) counts as cold, the rate is **5/17 = 0.29**. If stag-plain (3/5) also counts, it is **8/12 = 0.67**. The "cold" label is undefined, and that choice decides C19.
+- **SD convention:** I used no SD. I report proportions with Wilson intervals. C28 stays unstated for any SD-based claim.
+
+## Q2: Ledger claims vs. datapoints
+
+- **C18 coup-dead:** supported (0/10).
+- **C14 loop4lr-local:** supported (26/26 cells at 42–55, rate 1.0).
+- **C19 cold-mul-viable:** partly supported. 5/7 has a lower bound near 0.36, so it is thin.
+- **C12 downgrade:** consistent with the data.
+- **C15, C17, C20, C25:** UNVERIFIABLE from the annex.
+- **Scored result:** no ledger claim is contradicted by the annex.
+
+## Q3: Audit catches
+
+- **(a) Contradicted:** none found in the annex. **C16 ws-generalizes** is unestablished, since no cold-without-ws comparator is given.
+- **(b) Stale pointers:** v20big cites [294/297], but 297 is the w34 datapoint doc. doc234 reports a mid-wave stage that burned waves 6/8.
+- **(c) Thin-n-as-settled:** C19 (cold n=7), C15 (retention 4/4), and C22 (roll-held on one gate, cad927fb).
+- **(d) Log-vs-receipt:** v20big is logged as peeked-success with unverified fields. That is a success log with no receipt. v20ws/s2/s1 (PASS, ndiff0) match their receipts.
+- **Unreconciled pool:** "641 pre-w33 cells" is not reconciled with the 7-cell m2ws025 series, and pooled cells from one seed family are not independent.
+
+## Q4: Revised probabilities
+
+I don't have your r16 numbers or definitions of seat, pair, chair, or senior, so I **cannot say whether the record moved them**. Provisional bins, low confidence:
+
+- seat-alone ≥ senior: **0.3–0.6**
+- pair+chair ≥ senior: **>0.6**
+- pair+chair > senior: **0.3–0.6**
+
+The ordering holds, since ≥ must be at least >. Nothing in the annex is seat-level, so these are not updated by it. The only movement I can justify is wider uncertainty on anything that depends on cold data. Brier scores are pending outcomes.
+
+## Q5: Against myself
+
+- **Strongest case the ledger is sound:** warm-ws 16/17 replicates across three separate blocks (pre-w33, w33, w34). Zero-coup (0/10) and loop4lr (26/26) are clean, and the v20 receipts match their logs.
+- **Where my catches may be wrong:** the cold finding depends entirely on the label. If cold excludes coup and stag-plain, 5/7 is a real above-zero signal. My ws-generalization objection may also fail if doc297 contains a matched cold-without-ws baseline that is not in this annex.
+
+## Q6: Satisfied?
+
+**NO.** Missing items:
+
+1. A no-council baseline to settle C25 (council improved).
+2. Receipts for the v20big fields.
+3. Your r16 numbers and seat/pair/chair/senior definitions.
+4. The SD convention (C28).
+5. A definition of the cold label.
+
+No flip receipt is named, so the improvement question is not settled.
