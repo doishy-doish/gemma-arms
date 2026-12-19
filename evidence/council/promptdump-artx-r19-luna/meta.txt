@@ -2,5 +2,5 @@ model=gpt-6-luna
 reasoning=low
 tools=true
 prompt_file=scratch/duck-council-promptdump-artx-r19-luna.md
-prompt_bytes=3408
-reply_bytes=2837
+prompt_bytes=2233
+reply_bytes=7247

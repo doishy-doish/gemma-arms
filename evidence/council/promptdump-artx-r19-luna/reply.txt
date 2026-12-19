@@ -1,14 +1,61 @@
-**Reasoning.** The strongest rival reading is that arm 3 tests *target-format adaptation*, not a newly learned addition algorithm. Reversing the target changes the autoregressive order in which digits are predicted; a gain could come from making next-digit prediction easier without showing that the model learned more general carry handling. That is a serious alternative, not a reason to abandon the contrast: formatting and output order are precisely the single variable being changed. Prior work reports that arithmetic accuracy can be highly sensitive to formatting and digit order, but its results do not establish what this much smaller, frozen-parent model will do. <citation src="1,9"></citation>
+## Q1 — Wave37 S1ctl
 
-**Claim to kill:** “A positive arm3–arm2 delta demonstrates improved carry computation.” It would demonstrate a benefit of this output-order intervention on this test set, not its mechanism. A one-run falsifier for the carry interpretation: predefine carry/no-carry slices and show that any gain is confined to no-carry examples, with no positive effect on examples requiring carry propagation. The mandatory units-digit slice is useful, but by itself does not settle that mechanism.
+Values sorted: \(0, 0, 38, 46\). With four observations, the median is the average of the middle two: \((0+38)/2=19\).
 
-The **2400 ordered examples are not 2400 independent units** if they include both orientations of each unordered pair. Keep both orientations together in the paired bootstrap; resampling individual ordered rows can make the interval too narrow. Pair dependence is a recognized issue in inference on dyadic data. <citation src="5"></citation> Also state whether the CI is conditional on the three fixed seeds—the sensible interpretation here—or intended to generalize over training seeds; three seeds do not support a reliable seed-population bootstrap.
+Two of four values are at least 35, so **fresh60 ≥35 rate = 2/4 = 50%**. The median is 19; the threshold rate is 50%.
 
-**Satisfaction: NO.** Remaining preregistration details to close before firing:
-- Freeze the test-set manifest and exact stratum allocation/sampling rule, including how pairs with both operands in 50–99 are counted.
-- Specify the bootstrap unit (unordered pair, retaining both orientations) and whether the CI averages the three fixed-seed effects or pools predictions.
-- Define the invalid-rate denominator and the exact units-slice estimator/CI. Freeze the training-example order and manifest too, so “same stream” is reproducible.
+## Q2 — Bundle comparison
 
-**Forecast:** arm3–arm2 **+1 to +5 percentage points**; **P(PROMOTE) ≈ 20%**. The single point-estimate pivot is **+5 pp**: below that, promotion is impossible under the stated bar; at or above it, promotion still requires the positive lower CI and every other gate. The specified thresholds are otherwise coherent: zero-or-negative delta or invalid rate more than 2 pp worse kills; an intermediate result holds.
+I’d compare the incumbent with a 9-cell variant below. For “goals covered,” I count G6 as **descriptive representation characterization and flag/build readiness**, not causal proof that any one of the four mechanisms improves performance.
 
-**Vote: HOLD** as the final preregistration until those estimand and implementation details are frozen; then fire the three arms as specified.
+| Dimension | 9-cell variant vs. incumbent | Flip condition |
+|---|---|---|
+| Goals covered | **Better**, if the free span audit is formally recorded and the CKA/flag work counts as G6 characterization. It adds explicit coverage without claiming causal mechanism results. | **Same** if G1 is already counted as covered by the existing scan, or G6 requires causal comparisons of the four mechanisms. |
+| Train cells | **Same or better:** 9, versus the incumbent’s stated 9–10. | **Worse** only if the incumbent’s actual count is 8 or less; that conflicts with the supplied 9–10 estimate. |
+| Builds / gates | **Mixed:** one additional flag-enabled build; more verification gates. | The build cost disappears if the flags already exist in a buildable artifact; it increases if implementing them requires code changes beyond the stated one-build constraint. |
+| Wall-clock | **Probably worse**, but not quantifiable from the supplied information: the added build and offline analyses take time. No extra training is scheduled. | **Same** if the analyses/build run in parallel with existing work or are already complete; worse if they delay the training/evaluation critical path. |
+
+The exact runtime, build status, and whether G1 is already credited as a goal are not specified, so those comparisons are conditional rather than measured.
+
+## Q3 — Beat-it plan
+
+**Plan: keep the core comparisons, cap training at 9 cells, and explicitly schedule the already-available analyses plus one representation-flag build.**
+
+- T1: opw3 at 4500, **4 seeds**.
+- T2: S1rep, **3 fresh seeds**.
+- T3: clamp on/off paired evaluation on the ws bins; **0 train cells**.
+- T4: loop4lr warm continuation and a matched cold-start comparison, **1 cell each** at the stated continuation dose; **2 train cells**.
+- Free analysis: audit the W5/W6/T5 span scan and run CKA-by-pass on the 188 dumps.
+- G6: one build exposing the named flags independently; run the pass-drift analysis and a flag/configuration smoke test. This characterizes representations and verifies the experimental switches; it does **not** establish which mechanism improves performance.
+
+Total: **4 + 3 + 2 = 9 train cells**. The two fewer replication cells make some estimates weaker than the incumbent’s, but the paired cold-start adds a control for the nurture comparison. The main win is explicit G1/G6 coverage at no additional training-cell cost.
+
+The forecasts below are **subjective probability distributions over the eventual measured success fraction**, not observed rates or calibrated confidence intervals. Each row’s bins sum to 100%. The outcome definitions are the relevant units for each goal.
+
+| Goal | Forecasted success fraction | <30% | 30–60% | >60% | Falsifier |
+|---|---|---:|---:|---:|---|
+| G1 span | Fraction of audited, comparable span strata supporting the W5/W6 contrast at the stated ≥35 threshold | 10% | 25% | 65% | The contrast disappears after checking denominators, duplicates, and matched evaluation conditions. |
+| G2 dose-to-criterion | Fraction of tested high-dose seeds reaching the criterion, interpreted against the existing 1500-dose opw3 results | 25% | 35% | 40% | The high-dose results fail to improve criterion attainment or dose-to-criterion versus the 1500 comparison. |
+| G3 clamp employment | Fraction of paired ws-bin evaluations meeting a preregistered clamp benefit/non-inferiority rule | 55% | 30% | 15% | Clamp-on fails the paired rule against clamp-off on the same bins and checkpoint. |
+| G4 subtraction | Fraction of fresh S1rep cases meeting the subtraction criterion, compared with S1ctl | 30% | 35% | 35% | The fresh S1rep result does not reproduce a qualifying subtraction outcome. |
+| G5 nurture vs. discard | Fraction of matched evaluations where warm continuation beats the cold-start comparison under the same continuation budget | 35% | 35% | 30% | Warm continuation does not beat the matched cold-start comparison. |
+| G6 representation | Fraction of matched layers/passes with pass1-to-pass4 drift exceeding repeat-evaluation noise; flag build must also pass its smoke test | 20% | 35% | 45% | Drift is at or below repeat-evaluation noise, or the independent flags fail the build/configuration check. |
+
+## Q4 — Confounds and controls
+
+| Goal | Confound that could fake success | Control in the plan |
+|---|---|---|
+| G1 | Unequal denominators, duplicate cells, or different case mixes across W5 and W6. | Audit denominators and duplicates; compare matched span strata and retain the stated T5 W5 count as a separate check. This is an audit/evaluation control, not a new training cell. |
+| G2 | Seed variation or a wave/configuration change mistaken for a dose effect. | Compare against the existing wave36 direct-opw3@1500 results; match seed IDs where records allow. If seed/config matching is unavailable, report dose evidence as confounded rather than causal. |
+| G3 | Differences between checkpoints or evaluation cases mistaken for a clamp effect. | Clamp-on/off evaluation of the **same checkpoint on the same ws bins**. |
+| G4 | Wave, seed, or evaluation differences between S1ctl and S1rep. | Use the existing S1ctl runs as the comparator and apply the same evaluation set and criterion. If seeds/configuration are not matchable, the comparison remains provisional. |
+| G5 | More training or a different trajectory mistaken for a benefit of nurturing the checkpoint. | Matched warm-continuation and cold-start cells with the same continuation budget, seed, data order, and evaluation. |
+| G6 | Pass-dependent activation scale or nondeterministic evaluation mistaken for representational drift; combined flags could also obscure which switch is active. | Repeat the same checkpoint/pass evaluation to estimate noise; keep flags independently switchable and compare flag-off with flag-on. This controls measurement/build confounds, **not** the causal effect of each mechanism. |
+
+The plan is a strict beat only under the stated, limited G6 definition. If G6 means causal evidence for attention supervision, RoPE, copy heads, and digit offset individually, one build plus CKA is insufficient; that stronger goal is not covered by this 9-cell plan.
+
+## Q5 — Satisfaction
+
+**NO.** I do not accept the incumbent as maximal under the descriptive G6 definition: the 9-cell plan adds explicit G1/G6 analysis coverage without exceeding the stated training-cell budget. I would flip only if **both seats** issue Q3 **UNBEATEN** under the same goal-coverage standard, after accounting for actual cell counts, build status, and whether G6 requires causal mechanism evidence.
+
+**SATISFIED: NO.** Flip condition: both seats independently return **UNBEATEN** after resolving those same coverage and cost criteria.
