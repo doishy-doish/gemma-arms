@@ -1,0 +1,13 @@
+I can’t independently verify the receipts or experimental setup; I’m treating the results you provided as premises. **User-supplied setup:** “100032 delivered params, E=64 H=2 D=32, n60 eval sets.”
+
+**A) Is the list saturated?** No. Plausible missing mechanisms include relative digit-offset representations, operand-permutation/equivariance augmentation, explicit supervision of intermediate arithmetic states, and verifier-guided test-time computation. These are distinct from the listed position variants, carry supervision, queued scratchpad, and outcome-reward training.
+
+**B) Top three next builds by information value**
+
+1. **Complete the position × serialization factorial.** Train all combinations of absolute-ID versus stag positions and plain-MSD versus reversed-chained formats, holding data, compute, and evaluation protocol fixed. Falsifier: the predicted interaction fails to replicate across fresh seeds, or ternary success doesn’t track the combination.
+2. **Test verifier-guided test-time computation.** Compare ordinary decoding with matched-compute candidate generation and exact answer verification, on the same fresh evaluation set. Falsifier: verification provides no reliable lift over the matched-compute baseline—or gains only reflect access to an external solver rather than better model-generated candidates.
+3. **Add role/offset equivariance.** Train with operand swaps and digit-position offsets, then test on held-out operand orderings and widths. Falsifier: it fails to improve those held-out cases over a compute- and data-matched control.
+
+**C) Slot-binding conjunction claim.** The evidence supports the conjunction as a hypothesis, but may not establish it causally. The eval-only ID→stag switch shows that this position change can collapse performance for those weights; it doesn’t show that absolute addressing is necessary across training setups. Likewise, T3’s failure doesn’t isolate serialization unless other format changes are controlled. A fully crossed training experiment, plus matched eval-position interventions, would more cleanly establish whether both factors are necessary and whether they interact.
+
+SATISFIED NO
