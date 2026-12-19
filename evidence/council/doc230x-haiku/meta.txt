@@ -1,0 +1,6 @@
+model=claude-haiku-5-5
+reasoning=low
+tools=true
+prompt_file=scratch/duck-council-doc230x.md
+prompt_bytes=2096
+reply_bytes=5115

@@ -1,0 +1,49 @@
+## Verification
+
+I can restate the three values you gave: **100,032 parameters**, **E=64**, and a **fresh60 eval with n=60**. I cannot independently confirm that these are the delivered values, because I have no access to doc230x, the run logs, or the checkpoint. The answers below take your wave results as given.
+
+## Ternary mechanism
+
+The most likely explanation is that the ternary result is partly an artifact, and the first thing to rule out is the scorer. A score of exactly 0 across 16 stag seeds is a discrete failure, not a gradual one. That pattern fits a formatting or parsing mismatch as well as a learning failure, so check whether the stag ternary outputs have the right digits in the wrong layout before building a theory.
+
+If the scoring holds up, three mechanisms are plausible:
+
+- **Positional ambiguity with three operands.** Staggered positions may encode operand-relative offsets that are unambiguous for two operands but collide when a third operand shifts the alignment. Raw ids give each column a unique address regardless of operand count. This predicts a crossover at operand count 2→3 that disappears if the offsets are made absolute.
+- **Loop stability.** Loop4 needs a stable per-step address to reuse the same weights. Stag positions may make the recurrence settle into a state that never ignites, which would explain the bimodal 0 versus 24+ pattern. This predicts that the stag failure is at ignition, not in execution, and that more loop steps or a curriculum rescue it.
+- **Learning-rate confound.** The stag variant is paired with a loop-specific learning rate ("stag+loop4lr"), so the positional scheme and the lr may be interacting. This predicts that the anomaly shrinks or flips when lr is decoupled from position.
+
+Decisive experiments, in order:
+
+1. Re-score stag ternary outputs with a layout-tolerant metric (digit-level edit distance). If the score jumps, it's a scorer bug and the anomaly is largely gone.
+2. A 2×2 of positional scheme × loop lr on both ternary and binary, with matched step counts. Wave6 covers the positional factor only.
+3. An operand-count sweep (2, 3, 4) at fixed format. A crossover at 3 supports the ambiguity explanation.
+4. Ignition timing: log when the score first rises during training. Never rising points to a stability failure; rising late points to slow learning.
+
+## Regime variables for output-order and position mechanisms
+
+Output-order mechanisms (such as LSD-first) should help when the bottleneck is carry propagation in a causal decoder, because the carry must be available before the digit it affects is emitted. They should fail when the model is too small to represent the carry chain at all, when the tokenization already hides digit boundaries, or when the answer is short enough that carries rarely matter. Coup-style position mechanisms depend on whether the model can track its own position across the sequence, which at this scale may simply not be learned.
+
+The first measurement I would make in a new regime is **per-digit accuracy split by carry-chain length and by output position**. If errors cluster at long carry chains regardless of output order, the order is not the bottleneck and the capacity or representation is. Second, check whether the internal position or coup marks change at all across training, since your coup result of exactly 0 on 12/12 jobs suggests the mechanism never activated rather than activating and failing.
+
+## Ceiling candidates
+
+With reliability saturated and loop-extension dead, I would rank:
+
+1. **Carry-state supervision** (best fit to the evidence)
+2. **Carry-token scratchpad** (stronger but changes the task format, so it answers a different question)
+3. **Outcome-reward RL** (sparse signal is unlikely to help a model already at about 53/60)
+4. **Distillation** (the student inherits teacher failure modes and the gain at 100k is uncertain)
+5. **Cross-task pretraining** (no clear mechanism tied to the carry failure)
+6. **Arith-units** (hard-coding; it changes the claim from learned arithmetic to engineered arithmetic)
+
+**My pick: carry-state supervision.** It targets the failure that the per-digit analysis would point to, and it is already spec'd as wave7.
+
+**Falsifier:** train with the auxiliary carry-state loss over 3 seeds, and evaluate on held-out carry-length buckets of 4 or more. If the mean gain in carry-bucket accuracy is under 3 points, or fresh60 stays at or below 55, the carry state is not the bottleneck. Falsification would also be indicated if the carry probe reads out accurately while the output accuracy stays flat, which would mean the bottleneck lies downstream of the carry representation.
+
+## Is the list saturated?
+
+**NO.** The loop-extension and reliability branch is saturated. The candidate list is not: the ternary anomaly is unexplained, the scorer question is open, and the operand-count and positional-ablation experiments have not been run.
+
+VERIFY 100032 / E64 / n60 (as stated by you, unconfirmed here)
+Ranked pick: carry-state supervision. Falsifier: under 3-point mean carry-bucket gain across 3 seeds, or fresh60 ≤55.
+SATISFIED: NO
