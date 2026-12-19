@@ -1,0 +1,24 @@
+**Verification:** delivered params = 100,032; E=64, H=2, D=32, F=170, V=13; fresh60 n=60 items. I have no independent source for these, so I'm taking them from the banked receipts as given. Nothing in the context contradicts them.
+
+## 1. Next instrument (ranked)
+
+1. **Teacher-rate (EMA 0.9/0.999, queued wave 19).** It is the only option that intervenes on basin membership directly. Falsifier: dead seeds (9220, 9223, 9227, 9228) still stay at ≤1 item under EMA 0.999 with the ignited training recipe. Caveat: four seeds per arm is thin, so a null result needs more seeds before it counts.
+2. **Audit-K4 fix plus per-pass stats.** This is the prerequisite for locating when the split happens. Without it, the wave-19 result can't be interpreted. Falsifier: per-pass trajectories show dead and ignited runs diverging before any measured dormancy or CKA signal.
+3. **Hungarian unit matching.** Dead and ignited seeds may compute similar functions on different units. Matching units before ablation tests whether the dead seeds' function sits in low-participation units that top-decile ablation never touches. Falsifier: matched dead units show ≤0.25 causal drop, which would mean the function really is absent.
+4. **Init-scale axis.** Cheap, but it only tests whether the basin is set at init.
+5. **Per-unit gradient attribution.** Lowest priority. Grad-norm was already falsified, and unit ablation already covers the causal question.
+
+## 2. Is "participation-weighted causal drop, median" the right employed definition?
+
+**Not as stated.** The median hides the dead-bin pattern. A single isolated unit whose ablation takes the whole baseline to -13 is a single point of failure, not a working distributed node. The median (0.25) and the isolated unit (-13) describe different things, and the definition counts neither correctly.
+
+Revised definition: **a node is employed if its ablation drop is positive across seeds, and no single unit accounts for the full baseline loss unless that dependence is the intended design.** Report per-seed distributions, not medians, and flag any seed where one unit exceeds 80% of baseline. I need to know what the -13 measures (fresh60 items, or a different scale) before finalizing the threshold.
+
+## 3. SATISFIED?
+
+**NO.** Missing items:
+- The K4 per-pass trajectory, which is blocked by the audit crash.
+- The wave-19 teacher-rate result.
+- More than four seeds per arm.
+
+Only after those can we say whether any remaining mechanism would change the next build or wave decision.
