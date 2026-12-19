@@ -1,0 +1,41 @@
+I can't verify the receipts or the experimental results, so I'm restating your parameter string as given, not confirming it: **100032 delivered params, E=64 H=2 D=32, n60 eval sets**. My verdict is that the approach list is **not saturated**, and I'd give the same answer with or without that string.
+
+---
+
+## A) Missing mechanisms
+
+The list covers training objectives, formats, positional schemes, and optimizers well, but it leaves out several mechanism-level interventions:
+
+- **Attention supervision:** Directly penalizing attention maps so each output digit attends to the correct operand slots. This targets the binding step itself rather than the format around it.
+- **Generate/propagate annotation:** Explicit per-column generate and propagate labels as input features or scratchpad tokens. This is distinct from carry supervision, which only penalizes outputs.
+- **Subtraction co-training:** Training on subtraction as an inverse task so addition and subtraction share digit-alignment circuits. This is not on the list.
+- **Rotary and no-positional-encoding variants:** RoPE and NoPE are absent. Since the ternary result depends so heavily on position encoding, these are the most obvious gap.
+- **Hard or sparse attention:** Sparsemax, top-k, or gated attention heads could enforce the slot-selection behavior that the ternary results suggest is missing.
+- **Representation probes as auxiliary losses:** Probing the residual stream for digit alignment and penalizing failures, rather than only penalizing final outputs.
+- **Pointer or copy heads:** An explicit copy mechanism for operand digits, separate from standard attention.
+
+---
+
+## B) Top 3 next builds
+
+| Rank | Build | What it tests | Falsifier |
+|---|---|---|---|
+| 1 | **Attention supervision on slot binding** under stag positions, with plain-MSD format | Whether ternary failure under stag is an addressing failure that can be repaired by direct supervision | If attention mass on the correct operand slot stays below 0.5 after supervision, or ternary stays at 0 under stag, the binding account is wrong |
+| 2 | **2x2 train-from-scratch factorial** of position scheme (id, stag) by train format (plain-MSD, T3), plus a RoPE arm | Whether absolute addressing is needed at training time, not just at eval time | If stag plus plain-MSD trained from scratch reaches more than 10/60 ternary, the claim that absolute addressing is required is falsified |
+| 3 | **Generate/propagate scratchpad** (explicit g/p tokens), compared against the queued carry-token scratchpad (B6) | Whether the long-carry-chain gain from B1 can be obtained without hurting short-carry buckets | If fresh60 is flat and the short-carry dip persists, the bottleneck is not carry representation |
+
+---
+
+## C) Flaws in the slot-binding conjunction
+
+- **Eval-only switch shows inference reliance, not training necessity.** The 33→0 collapse with the same weights shows that the trained model uses id positions at inference. It does not show that absolute addressing is required during training. That requires the from-scratch arms in B2.
+- **Stag-trained models may fail for reasons unrelated to binding.** Stag models scoring 0 could reflect optimization, initialization scale, or interaction with the RASP-style init. The stag failure needs its own explanation before it supports the binding claim.
+- **Possible out-of-distribution artifact.** If the stag positions were not seen in training, the eval-time collapse may be a distribution-shift effect. You need to check whether the stag ranges overlap the training position ranges.
+- **Length confound.** In plain-MSD format, absolute position correlates with operand length. The model could be learning length-conditioned lookup, not slot binding. A length-controlled test would separate these.
+- **Small sample for the necessity claim.** T3 blocking ternary at 0/10 is suggestive, but n=10 is thin. Report confidence intervals, and run the T3 eval under id on the same seeds as the positive arm.
+- **Post hoc naming.** The conjunction "absolute addressing AND plain-MSD" was identified after the results, so it needs a pre-registered test before it can be treated as a mechanism.
+- **Eval-set noise.** With n60 items, sampling noise at around 50% accuracy is roughly ±6 items, which is comparable to some of the differences being interpreted.
+
+---
+
+**SATISFIED NO**
