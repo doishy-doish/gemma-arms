@@ -1,0 +1,50 @@
+**The list is not saturated, so SATISFIED: NO.** It has grown by addition only, and several axes overlap or are out of scope for a 100k-parameter model.
+
+## Verification
+
+- **Model size:** 100,032 parameters (about 100k).
+- **E64 n=60:** I can't confirm what "E64" denotes from the brief. I'm taking it as a 60-item eval split. Please confirm the split definition, since it matters for the noise analysis below.
+- **Noise at this n:** At a score near 52/60 (p ≈ 0.87), the binomial standard error is about 2.6 items. The banked spread {49, 52, 52, 53} is within about one standard error. Those results don't yet separate the approaches.
+
+## (1) Mechanisms missing from the list
+
+- **Compiled or hand-initialized circuits:** RASP/Tracr-style weight initialization or a known adder circuit as a warm start. This is the most direct test of whether an inductive bias fixes the problem.
+- **Loss weighting by digit significance:** Weighting answer tokens by place value or by carry-dependence. The list has per-digit state supervision but no loss reweighting.
+- **Operand-masked loss:** Excluding operand tokens from the loss so capacity goes to the output.
+- **Output grammar or constrained decoding:** Enforcing digit-only output and length, which separates format errors from arithmetic errors.
+- **Hard-example mining or self-paced curriculum:** Selecting training examples by current loss.
+- **Attention-mask variants:** Bidirectional attention over operands with causal output.
+- **Checkpoint or weight averaging (SWA):** Distinct from EMA in practice and cheap to test.
+- **Multi-seed evaluation protocol:** Not a mechanism, but without it no axis can be ranked. The list has no line for it.
+
+## (2) Cuts at this scale
+
+| Item | Action | Reason |
+|---|---|---|
+| KAN, NTM, SSM | Cut | Architecture families that add parameters or complexity without a clear arithmetic rationale at 100k. |
+| Tree-recursion, Turing-programs | Cut | Changes the task from learned arithmetic to program learning. |
+| Tool-routing, execution-synthesis | Cut | Offloads arithmetic outside the model, so it no longer tests learning from scratch. |
+| Elastic-depth, adaptive-halting | Cut | Keep fixed-depth loop4, which already works. Halting adds overhead and confounds the result. |
+| SAM | Cut | Roughly doubles compute at this scale for an unclear gain. |
+| Lion and Adam | Keep one | Pick Adam as the baseline. Running both doubles the sweep. |
+| Pos stag/sig/id variants | Cut | Likely redundant. Keep NoPE and FIRE as the two contrasting positional schemes. |
+| Single-token numbers | Cut | Vocabulary cannot cover the operand range and will not generalize. |
+| Ternary, base2-10 curriculum | Cut | Low expected value. |
+| Ema/born/snap | Keep one | Keep EMA. The others overlap with it. |
+| MTP and IMTP | Keep one | Keep MTP-0.3, the banked top result. |
+| Char-split with BOS-EOS | Merge | Fold into the digit format rather than running separately. |
+| Multi-format | Keep as ablation | Viable but dilutes capacity. Use it to test transfer, not as the main build. |
+
+## (3) Top-3 builds by evidence
+
+1. **Stack the banked winners:** mtp03 + lr05 hard-seed + loop4 + reversed format + scratchpad, run over at least three seeds. Each piece has evidence, and the combination is the main test of whether gains add.
+2. **Harden the eval before more sweeps:** Expand E64 to a few hundred items, stratified by operand length, and report mean and variance across seeds. Without this, the 49–53 spread cannot be ranked.
+3. **Carry-supervision ablation on the stack:** Compare aux-carry heads and per-digit state supervision against the stack alone. This tests whether explicit carry signals beat the loop-based approach.
+
+## FORECAST
+
+- Build 1 reaches 52–55/60 on average across seeds. I'd put about 60% on the mean landing in that range. Gains above the ceiling are unlikely without a new mechanism.
+- Build 2 will likely show that some of the 49–53 differences are noise.
+- Build 3 gives a modest gain at most, and only if carry is a bottleneck in the stack.
+
+**SATISFIED: NO**
