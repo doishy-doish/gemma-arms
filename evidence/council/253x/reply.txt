@@ -1,0 +1,34 @@
+## 1. Pass roles
+
+**Setup, restated:** delivered trainable params exactly **100032** (**E=64 H=2 D=32 F=170 V=13**, with **NPARAM pinned by suite test-counts**); **fresh60 = armSetBin(arm,4,60,seed2026)**, a fixed set of **n=60** items; **loopK** means **K sequential passes over the same 2 blocks**.
+
+Track **per-item activation vectors at every pass**, not just pooled mean \(|hid|\). A useful trajectory statistic is the representational change between adjacent passes—such as linear CKA or normalized activation drift—paired with per-pass probes for task-relevant input features and target/output information:
+
+- **Preserve/route, pass 1:** task-relevant input features remain decodable, with changes consistent with routing rather than wholesale rewriting.
+- **Reorganize, middle passes:** the representation changes more substantially, while task-relevant information is preserved, recombined, or becomes more decodable.
+- **Settle, pass 4:** the representation and output change less from the preceding pass, with the answer stable or improved.
+
+Those are testable interpretations, not guaranteed pass roles. **Pass-as-depth is only a partial analogy:** iteration adds computational steps, but shared weights mean these are repeated applications of the same transformation, not distinct learned layers. At K=4, test the proposed phase pattern from the activation trajectories; don’t assume it from the pass index.
+
+## 2. PRH versus circuit universality
+
+**The CKA comparison is a reasonable first falsifiable prediction, but it is not a decisive test by itself.** To make it interpretable, compare per-item activations for the same fresh60 inputs, at corresponding passes and blocks, across multiple seed pairs. CKA can indicate population-level representational similarity; it cannot establish that the same units or circuits implement the computation. A high ignited–ignited score could also reflect shared input/task structure rather than a common mechanism.
+
+The cited chess work reports representational convergence in its chess setting, while the neuron-population and attention-head work reports forms of selectivity or instability that vary across models and scale. Those findings motivate separate hypotheses; they do not settle what happens in this small arithmetic LM. <citation src="6,1,16"></citation>
+
+- **PRH / scale → convergence:** the stated CKA comparison at one parameter scale cannot kill this claim. Test a controlled scale sweep, with matched task and training conditions, and define convergence in advance. The hypothesis is contradicted if increasing scale does **not** produce greater cross-seed representational convergence under that measure. A single-scale result, whether high or low CKA, is inconclusive about the scale relationship.
+- **Circuit universality / specificity → resemblance:** the narrow prediction here is **CKA(ignited, ignited) > CKA(dead, dead)**. If ignited seeds are no more similar than dead seeds, that prediction fails for this setup. A stronger test of circuit universality also needs causal correspondence: equally capable ignited models should share functionally important features or circuits. If their behavior matches but their causal implementations do not correspond across seeds, that weighs against circuit universality even if overall CKA is high.
+
+**Instrument limit:** as you note, audit v1’s pooled mean \(|hid|\) cannot calculate these comparisons. Audit v2 needs per-item activations; pooled averages cannot recover them.
+
+## 3. Top three next builds/tests for specialization
+
+Activity is not specialization, and specialization is not causal importance. To support “every unit employed, not uniform,” measure unit-level selectivity and test whether units matter to the computation.
+
+1. **Per-item, per-unit, per-pass audit v2.** Save unit activations for each item, pass, block, and set; analyze task-feature selectivity and whether activity is distributed or concentrated. **Falsifier:** units are active but show no reproducible feature selectivity, or the apparent pattern disappears when examined item by item.
+2. **Causal unit tests.** Ablate or patch candidate units and measure the effect on the relevant output and fresh60 performance. **Falsifier:** units that appear selective have no selective causal effect, or the same effects are explained by broad, nonspecific perturbation. Null effects need care: redundancy can mask a unit’s contribution.
+3. **Run the planned gradlog and ReDo tests with the same unit audit.** Gradlog can test whether dead and ignited runs differ in optimization dynamics; ReDo can test the dormant-unit explanation on the dead set. **Falsifier:** the gradient traces do not distinguish the groups, or recycling dormant units fails to improve the dead-set outcome. Apply your stated gate: if ReDo makes an ignited seed’s fresh60 result drop, treat that as a falsifier before touching live seeds. ReDo was proposed for dormant-unit recycling in deep RL, so its effect here remains an empirical question. <citation src="12"></citation>
+
+## 4. Satisfied with the position list?
+
+**NO.** What is missing is **direct evidence in this model**: audit-v2 per-item activations for the proposed pass roles and CKA comparison, plus a causal unit test for specialization. The banked papers supply hypotheses and analogies, not those measurements; the current pooled-mean audit cannot provide them.
