@@ -1,0 +1,9 @@
+delivered params = 100,032; E=64, H=2, D=32, F=170, V=13; fresh60 n=60 items.
+
+1. **Adopt replication-first.** For ignition, use ignition rate as the primary outcome; n300-first mainly reduces item noise, while the pooled results show seed variance is larger. Highest-value next experiment: paired **{stag, coup} × {ws025, plain}**, with the same five seeds in all four cells. Instrument: preregistered per-seed ignition on fresh60, with paired rate differences and uncertainty reported. Seed set: **9223, 9205, 9228**, plus two newly sampled seeds fixed before runs. Falsifier: coup fails to improve ignition rate by a predeclared useful margin (suggest **15 percentage points**) versus stag, or its apparent gain is driven by one seed. Treat five seeds as a screening replication, not a precise effect estimate.
+
+2. **Re-rank: coup > clamp > bign/n300.** Coup tests a plausible mechanism implicated by the sidecar; clamp is next as a direct lever; expanding item count is third because it cannot resolve seed-driven ignition variability. Keep n300 as a later precision check, not the first investment.
+
+3. At n60, combining the reported 10–19-point seed SD with ~3.9-point item noise gives roughly **10.7–19.4 points per single-seed result**. With five independent seeds, the approximate SE of a cell mean is **4.9–8.8 points** (assuming the 3.9-point item noise is per seed). This downgrades any w24–32 claim based on one seed/cell—especially median-fresh verdicts—as evidence of reliable configuration performance.
+
+4. **SATISFIED? YES** — replication-first and the next discriminating experiment are settled; the coup effect itself remains untested.
