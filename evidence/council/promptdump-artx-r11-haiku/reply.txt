@@ -1,0 +1,26 @@
+Delivered params = 100,032; E=64, H=2, D=32, F=170, V=13; fresh60 n=60 items. I'm taking these from the brief as given, since the architecture and config aren't in this thread, so I can't verify them independently.
+
+## 1. Next build after wave27
+
+Wave27 results aren't in the brief, so this ranking assumes they don't reverse the ws0.5 and ignition findings. **The highest-value next build is loop4lr mul consolidation.** Wave24 showed the mul dead set is rescuable, but ema999@4500_9228 showed no consolidation for late-marked items, so retention is the open question.
+
+| Rank | Candidate | Instrument | Falsifier | Seeds |
+|---|---|---|---|---|
+| 1 | loop4lr mul consolidation | Continue the 9228 ignition checkpoint at lower lr for a fixed step budget, tracking fresh60 mul retention and late-mark recall | Mul retention drops back to pre-consolidation levels on at least 2 of 3 seeds | 9223, 9228, plus one unused seed |
+| 2 | ws-ladder extension | Add ws0.25 and ws0.75 points to the existing ladder | Gains stay within noise of ws0.5 | 9223, 9228 |
+| 3 | V14 subtraction co-training | Co-train S2 with trace supervision | Median stays below 20 | Same as above |
+| 4 | New representation lever | Not yet specified | Not yet specified | Not yet specified |
+
+The ws ladder is already bracketed (ws0.5 helps, ws2.0 collapses), so extending it adds less information than the consolidation test.
+
+## 2. Subtraction closure
+
+**Accept closure at 100k for now.** Two formats with a median of 0.5 against a paired S1 median of 10 is a clear falsifier, and a third format would spend a slot on an axis that already failed. Reopen it if a per-position error analysis shows S2 failures are not concentrated at borrow steps, or if trace supervision succeeds at a larger budget. Co-trained V14 is worth a slot only if that per-position check is ambiguous.
+
+## 3. Is v3 settled by wave24?
+
+**No.** The triple separation (participation, causal drop, coupling covariate) is strong, but the main link is still correlational: the drop is measured, not manipulated. The missing pieces are an intervention that holds participation fixed (clamp or ablate the top-part and see whether ignition changes) and the seed count behind corr .73 and .51, which the brief doesn't give. The SPOF finding should also be confirmed on a held-out seed set, not the one used to find it.
+
+## 4. SATISFIED?
+
+**NO.** Three items could still change the next build: the wave27 results, the mul consolidation test, and the v3 intervention. I'd close the council round after those are in.
