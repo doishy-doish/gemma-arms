@@ -1,0 +1,33 @@
+**VERIFY:** delivered params = 100,032; E=64, H=2, D=32, F=170, V=13; fresh60 n=60 items. **UNVERIFIABLE-FROM-ANNEX:** the annex gives no parameter count or architecture. Only "item 3.9pts n60" appears, so the n=60 item count is not confirmed.
+
+## Q1 Recompute
+- **W33' stag+ws025 sd = 0.7** (cells {59,57,58,58,59}): mean = 291/5 = 58.2. Squared deviations sum to 0.64+1.44+0.04+0.04+0.64 = 2.80.
+- Population sd = √(2.80/5) = **0.75**, which rounds to the annex's 0.7 [doc296].
+- Sample sd = √(2.80/4) = 0.84. The annex figure is admissible only under the population convention, which should be stated.
+
+## Q2 Unsupported claim
+- **"Dose polishes margin only" [doc249]** is not supported. The receipt is that ignite-step distributions match at 1500 and 3000 in 10 of 14 cases. That shows similarity in most comparisons, not that dose has no effect on success. The 4500 level has never been tested.
+
+## Q3 AUDITOR
+**(i) Sweep target problems**
+- **HR265 "gate dispatched"** is stale or wrong. Dispatch is not verification, and doc294/297 list the artifact fields as UNVERIFIED.
+- **doc297 head "NEXT: fork r15…"** is the CURRENT_TASK, not evidence of fork state. It cannot serve as a receipt.
+- **HR268 "roll held"** is not confirmed by the seat ledger. Haiku r13 was falsified [doc295], so whether roll is held is UNVERIFIABLE-FROM-ANNEX.
+
+**(ii) Ranking**
+
+| Rank | Option | Cost | Instrument | Numeric falsifier | Seeds | Prediction |
+|---|---|---|---|---|---|---|
+| 1 (A) | Cold dose sweep {1500,3000,4500} × ws025 × 5 seeds + warm control | 20 cells, no build | Cold-start ignition step and success rate | Rate at 4500 below 0.6, or median below 50 at any dose | 9223, 9205, 9228 [doc295]; other 2 UNVERIFIABLE | Rate 0.8 and median 57±2 at all three doses |
+| 2 (C) | Verify cad927fb artifacts | Low, no training | Compare artifact hash and gate log to doc294 | Any field mismatch | n/a | All fields match doc294 |
+| 3 (B) | Width W4→W5 | Build plus gate, unknown | Train-width run | W5 no gain over W4 | n/a | Ceiling 49–57 persists [doc252–297] |
+
+A ranks first because it tests the open dose question with existing code. C should run alongside it, since no gate result can be trusted until the artifacts are checked.
+
+## Q4 Against yourself
+- The 10/14 ignition match at 1500 and 3000 suggests dose is flat. A may return the same flat result and spend the cold budget on it.
+- With n=5 at 0.8, the sample cannot separate 0.8 from 0.6.
+- If C shows the cad927fb artifacts are bad, C moves to first place, because A's results could not be tied to a valid gate.
+
+## Q5 Satisfied?
+**NO.** Missing item: verification of the cad927fb artifacts (gate unverified per doc294, doc297, HR268). Instrument: compare the cad927fb build hash and gate log to the doc294 record. A flip receipt would be any document that changes the recommendation between roll and fork.
