@@ -1,0 +1,38 @@
+**Provisional r18 audit:** I can recompute the supplied wave35 figures, but I can’t verify doc312/doc314, the annex, the full parameter count, or the exact cell-level receipts from the material here. I won’t invent those records.
+
+| Check | Result |
+|---|---|
+| **Q1 — median** | Sort the five values: 20, 49, 52, 56, 58. The middle value is **52**. |
+| **Q1 — rate** | If “rate” means the fraction in the **30–60% and >60% bins** (i.e., at least 30%), four of five qualify: **4/5 = 0.8**. The rate is conditional on that being the annex’s definition; the values alone don’t establish the threshold. |
+| **Parameter cap** | **Unverified.** The listed architecture labels aren’t enough to independently count parameters without the architecture’s counting conventions. |
+| **Claimed unseen-case effect** | **Not verified.** The supplied summaries don’t establish whether the gains are on unseen cases or whether span-up/dose-to-criterion-down was measured as specified. |
+
+| Q2 — R13 vs. one-question serialized waves | Score | Reason / limitation |
+|---|---|---|
+| Cells | **Better, conditionally** | One shared multi-question design can reuse cells. Actual savings depend on the design and run count, which aren’t supplied. |
+| Wall-clock | **Better, conditionally** | A single gated candidate could avoid serialized build/roll cycles; no timings are available to confirm a reduction. |
+| Attribution | **Worse unless controlled** | Bundling flags risks confounding effects. Shared cases, explicit contrasts, and separable flag settings are needed to attribute outcomes. |
+| Falsifiability | **Better** | Per-question pre-registered falsifiers improve testability, provided each question has a measurable endpoint and the required comparison cells. |
+
+**Flip condition for Q2:** I’d flip the conditional “better” scores if the actual design uses as many or more cells/build cycles than the serialized baseline, or if flag interactions prevent attribution.
+
+| Q3 — proposed single gated wave | Minimum cells | Endpoint | Pre-registered falsifier | S11 forecast over the share of unseen cases with a positive effect* |
+|---|---:|---|---|---|
+| Clamp employment on existing bins | 2: clamp off/on | Paired change in span and dose-to-criterion on the same held-out cases | No improvement on either endpoint versus clamp-off, or improvement fails the pre-set threshold | **{<30%: 0.55, 30–60%: 0.35, >60%: 0.10}** |
+| opw3 dose extension | 2: opw3 at current dose vs. 4500 | Paired change in span and dose-to-criterion on held-out cases | 4500 fails to improve either endpoint versus current-dose opw3 | **{<30%: 0.65, 30–60%: 0.25, >60%: 0.10}** |
+| S1sub replication | 2: S1 control vs. S1sub | Replicated paired effect on the same held-out cases | S1sub does not reproduce a positive effect against S1 control | **{<30%: 0.40, 30–60%: 0.40, >60%: 0.20}** |
+
+\*These are **subjective planning forecasts, not data-derived estimates**. Run the contrasts on the same held-out cases, pre-register the per-case success rule and thresholds, and keep flag settings separable. The supplied record doesn’t define S1sub or the exact dose-3 condition, so those cells need to be pinned down before execution.
+
+| Q4 — observable audit lead | Receipt pointer available here | Audit status |
+|---|---|---|
+| Clamp work appears stranded: it is in the base lineage, but the consuming wave was never run. | Supplied clamp note; lineage `cad927fb` | Directly indicated by the prompt; doc/cell ID unavailable. |
+| Wave35 summaries omit per-case pairing/IDs, making it impossible from this extract to check whether cold1500 and cold4500 comparisons are matched or to attribute differences cleanly. | Supplied wave35 cold1500 and cold4500 entries | A traceability/attribution risk in the supplied summary; underlying annex needed to confirm whether the records exist. |
+
+I can’t certify either item is *beyond* doc314 I1–I8 without that document and its cell IDs. These are audit leads from the supplied receipt, not a verified comparison against I1–I8.
+
+**Q5 — SATISFIED with current loop efficiency? NO.** The supplied record shows an unconsumed clamp change and does not demonstrate the unseen-case thesis or an end-to-end efficiency gain.
+
+**Q6 — weakest/misapplied wisdom receipt:** **Multi-fidelity racing** looks weakest for this proposal: the supplied setup doesn’t identify a fidelity hierarchy or a rule for promoting candidates across fidelity levels, so “racing” isn’t yet tied to a concrete decision. Fractional-factorial screening is more directly applicable to batching factors, but needs careful control of confounding/aliasing. <citation src="5"></citation>
+
+**SATISFIED: NO — Flip condition:** show a gated, parameter-count-verified run with pre-registered contrasts that improves span and/or reduces dose-to-criterion on unseen cases, with attributable results and fewer total cells/build cycles than the serialized baseline.
