@@ -1,0 +1,44 @@
+**VERIFY:** delivered params = 100,032; E=64, H=2, D=32, F=170, V=13; fresh60 n=60 items. **UNVERIFIABLE-FROM-ANNEX.** I have no access to the docs, logs, or config in this chat, so I'm treating these as pasted, not confirmed.
+
+## Q1 Recompute
+
+For cold {57,57,31,59,60}, the **mean is 52.8** and the **median is 57**. The **population sd (divide by n) is 10.96, about 11**, which matches doc297's sd11. The **sample sd (divide by n−1) is 12.26**. Doc297 uses the population convention, and any quote should say so. The rate 0.8 holds if "rate" means the fraction at or above 57 (4 of 5), but the threshold is not stated in the excerpt.
+
+The other seat's "58.2, sd .748" is a different dataset, and I can't check it against the annex.
+
+## Q2 Unsupported claims
+
+**One claim is unsupported by the annex: the pooled row "m2ws025 n7 med57 sd13.9 rate.86" [hr295].** The seven underlying values are not in the annex, so the sd13.9 cannot be reproduced. The rate .86 is consistent with 6 of 7, but that is not enough to confirm it. Also UNVERIFIABLE-FROM-ANNEX: the arXiv-style citations (2510.08338, 2606.27288, 2609.12002), which I cannot check here, and the ledger claims in docs 300/301.
+
+## Q3 Prosecution of Luna's r15 prompt
+
+| Element | Verdict | Reason |
+|---|---|---|
+| PROSECUTOR title | KEEP | Clear stance. |
+| Full prompt with steelman-against-Main #1 | KEEP | Forces the attack to meet the strongest opposing case. |
+| Annex (pooled, w33/w34, dose, kills, cad927fb, ledger) | AMEND | Label cad927fb as unverified (gate fields unverified, doc294). Don't present it as settled evidence. |
+| INTERPRETATION block naming Main #1 = (A) | KILL | It fixes the answer before judgment. |
+| Q1 recompute, Q2 unsupported, Q5 satisfied | KEEP | Checkable and falsifiable. |
+| Q3 attack-A-and-rank | AMEND | Remove any presumed ranking. |
+
+**Verdict: ACCEPT-WITH-AMENDMENTS.** The amendments are: remove the interpretation block, label cad927fb as unverified, and drop the presumed ranking from Q3.
+
+**Naming "Main #1" does corrupt blind judgment.** It leaks the reference answer and anchors the judge toward option A, which compounds the known leniency toward strong-looking options (r≥.83, doc305). Use neutral labels.
+
+## Q4 Probability distributions
+
+These are my subjective forecasts. I have no direct evidence about senior-human review quality in this chat.
+
+| Claim | <0.3 | 0.3–0.6 | >0.6 |
+|---|---|---|---|
+| (i) This seat alone ≥ senior-human review | 0.6 | 0.3 | 0.1 |
+| (ii) Two seats + chair ≥ senior | 0.4 | 0.4 | 0.2 |
+| (iii) Panel + chair > senior | 0.3 | 0.4 | 0.3 |
+
+**Evidence for:** text-first elicitation (83%) and SSR test-retest (88–90%) suggest consistent model judgments, and ensembles reduce random variance.
+
+**Evidence against:** direct numeric elicitation collapses (KS .26–.39), persona conditioning is necessary, ensemble accuracy is capped at 1−beta (doc302), and leniency biases the scores. Ensembles from the same model share errors, so adding seats reduces noise but not shared bias. That is why (i) is the least likely to exceed the senior reviewer.
+
+## Q5 Satisfied?
+
+**NO.** Missing items: (1) a named flip receipt for the sign change in Luna's r13–r14 ledger (the chair notes it as muddled, doc300); (2) verified gate fields for cad927fb (doc294); (3) the 7 pooled values behind sd13.9.
