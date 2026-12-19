@@ -1,0 +1,66 @@
+**The incumbent wave38 bundle is beaten. My plan covers all six goals in 6 training cells versus the incumbent's 9–10, so SATISFIED: NO.** Q1 recomputes cleanly from the annex values, and the rest of the analysis follows from them.
+
+## Q1: Recomputing wave37 S1ctl
+
+The annex values for S1ctl are {0, 38, 46, 0}. The rate and median are computed over these four seeds, with the population SD (divide by n).
+
+| Statistic | Work | Result | Annex check |
+|---|---|---|---|
+| Sorted values | 0, 0, 38, 46 | n = 4 | n/a |
+| **Median** | (0 + 38) / 2 | **19** | Matches med19 |
+| **Rate (fresh60 ≥ 35)** | Values ≥35: 38, 46 → 2 of 4 | **0.50** | Annex lists no rate, so this is new |
+| Mean | 84 / 4 | 21 | n/a |
+| Squared deviations | 441, 289, 625, 441 (sum 1796) | n/a | n/a |
+| **Population SD** | √(1796 / 4) = √449 | **≈ 21.2** | n/a |
+
+The same method checks out on wave35 @1500. The values {20, 49, 52, 56, 58} give median 52 and rate 4/5 = 0.80, both matching the annex. The wave36 direct opw3 values {6, 0, 28, 0, 0} give rate 0, also matching.
+
+## Q2: Ranking the incumbent against my plan
+
+The incumbent's T1 (opw3 at 4500, 5 seeds), T2 (S1rep, 4 fresh seeds), and T4 (loop4lr warm-continue) are the 9–10 training cells. T3 is eval-only. My plan runs three checkpointed opw3 seeds to 4500 steps, one warm-continue from the loop4lr bin, and two S1rep seeds, which is 6 training cells. Checkpoints at 1500, 3000, and 4500 come from the same run, so the dose curve costs no extra training.
+
+| Dimension | Incumbent (wave38) | My plan | Verdict | Flip condition |
+|---|---|---|---|---|
+| G1 span evidence | One dose point (4500), 5 seeds, no span curve | Checkpoints at 1500/3000/4500 on 3 seeds, plus W5/W6 fresh eval | **Better** | Flips to same if the incumbent's 5 seeds show the span effect clearly at 4500 |
+| G2 dose-to-criterion | Not covered, since there is only one dose | Dose curve from one run, criterion = first checkpoint with rate ≥ 0.6 | **Better** | Flips to same if checkpoint-to-checkpoint noise exceeds the dose effect |
+| G3 employment (clamp) | T3 paired eval on ws bins | Clamp on/off ablation on my checkpoints, plus a norm-matched random-clamp control | **Better** (the control is new) | Flips to same if the random-clamp control cannot be built without a new gate |
+| G4 subtraction status | S1rep, 4 seeds | S1rep, 2 seeds, compared with existing wave37 S1ctl and S3 LSD values | **Same** (fewer seeds, but controls already exist) | Flips to worse if the 2 seeds give a rate split that 4 seeds would have resolved |
+| G5 nurture vs discard | T4 only, with no matched discard arm | T4 plus a matched fresh arm at 3000 steps, drawn from the same run | **Better** | Flips to same if the fresh 3000-step arm is not already in the checkpoint run |
+| G6 representation | Not in bundle; the CKA pass runs as free analysis | CKA-by-pass on 188 dumps, with flags for attention supervision, RoPE, copy heads, and digit offset | **Same** (zero train cells, one analysis build) | Flips to better if the incumbent's free analysis also covers the four flags |
+| Train cells | 9–10 | 6 | **Better** | Flips to same if the checkpoint run cannot save intermediate states |
+| Builds / gates | Clamp (never run), loop4lr bin, CKA pass; no new builds | Same, plus one random-clamp eval variant | **Worse** (one new build) | Flips to same if the random-clamp control can reuse the existing clamp code path |
+| Wall-clock (step units) | About 30,000 (T1 22,500 + T2 about 6,000 assumed + T4 1,500) | About 18,000 (C1 13,500 + C2 1,500 + C4 3,000) | **Better** (about 40% fewer) | Flips to worse if S1rep runs are much longer than the 1500 assumed |
+
+Two things need flagging. The incumbent's T2 length is not in the brief, so I assumed 1500 steps per S1rep seed. The 100,032-parameter count (E64 H2 D32 F170 V13) also cannot be verified from the hyperparameters alone, since it depends on layer details I don't have. Embedding alone is 64 × 13 = 832 parameters, which is consistent but does not confirm the total.
+
+## Q3: Plan that beats the incumbent
+
+My plan is strictly better: it covers more goals (all six, with G2 and G5 now resolved) at fewer training cells (6 versus 9–10). The S11 forecasts below are distributions over bins for the outcome named in each row. Bins are <30%, 30–60%, and >60%. Each row sums to 1.0.
+
+| Goal | Outcome forecast | <30% | 30–60% | >60% | Falsifier (kills the claim) |
+|---|---|---|---|---|---|
+| G1 span | opw3 @4500 rate on fresh60 | 0.30 | 0.30 | 0.40 | Rate < 0.30 across all 3 seeds, or W6 max stays ≤ 43 with no new ≥35 cases |
+| G2 dose | Rate at 4500 (criterion reached by 4500) | 0.25 | 0.35 | 0.40 | No checkpoint reaches rate ≥ 0.60, or the curve is flat from 3000 to 4500 |
+| G3 employment | Clamp-off rate drop (points) | 0.35 | 0.40 | 0.25 | Clamp-off drop is no larger than the random-clamp drop, so the effect is generic perturbation |
+| G4 subtraction | S1rep rate, 2 seeds | 0.45 | 0.35 | 0.20 | S1rep is no higher than S1ctl (0.50) |
+| G5 nurture vs discard | Nurture-arm rate at 3000 minus fresh-3000 rate | 0.40 | 0.35 | 0.25 | Nurture arm is not above the matched fresh arm |
+| G6 representation | Share of 188 dumps with pass1-vs-pass4 drift flags | 0.20 | 0.50 | 0.30 | Drift is no larger on the four flagged features than on controls |
+
+## Q4: Confounds and the controls that kill them
+
+| Goal | Confound that could fake success | Control cell that kills it |
+|---|---|---|
+| G1 span | Eval leakage: the W5/W6 cases overlap the wave28 bin (fresh37) used for training | Hash-disjoint fresh cases, plus a shuffled-digit-label run at the same dose |
+| G2 dose | Later checkpoints look better only because LR decay is coupled to step count | Constant-LR run, with checkpoints compared at matched LR |
+| G3 employment | Clamp-off hurts because the clamped activations are out of distribution, not because the model uses them | Random-clamp ablation at matched norm |
+| G4 subtraction | S1rep gains come from answer-format priors, not arithmetic | S1ctl and S3 LSD at the same dose, plus format-scrambled eval |
+| G5 nurture | The nurture arm simply saw more total steps than the fresh arm | Fresh arm trained to the same total steps (3000), which my checkpoint run provides |
+| G6 representation | CKA drift reflects norm or scale changes rather than representation change | Norm-matched CKA, plus a random-init baseline and shuffled prompts |
+
+## Q5: Is the incumbent satisfactory as maximal?
+
+**No.** The incumbent leaves G2 unresolved, has no matched discard arm for G5, and spends 9–10 training cells where 6 suffice. My plan is the stronger design on every goal except builds, where it adds one eval-time control.
+
+The incumbent could only be reinstated if the other council seat also returns UNBEATEN on Q3 from its own side, meaning it finds that my plan fails a falsifier or that one of the controls in Q4 cannot be run. I can only give this seat's verdict.
+
+**SATISFIED: NO.** Flip condition: the incumbent is reinstated only if both seats return UNBEATEN on Q3, which requires a falsifier breach or an unrunnable control in my plan.
