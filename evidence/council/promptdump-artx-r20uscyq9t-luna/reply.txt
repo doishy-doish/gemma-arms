@@ -1,0 +1,30 @@
+## Q1 — Recompute and input check
+
+Treating each listed value as a fresh-60 result, the recomputation is:
+
+| Set | Median | Rate ≥35 | Population SD |
+|---|---:|---:|---:|
+| S1ctl: {0, 38, 46, 0} | 19 | 2/4 = 50% | 21.19 |
+| G5 wave35 cw3000: {58, 57, 31, 58, 60} | 58 | 4/5 = 80% | 10.94 |
+
+The G5 median and the “zero new cells” claim check out from the supplied figures. “Matched fresh” cannot be verified from the values alone. The S1ctl summary is 19 and 50%; without a stated benchmark, those figures alone don’t establish whether the control passes or fails a criterion.
+
+The six training cells add up as listed: three opw3, two S1rep, and one nurture cell. I count clamp-on/off and random-clamp as eval-only, not training cells. Using criterion-step marks rather than intermediate dose bins respects the stated data limitation.
+
+**Parameter ceiling remains unverified.** The dimensions do not determine the count without the model graph and a definition of D. If D means 32 standard Transformer blocks with width 64 and feed-forward width 170, a conventional implementation would be about 1.245 million parameters—not ≤100,032. If D means something else, count the actual delivered checkpoint before certifying the ceiling.
+
+## Q2–Q3 — Beat-it
+
+**No feasible strict beat is established by the receipts provided.** The r19u claim that both alternatives beat the incumbent does not show either beats this adopted plan, nor does it supply per-goal outcomes or S11 forecast distributions. I’m making no forecast, so there are no S11 forecast distributions to report.
+
+The strongest alternative on the supplied record is the **9-cell G6-build plan**. It may strengthen G6, but the receipt only says it beat the incumbent; it does not establish an additional goal over the adopted plan, and it uses more training cells plus a build. The **Haiku 6-cell plan** matches the adopted cell count, but no supplied receipt shows it achieves more goals or needs fewer builds. Neither qualifies as a strict beat.
+
+## Q4 — Weakest assumption and cheap kill-test
+
+The weakest unverified assumption is the **≤100,032 delivered-parameter ceiling**: it is a hard feasibility condition, and the shorthand dimensions are insufficient to certify it. Cheap kill-test: load the exact delivered artifact, sum the element counts of all trainable parameters, and compare that total directly with 100,032. A count above the ceiling falsifies the assumption.
+
+## Q5 — Decision
+
+No strict beat or confirmed falsifier breach is in the supplied evidence. I therefore retain the adopted plan as maximal **within this record**, while leaving the parameter ceiling explicitly uncertified pending the kill-test.
+
+**UNBEATEN + SATISFIED YES**
