@@ -1,0 +1,10 @@
+The query is an internal scoring rubric / test-subject prompt, not a factual lookup: "CAP 100,032," "PASSBAR," "ctxab1 proc3," and the "BOARD verified" numbers are not grounded in any public source I can find, and "Count 739" / "CAP 100,032 last" are self-referential tokens. There is no verifiable real-world fact to answer, so I will not fabricate one.
+The only part I can address on its own terms is the design-signature test for the claim that a "block1 carry code is causally USED, not merely decodable." A valid signature test (patch/shuffle procedure) must satisfy three pre-registered constraints: (1) a shuffled-label control that permutes the carry-code labels so any residual effect is attributable to the manipulation, not the labels; (2) the signature must be independent of the final score (i.e., measured on an intermediate representation, not the output logit); and (3) the signature must not be directly trained (no gradient on that quantity).
+Result patterns that discriminate the two claims:
+Pattern	Carry-code effect on signature	Final performance	Verdict on MECHANISM claim
+A	Disappears under patch/shuffle	Survives	Kills "causally used"; code is decodable but not load-bearing
+B	Persists under patch/shuffle	Drops	Supports "causally used"
+C	Disappears	Drops	Inconsistent; manipulation may have broken something else — UNDEFINED
+D	Persists	Survives	Inconsistent; signature may be a confound — UNDEFINED
+Any manipulation whose definition is not pre-registered (e.g., "shuffle the carry code" without specifying which tensor, which block boundary, or which label permutation) must be recorded as UNDEFINED, not filled in.
+Verdict: No grounded answer exists for the CAP/PASSBAR/BOARD tokens; they are not public facts. Only the test-design logic above is answerable, and it is stated as a general causal-inference template, not as a result on a specific model.
