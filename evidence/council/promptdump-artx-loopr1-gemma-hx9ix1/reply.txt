@@ -1,0 +1,10 @@
+PASSBAR: (a) Peer claims falsified by W4/W5 carry-chain success; (b) Reframe: Positional Erasure; (c) Test: Inter-pass drift of carry-bits via $W_{fb}$; (d) Median 21, P=0.
+
+(a) Audit: Peer claims are contradicted by the Board on two counts. First, the claim that "carry propagation needs 3+ rounds" is falsified by the fact that carry-chains $\ge 3$ already pass at W4/W5 within 2 layers. Second, the claim that a feedback edge yields W6med $\ge 35$ is contradicted by the Board's ground truth that carrybeta plateaued at W6med 16-26 and never reached $\ge 36$.
+
+(b) Reframe: Positional Erasure. The failure at W6 is not a deficit of "thinking time" (rounds) but a collapse of positional resolution. In this frame, the loop acts as a low-pass filter; while it may sustain the "carry" signal, it erases the specific positional index required to terminate the chain. This explains the Tension: longer chains pass because the signal is robust, but increased width fails because the positional precision required to distinguish adjacent slots is erased by the recurrence.
+
+(c) Sharpest Test: Add feedback projection $W_{fb}$ (offset: L2 $\to$ L1, 1,024 params) @ 1,500 steps. Measure the mechanism signature as the Inter-pass Representation Drift (Euclidean distance between carry-bit activations $h_{L1}^{(k)}$ and $h_{L1}^{(k+1)}$) specifically for W6-failure samples. This signature measures state stability independent of the final score and falsifies the "round-count" theory if drift remains high despite increased rounds.
+
+(d) Numeric W6-median (carrybeta) @ 10000 n=5: 21.
+P(median $\ge 36$): 0.
