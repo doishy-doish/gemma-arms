@@ -1,0 +1,18 @@
+**Proposed Change:**
+Replace the current **per-digit tokenization** with **pair-token encoding** (doc336b) for 2-digit multiplication inputs.
+
+**Predicted Effect:**
+- **Fresh60 exact-match rate increase** from ~58% to ~65% (based on pair-token’s 7% median gain in doc336b).
+- **Steps-to-ignition reduction** from ~1200 to ~900 (pair-token’s faster convergence in doc336b).
+- **Median loss reduction** from 1.85 to ~1.50 (cold@1500 rate shift per mul board data).
+
+**Falsifier:**
+- If fresh60 exact-match **<62%** or steps-to-ignition **>1000** after 30k steps, the change fails.
+
+**Cost:**
+- **Steps:** 30k (GH ~37s/1500 steps → ~740s total).
+- **Seeds:** 3 (to account for variance per board’s dose-bound claims).
+
+**Citations:**
+1. Pair-token’s 7% median gain (doc336b).
+2. Mul cold@1500 rate shift (board: med52 → predicted ~1.50).
