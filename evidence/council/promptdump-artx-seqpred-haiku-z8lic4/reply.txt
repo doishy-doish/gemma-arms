@@ -1,0 +1,27 @@
+PASSBAR
+
+Predicted outcome: **warm init shows partial acceleration**, with a **median paired ratio of about 0.7**, so the peer falsifier lands in the "some transfer, not strong transfer" band. These are priors from the frozen spec and the cold baseline, not measured results. The cold values are sparse, and a 3-to-4-seed median is fragile.
+
+| Item | Prediction | Range / confidence | Basis |
+|---|---|---|---|
+| (a) Median paired ignition-step ratio, warm/cold (both-ignite seeds) | **About 0.7** | 0.4 to 1.1; low confidence | Cold ignition steps are about 3k, 10k, and 25k for 9201, 9202, and 9206. Warm init should shorten borrow acquisition modestly, not collapse it. |
+| (b) P(median ratio < 0.5) | **About 0.25** | Low confidence | Requires warm to be about twice as fast on the median seed. Possible, but not the central case. |
+| (c) Warm S3 fresh60 median at 30000 | **About 14k** | 8k to 22k | Roughly 0.7 times a cold reference. The cold fresh60 median is not verified in the spec, so treat this as relative to the cold batch, not an absolute board figure. |
+| (d) P(warm ignites ≤30000 on ≥4/5 seeds) | **About 0.6** | Moderate-low confidence | The cold arm already ignites by 30k on about 3 to 4 of 5 seeds, and 9207 is censored there. Warm init should add at least one more seed, but 9207 is the swing seed. |
+| (e) Stage1-ignited vs stage1-unignited ratio | **Ignited seeds ratio about 0.6; unignited about 0.9** | Directional only; n=2 unignited | If transfer tracks stage1 progress, seeds that already ignited in stage1 should gain more. |
+
+## Censored-seed handling
+
+I would treat censoring as follows:
+
+- **Primary analysis:** Only seeds that ignite by 30000 in both arms enter the paired median ratio. Seed 9207 is censored in the cold arm at 30000, so it is excluded from (a) and (b).
+- **Censored values are not imputed.** The cold run that ignited 9207 at about 60k is outside this spec's 30000 cap, so it should not be used to fill in the 30k endpoint.
+- **Warm-censored seeds:** If a warm seed does not ignite by 30000, it is kept as right-censored at 30000. Any ratio involving it is reported as a bound, for example "ratio ≤ X", not as a point value.
+- **Seed 9208:** Its cold value comes from a separate 8-seed batch. I would flag it as not fully paired unless it is re-run in the same job.
+- **Stage1 bin assumption:** The spec says warm init loads the stage1 bin directly. If that is one shared checkpoint rather than a per-seed bin, the stage1 subgroup split in (e) is not identifiable per seed and would be reported as untestable.
+
+## Mechanism bet
+
+I bet on **shared-feature better initialization**, not meta-abstraction. The reason is that cross-op zero-shot transfer was 0/25, which argues against an abstract, operation-independent skill transferring instantly. A representation that already encodes useful borrow-related features would speed acquisition on the same operation without needing abstraction. This also predicts the subgroup pattern in (e): gains should be concentrated in seeds whose stage1 run already moved toward borrow features. A meta-abstraction account predicts roughly uniform gains across seeds, so the subgroup split is the measurement that best separates the two. With only two tasks and a small seed count, this measurement cannot fully separate them, as the spec notes.
+
+Confidence in the overall direction (warm faster than cold) is moderate. Confidence in the exact ratio is low, and I would not present any of these numbers as board results.
