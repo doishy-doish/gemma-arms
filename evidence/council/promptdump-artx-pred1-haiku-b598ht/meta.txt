@@ -1,0 +1,6 @@
+model=claude-haiku-5-5
+reasoning=low
+tools=true
+prompt_file=scratch/duck-council-promptdump-artx-pred1-haiku-b598ht.md
+prompt_bytes=1533
+reply_bytes=1895

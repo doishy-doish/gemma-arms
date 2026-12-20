@@ -1,0 +1,37 @@
+## Predictions (banked before runs)
+
+I can't see the board, the run logs, or the measured receipts, so these are priors from the setup you described. Treat the ranges as the real forecast and the medians as rough centers.
+
+---
+
+## E1–E4 Forecasts
+
+| Exp | Target | Median | Range | Probability |
+|---|---|---|---|---|
+| E1 | Dead-set fresh60, clip OFF | ~15 | 5–30 | n/a |
+| E1 | Dead-set fresh60, clip ON | ~18 | 5–35 | P(ON median ≥35) ≈ 0.12 |
+| E1 | Seed 9223, clip ON | ~15 | 5–30 | n/a |
+| E1 | Control {9201, 9221} median drop >10 vs OFF | n/a | n/a | P ≈ 0.25 |
+| E2 | S3 subtraction fresh60 @30000 | ~5 | 0–25 | P(median ≥35) ≈ 0.07 |
+| E2 | Any seed ≥45 by 30000 (late ignition) | n/a | n/a | P ≈ 0.20 |
+| E3 | T5 addition modern @1500, answer-line exact60 | ~10 | 0–40 | P(median ≥35) ≈ 0.20 |
+| E4 | Joint + carry-transition passes | n/a | n/a | P ≈ 0.15 |
+| E4 | Joint-only passes | n/a | n/a | P ≈ 0.35 |
+
+---
+
+## Reasoning
+
+Clipping (E1) mainly constrains weight growth, so I expect it to move the dead-seed set only a little. Control seeds that already ignite are the more likely casualty, so I give a modest chance of a drop over 10 points.
+
+E2 is a dose increase on a task that was flat at 1500 steps. Twenty times the training is a large change, but late ignition on a few seeds is possible, which is why I put a fatter tail on "any seed ≥45" than on the median.
+
+E3 has the widest spread. The carry-trace recipe was falsified in an earlier era and the modern recipe is untested, so I have the least basis for any number here.
+
+---
+
+## Verdict
+
+**E3 (T5 addition with the modern recipe) is most likely to surprise me.** It is the only experiment where the recipe has never been tested, and the earlier version failed. A strong result would be the clearest sign that my priors are too pessimistic.
+
+I can't verify the "Count 739" instruction, so I've kept this under 300 words.
