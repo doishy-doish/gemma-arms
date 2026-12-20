@@ -1,0 +1,73 @@
+## Verdict
+
+**C1 (flop caching gains at least 15% on polar paired median) is unlikely, and the annex does not support C2 (a persistent Brave seat) or the Brave memory claim.**
+
+---
+
+## Q1: Recomputed annex number
+
+The "~58% opt" label checks out as **14.5 / 25.2 = 0.575, about 58%**. That is polar time as a fraction of opt time, not a share of total runtime. Total is 14.5 + 25.2 + 10.2 = 49.9s, so **polar is about 29%** of that sum. The label should be corrected before scoring.
+
+---
+
+## Q2: Unsupported claims
+
+- **params=100,032 and E64/H2/D32/F170/V13:** UNVERIFIABLE-FROM-ANNEX. No architecture row is included.
+- **"Brave-class peer must be a persistent seat":** Not supported. The annex shows the board AI died and that a 3.2k-token pack works, but it does not show that persistence is required.
+- **"Brave has longer-form memory":** No support in the annex. HR311 and HR339 files are needed.
+- **"Tiny grok 311-777p":** UNVERIFIABLE-FROM-ANNEX. Only the doc340 row is cited.
+
+---
+
+## Q3a: Flop caching
+
+The receipts point the wrong way for C1. Rung1 with static work was **slower by 2.9 to 10.6%**, and rung1b arena-only moved polar only **-0.7 to -1.8%**. Caching removes two of three dot products per pair, so it helps only where dot products dominate.
+
+My estimates:
+- **More than 15% gain:** 10%
+- **0 to 15% gain:** 35%
+- **Slower (below 0%):** 55%
+- **Point estimate:** about +2% median
+
+Worst-case failure for adoption: the tolerance stays at break<1e-13 while cached norms drift, which can add Jacobi sweeps. The gates could still pass while wall time rises. The receipt would show a higher sweep count in paired runs, a sign flip in the polar paired median across wave37 pairs, or the ortho gate margin shrinking toward 1e-12.
+
+---
+
+## Q3b: Brave-add routes
+
+| Route | Mechanism | Memory evidence | First test (≤1 day) | Blocker | Secret/public-code risk |
+|---|---|---|---|---|---|
+| Pack-paste (status quo) | Paste a 12,624-character pack each session | Works, but weaker: cold start, no examples | Run 5 seat-consistency prompts | About 3.2k tokens per session | Low |
+| Server-relay API | Our server forwards requests to a Brave API | None in annex | One authenticated test call | API key access and billing | High: key handling |
+| Iframe embed | Embed Brave in a page | None in annex | Load it in a test page | Cross-origin frame blocking is likely | Low to medium |
+| DuckDuckGo-AI backend | Route through the backend | None in annex | Check backend docs for conversation-history support | Needs confirmed DuckDuckGo documentation | Medium |
+| Leo seat via gemma arms rail | Mechanism not specified | None in annex | None possible yet | Unknown mechanism | Unknown |
+
+The "longer-form memory" claim is unverified. I can't confirm it from the annex, and I haven't run a search for it here.
+
+---
+
+## Q3c: Fork ranking
+
+1. **D1 config audit:** Free. Falsifier: any config field differing from e15ad110 means failure.
+2. **D4 pair-token:** Falsifier: paired median gain below 5% at n≥5 seeds.
+3. **D3 cliprow build:** Rank after D4 because its payoff is unclear from the annex.
+4. **D2 reopen sub-or-opw3 at 30k:** Ranked last because it is the most expensive.
+
+Seed set: at least 5 seeds, with paired timing. Keep the fresh-rate gate at fresh≥35 of 60.
+
+---
+
+## Q4: Against my own ranking
+
+The strongest evidence against my order is that **D1 delays the only item with a direct speed receipt**, which is flop caching. Rung1b also shows only about 1% gain, so D4 may also be low-value. My ranking may be wrong on value, not just order. The pack-paste route also works today, which weakens the urgency of C2.
+
+---
+
+## Q5: Satisfied?
+
+**NO.** Missing items: row files for doc341, doc342, and doc343, the per-pair polar deltas from wave37, and a Brave memory test.
+
+Instrument: paired timing across at least 5 seeds, plus the 5-prompt seat-consistency test.
+
+Name flip receipt: a paired polar delta of at least 15% with all gates passing would flip C1.
