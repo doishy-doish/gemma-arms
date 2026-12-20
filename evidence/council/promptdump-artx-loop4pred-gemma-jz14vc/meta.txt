@@ -1,0 +1,6 @@
+model=tinfoil/gemma4-31b
+reasoning=low
+tools=true
+prompt_file=scratch/duck-council-promptdump-artx-loop4pred-gemma-jz14vc.md
+prompt_bytes=1601
+reply_bytes=173
