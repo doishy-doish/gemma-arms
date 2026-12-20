@@ -1,0 +1,11 @@
+| Item | Proposal |
+|---|---|
+| **Change** | Keep the model fixed; change only the multiplication sampler. At each training step, draw half the examples uniformly and half equally across four groups: low-column carry \(c_1=0\) or \(>0\), crossed with middle-column carry \(c_2=0\) or \(>0\). Keep total examples and the 1,500-step budget unchanged. |
+| **Why this angle** | The board reports cold multiplication at 1500 steps as 0.8, while the dead-set probe encodes neither \(p_0\) nor \(c_1\) and decodes \(d_0\) better (0.224 vs. −0.114). That makes carry-pattern coverage a testable target, rather than another architecture tweak. |
+| **Predicted effect** | Forecast **+1–3 exact answers out of 60** on the same modern fresh60 set at 1500 steps versus a matched D5 control, with the gain concentrated in carry-positive cases. This is a hypothesis, not a measured result; the board’s existing 52–58/60 fresh60 result is not a matched comparison. |
+| **Falsifier** | Reject the sampler if the treatment gains fewer than 2/60 over the matched control, or if its carry-positive slice does not improve. Use the same seed, evaluation items, and step budget for both arms; report total and per-carry-slice exact-match counts. |
+| **Cap math — recomputed** | Sampling changes no parameters. \(100{,}032-32{,}768-1{,}984=65{,}280\) FFN parameters; \(65{,}280+32{,}768+1{,}984=100{,}032\) total. |
+| **Cost** | Two 1,500-step runs (control + treatment): \(2 \times 37\text{ s/run}=74\text{ s}\). |
+| **Verdict** | A distinct, low-cost test with a sharp carry-specific falsifier; **not yet validated**, so no improvement claim. |
+
+CAP 100,032
