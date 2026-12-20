@@ -1,0 +1,55 @@
+**The rounds hypothesis conflicts with the board, and the proposed +1,024 feedback test breaks the cap as written.**
+
+## Cap check
+
+A feedback edge from L2 to L1 at D=32 is a 32×32 matrix, or 1,024 parameters. That takes the model from 100,032 to 101,056, over the HARD cap. A compliant version has to name an offset. The cleanest option is to **tie the feedback to the existing layer-2 output matrix, adding 0 new parameters**. I can't verify the receipt for the 100,032 figure from here.
+
+---
+
+## (a) Peer claims vs. board
+
+| Claim | Board evidence | Verdict |
+|---|---|---|
+| Looped transformers match kL-layer models on addition with near-perfect generalization | Those results come from their own task formats and loop counts scaled to input length. They don't transfer directly to a width test. I haven't checked the papers in this session. | Plausible in its setting; not transferable as stated |
+| Our W6 failure equals "2 layers = 2 rounds" | Chains of length 3+ already pass at W4/W5 inside 2 layers, so chain depth isn't binding. Failure is specific to width. Block0 carry code decays across passes (R2 .41–.48 → .13–.39), so extra passes erode the signal rather than accumulate it. | **Contradicted** in its strong form |
+| Carry propagation needs 3+ rounds | Same evidence: chains of 3 pass at W4/W5 | **Contradicted** |
+| Feedback edge gives W6med≥35 | Carrybeta plateau is 16–26 and has never reached 36. The threshold of 35 isn't derived from anything on the board. | Untested; the threshold is arbitrary |
+
+The loop3 teach-off run is a weak falsifier because the guard (loop plus aux unsupported) confounds it.
+
+---
+
+## (b) A reframe: time versus addressing
+
+The loop adds a time axis, but width adds an addressing problem. At width W, each carry has to be routed to the correct column pair on every pass. With two heads per layer, each layer has a small set of distinct routing patterns. A loop reuses the same weights, so it reuses the same routing patterns on every pass and can't add new address targets.
+
+This explains the tension. A carry chain applies the same local rule (column i to column i+1) repeatedly, so the routing pattern is reused and repetition works. Width requires a different pattern for each column pair, and repetition can't supply those. Your "wave of activation, not linear" idea is right that recurrence adds nonlinearity over time. The binding constraint, though, is how many distinct targets the wave can reach, not how many rounds it gets.
+
+---
+
+## (c) Sharpest test
+
+**Variant:** tied feedback edge (0 new parameters) against the existing baseline, at @10000 with n=5 full seed values for each arm.
+
+**Mechanism signatures, measured per pass and independent of final score:**
+1. Carry-code R2 in block0 at each pass.
+2. Layer-2 head attention mass on the correct carry-source column pair, at W4 and W6.
+
+**Predictions by hypothesis:**
+- **Rounds hypothesis:** W6 rises with K, and carry-code R2 holds or rises across passes.
+- **Addressing hypothesis:** coverage at W6 is below W4 and stays flat across passes, and W6 stays near 0 regardless of K.
+
+**Falsifiers:**
+- If W6 rises with K while coverage stays flat, rounds were binding after all.
+- If coverage at W6 matches W4 while W6 stays at 0, the bottleneck is downstream (values or MLP capacity), and neither story holds.
+
+---
+
+## (d) Numeric prediction
+
+No run of the new variant exists, so these numbers are priors anchored to the board, not measurements.
+
+- **Median W6 (@10000, n=5):** most likely within the board's existing range of 0 to 26. I wouldn't expect the tied edge to exceed the carrybeta plateau.
+- **P(median ≥ 36):** about **0.05**. This is my judgment. No W6 run on the board has reached 36. Because ignition is bimodal, the median of five seeds is the third-ranked seed, so three seeds would need to reach 36 or higher.
+
+Do you have per-head attention dumps at W4 and W6? If so, the addressing test in (c) can run on existing weights without new training.
