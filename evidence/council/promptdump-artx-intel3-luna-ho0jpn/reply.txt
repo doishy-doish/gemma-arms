@@ -1,0 +1,23 @@
+**Delta:** keep the incumbent joint curriculum, but replace operand-swap consistency with an auxiliary loss on each column’s carry transition. Train that local transition rule on examples where widths and formats appear separately; keep the width × format combinations below held out. This directly targets the mechanism the swap loss may fail to teach.
+
+This is a **preregistered experiment, not a claimed result**: the board provides no run outcomes for this delta.
+
+| Arm | Change | Criterion and step target |
+|---|---|---|
+| Incumbent | Joint curriculum + operand-swap consistency | Reference: ≥60% on untrained Mul2xW6xT5 by 1,500 steps |
+| Delta | Same curriculum; replace swap loss with carry-transition loss | Reach ≥60% on each locked held-out case at a checkpoint **before 1,500 steps** |
+| Control | Same curriculum; replace swap loss with a parameter-matched sham auxiliary target | Same criterion and checkpoint schedule |
+
+**Novel cases:** hold out the cross-products represented by Mul2xW6xT5, opw3, and T5 W5=3; do not train on those combinations. The board reports transfer negatives of 0 for opw3 and T5 W5=3, while the incumbent’s Mul2xW6xT5 criterion is ≥60% by 1,500. Evaluate every 100 steps; report the first checkpoint meeting criterion for each case, or “not reached by 1,500.” The delta beats the incumbent only if it reaches the criterion earlier on the held-out cases—not merely on the already-reported incumbent case.
+
+**Mechanism signature, not trained:** on held-out paired examples with the same local arithmetic state but different surface formats, patch the intermediate activation for the relevant column from one example into the other. Compare against a sham patch from an example with a different carry state. Measure the difference in the correct next-output-digit logit margin:
+\[
+S=\operatorname{mean}(\text{margin}_{\text{semantic patch}}-\text{margin}_{\text{sham patch}}).
+\]
+This tests cross-format causal interchangeability rather than answer accuracy or probe decodability. Require the lower bound of a paired bootstrap 95% interval for \(S\) to be above zero.
+
+**Falsifier:** reject the delta if it misses 60% on any locked case by 1,500 steps, fails to beat the incumbent’s first-criterion step on the held-out cases, or the signature’s bootstrap interval includes zero. No “partial transfer” exception.
+
+**Cost and cap:** run all three arms with \(n=3\) per arm. At 1,500 steps, nine runs cost \(9\times37=333\) seconds (5 min 33 sec) of training, excluding evaluation overhead. For a common run length \(s\), the board-based estimate is \(333(s/1500)\) seconds. Cap check: \(65{,}280+32{,}768+1{,}984=100{,}032\). As a separate board-number check, the reported median \(52/60=0.8667\), or 86.7%; that is not the same statistic as the separately reported cold-run rate of 0.8.
+
+CAP 100,032
