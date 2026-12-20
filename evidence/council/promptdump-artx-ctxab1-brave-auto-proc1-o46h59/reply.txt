@@ -1,0 +1,14 @@
+The query is an internal pre-registered falsifier design, not a web-lookupable fact; search returned no source for this specific board/claim, so I design strictly from the stated board dims and flag every gap as UNDEFINED rather than inventing.
+Element	Frozen value (from board only)
+Param cap	100,032
+Board total	100,032 (e15ad110)
+FFN per block	170×384 = 65,280 (gated 3×64), ×2 blocks
++2 units cost	UNDEFINED — unit width, location (which block/layer), and whether "tie-head" adds or shares params are not on the board; cannot verify ≤100,032
+Criterion	UNDEFINED — "improves" has no threshold, comparator, or sign specified
+Metric	UNDEFINED — no loss/accuracy/probe-metric named; board gives only ignite rate .8, med 52, fresh 60, chance ~0, probe d0 .224 / ignited −.114
+Cells (untrained combos)	UNDEFINED — "untrained combos" is not a board cell; nearest board facts are cold@1500 and Transfer NEG@1500 (opw3 0, staged 0, T5W5 3, subtraction closed)
+Signature	Must be independent of score & not directly trained → use the probe readout (d0 / ignited) on the combo, not the task score; exact probe cells beyond d0 = UNDEFINED
+Controls	(1) same board, FFN unchanged (no +2); (2) +2 units at a non-tie-head location if definable; (3) @19200 arm as positive-control since hr116 joint .605–.952 exists only there
+Dose/config/scope	@1500, ctxab1, proc1; scope limited to the named untrained-combo set
+PREDICTION: On untrained combos @1500, the +2 tie-head units will not produce a measurable improvement — board evidence (Transfer NEG@1500, fresh60 ignited 52–58 chance ~0, subtraction closed) indicates the regime is already at the transfer floor, so the probe signature should stay at/near the cold baseline (d0 ≈ .224, no ignition shift). Falsifier outcome expected: FAIL on the improvement clause; the ≤100,032 clause is UNVERIFIABLE (UNDEFINED cost) and therefore not scored.
+Verdict: Falsifier is OMISSION-heavy, not INVENTION — criterion, metric, and combo cells are all UNDEFINED on the board, so the claim is currently untestable as frozen; no cell may be filled by guess.
