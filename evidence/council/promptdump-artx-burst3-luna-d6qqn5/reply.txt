@@ -1,0 +1,12 @@
+| Item | Proposal |
+|---|---|
+| **Change** | Add one trainable scalar bias to the `d0` output logit on top of D5-tie; initialize it at 0 and train normally. Leave the encoder and sampler unchanged. This targets the decoder-side asymmetry suggested by the probe, without assuming the probe alone proves the bias direction. |
+| **Prediction** | On addition at 1500 steps, forecast **48–50/60 (80–83%)**, a small gain over the board’s **0.79**. Low confidence; expect no reliable multiplication gain. |
+| **Falsifier** | Run paired D5-tie/control and bias variants across **3 seeds each**, with fresh60 evaluation. Reject the change unless it gains at least **3/180** addition cases overall and wins on at least 2 of 3 seeds; also reject if cold-multiplication accuracy drops by more than 3/180. |
+| **Cap math** | **99,968 + 1 = 99,969** parameters, leaving **63** under the cap. |
+| **Cost** | **6 runs × 37 s = 222 s** (3 control + 3 variant). |
+| **Recompute** | Probe gap: **0.224 − (−0.114) = 0.338**. That supports testing a decoder calibration change, but not presuming it will help. |
+
+**Verdict:** A tightly budgeted, falsifiable D5-tie augmentation—not a validated win yet. The board’s probe numbers motivate the test; the 3-seed comparison decides whether it actually beats the incumbent.
+
+CAP 100,032
