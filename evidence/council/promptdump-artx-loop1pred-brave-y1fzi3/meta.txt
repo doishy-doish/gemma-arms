@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop1pred-brave-y1fzi3.md
+prompt_bytes=2066
+reply_bytes=1726
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"CAP ≤100,032 params (E64 H2 D32 F170 V13) · PASSBAR median ≥36/60 exact, n≥5 seeds, dose/config/scope on every claim. Predict-first round LOOP1: give NUMBERS per experiment below (median fresh60 exact, P(median≥36), P(any seed ≥45) where stated). Wrong-range honesty beats false precision; state UNDEFINED rather than inventing cells. STANDINGS (chair-scored): pred1 calibration — haiku most consistent, chair best on dose surprise / worst on cliprow, luna+brave honest-wide, gemma worst (overconfident). Mistral suspended, absent. BOARD (measured, recipe-scoped, base v2 4bebb1d5): M2 mul2 modern cold@1500 seed-variance huge (pred1 OFF fresh60: 9220:52 9223:35 9227:59 9228:10 9201:17 9221:13). S3 subtraction @1500","is_navigational":false},"web":{"type":"search","results":[{"title":"@kaankolcu: Validate submission 5bcddbcb-5e0b-4095-90c2-107923cb3bfd by yukon-autoresearch[bot] · Pull Request #1853 · Layr-Labs/curvesma.sh · G
