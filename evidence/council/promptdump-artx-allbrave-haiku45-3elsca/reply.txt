@@ -1,0 +1,24 @@
+The web search returned no relevant results for this internal board — it's a private micro-model training log, not a public artifact. I'll answer strictly from the board facts you supplied, flagging the inference where the board doesn't pin a number.
+Change
+D4 pair-token on the input operands only (board's own open item): emit each 2-digit operand as a single fused token (100 values, 10a+b) instead of two separate digit tokens, while keeping the output in the current separate-digit format V=13. This is the cheapest of the open forks (D4) and it is a format change, so it does not touch the param count — the 100,032 cap holds (embedding table grows by 100 input rows, output vocab unchanged).
+Why input-only: the board's carry probe already shows the hard part is input-side — it "encodes neither p0/c1" (partial products) and only "decodes d0 better (R2 .224 vs -.114)." Fusing the input removes the model's need to reconstruct the two partial products from scattered digit tokens, which is exactly the encoding the probe found missing. Fusing the output too (full pair-token) is riskier and is not the minimal falsifiable step.
+Predicted effect (dose-bound: @1500, modern recipe, fresh60, base e15ad110)
+Metric	Baseline (board)	Predicted
+Steps-to-ignition	~1200	~800–1000 (↓ 20–35%)
+cold@1500 exact-match rate	0.8	0.9+
+cold@1500 median	52	56–58 (→ warm parity)
+warm@1500	5/5, med 58	held (no regression)
+The cold→warm gap (rate 0.8 vs 5/5; med 52 vs 58) is the target: fusing the input should close most of it by the 1500 mark, and should push cold@1500 toward the cold@4500 rate of 1.0 at a lower dose.
+Falsifier (kills it)
+Steps-to-ignition ≥ 1200 (no shift), or
+cold@1500 rate ≤ 0.8 (no gain over baseline), or
+warm@1500 drops below 5/5 (input fusion regressed the already-solved regime).
+Any one of these → reject D4-input, fall back to e15ad110, and move to D3 cliprow (doc336b).
+Cost
+Item	Value
+Runs	3 seeds × 1500 steps (warm@1500 is the 5/5 anchor; 3 seeds to bracket popsd 1.85)
+Time	3 × 37 s ≈ 111 s (~2 min)
+Param delta	0 net (input embedding +100 rows, within cap)
+Verdict
+GO on D4-input-pair-token. It is the single open change that directly attacks the diagnosed bottleneck (missing p0/c1 input encoding, per the carry probe), it is format-only so the 100,032 cap and the e15ad110 receipt are untouched, it is the cheapest fork (D4 before D3/D2), and it is cheap to falsify (~2 min, 3 seeds). Board numbers cited: carry-probe R2 .224/-.114, ignition ~1200, cold@1500 0.8/med52 vs warm 5/5/med58, cold@4500 1.0, popsd 1.85, GH ~37s/1500.
+Flagged inference: the exact predicted rate/median (0.9+, 56–58) is my extrapolation from the cold/warm gap and the @4500=1.0 anchor — the board does not pin a pair-token number, so treat those as the prediction the run must confirm or kill.
