@@ -1,0 +1,11 @@
+| Q | Audit result |
+|---|---|
+| **Q1 — Timing** | Polar as a share of opt: \(14.5 \div 25.2 \times 100 = 57.539...\%\), or **57.5%**. Polar as a share of train: \(14.5 \div 35.4 \times 100 = 40.960...\%\), or **41.0%**. |
+| **Q2 — Parameters** | Per block: attention \(192×64 + 64×64 = 16,384\); FFN \(3×170×64 = 32,640\). Assuming **H2 means two blocks**, attention totals **32,768** and FFN totals **65,280**. With token embedding \(13×64=832\), head \(13×64=832\), and lnf \(64\), the listed components sum to **99,776**. FFN is **65.3%** of the receipt total (65,280 ÷ 100,032); attention is **32.8%** (32,768 ÷ 100,032). The listed dimensions leave **256 parameters** unaccounted for against the receipt-verified 100,032. |
+| **Q3 — Multiplication rates** | **Warm @1500:** 5/5 (**1.0**), median 58. **Cold @1500:** rate **0.8**, median 52. **Cold @4500:** rate **1.0**; median not given. The board’s dose-bound scope is **@1500, modern recipe, fresh60**; no additional scope is inferred for the @4500 figure. |
+| **Q4 — Lineage** | Current trainer base: **e15ad110**. The trainer lane currently holds the **REJECTED flop candidate**; restore **e15ad110** is pending go. Roll rule: **suites PASS×2 + succab ndiff0**. |
+| **Q5 — Verification boundary** | Example not checkable from Q1–Q4 numbers alone: the dead-set **{9220, 9223, 9227, 9228}**. |
+
+**Verdict:** Q1 arithmetic checks out. Q2’s listed components do not reconcile to the receipt total; the remaining 256 parameters need an annex-level explanation. Q3–Q5 are board-reported, not independently verified by these calculations.
+
+CAP 100,032
