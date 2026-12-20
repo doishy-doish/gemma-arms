@@ -1,0 +1,9 @@
+I can’t give defensible numeric forecasts for these fields from the supplied evidence. Seq1’s endpoint had zero paired ignitions, and its secondary fresh60 result came from a small, selected subset; neither identifies the Seq2 paired ratios, probabilities, or arm medians. Treating those values as Seq2 forecasts would invent numbers.
+
+- (a) Carrywarm/cold median paired ignition ratio: **not estimable from supplied evidence**
+- (b) \(P(\text{median}<0.5)\): **not estimable**
+- (c) Carrywarm/unrelwarm median paired ratio: **not estimable**
+- (d) \(P(\text{carry ignites earlier on }\ge 6/8\text{ seeds})\): **not estimable**
+- (e) Fresh60 final medians, cold/carrywarm/unrelwarm: **not estimable**
+
+The supported prior update is qualitative only: reduce confidence in a shared-init acceleration effect; don’t carry Seq1’s cold-loop values forward as Seq2 predictions.
