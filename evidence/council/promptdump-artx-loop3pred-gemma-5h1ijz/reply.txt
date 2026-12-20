@@ -1,0 +1,8 @@
+L3A T2: 59, 1.0, 0, 0.0, 0
+L3A T2-pos: 59, 1.0, 0, 0.0, 0
+L3A T5: 53, 1.0, 0, 0.0, 0
+L3B T2: 59, 1.0, 0, 0.0, 0
+L3B T5: 53, 1.0, 0, 0.0, 0
+L3B S3: 0, 0.0, 0, 0.0, 0
+
+The cliff at W+1 is absolute and invariant to the number of preceding trained widths.
