@@ -1,0 +1,11 @@
+(a) Weakened. The strongest reason is SEQ2, where carrywarm (1/8) performed worse than both cold (4/8) and unrelwarm (4/8), with a median of 3 compared to 28 and 28.5 respectively.
+
+(b) B (mechanism dead). P(0.9). The board states B2 [0,0,0,0,0] never beats A paired.
+
+(c) warm-start-as-implemented dead. P(0.2). The performance is lower than neutral unrelwarm despite an additional 10k steps.
+
+(d) 0.95. The ABST2 dirTrace flip median is 1.0, which is significantly higher than the 0.30 threshold.
+
+(e) HB3-B3-Recovery; predicted median .10; falsifier b3+ median < .05; cost 5 jobs x 10k dose.
+
+(f) Luna overscored. CARRYPATCH banked preds show luna 0 exact, yet luna holds the top score of 32.
