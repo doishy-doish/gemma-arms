@@ -1,0 +1,6 @@
+L4A holdcarry=3; T5, 10k, W4+W5, seeds 9201/9202/9206/9207/9208 — control median: UNDEFINED; holdout median: UNDEFINED; P(holdout ≥50%): UNDEFINED.
+L4A holdcarry=2; T5, 10k, W4+W5, seeds 9201/9202/9206/9207/9208 — control median: UNDEFINED; holdout median: UNDEFINED; P(holdout ≥50%): UNDEFINED; bucket-2 median: UNDEFINED; bucket-3+ median: UNDEFINED.
+L4B --pos coup; T5, 10k, x5 seeds — W4 fresh60 median/P(≥36): UNDEFINED/UNDEFINED; W6 never-drawn median/P(≥36): UNDEFINED/UNDEFINED; W7 median: UNDEFINED.
+L4B --qk; T5, 10k, x5 seeds — W4 fresh60 median/P(≥36): UNDEFINED/UNDEFINED; W6 never-drawn median/P(≥36): UNDEFINED/UNDEFINED; W7 median: UNDEFINED.
+L4B --carrybeta 0.3; T5, 10k, x5 seeds — W4 fresh60 median/P(≥36): UNDEFINED/UNDEFINED; W6 never-drawn median/P(≥36): UNDEFINED/UNDEFINED; W7 median: UNDEFINED.
+Highest-risk assumption: UNDEFINED — no model implementation, arm-specific training details, or run receipts supplied, so numerical predictions would be invented.
