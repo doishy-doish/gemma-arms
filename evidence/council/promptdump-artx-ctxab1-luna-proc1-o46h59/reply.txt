@@ -1,0 +1,10 @@
+| Preregistered item | Frozen specification |
+|---|---|
+| **Cells / configuration** | Board dimensions: FFN \(170\times384\); gated \(3\times64\), 2 blocks; attention 32,768. The location and meaning of “+2 units (tie-head)” are **UNDEFINED**; do not run until specified. |
+| **Dose / scope** | Dose label: **1500**. Scope: the same fixed, untrained-combination evaluation set for both arms; exact items/count are **UNDEFINED** and must be frozen before results. |
+| **Arms / controls** | Control: unchanged board model. Treatment: control plus the specified tied-head +2-unit change. Match all other settings and evaluation items; unreported settings are **UNDEFINED**, not assumed. |
+| **Metric / criterion** | Define exact-match rate as correct outputs divided by evaluated items. Primary comparison: treatment minus control on the identical set. Falsify “improves” if the difference is \(\le 0\); no post-result threshold changes. |
+| **Independent signature** | Before evaluation, hash the frozen manifest (cell map, settings, item IDs, metric). It is score-blind and not trained; publish the hash before scoring. |
+| **Prediction** | **PREDICTION:** no improvement at dose 1500, consistent with the board’s reported negative transfer at 1500; this is a prediction, not a result. |
+
+**Verdict:** Not testable until the +2-unit cell map and held-out item set are frozen. Capacity ceiling: 100,032.
