@@ -1,0 +1,15 @@
+PASSBAR
+
+**Weakest assumptions and kill-shot measurements**
+
+- **LUNA — “decodable carry is usable carry.”** A probe can decode a component without showing that the next pass can use it. **Kill shot:** preserve the probe-decoded carry component pass-to-pass; if carry-code \(R^2\) is restored but W6 remains at 0, carry preservation alone is insufficient.
+- **HAIKU — “width fails because it needs distinct address targets.”** The shared routing-pattern explanation is not established by the lack of attention dumps, and the proposed attention-mass signature cannot be harvested from the available artifacts. **Kill shot:** perturb the proposed carry-source columns and measure the next-pass carry prediction; no selective change would undercut the claim that correct source addressing is the bottleneck.
+- **GEMMA — “positional erasure causes the width cliff.”** Doc333’s carry-probe decay does not itself show that positional information is erased, much less that erasure causes the failure. **Kill shot:** use the existing probe harness to track position-ID decodability across passes alongside carry decodability; persistent position decoding as carry decays would contradict the erasure account. Its proposed +1,024 parameters also exceeds the hard cap, and its @1500 dose does not match the requested @10000 comparison.
+
+**One surviving test — LUNA’s zero-parameter carry-preservation patch**
+
+Use loop3, teach-off, at the 10000 dose, with five matched seeds per arm. Apply the pass-to-pass carry-component preservation behind an eval/build flag; leave guard L1842 unchanged. Reuse the existing probe harness and add no learned parameters or model weights. Flag-off must be bit-exact. Preregister two readouts: carry-code \(R^2\) per pass and W6 outcome. **Falsifier for carry preservation as a sufficient fix:** carry-code \(R^2\) is restored, but W6 remains 0. This is the only proposed test; the other kill shots above are measurements to discriminate the rival explanations, not additional test variants.
+
+**New reframe:** the bottleneck may be *readout access*, not merely state storage or positional erasure: carry can persist in a decodable form yet fail to become usable by the next pass. The test separates “carry is present” from “preserving it rescues W6.”
+
+**Revised forecast for the surviving test:** W6 median **0**; \(P(\text{median W6}\ge36)\) **0.03** at @10000, \(n=5\). This is a forecast, not a board measurement; it is lowered from Luna’s 0.10 in light of the board’s repeated W6/W7 failures and carrybeta plateau.
