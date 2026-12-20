@@ -1,0 +1,16 @@
+**Committed predictions (priors, not measurements):** (a) blk1Prev ratio **0.45**, with **P(ratio < 0.5) ≈ 0.55**; (b) rnd03 W6 median **22/60**, with **P(rnd03 W6med ≥ cb03 W6med − 5) ≈ 0.55**; (c) sham-on-dir flip rate **0.12**, with **P(rate ≤ 0.10) ≈ 0.35** and **P(dirTrace med ≥ 0.90, ignited) ≈ 0.80**. None of these are results, and I'm not assigning myself points or standings.
+
+| Item | Committed prediction | Probability | Basis in board data |
+|---|---|---|---|
+| (a) ATTN: blk1Prev last-6 mean, W6 / W4 | **0.45** | P(ratio < 0.5) ≈ 0.55 | Doc410 says attention was never measured, so this rests on the width-cliff pattern (doc396) and the collapse hypothesis. Attention can also spread mass rather than collapse it, so the interval is wide. |
+| (b) RANDAUX: rnd03 W6 median /60 | **22/60** | P(rnd03 ≥ cb03 − 5, i.e. ≥ 21) ≈ 0.55 | cb03 W6med is 26 and cb10 is 16, which is not monotonic in aux strength. A random aux target of matched magnitude would show a target-independent effect if the global-aux suspicion holds. The random-aux control has never been run. |
+| (c) ABST2REP: shamOnDir flip rate | **0.12** | P(≤ 0.10) ≈ 0.35 | The old sham leakage was 63/138 (about 0.46), but that metric was vacuous. Haiku's banked sham ≤ 0.10 is the only anchor for the new metric. |
+| (c) ABST2REP: dirTrace med ≥ 0.90 ignited | Ignition expected | P ≈ 0.80 | ABST2 gave dirTrace med 1.0 at 5/5 under retrain-to-ignite, and the fresh-seed FRESHSTACK run ignited 5/5 in both arms. |
+
+**Main caveats:**
+
+- Part (a) is the weakest prediction, since the attention pattern has never been measured.
+- In (b), the answer depends on the missing plain-model W6 median, which the board does not report. A rnd03 result near 26 would support the target-independent reading, while a result near 5 would point to target-specific effects.
+- In (c), the sham flip rate is the number most likely to move once the non-vacuous metric runs, so treat 0.12 as a rough center rather than a firm estimate.
+
+I'm not a statistician, so the probabilities above are rough judgments and not calibrated forecasts.
