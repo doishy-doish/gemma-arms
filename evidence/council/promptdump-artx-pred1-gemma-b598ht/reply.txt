@@ -1,0 +1,24 @@
+| E1 Metric | OFF | ON | Prob/Range |
+| :--- | :--- | :--- | :--- |
+| Dead-set Median fresh60 | 19 | 27 | — |
+| Seed 9223 Range | — | — | 22–31 |
+| P(Dead Median ON $\ge$ 35) | — | — | 12% |
+| P(Ctl Median Drops $>$ 10) | — | — | 5% |
+
+| E2 Metric | Prediction | Prob/Range |
+| :--- | :--- | :--- |
+| Median fresh60@30000 | 14 | 5–25 |
+| P(Median $\ge$ 35) | — | 15% |
+| P(Any seed $\ge$ 45) | — | 5% |
+
+| E3 Metric | Prediction | Prob/Range |
+| :--- | :--- | :--- |
+| Median | 42 | 30–55 |
+| P(Median $\ge$ 35) | — | 70% |
+
+| E4 Metric | Probability |
+| :--- | :--- |
+| Joint + Carry-transition passes | 8% |
+| Joint-only passes | 30% |
+
+Verdict: E3 is most likely to surprise. The transition from a falsified W14-era stage to an untested modern recipe creates a high-variance pivot; if the modern recipe resolves the carry-trace bottleneck, the median will jump disproportionately higher than a linear scaling suggests.
