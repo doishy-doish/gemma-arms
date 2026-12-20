@@ -1,0 +1,9 @@
+| Claim | Scope | Calculation | Result |
+| :--- | :--- | :--- | :--- |
+| (a) Params per unit | FFN170x384 | $170 \times 384$ | 65,280 |
+| (b) Fit in rem | rem1984 / FFN | $1,984 / 65,280$ | 0 (1,984 leftover) |
+| (c) Total vs CAP | FFN+attn+rem | $65,280 + 32,768 + 1,984$ | 100,032 |
+
+The calculated total of 100,032 matches CAP 100,032.
+
+Verdict: Verified.
