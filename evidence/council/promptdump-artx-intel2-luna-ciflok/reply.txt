@@ -1,0 +1,19 @@
+**Delta:** Add a multiplication-only operand-swap consistency loss, with no new parameters: for each training pair \((a,b)\), penalize disagreement between the model’s output distributions for \((a,b)\) and \((b,a)\). Keep the existing task loss and training schedule unchanged; hold out the named evaluation combinations completely.
+
+| Preregistered outcome | Prediction at the fixed 1,500-step checkpoint | Board comparison |
+|---|---:|---|
+| Untrained `Mul2×W6×T5` | At least 60% accuracy | Luna’s stated criterion is at 19,200 steps; staged training scored 0 at that dose. |
+| Untrained `Mul2×W5×T5` | At least 60% accuracy | Board reports 0 transfer on `T5 W5` at 1,500 steps. |
+| Untrained subtraction combination | **No threshold claim**; report its score separately | Board reports closed/zero subtraction transfer, so this is a stress test, not part of the win condition. |
+
+The first two are predictions, not established results. The decisive comparison is whether the delta clears 60% on the first holdout by step 1,500, against Luna’s 19,200-step criterion.
+
+**Mechanism signature:** On held-out multiplication pairs matched to differ in whether a column generates a carry, patch the corresponding internal activation from the carry-generating example into its matched counterpart. Predict a directionally correct change in downstream output digits; a sham patch should not produce that change. Measure this separately from accuracy.
+
+**Falsifier:** At step 1,500, the delta misses 60% on `Mul2×W6×T5`, or the predicted carry-patch effect is absent. Either result rejects this proposal; do not extend training to rescue it.
+
+**Cost and cap:** Run three paired seeds—three control runs and three delta runs—at 1,500 steps each. At the board’s 37 seconds per 1,500-step run, that is \(6 \times 37 = 222\) seconds total. The loss adds no parameters: \(100{,}032 + 0 = 100{,}032\), so it fits exactly at the cap.
+
+**Verdict:** This is a fixed-dose, falsifiable attempt to beat the incumbent on transfer speed, not a claimed win. The board supports the need for a sharper test: Luna’s long-dose result is positive (.605–.952 at 19,200), while staged transfer is 0.
+
+CAP 100,032
