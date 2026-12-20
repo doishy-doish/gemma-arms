@@ -1,0 +1,13 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-braverail-picker-qqevim.md
+prompt_bytes=120
+reply_bytes=1526
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/run_tool,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=
+picker_selected=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"TASK: picker discovery smoke test. Reply exactly: PICKER-PONG Then one line: which model are you? CAP 100,032 last-line","is_navigational":false},"web":{"type":"search","results":[{"title":"T3 Code: build ai agent teams with all frontier models (Full-Course)","url":"https://movez.substack.com/p/t3-code-build-ai-agent-teams-with-all-frontier-models","description":"Most people running AI agents have the same desktop. Claude Code in <strong>one</strong> terminal. Codex in another.","snippet":"A developer who documented a two-agent T3 setup on dev.to had one rule: verify each checkpoint on its own, and run a reply test before any file edits. Open one thread per model and send: Reply with exactly: \"ok from \\<your model name>\".","family_friendly":true,"meta_url":{"scheme":"https","netloc":"movez.substack.com","hostname":"movez.substack.com","favicon":"https://imgs.search.brave.com/LW1fnF4wBdout7qqD64FGEgteNG6rHBdc67Nv0JqE
