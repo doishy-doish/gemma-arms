@@ -1,0 +1,5 @@
+L1A — S3@30,000, new seeds 9203/9204/9205/9208: median fresh60 **54**; P(median≥36) **0.70**; P(any seed≥45) **0.90**; total ignitions among 8 including the four already reported **6/8**.
+L1B — S3@100,000, seed 9207: fresh60 **0**; P(≥35) **0.05**.
+L1C — M2@1,500, five requested seeds, predicted median fresh60 / P(median≥36): ctl wd0/ws.25 **15 / 0.06**; wd0.01 **12 / 0.04**; wd0.1 **0 / 0.01**; ws0.1 **15 / 0.06**; ws1.0 **0 / 0.01**; best **ctl wd0/ws.25 (tie ws0.1)**. M2-trained bins → T1 addition W4, P(any of 25 bins≥6/60): **0.20**.
+L1D — Addition @1,500, seeds 9201/9202/9206; W6 median / P(W6 median≥36) / W7 median: T1 plain **0 / 0.01 / 0**; T2 carry-trace **0 / 0.01 / 0**; T4 LSD **0 / 0.01 / 0**.
+Highest-risk assumption: prior S3 ignition frequency transfers to new seeds at 30,000; the small, seed-sensitive sample may not represent it.
