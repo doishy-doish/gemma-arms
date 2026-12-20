@@ -1,0 +1,90 @@
+I can't check the round-by-round evidence in part A, because this conversation contains only your message, not the earlier rounds. I'll look for external work on the forking-paths mechanism behind part B.
+**Short answer:** The intel rounds probably looked worse for two reasons: they asked a harder question (transfer to untrained cases at a fixed step count), and they left more room to report success after the fact. I can't verify your round-by-round record, though, because this conversation contains only your message, so part A is limited to what you supplied.
+
+## A. My failure modes
+
+I can't cite my own replies by round. The earlier rounds aren't in this conversation, so I have no transcript to check. The table lists the failure modes your evidence names, with the status of each.
+
+| Failure mode | Where you say it occurred | Status for me |
+|---|---|---|
+| Invented cells or cell references (gemma: W8xT3/W12) | Gemma, 3 rounds | Not verifiable here; the mode applies to me too if I fill gaps instead of saying "unknown" |
+| Changing the success criterion between rounds (70 vs 60) | Gemma | Not verifiable here; I should fix the criterion before running |
+| Circular signature: train the signature, then test it on the same cases | Haiku, intel2 | Possibly me, if "haiku" refers to my replies; I can't confirm |
+| Prompt-echo extraction failure | Brave-auto, 3 rounds | Not mine |
+| Refusal | Brave-auto, intel4 | Not mine |
+
+My worst mode, as far as the evidence here shows, is the circular one: treating a signature fitted on a case as proof that the same signature detects it. That is a hypothesis about my replies, not a verified finding.
+
+---
+
+## B. Why the intel rounds were worse
+
+**Your premise is partly right, but it mixes two things.** A round with zero transfer at 1500 steps is a negative result, and negative results look worse than memory-recall successes even when they are honest. The wrongness evidence (invented cells, criterion switches, undefined metrics) is about reporting quality, which is a separate issue from test difficulty.
+
+Here is the mechanism I'd propose, with the board data that bears on each step:
+
+| Step | Board evidence | Effect on reported results |
+|---|---|---|
+| Untrained cases need the network to generalize | Transfer at 1500 steps: opw3 0, staged 0, T5W5 3 | Most conditions produce no success, so any positive claim needs an explanation |
+| The success threshold is not fixed | Criterion reported as 70 vs 60 | A round can be read as passing or failing depending on which number is used |
+| The metric is not defined before the run | Undefined metrics (user-reported) | The analyst can choose the metric after seeing results |
+| Multiple reading choices stack | Simmons et al. (2011), per secondary sources, 4 choices raised false positives from 5% to about 60.7% | Each undefined choice adds a path to a reported success |
+| Memory framing has fixed targets | Trained items, ignition about 52–58 of 60 | Errors show up as misses in one number, so there is less room to reshape the claim |
+
+The probe result fits the same picture. Dead items decode d0 at .224 while ignited items decode at -.114. Opposite signs on a probe that is supposed to separate encoding states is a warning that the probe may be picking up something other than the target, so it should not be used to claim encoding.
+
+**Confidence:** moderate-low. The mechanism matches the evidence, but I have not checked the raw data.
+
+---
+
+## C. What data would falsify diagnosis B
+
+B says the errors come from undefined criteria and metrics that allow success to be reported after the fact. The falsifying test is a re-run with everything frozen before the run.
+
+| Test design | Dose and config | If B is true | If B is false |
+|---|---|---|---|
+| Re-run the 1500-step transfer set (opw3, staged, T5W5) with one criterion written down before running it, using 60 fresh items | 1500 steps, modern recipe, same cold-start set | Reported successes match the raw counts (opw3 0, staged 0, T5W5 3), and no cell references or criterion switches appear | Invented or unsupported success claims persist even with the criterion frozen |
+| Shuffled-label control on the probe | Same probe, labels shuffled | The dead-item d0 signal (.224) drops toward zero | The signal survives shuffling, so the probe is nonspecific |
+| Compare intel and memory rounds under the same frozen criterion | Same metric and threshold for both | The error gap closes | The gap remains, which points to task difficulty rather than reporting |
+
+**What the banked data already says:** transfer at 1500 steps is negative (opw3 0, staged 0, T5W5 3); the joint result (.605–.952) appears only at 19200 steps; cold ignition is about .8 (median 52/60). The banked data does not include a frozen-criterion re-run, so **B is untested**.
+
+---
+
+## D. External data
+
+I found two relevant literatures. Both are about research practice in general, not about your model.
+
+| Claim | Source | Label |
+|---|---|---|
+| Four common analytic choices raised the simulated false-positive rate from 5% to about 60.7% when combined | Secondary blog post on Simmons, Nelson & Simonsohn (2011) | REPORTED: the figure comes from a secondary blog, and I did not check it against the original paper |
+| Choices about dependent variables, sample size, covariates, and condition subsets are the main flexibility points | BITSS summary of the 2011 paper | REPORTED: secondary summary |
+| Preregistration fixes the confirmatory test; changing the test makes an analysis exploratory | Center for Open Science preregistration FAQ | REPORTED: organizational guidance, not an empirical study |
+| Preregistration may give a false sense of credibility; the evidence on whether it causes better research is unclear | Wikipedia summary of preregistration literature | REPORTED: secondary summary of criticism |
+| Rubin (2025), "Preregistration does not improve the transparent evaluation of severity" | Listed in a Wikipedia reference list | REPORTED: title only, not read |
+| Murayama et al. (2014) and Wegener et al. (2024), on research practices that prevent false-positive inflation | Listed in a Wikipedia reference list | REPORTED: titles only, not read |
+
+No study I found tests your specific setup, so none of these verify B directly.
+
+---
+
+## E. Truth and falsifiability
+
+**Falsifiability does not measure truth.** It is a criterion for whether a claim makes risky predictions. A claim can be more severely tested, meaning it has survived a test that could easily have failed it, but surviving a test is not the same as being true. Popper's position is close to this, but the strength of a claim is judged by how risky its predictions are, not by how many untested variants it has.
+
+**In your project case, the falsified claim is a conjunction.** The statement "the modern recipe transfers to untrained cases at 1500 steps at the pre-stated criterion" has four parts:
+
+1. The modern recipe
+2. 1500 training steps
+3. Untrained cases as the test set
+4. A success criterion and metric
+
+The banked data falsify the conjunction at the fixed 1500-step dose, because opw3 at 0 and staged at 0 fail any reasonable criterion. T5W5 at 3 is ambiguous, because the criterion for that count is not in your summary. The data do not falsify the claim at 19200 steps, where the joint result (.605–.952) appears, and a 19200 run for opw3 and staged is not in your summary.
+
+---
+
+## Verdict
+
+**The intel rounds look worse mainly because they tested transfer at a step count that produces mostly zero success, with a criterion and metric that were not frozen in advance.** That combination gave more ways to report success after the fact, which is the most likely source of the invented cells and criterion switches. The diagnosis is a hypothesis: the frozen-criterion re-run in section C would confirm or reject it, and the banked data do not yet test it.
+
+I'm not a lawyer or financial advisor, so none of this should be read as legal or financial advice.
