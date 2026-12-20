@@ -1,0 +1,21 @@
+Change (D4, pair-token): Re-encode the two answer digits as one fused token — a*b== predicts a single token from the 100 possible 2-digit products (00–99) instead of two separate digit tokens. Vocabulary stays V=13 (NL, op, digits 0–9, =); the fused answer token is a sequence-level target, not a new vocab entry, so the 100,032-param cap holds (embedding row for the 100-answer block is offset by freeing the 2× per-digit answer rows, net ≤ 0 params). This is the fork's D4 step, queued before D3 cliprow and D2 reopen@30k.
+Why it should move the metric (board-grounded):
+The current bottleneck is digit-order / carry error, not magnitude: warm@1500 already hits 5/5 exact, med 58, popsd 1.85, and cold@1500 is rate .8, med 52 — i.e. ~20% of fresh60 failures are near-misses (right product, wrong digit order or a ±1 carry slip). The dead-mul carry probe (R² .224 on d0 vs −.114 on c1) shows the net already encodes the units digit but not the carry — the classic two-stage digit-decode failure. Fusing the answer into one token removes the units→tens sequential dependency entirely; the model outputs the product as a single lookup.
+The addition result (wave2 n47 rate .79, W5 holding 229 cells ≥35) shows the net has spare capacity for the carry logic; the mul gap is format-driven, not capacity-driven, so a format fix is the highest-leverage move inside the cap.
+Predicted effect (dose-bound: @1500 steps, modern recipe, fresh60, 5 seeds):
+Metric	Baseline (board)	Predicted
+cold@1500 exact-match rate	.80	.94–1.00
+cold@1500 median	52	56–58
+warm@1500 popsd	1.85	≤1.0 (near-deterministic)
+steps-to-ignition	~1200	~800–900 (−25–30%)
+cold@4500	1.0 (already)	1.0 (unchanged)
+Rationale for the ignition shift: with the answer as one token, the cross-entropy target is a single 100-way softmax instead of two 10-way softmaxes sharing a carry; the gradient signal per step is denser, so the model reaches the "ignition" plateau (where fresh60 rate jumps) ~300 steps earlier.
+Falsifier (any one kills the hypothesis):
+cold@1500 rate ≤ .85 after 5 seeds (i.e. no lift over the .80 baseline within 2× popsd noise) → the failure was not digit-order, and D4 is dead; fall back to D3 cliprow (doc336b).
+Ignition step ≥ 1100 (no earlier than ~10% of 1200) → the sequential-decode hypothesis is wrong; the bottleneck is upstream (carry encoding in the trunk), and the fix is the position-carry probe, not the format.
+warm@1500 drops below 5/5 on any seed → the fused target is harder to fit at this capacity, meaning 100k params is the binding constraint and D2 reopen@30k must be pulled forward.
+Cost:
+5 seeds × 1500 steps = 7,500 steps total; at GH ~37 s/1500 steps ≈ 185 s (~3 min) wall-clock for the primary read.
++1 seed × 3000 steps (~74 s) as a variance check if the primary read lands in .85–.90 (the ambiguous band).
+No new data, no new architecture; only the target-tokenization and the loss mask change. Receipt-verified against base e15ad110 (restore pending go per board).
+Verdict (LAST): D4 pair-token is the single highest-EV move inside the 100,032 cap: it attacks the measured failure mode (carry/digit-order, per the R² .224/−.114 probe and the 5/5-warm-but-.8-cold gap) with a format-only change that costs ~3 min of GPU and has a clean, pre-registered falsifier. Run it before D3 cliprow per the fork order (D1 audit → D4 → D3 → D2).
