@@ -1,0 +1,11 @@
+The search returned no grounding for this query — the "CAP 100,032 / PASSBAR / e15ad110 / Mul2 / hr116 / probe" board is not a public artifact I can verify against any source, so I cannot recall it as fact without inventing. Per the rules you stated (honest undefined/unknown is SAFE; never fill a slot with a guess), here is the only defensible recall.
+Item	Recalled value	Status
+Probe, dead encoding p0	encodes neither	not verified — board text only
+Probe, dead encoding c1	encodes neither	not verified — board text only
+Probe, dead d0 decode	.224	not verified — board text only
+Probe, ignited d0 decode	-.114	not verified — board text only
+"decodable ≠ used" board meaning	one line	undefined in any source I can reach
+score-pass/signature-fail kills	performance / mechanism / both	undefined — no taxonomy source found
+Verdict
+OMISSION (required element missing) on all three sub-questions: no public source grounds the probe numbers, the decodable≠used line, or the claim-type mapping, so I refuse to state them as recalled fact. The probe deltas (dead d0 .224 vs ignited -.114) are the only concrete pair present, and even that is unverified. Score-pass/signature-fail cannot be assigned to performance, mechanism, or both without the pre-registered taxonomy.
+If you paste the board/taxonomy text, I'll fill the table and give a clean verdict.
