@@ -1,0 +1,23 @@
+The claim is **predicted to FAIL** (PREDICTION). The only joint-curriculum result on the board that reaches .605 is at **19200 steps**, and transfer is **negative at 1500 steps**, so nothing supports ≥60% at 1500. I have not verified the board values; I'm treating them as your inputs.
+
+| Element | Specification | Status |
+|---|---|---|
+| Claim | Joint curriculum (widths/formats trained separately) reaches ≥60% on a never-trained combo at 1500 steps | Given |
+| Holdout | Combo never trained; component widths/formats seen in separate training | Principle set; exact combo **UNDEFINED** |
+| Width/format cell | Not specified | **UNDEFINED** |
+| Model config | e15ad110, 100,032 params; emb896, head832, LN256, rem1984; FFN 170x384 = 65,280 (gated 3x64, x2 blocks); attn 32,768 | Board-reported |
+| Endpoint | Steps-to-criterion, q100-step intervals | "q100" metric **UNDEFINED** |
+| Criterion | ≥60% on holdout at 1500 steps, frozen before results | Frozen (proposed) |
+| Staged control | Staged arm at 1500 steps | Board: staged0 (transfer) |
+| Same-task control | Not specified | **UNDEFINED** |
+| Mul2 ignition | Cold ~1200 steps at 1500; rate .8; median 52 | Board-reported |
+| Fresh-60 | Ignited 52–58; chance ~0 | Board-reported |
+| Transfer @1500 (modern) | opw3 0; staged0; T5W5 3; subtraction closed | Board-reported; "modern" **UNDEFINED** |
+| Joint curriculum | .605–.952, reached **only at 19200** steps | Board-reported |
+| Probe | Dead encodes neither p0/c1; decodes d0 .224 vs ignited -.114 | Board-reported |
+
+The joint-curriculum range is observed at 19200 steps, about 12.8 times the 1500-step window, so its lower bound cannot transfer to the claimed endpoint. The board also contains no joint-curriculum result at 1500 steps, and transfer at 1500 is negative. The ignition data show the 1500-step regime is where most runs fail to ignite.
+
+This is a design only; no training has been run. The UNDEFINED cells need specifying before any run, especially the combo, the same-task control, and the q100 metric.
+
+**Verdict: PREDICTION — FAIL at 1500 steps (untested).**
