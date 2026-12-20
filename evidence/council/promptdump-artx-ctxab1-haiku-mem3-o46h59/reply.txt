@@ -1,0 +1,21 @@
+## Probe result
+
+| Condition | Encodes p0 | Encodes c1 | d0 decode |
+|---|---|---|---|
+| Dead | **Neither** | **Neither** | **.224** |
+| Ignited | Not stated in board | Not stated in board | **-.114** |
+
+The board does not give the probe configuration or dose, so these values apply only to the probe as recorded. The dead condition's d0 decode (.224) is higher than the ignited condition's (-.114), and the board gives no ignited encoding values.
+
+## Decodable vs. used
+
+Decodable means the information can be read from the system's state. Used means the system relies on that information to produce its behavior. Decoding alone does not show use.
+
+## Claim type killed
+
+| Claim type | Result |
+|---|---|
+| Performance | **Not killed**; the score passed |
+| Mechanism | **Killed**; the signature failed |
+
+**Verdict: score-pass/signature-fail kills the mechanism claim only; the performance claim survives.**
