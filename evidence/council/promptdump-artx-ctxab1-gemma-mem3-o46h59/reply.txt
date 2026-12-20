@@ -1,0 +1,11 @@
+The probe shows that dead encodes neither p0 nor c1 and decodes d0 at .224, while ignited decodes d0 at -.114.
+
+| State | Encodings | d0 Decode |
+| :--- | :--- | :--- |
+| Dead | neither p0/c1 | .224 |
+| Ignited | undefined | -.114 |
+
+The board meaning of decodable!=used is undefined.
+A score-pass/signature-fail kills the mechanism claim.
+
+Verdict: Valid.
