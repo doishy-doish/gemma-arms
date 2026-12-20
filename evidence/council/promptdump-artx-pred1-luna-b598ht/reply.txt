@@ -1,0 +1,15 @@
+These are **subjective pre-run forecasts**, not measured results; ranges are broad predictive intervals.
+
+| Experiment | Median forecast (range) | Probability forecast |
+|---|---:|---:|
+| **E1 — dead-set fresh60, clip ON** | 20 (8–38) | P(median ≥35): **0.15** |
+| **E1 — dead-set fresh60, clip OFF** | 18 (6–35) | — |
+| **E1 — seed 9223, clip ON** | 18 (5–35) | — |
+| **E1 — control median drops >10 with ON vs OFF** | — | **0.25** |
+| **E2 — S3 fresh60 at 30,000** | 3 (0–22) | P(median ≥35): **0.08**; P(any seed ≥45): **0.12** |
+| **E3 — T5 modern, fresh60** | 27 (8–48) | P(median ≥35): **0.35** |
+| **E4 — deferred arms** | — | P(joint + carry-transition pass): **0.20**; P(joint-only pass): **0.45** |
+
+For E1, I expect clipping to help the dead seeds slightly on average, but the small seed set makes that uncertain; 9223 remains especially uncertain. For E2, the near-zero result at 1,500 makes a high median unlikely, though the longer dose leaves room for isolated late ignition. E3 is a weakly anchored extrapolation from the W16 result at 3,000.
+
+**Verdict — most surprising:** E2. A late ignition in even one seed would overturn the apparent subtraction floor, although I still assign it a low probability.
