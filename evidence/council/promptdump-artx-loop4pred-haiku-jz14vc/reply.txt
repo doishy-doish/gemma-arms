@@ -1,0 +1,14 @@
+I can't run these experiments, so every number below is a prior from the loop3 board, not a measurement. Where the board gives no basis, I've written UNDEFINED. I haven't verified the ≤100,032-param cap either, since the architecture isn't specified in a way I can count.
+
+| Experiment | Predicted numbers (median unless noted) | Confidence and basis |
+|---|---|---|
+| L4A hold3, control bucket (chain<3) | **Rate ~85–95%** | Medium. In-distribution, close to the teach-off W4 level of 58–59/60. |
+| L4A hold3, holdout bucket (chain≥3) | **Rate ~0–10%**; **P(≥50%) ≈ 0.02** | Medium-high. Held-out structure has zero-shot transfer on the board. |
+| L4A hold2, bucket-2 rate | **≤10%** | Low. Bucket 2 is excluded from training, so this follows the zero-shot pattern. |
+| L4A hold2, bucket-3+ rate | **0%** | Medium-high. Same reasoning, with longer chains. |
+| L4A hold2, control bucket (chain<2) and P(holdout ≥50%) | Control **~85–95%**; **P(≥50%) ≈ 0.02** | Medium. |
+| L4B `--pos coup`, T5 @10k | W4 fresh60 **~55** (P(≥36) **≈ 0.9**); W6 **0** (P(≥36) **≈ 0.02**); W7 **0** | W4: low-medium. W6/W7: high, since the board shows width transfer at 0 across all tests. |
+| L4B `--qk`, T5 @10k | W4 fresh60 **~55** (P(≥36) **≈ 0.9**); W6 **0** (P(≥36) **≈ 0.02**); W7 **0** | W4: low-medium. W6/W7: high, same reason. |
+| L4B `--carrybeta 0.3`, T5 @10k | W4 fresh60 **~50–58** (P(≥36) **≈ 0.85**); W6 **0** (P(≥36) **≈ 0.02**); W7 **0** | W4: low. W6/W7: high. |
+
+Highest-risk assumption: that the carry-chain holdout fails the way the next-width test does, with near-zero transfer. If the model generalizes partially to longer chains, the holdout and bucket-2 predictions are wrong, and the L4B W4 medians could also shift if the mechanism flags change in-distribution accuracy.
