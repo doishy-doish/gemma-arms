@@ -1,0 +1,12 @@
+| Item | Dose | Config | Scope | Outcome |
+| :--- | :--- | :--- | :--- | :--- |
+| opw3 | Unknown | Unknown | Unknown | 3 |
+| staged | Unknown | Unknown | Unknown | 0 |
+| T5W5 | Unknown | Unknown | Unknown | 3 |
+| subtraction | Unknown | Unknown | Unknown | closed |
+
+hr116 dose: .605-.952 (ONLY@19200).
+Licensed @1500: Unknown.
+Forbidden @1500: NEG modern.
+
+Verdict: PASS.
