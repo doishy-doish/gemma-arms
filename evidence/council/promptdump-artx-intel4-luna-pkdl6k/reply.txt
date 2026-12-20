@@ -1,0 +1,16 @@
+The supplied board does not validate a winner: the carry-transition result is an **unmeasured prediction**, while the reported transfer failures and long-dose positive are not a controlled comparison. I can give a falsifiable delta and fair test, but not claim it beats the incumbent.
+
+| Item | Proposed delta and test |
+|---|---|
+| **Change** | Keep the same model and train only on exact-answer loss. Replace fixed example ordering with **uncertainty-ranked sampling**: at each training checkpoint, prioritize examples the model currently answers with the smallest top-two answer-logit margin. No carry labels, transition loss, or new architecture. |
+| **Cases and criterion** | Evaluate the three locked, untrained suites—Mul2×W6×T5, opw3, and T5-W5—on held-out operand instances, without adding widths or formats. At each q100 checkpoint, require **each of three seeds** to reach at least 60% on **each** suite. Steps-to-criterion is the first checkpoint where all nine seed-by-suite results pass, capped at 1500. Compare directly with fresh, matched-seed incumbent and staged arms; the board reports Mul2 success at 1500 but transfer failures, not a controlled steps-to-criterion comparison. [Board: e15ad110; board: transfer NEG @1500] |
+| **Signature and procedure** | On held-out examples, extract the answer-prediction-position representation for the *same arithmetic problem* rendered in two formats. Define \(S\) as mean cosine similarity for matched-problem pairs minus mean cosine similarity for mismatched-problem pairs. Freeze pair selection before training; do not use \(S\) for sampling, training, or checkpoint selection. This tests latent semantic alignment, not accuracy, and is not the training objective. |
+| **Hard falsifier** | The delta fails if any suite is below 60% for any seed at step 1500, or if its first common passing checkpoint is not strictly earlier than the incumbent’s. If the incumbent has no passing checkpoint by 1500, report that fact rather than inventing a step count. |
+| **Arms and cost** | Four arms: delta, incumbent, staged, and random-order exact-answer-loss control; **3 fresh seeds per arm**. At the board’s scaled training rate, \(37/1500=0.02467\) s per run-step. Twelve runs × 1500 steps = 18,000 run-steps, or **444 s** scaled training time. Evaluation time is not included because the board gives no eval-time figure. |
+| **Cap check** | Parameters: \(65{,}280+32{,}768+1{,}984=100{,}032\). No added parameters. Recomputed cost above: \(12\times1500\times(37/1500)=444\) s. |
+
+The board’s joint-curriculum positive is at 19,200 steps and differs from the staged arm, so it does not establish that the carry-transition loss caused the gain. The reported zero-transfer results are evidence to test against, not a measured falsification of the incumbent’s unmeasured prediction. [Board: hr116 joint .605–.952 @19200 vs staged 0; board: TRANSFER NEG @1500]
+
+**Verdict:** This is a testable new angle, not a validated win. No score claim is warranted until the matched-seed runs establish steps-to-criterion and the prespecified signature.
+
+CAP 100,032
