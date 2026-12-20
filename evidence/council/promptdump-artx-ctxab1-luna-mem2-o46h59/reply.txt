@@ -1,0 +1,13 @@
+| Probe | Outcome as supplied | Dose | Config | Scope |
+|---|---|---:|---|---|
+| opw3 | `3` (metric undefined) | 1500 | Unknown | Modern transfer |
+| staged | `0` | 1500 | Unknown | Modern transfer |
+| T5W5 | `3` (metric undefined) | 1500 | Unknown | Modern transfer |
+| subtraction | “closed” (meaning undefined) | 1500 | Unknown | Transfer scope not further specified |
+
+hr116: joint `.605–.952` at dose `19200`; config and scope not supplied.
+
+Licensed (@1500; modern transfer, configs unknown): report only the supplied negative transfer result and listed probe outcomes.  
+Forbidden (@1500; modern transfer, configs unknown): claim universal transfer failure, or assign meanings to the undefined metrics or “closed.”
+
+Verdict: Recall only; unspecified details remain unknown. CAP 100,032
