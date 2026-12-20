@@ -1,0 +1,26 @@
+The board gives values for the four @1500 outcomes but no dose, config, or scope for any of them, so those cells are unknown. I haven't filled them in.
+
+## @1500 outcomes (transfer, modern)
+
+| Outcome | Recorded value | Dose | Config | Scope |
+|---|---|---|---|---|
+| opw3 | **0** | Unknown | Unknown | Unknown |
+| staged | **0** | Unknown | Unknown | Unknown |
+| T5W5 | **3** | Unknown | Unknown | Unknown |
+| subtraction | **closed** | Unknown | Unknown | Unknown |
+
+## hr116 dose
+
+| Item | Value |
+|---|---|
+| Dose | **19200** |
+| Joint range | .605 to .952, reported only at this dose |
+
+## Transfer wording at @1500
+
+| Condition | Wording |
+|---|---|
+| Licensed @1500 | **No licensed wording is recorded** for this condition. |
+| Forbidden @1500 | **Negative transfer** is recorded for modern transfer at 1500. |
+
+**Verdict:** The board supports the four @1500 values and the hr116 dose of 19200, but it does not support any dose, config, or scope for the @1500 outcomes, and it records no licensed transfer wording at 1500.
