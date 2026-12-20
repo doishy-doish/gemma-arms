@@ -1,0 +1,17 @@
+PASSBAR
+
+These are priors for the SEQ2 spec, not measurements. SEQ1 showed no detectable shared-init acceleration, so I've centered every ratio on the null and widened the intervals to reflect that the baselines don't reproduce across runners.
+
+| Item | Prediction | Basis |
+|---|---|---|
+| (a) Median paired ignition ratio, carrywarm/cold | **~1.0** (plausible range 0.7–1.4) | SEQ1 found no detectable effect, so the null is the default. Ratios below 1 would mean carry ignites earlier. |
+| (b) P(median ratio < 0.5) | **~0.03–0.05** | This needs roughly a 2x speedup, which SEQ1 gave no sign of. |
+| (c) Median paired ratio, carrywarm/unrelwarm | **~1.0** (range 0.8–1.25) | If the carry arm shows no benefit, it should also match the unrelated-op control. A clear gap here would be more surprising than a gap versus cold. |
+| (d) P(carry earlier than unrel on ≥6/8 seeds) | **~0.15** | Under a pure coin flip, P(X≥6 of 8) = 37/256 ≈ 0.145. Ties and censoring would push this slightly lower. |
+| (e) fresh60 final medians, cold / carry / unrel | **Not committed to a number** | The only in-board anchor is SEQ1's warm med3 vs cold med8, which came from a different stage and runner. The fresh60 metric's units and direction aren't defined in the spec, so I won't give tight values. Expect the three arms to be similar, with cold near 8 as the most defensible anchor. |
+
+Three design issues could bias these numbers in the SEQ2 results:
+
+- **Both-ignite restriction:** Ratios and the (d) count use only seeds where both arms ignite before 30000. If carry or unrel rarely ignites, the surviving seeds are a selected subset, so report how many seeds drop out per arm.
+- **Stage1 confound:** SEQ1's only warm ignition came from a seed whose stage1 failed. Log stage1 outcome per seed so you can check whether carrywarm results depend on stage1 success.
+- **Censoring:** Censored-at-30000 seeds still carry information. The no-censor-substitution rule is correct for the primary endpoint, but report the censored counts alongside every median so a null result isn't mistaken for a lack of data.
