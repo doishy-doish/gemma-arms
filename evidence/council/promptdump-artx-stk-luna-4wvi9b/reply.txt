@@ -1,0 +1,7 @@
+(a) **4 of 5** stack seeds at fresh60 ≥44; **P(exactly 4) = 0.40**.
+
+(b) **Holdout chain≥3 median rate: 0.75** among stack-ignited seeds; **P(median ≥0.50) = 0.80**.
+
+(c) **Stack W6 median: 20/60**; **P(W6 median ≥36/60) = 0.10**.
+
+(d) **Biggest error risk:** the stack arm bundles the lr/EMA ignition combo with QK, so the result won’t isolate which component caused a change. The lr+EMA combo has ignition evidence (doc281), while QK alone showed no W6 signal and was all-zero at W6/W7 (doc386). The width cliff across settings (doc396) also makes a large W6 breakthrough unlikely; the carrybeta plateau at W6med16–26 supports a forecast near 20 (docs386/387). These are forecasts from the supplied board, not chair-scored results.
