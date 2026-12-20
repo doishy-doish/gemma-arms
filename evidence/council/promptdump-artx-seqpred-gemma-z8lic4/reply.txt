@@ -1,0 +1,12 @@
+PASSBAR
+(a) 0.65
+(b) 0.20
+(c) 13,500
+(d) 0.85
+(e) 0.62 (stage1-ignited) / 0.90 (stage1-unignited)
+
+Censored-seed handling: Paired ratios are calculated only for seeds that ignited in both arms; medians treat censored seeds as $\ge 30,000$.
+
+Mechanism: Shared-feature better-init.
+
+CAP 100,032 HARD.
