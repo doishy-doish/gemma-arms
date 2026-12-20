@@ -1,0 +1,5 @@
+- **L5A (T5 holdcarry 3, seeds 9209-9213):** control-bucket median **1.00**, P(≥60%) **0.80**; holdout-bucket(3+) median **0.96**, P(≥50%) **0.60**.
+- **L5C (T5 --qk, fixed eval, seeds 9201/9202/9206/9207/9208):** W4 median **UNDEFINED**, P(≥36) **UNDEFINED**; W6 median **0**, P(≥36) **0.02**; W7 median **UNDEFINED**; P(any seed W6>0) **0.15**.
+- **L5D (T1 --carrybeta 0.3, seeds 9201/9202/9206/9207/9208):** fresh W4 median **5**, P(≥36) **0.05**; W6 median **UNDEFINED**, P(≥36) **UNDEFINED**.
+
+Highest-risk assumption: **fresh seeds ignite at about the batch1 rate (~60%)**, since the L5A holdout median clears 50% only if at least 3 of 5 seeds ignite.
