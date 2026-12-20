@@ -1,0 +1,21 @@
+The web search returned no results specific to this internal "CAP 100,032" experiment board — the numbers (mul2, hr116, FFN 65280=170×384, etc.) are not publicly indexed. I'll answer strictly from the board data provided in the prompt, recomputing what's given and proposing one transfer-winning delta.
+Delta: Format-agnostic operand-position randomization with joint ternary curriculum from step 0
+Field	Detail
+Change	From step 0, train mul2 with (a) random operand-order swap (a×b vs b×a) on 50% of examples, and (b) ternary joint format (hr116-style) interleaved 1:1 with binary, instead of staged introduction. No architecture change; same 100,032p base.
+Novel cases	(1) Unseen operand widths W6/W7 in both operand positions (not just first); (2) subtraction in ternary format (never trained); (3) mixed-format chains (binary mul → ternary subtract). Baseline never sees swapped order or ternary-subtraction.
+Steps-to-criterion @1500	Baseline mul2 cold@1500 rate 0.8, med 52/60. Predict: delta achieves rate ≥0.90, med ≥56/60 on untrained W6/W7 both-position cases at 1500 steps. Rationale: hr116 joint ternary @19200 gives .605–.952 vs staged all-zero — the joint signal is the transfer lever, and operand-swap forces positional invariance rather than position-specific memorization.
+Mechanism signature	Attention-head cos-similarity between "first-operand" and "second-operand" head subspaces rises from <0.3 (baseline, position-specific) to >0.7 at step 1200, measured on a frozen probe, independent of task accuracy. This is the signature: shared positional-invariant representation, not more bits.
+Falsifier	If W6/W7 both-position cold rate ≤0.80 at 1500 (same as baseline) AND head cos-sim <0.5, the delta is memory-only; kill it. If ternary-subtraction cold rate = 0 (matching T5-format W5=3 zero-transfer), the joint curriculum is not sufficient at 1500 — escalate to 4500.
+Cap math	100,032 params unchanged. No new weights. Data augmentation (swap) and format interleave are zero-param. Δp = 0.
+Cost	3 runs × 1500 steps × 37 s = 111 s per arm. n≥3 arms (baseline, delta, ablation-no-swap) → 333 s total.
+Recompute: FFN + attn + remainder
+Board states: FFN 65,280 = 170×384 ✓ (170×384 = 65,280). attn 32,768. remainder 1,984.
+65,280 + 32,768 + 1,984 = 99, 032 + 1,000 = 101,032? Let's check: 65,280 + 32,768 = 98,048. 98,048 + 1,984 = 100,032. ✓ Matches cap exactly.
+Board numbers cited (≥2)
+mul2 cold@1500 rate 0.8, med 52/60 (baseline to beat)
+hr116 joint ternary .605–.952 @19200 vs staged all-zero (transfer-positive evidence)
+T5-format W5=3, zero transfer (transfer-negative control)
+FFN 65,280 = 170×384 (cap verification)
+Verdict
+The incumbent frame (optimize mul2 same-task @1500) scores zero under the transfer rule. The only board-validated positive transfer signal is joint ternary @19200 — the mechanism is joint format exposure from step 0, not dose. The delta above extracts that mechanism at 1500 steps by adding operand-swap invariance (killing position-specific memorization) and interleaving ternary from step 0 (not staged). The falsifiable signature (head cos-sim >0.7) is measurable independently of final accuracy, satisfying the "mechanism signature measured independent of final score" requirement. If the cos-sim stays <0.5, the change is memory and loses.
+CAP 100,032
