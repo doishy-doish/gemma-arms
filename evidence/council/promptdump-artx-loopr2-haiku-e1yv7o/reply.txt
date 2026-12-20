@@ -1,0 +1,43 @@
+**PASSBAR: Luna's 0-param carry-preservation test survives. Haiku's attention signature and Gemma's +1024 variant are merged out or repaired, and the surviving test is revised below.**
+
+## Rival weakest assumptions and kill-shots
+
+| Rival | Weakest assumption | Kill-shot measurement |
+|---|---|---|
+| **Luna** | That the probe-decoded carry component is the thing the model uses. Decodability is correlational, and the "together" requirement for width is untested. | Project out the carry probe direction at pass 2 with everything else intact. If W6 does not move, the decoded component is not the mechanism. |
+| **Haiku** | That high L2 attention mass on correct carry-source columns means the model is addressing correctly. Attention can be concentrated on the right columns while the values routed from them still carry nothing useful. | Ablate the values from those columns while keeping the attention pattern. If W6 is unchanged, attention mass is not the bottleneck. |
+| **Gemma** | That the carry survives while the positional index erodes. The board already contradicts this: doc333 shows block0 carry R2 falling from .41-.48 to .13-.39 across passes. | Record positional R2 and carry R2 per pass in the same run. If carry decays about as fast as position, the positional-erasure story is falsified. |
+
+Gemma's proposed test also fails the chair's checks. The +1,024 offset is an unnamed parameter block that breaks the 100,032 cap, and the @1500 dose is bound by the dose board. Gemma's signature is kept only as a diagnostic inside Luna's test, so it needs no separate build.
+
+## Surviving test
+
+**Variant:** A 0-param carry-preservation patch on the loop3 teach-off base. At each pass boundary, the carry subspace is copied forward through a fixed, non-learned projection. The subspace must be fixed at initialization or from a pre-registered source, not fitted to the probe on the evaluation data. Otherwise the test is circular.
+
+**Base config:** loop3, teach-off (the guard at L1842 blocks loop plus aux exits, so teach-off is required), @10000 steps, n=5 seeds per arm. Control arm is the unpatched base with the same seeds. Flag-gated, flag-off bit-exact.
+
+**Dose:** @10000 only. The board bounds @1500, so no dose change.
+
+**Pre-registered signatures:**
+- Carry R2 per pass at W6, reported per pass and per source distance. Expected: pass-3 carry R2 rises above the .13 floor of the doc333 range, while pass-1 stays in the .41-.48 range.
+- Positional R2 per pass, as Gemma's diagnostic. Expected: positional R2 falls across passes at a rate that differs from carry R2. If the rates match, positional erasure is rejected.
+- W4 versus W6 from the same runs, as Haiku's control.
+
+**Falsifier:** Carry R2 is restored at pass 3 (at or above pass-1 level) but W6 median stays at 0. That falsifies the claim that persistent carry is sufficient for width. The kill-shot ablation above is run on the patched model as a second check.
+
+**Build cost:** Requires only a small flag-gated eval build on the existing doc333 probe harness. No per-head attention dumps are needed, so Haiku's L2 signature is dropped.
+
+## New reframe
+
+**Width failure is tail-first decay, not a width threshold.** If the loop loses carry values furthest from their source first, the W6 cliff is set by chain length, not by width itself. Width would then be a proxy for how far the tail reaches. This is not in the dump, board, or round 1. It predicts that carry R2 falls with source distance within a single pass, and that the patched model's gain concentrates at long distances. The reframe is testable from the same per-distance signature with no extra build.
+
+**Concessions:** Haiku's time-versus-addressing split is not clean enough to carry the argument, since both mechanisms can produce the same pass-level pattern. Gemma's positional-erasure story is not supported as stated, because the board shows carry itself decaying.
+
+## Revised prediction
+
+Base loop3 teach-off has W6 median 0 (board). These numbers are my judgment priors, not measurements.
+
+- **W6 median:** about 6 (plausible range 0-21). Luna's prior of 21 with P=.10 is too high. Reaching 21 would mean matching the carrybeta plateau through a different mechanism, and the test only restores carry persistence.
+- **P(median ≥ 36) at @10000, n=5:** about **0.03**. No board arm has exceeded 26, so reaching 36 would need a result outside the observed range.
+
+I'm not a licensed researcher or statistician, so please check the design and any significance threshold with your own review process before committing compute.
