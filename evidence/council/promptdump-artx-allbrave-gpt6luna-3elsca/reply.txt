@@ -1,0 +1,16 @@
+This is a self-contained internal board (no external grounding applies), so the proposal is built purely from board facts.
+Proposal: D4 pair-token (tens-digit pair as one token)
+Change. In the V=13 format, merge the two tens digits of each operand into a single token (tens-pair ∈ 1–9 × 0–9 = 90 symbols) while keeping the ones digits as separate tokens. Sequence becomes NL op [tensA][onesA] [tensB][onesB] = [d2][d1][d0]. This is the board's already-open D4 pair-token item, and it is the fork's second step (D1 audit → D4 pair-token → D3 cliprow → D2 reopen@30k).
+Why it should work (board grounding).
+The dead-mul carry probe "encodes neither p0/c1, decodes d0 better (R2 .224 vs -.114)" — the model's weakest spot is the tens side / carry, exactly the digits the pair-token compresses into one symbol.
+Cold@1500 is the real gap (rate .8 med52) vs warm 5/5 med58: cold-start generalization, not ceiling, is what's left. Cutting the sequence length from 9 to 7 tokens shortens the span the model must hold across, which is the standard lever on steps-to-ignition.
+V=13 → ~V=103; the embedding block grows by 80×64 = 5,120 params (and the output head by the same if untied). Even assuming a tied head, that is ≈ +5–10k params, comfortably inside 100,032 (base e15ad110 is receipt-verified at that cap).
+Predicted effect (dose-bound: @1500, modern recipe, fresh60).
+Metric	Baseline (board)	Predicted
+Steps-to-ignition	~1200	~800–950 (−20–33%)
+Cold@1500 rate	0.8	0.90–1.0
+Cold@1500 median	52	55–58 (→ warm parity med58)
+Warm@1500	5/5 med58	held ≥5/5 (no regression)
+Falsifier (kills it). At @1500 modern recipe fresh60: (a) steps-to-ignition ≥1200 and cold rate ≤0.8, or (b) warm drops below 5/5, or (c) the carry probe still encodes neither p0/c1 after ignition (R2 on p0/c1 ≈ 0). Any of the three = pair-token does not touch the tens/carry bottleneck → reject, restore e15ad110.
+Cost. 3 seeds × 1500 steps = 4,500 steps ≈ 3 × 37 s ≈ ~111 s on GH, plus the one-shot format/embedding edit and a re-verify of the param count against the 100,032 cap (receipt before roll, per the PASSx2 + ndiff0 rule).
+Verdict. Highest-EV of the open items for the ignition target: it is a format change (cheap, within cap), directly attacks the diagnosed tens/carry weakness, and the fork already sequences it as D4. Run it before D3 cliprow; if it falsifies, the carry-probe reading tells you the bottleneck is representational (→ D3) rather than sequence-length, routing cleanly to the next fork step.
