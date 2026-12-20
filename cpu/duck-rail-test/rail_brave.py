@@ -6,9 +6,12 @@ so we drive the real Brave Ask UI in system Chrome, let the app build its own
 request, and tee the streamed response body (fallback: scoped DOM text).
 Mirrors rail_council.py evidence format: evidence/council/<stamp>/{reply,meta}.txt
 
-v1 (run 50595525773): transport PROVEN — DOM fallback returned BRAVE-RAIL-PONG;
-runtime revealed TAP backend (/api/tap/v1/new, /api/tap/v1/has_current_state,
-/api/tap/v1/stream). v2: drain the TAP stream body properly + scope DOM extraction.
+Run log: v1 DOM fallback returned BRAVE-RAIL-PONG (chrome attached).
+v2 drained /api/tap/v1/stream but naive field-walk harvested prompt-echo
+strings from payload — reply was prompt fragments. v3: DOM-clean primary,
+stream segments filtered against prompt (echo + cumulative-dedup), raw
+stream head saved to meta for schema/model-field learning, model-picker
+label scrape (which AI is answering?) recorded in meta.
 """
 import asyncio
 import json
@@ -28,16 +31,16 @@ REAL_UA = (
 COMPOSER_SELECTORS = ["textarea", "[contenteditable='true']", "div[role='textbox']", "input[type='text']"]
 
 
-def parse_stream(body):
-    """TAP stream body: try SSE data: lines, else per-line JSON; collect text-ish fields."""
-    out = []
+def parse_stream(body, prompt):
+    """Collect text-ish fields; drop prompt echoes; handle cumulative snapshots."""
+    segs = []
 
     def walk(o):
         if isinstance(o, dict):
             for k in ("message", "text", "content", "delta", "token", "answer"):
                 v = o.get(k)
-                if isinstance(v, str):
-                    out.append(v)
+                if isinstance(v, str) and v:
+                    segs.append(v)
             for v in o.values():
                 walk(v)
         elif isinstance(o, list):
@@ -59,24 +62,35 @@ def parse_stream(body):
                 walk(json.loads(line))
             except Exception:
                 continue
-    return "".join(out)
+    prompt_lines = [l.strip() for l in prompt.splitlines() if len(l.strip()) > 12]
+    out = ""
+    for s in segs:
+        st = s.strip()
+        if not st:
+            continue
+        if st in prompt or any(pl in st for pl in prompt_lines):
+            continue
+        if s.startswith(out) and out:
+            out = s
+        elif out and s.startswith(out.strip()):
+            out = s
+        else:
+            out += s
+    return out
 
 
 def clean_dom(text, prompt):
     """Strip page chrome / prompt echo / follow-ups from a DOM text block."""
     if not text:
         return ""
-    # cut at Brave follow-up/disclaimer markers
     for marker in ("\nShow more", "\nCopy\n", "\nTry again", "\nElaborate", "AI-generated answer"):
         idx = text.find(marker)
         if idx > 0:
             text = text[:idx]
-    # drop the echoed prompt if present
     p = prompt.strip().split("\n")[0]
     if p and p in text:
         text = text.split(p, 1)[1]
     lines = [l for l in text.splitlines() if l.strip()]
-    # drop leading nav chrome lines
     chrome = {"Ask", "All", "Images", "News", "Videos", "Maps", "Goggles", "Show more", "Copy", "Try again", "Elaborate"}
     while lines and lines[0].strip() in chrome:
         lines.pop(0)
@@ -90,7 +104,9 @@ async def main():
     print("brave prompt_bytes=", len(prompt), "stamp=", STAMP, flush=True)
     seen_urls = []
     stream_texts = []
+    stream_bodies = []
     pending = []
+    model_candidates = []
 
     async with async_playwright() as p:
         browser = await p.chromium.launch(channel="chrome", headless=True, args=["--no-sandbox"])
@@ -134,6 +150,21 @@ async def main():
         if composer is None:
             body = (await page.locator("body").inner_text())[:2000]
             raise RuntimeError("composer not found; page text head: " + body.replace("\n", " ")[:1200])
+        try:
+            model_candidates = await page.evaluate(
+                """() => {
+                  const re = /claude|llama|mistral|gpt|leo|sonnet|haiku|opus|mixtral/i;
+                  const out = [];
+                  for (const e of document.querySelectorAll('button, [role=button], [role=combobox], select')) {
+                    const t = (e.innerText || e.value || '').trim().replace(/\\s+/g, ' ');
+                    if (t && t.length <= 48 && re.test(t) && !out.includes(t)) out.push(t);
+                  }
+                  return out.slice(0, 8);
+                }"""
+            )
+        except Exception:
+            model_candidates = []
+        print("model_candidates=", model_candidates, flush=True)
         tag = await composer.evaluate("e=>e.tagName.toLowerCase()")
         if tag in ("textarea", "input"):
             await composer.fill(prompt)
@@ -165,7 +196,8 @@ async def main():
                     body = await asyncio.wait_for(resp.text(), timeout=10)
                 except Exception:
                     continue
-                txt = parse_stream(body)
+                stream_bodies.append(body)
+                txt = parse_stream(body, prompt)
                 if txt:
                     stream_texts.append((resp.url.split("?")[0], txt))
                 pending.remove(resp)
@@ -193,7 +225,7 @@ async def main():
             except Exception:
                 dom = ""
             dom_clean = clean_dom(dom, prompt)
-            cand = joined if len(joined) >= 40 else dom_clean
+            cand = dom_clean if len(dom_clean) >= 40 else joined
             if cand and cand == last_text:
                 stable += 1
                 if stable >= 3 and len(cand) >= 40:
@@ -220,6 +252,9 @@ async def main():
         f.write("reply_bytes=" + str(len(reply)) + "\n")
         f.write("stream_urls=" + ",".join(sorted(set(u for u, _ in stream_texts)))[:500] + "\n")
         f.write("seen_urls=" + ",".join(sorted(set(seen_urls)))[:500] + "\n")
+        f.write("model_candidates=" + " | ".join(model_candidates)[:400] + "\n")
+        head = " ".join(stream_bodies[0].split())[:1000] if stream_bodies else ""
+        f.write("stream_head=" + head + "\n")
     print("REPLY-OK len=", len(reply), flush=True)
     print(reply[:2000])
 
