@@ -1,0 +1,20 @@
+Decodability alone cannot show that block1's carry code is used. The board has only probe results, so the claim needs an intervention on block1. The board specifies no patch procedure, dose, or scope, so those are **UNDEFINED**.
+
+| Arm | Manipulation | Dose / config | Scope | Readout | Outcome if MECHANISM holds |
+|---|---|---|---|---|---|
+| A: Ablate | Remove block1 carry direction in ignited runs | UNDEFINED | block1 only | Probe on held-out items, not used in training | Ignited performance drops; signature shifts |
+| B: Patch | Transplant block1 carry activations from ignited into dead runs | UNDEFINED | block1 only | Probe on dead runs | Dead runs gain performance |
+| C: Shuffled-label control | Arms A and B with carry labels permuted | UNDEFINED | block1 only | Same probe | Effect disappears |
+| D: Baseline | No intervention | None | None | Same probe | Reference values |
+
+### Mechanism killed, performance survives
+
+Ablation leaves ignited performance intact, patching does not rescue dead runs, and the shuffled control matches the real arms. The carry code is decodable but is not a causal pathway for performance.
+
+### Reverse pattern
+
+Ablation lowers performance, but the real arm differs from the shuffled control and the signature changes specifically. The mechanism claim survives, while a performance-only account (nonspecific damage) is ruled out.
+
+Signature independence requires that the readout is measured on items excluded from probe training and is not the final score.
+
+**Verdict: UNVERIFIED.** The board contains no intervention data, so "block1 carry code is causally used" cannot be scored as supported.
