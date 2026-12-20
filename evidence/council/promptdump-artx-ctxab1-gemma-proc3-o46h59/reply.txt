@@ -1,0 +1,9 @@
+Procedure: Identify `block1` carry code dimensions. Execute activation patching by replacing target run activations with source carry code. Implement a shuffled-label control to ensure signature independence and verify that the signature is not directly trained or tied to the final score.
+
+| Scenario | Manipulation | Final Performance | Mechanism Claim | Signature Outcome |
+| :--- | :--- | :--- | :--- | :--- |
+| Mech Kill | Patch $\text{Code}_A \to \text{Run}_B$ | Survives ($\text{Output}_B$) | Disproven | Decodable only |
+| Perf Kill | Patch $\text{Code}_A \to \text{Run}_B$ | Killed ($\text{Output}_A$) | Validated | Causal |
+| Control | Shuffle Labels | Survives ($\text{Output}_B$) | N/A | Baseline |
+
+Verdict: The mechanism claim is killed if performance survives targeted patching; the claim is validated if performance is killed by the patch, shifting the output to match the source carry code.
