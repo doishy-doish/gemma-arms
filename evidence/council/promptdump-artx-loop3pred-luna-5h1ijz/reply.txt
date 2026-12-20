@@ -1,0 +1,7 @@
+L3A T2 --loop 4, 10,000 steps, seeds {9201,9202,9206,9207,9208}: W4 59/0.95; W6 0/0.05; W7 0.
+L3A T2 --pos id, 10,000 steps, same seeds: W4 59/0.95; W6 0/0.05; W7 0.
+L3A T5 --loop 4, 10,000 steps, same seeds: W4 59/0.95; W6 0/0.05; W7 0.
+L3B T2 --w6, 10,000 steps, seeds {9201,9202,9206,9208,9204}: W6 59/0.95; W7 0/0.05; W8 0.
+L3B T5 --w6, 10,000 steps, same seeds: W6 59/0.90; W7 0/0.05; W8 0.
+L3B S3 --w6, 30,000 steps, same seeds: W6 0/0.05; W7 0/0.05; W8 0.
+Highest-risk assumption: the +1 unseen-width cliff persists after --w6; probabilities are subjective forecasts, not measured rates.
