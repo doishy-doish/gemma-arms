@@ -1,0 +1,27 @@
+Symmetrical Pair-Tokening transforms the incumbent's D4 input-only strategy into a generative constraint. By applying the pair-token format to both input and output, the model is forced to maintain structural coherence during the generation phase, reducing the entropy of the output distribution and aligning the output path with the internal carry-mechanism identified in the D4 fork.
+
+| Delta Component | Specification |
+| :--- | :--- |
+| Change | D4 Symmetrical Pair-Token (Input + Output V=13) |
+| Primary Mechanism | Generative alignment; output tokens are constrained to the same paired-token structure as input |
+| Target Weakness | Fixes the asymmetric parsing-generation gap in the incumbent's input-only approach |
+
+| Metric | Predicted Effect (@1500, modern, fresh60) | Falsifier |
+| :--- | :--- | :--- |
+| Cold Rate | .95 | $\le$ .92 |
+| Ignition | ~600 steps | $\ge$ 800 steps |
+| Accuracy | 5/5 med62 | med < 58 |
+
+| Resource Metric | Value / Calculation |
+| :--- | :--- |
+| Cap Math | 100,032 (Zero change; tokenization shift only) |
+| Computational Cost | $1500 \text{ steps} \times 5 \text{ seeds} \times 37\text{s} = 277,500\text{s}$ |
+| Base Params | 65,280 (FFN) + 32,768 (Attn) + 1,984 (Other) = 100,032 |
+
+| Recomputation Target | Board Value | Step-by-Step Work | Result |
+| :--- | :--- | :--- | :--- |
+| FFN Parameter % | 65.3% | $65,280 \div 100,032 = 0.65259...$ | 65.3% |
+
+The incumbent is killed. The fatal flaw is Asymmetric Tokenization: using pair-tokens only for input improves parsing but leaves the generation phase reliant on the original V=13 sparsity, meaning the "mechanism" is merely an input-side artifact. The evidence is the "unmeasured" status of the incumbent's mechanism and the lack of a paired mechanism test. Symmetrical Pair-Tokening is the necessary replacement test to validate if the D4 fork actually improves the generative carry-process.
+
+CAP 100,032

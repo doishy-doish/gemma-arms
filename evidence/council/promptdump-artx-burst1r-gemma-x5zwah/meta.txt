@@ -1,0 +1,6 @@
+model=tinfoil/gemma4-31b
+reasoning=low
+tools=true
+prompt_file=scratch/duck-council-promptdump-artx-burst1r-gemma-x5zwah.md
+prompt_bytes=2360
+reply_bytes=1904
