@@ -1,0 +1,4 @@
+L5A T5 --holdcarry 3 @10k, fresh n=5: control-bucket median 1.000; P(median≥0.60)=1.000; holdout-bucket(3+) median 0.962; P(median≥0.50)=0.683.
+L5C T5 --qk @10k, n=5: W4 median 60/60; P(≥36)=1.000; W6 median=UNDEFINED; P(≥36)=UNDEFINED; W7 median=UNDEFINED; P(any W6>0)=UNDEFINED.
+L5D T1 --carrybeta 0.3 @10k, n=5: W4 median=UNDEFINED; P(≥36)=UNDEFINED; W6 median=UNDEFINED; P(≥36)=UNDEFINED.
+Highest-risk assumption: L5A’s observed 3/5 ignition rate transports to fresh seeds independently; 0.683 is the binomial probability of at least 3 ignitions in 5 at p=0.6.
