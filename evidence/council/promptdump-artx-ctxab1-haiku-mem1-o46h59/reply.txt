@@ -1,0 +1,16 @@
+Under the board's own tags, each FFN unit has **192 parameters** (3 × 64), and the x2 is the block count, not part of the unit. The board's "384" per unit is 2 × 192, so it only reproduces 65,280 if the x2 is applied per unit, which conflicts with the "x2 blocks" tag.
+
+| Task | Calculation | Result |
+|---|---|---|
+| (a) Params per FFN unit | 3 × 64 | **192** |
+| (a) Check against board FFN total | 170 units × 192 × 2 blocks | **65,280** (matches board) |
+| (b) Units fitting rem1984 | 1,984 ÷ 192 | **10 units** (10.33, floored) |
+| (b) Parameters used by 10 units | 10 × 192 | 1,920 |
+| (b) Leftover parameters | 1,984 − 1,920 | **64** |
+| (c) Sum: FFN + attn + rem1984 | 65,280 + 32,768 + 1,984 | **100,032** |
+
+If the 384-per-unit reading were used instead, rem1984 would fit **5 units** with the same **64** leftover.
+
+rem1984 equals emb896 + head832 + LN256 exactly (896 + 832 + 256 = 1,984). The total closes at 100,032 only if rem1984 is that sum. If it were an additional term, the total would be 102,016. The board does not say which reading is correct, so I have not chosen one.
+
+**Verdict: the arithmetic closes exactly at 100,032 only if rem1984 is the embedding, head, and LN sum; no other values were added.**
