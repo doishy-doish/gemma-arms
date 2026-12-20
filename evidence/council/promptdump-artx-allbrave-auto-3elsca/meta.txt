@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-allbrave-auto-3elsca.md
+prompt_bytes=1693
+reply_bytes=1680
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,text_start,text_delta,text_stop,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"CAP 100,032 ROLE: IMPROVER. One board, our data. Tables>=40%. Verdicts LAST. VERIFY=board annex. BOARD (shared facts — use, don't re-derive): - Trainer base e15ad110, 100,032 params receipt-verified. Roll rule: suites PASSx2 + succab ndiff0. Lane trainer currently holds REJECTED flop candidate (restore e15ad110 pending go). - Mul 2-digit: warm@1500 5/5 med58 popsd1.85; cold@1500 rate.8 med52; cold@4500 rate1.0; ignition ~1200 steps. - Addition solved (wave2 n47 rate.79); W5 holds 229 cells>=35, W6 max43, W7 max28 (doc317, 395 cells). - Subtraction closed @1500 both formats; opw3 rate0 @1500. Dose-bound claims only (@1500, modern recipe, fresh60). - Dead-set {9220,9223,9227,9228}.","is_navigational":false},"web":{"type":"search","results":[{"title":"Tell the table everything, take everything it can prove by aywrite · Pull Request #99 · aywrite/arche · GitHub","url":"https://github.com/aywrite/arche/pull/99","description
