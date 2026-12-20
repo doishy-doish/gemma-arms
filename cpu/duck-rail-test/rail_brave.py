@@ -8,10 +8,11 @@ Mirrors rail_council.py evidence format: evidence/council/<stamp>/{reply,meta}.t
 
 Run log: v1 DOM fallback returned BRAVE-RAIL-PONG (chrome attached).
 v2 drained /api/tap/v1/stream but naive field-walk harvested prompt-echo
-strings from payload — reply was prompt fragments. v3: DOM-clean primary,
-stream segments filtered against prompt (echo + cumulative-dedup), raw
-stream head saved to meta for schema/model-field learning, model-picker
-label scrape (which AI is answering?) recorded in meta.
+strings from payload. v3: DOM-clean primary, prompt-filtered stream,
+raw stream_head + picker-label scrape in meta.
+v4 (doc349 separation): open the model picker, dump menu items to meta,
+optionally select BRAVE_MODEL target (exact/family match), re-read label
+to verify. Fail-soft to Automatic with meta note when item absent.
 """
 import asyncio
 import json
@@ -23,12 +24,14 @@ from playwright.async_api import async_playwright
 ASK_URL = os.getenv("BRAVE_ASK_URL", "https://search.brave.com/ask")
 STAMP = os.getenv("COUNCIL_STAMP", "brave-test")
 PROMPT_FILE = os.getenv("COUNCIL_PROMPT", "")
+TARGET_MODEL = os.getenv("BRAVE_MODEL", "").strip()
 TIMEOUT = float(os.getenv("BRAVE_TIMEOUT", "240"))
 REAL_UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/132.0.0.0 Safari/537.36"
 )
 COMPOSER_SELECTORS = ["textarea", "[contenteditable='true']", "div[role='textbox']", "input[type='text']"]
+MODEL_RE = r"automatic|claude|llama|mistral|mixtral|qwen|gpt|gemma|deepseek|glm|nemotron|grok|kimi|sonnet|haiku|opus|terra|luna"
 
 
 def parse_stream(body, prompt):
@@ -97,16 +100,92 @@ def clean_dom(text, prompt):
     return "\n".join(lines).strip()
 
 
+PICKER_FIND_JS = r"""
+() => {
+  const re = new RegExp(MODEL_RE_PLACEHOLDER, 'i');
+  const els = [...document.querySelectorAll('button, [role=button], [role=combobox]')];
+  for (const e of els) {
+    const t = (e.innerText || '').trim().replace(/\s+/g, ' ');
+    const a = (e.getAttribute('aria-label') || '').trim();
+    if (t && t.length <= 48 && re.test(t)) return {text: t, aria: a};
+    if (a && a.length <= 64 && re.test(a)) return {text: t, aria: a};
+  }
+  return null;
+}
+"""
+
+PICKER_MENU_JS = r"""
+() => {
+  const re = new RegExp(MODEL_RE_PLACEHOLDER, 'i');
+  const containers = [...document.querySelectorAll('[role=menu], [role=listbox], [class*=menu], [class*=dropdown], [class*=picker]')];
+  const items = [];
+  const seen = new Set();
+  const push = (t) => { t = (t || '').trim().replace(/\s+/g, ' '); if (t && t.length <= 64 && !seen.has(t)) { seen.add(t); items.push(t); } };
+  for (const c of containers) {
+    for (const e of c.querySelectorAll('[role=menuitem], [role=option], button, [role=button], li, a')) {
+      const t = (e.innerText || '').trim().replace(/\s+/g, ' ');
+      if (t && re.test(t)) push(t.split('\n')[0]);
+    }
+  }
+  if (!items.length) {
+    for (const e of document.querySelectorAll('[role=menuitem], [role=option]')) {
+      const t = (e.innerText || '').trim().replace(/\s+/g, ' ');
+      if (t && re.test(t)) push(t.split('\n')[0]);
+    }
+  }
+  return items.slice(0, 30);
+}
+"""
+
+PICKER_CLICK_JS = r"""
+(target) => {
+  const tl = (target || '').toLowerCase();
+  const containers = [...document.querySelectorAll('[role=menu], [role=listbox], [class*=menu], [class*=dropdown], [class*=picker]')];
+  const cands = [];
+  for (const c of containers) for (const e of c.querySelectorAll('[role=menuitem], [role=option], button, [role=button], li, a')) cands.push(e);
+  if (!cands.length) for (const e of document.querySelectorAll('[role=menuitem], [role=option]')) cands.push(e);
+  let best = null;
+  for (const e of cands) {
+    const t = (e.innerText || '').trim().replace(/\s+/g, ' ').toLowerCase();
+    if (t && tl && t.includes(tl)) { best = e; break; }
+  }
+  if (!best) {
+    for (const e of cands) {
+      const t = (e.innerText || '').trim().replace(/\s+/g, ' ').toLowerCase();
+      if (t && tl && tl.includes(t.split(' ')[0])) { best = e; break; }
+    }
+  }
+  if (!best) return null;
+  const label = (best.innerText || '').trim().replace(/\s+/g, ' ');
+  best.click();
+  return label;
+}
+"""
+
+
+async def picker_label(page):
+    try:
+        r = await page.evaluate(PICKER_FIND_JS.replace("MODEL_RE_PLACEHOLDER", MODEL_RE))
+        if r:
+            return (r.get("text") or r.get("aria") or "").strip()
+    except Exception:
+        pass
+    return ""
+
+
 async def main():
     repo_root = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
     with open(os.path.join(repo_root, PROMPT_FILE), encoding="utf-8") as f:
         prompt = f.read()
-    print("brave prompt_bytes=", len(prompt), "stamp=", STAMP, flush=True)
+    print("brave prompt_bytes=", len(prompt), "stamp=", STAMP, "target_model=", TARGET_MODEL, flush=True)
     seen_urls = []
     stream_texts = []
     stream_bodies = []
     pending = []
     model_candidates = []
+    picker_pre = ""
+    picker_menu = []
+    picker_selected = ""
 
     async with async_playwright() as p:
         browser = await p.chromium.launch(channel="chrome", headless=True, args=["--no-sandbox"])
@@ -150,6 +229,41 @@ async def main():
         if composer is None:
             body = (await page.locator("body").inner_text())[:2000]
             raise RuntimeError("composer not found; page text head: " + body.replace("\n", " ")[:1200])
+        # --- picker: read label, open, dump menu, optionally select ---
+        picker_pre = await picker_label(page)
+        try:
+            clicked = await page.evaluate(
+                r"""
+                () => {
+                  const re = new RegExp(MODEL_RE_PLACEHOLDER, 'i');
+                  for (const e of document.querySelectorAll('button, [role=button], [role=combobox]')) {
+                    const t = (e.innerText || '').trim().replace(/\s+/g, ' ');
+                    const a = (e.getAttribute('aria-label') || '').trim();
+                    if ((t && t.length <= 48 && re.test(t)) || (a && a.length <= 64 && re.test(a))) { e.click(); return true; }
+                  }
+                  return false;
+                }
+                """.replace("MODEL_RE_PLACEHOLDER", MODEL_RE)
+            )
+        except Exception:
+            clicked = False
+        print("picker_pre=", picker_pre, "picker_opened=", clicked, flush=True)
+        if clicked:
+            await page.wait_for_timeout(1200)
+            try:
+                picker_menu = await page.evaluate(PICKER_MENU_JS.replace("MODEL_RE_PLACEHOLDER", MODEL_RE)) or []
+            except Exception:
+                picker_menu = []
+            print("picker_menu=", picker_menu, flush=True)
+            if TARGET_MODEL:
+                try:
+                    sel = await page.evaluate(PICKER_CLICK_JS, TARGET_MODEL)
+                except Exception:
+                    sel = None
+                picker_selected = sel or ("NOT_FOUND:" + TARGET_MODEL)
+                await page.wait_for_timeout(800)
+            await page.keyboard.press("Escape")
+            await page.wait_for_timeout(400)
         try:
             model_candidates = await page.evaluate(
                 """() => {
@@ -164,7 +278,7 @@ async def main():
             )
         except Exception:
             model_candidates = []
-        print("model_candidates=", model_candidates, flush=True)
+        print("model_candidates=", model_candidates, "picker_selected=", picker_selected, flush=True)
         tag = await composer.evaluate("e=>e.tagName.toLowerCase()")
         if tag in ("textarea", "input"):
             await composer.fill(prompt)
@@ -253,6 +367,10 @@ async def main():
         f.write("stream_urls=" + ",".join(sorted(set(u for u, _ in stream_texts)))[:500] + "\n")
         f.write("seen_urls=" + ",".join(sorted(set(seen_urls)))[:500] + "\n")
         f.write("model_candidates=" + " | ".join(model_candidates)[:400] + "\n")
+        f.write("picker_pre=" + picker_pre[:120] + "\n")
+        f.write("picker_menu=" + " | ".join(picker_menu)[:900] + "\n")
+        f.write("picker_target=" + TARGET_MODEL[:120] + "\n")
+        f.write("picker_selected=" + picker_selected[:200] + "\n")
         head = " ".join(stream_bodies[0].split())[:1000] if stream_bodies else ""
         f.write("stream_head=" + head + "\n")
     print("REPLY-OK len=", len(reply), flush=True)
