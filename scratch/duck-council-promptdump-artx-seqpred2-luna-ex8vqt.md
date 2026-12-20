@@ -1,0 +1,7 @@
+PASSBAR: numeric predictions for frozen SEQ2 spec: (a) median paired ignition ratio carrywarm/cold, (b) P(median<0.5), (c) median paired ratio carrywarm/unrelwarm (specificity), (d) P(carry ignites earlier than unrel on >=6/8 seeds), (e) fresh60 final medians per arm (cold/carry/unrel). Both-ignite primary, no censor substitution. No invented numbers. CAP 100,032 HARD.
+
+SEQ1 RESULT (board update, verified receipts): 8-seed predecessor failed endpoint (ownBin44_30 set too hard: 0 paired ignitions). Secondary: warm-from-carry fresh60 med3 vs cold med8, paired 4/5 negative, sole warm ignition from stage1-failed seed. Baselines non-reproducing across runners (seed ignition labels swapped vs loop1). Your seqpred round predicted ratios .65-.85 shared-init acceleration; measurement showed none detectable. UPDATE priors accordingly, do not re-anchor on cold loop1 values blindly.
+
+SEQ2 SPEC (frozen doc398): seeds {9301..9308} fresh, 3 arms/seed in-job stage1+stage2. Cold: S3 @30000 --trajfresh. Carrywarm: stage1 T5 --holdcarry3 @10000 -> warm S3 @30000 --trajfresh. Unrelwarm: stage1 M2 (mul, unrelated op; no copy arm exists) @10000 -> warm S3 @30000 --trajfresh. --trajfresh adds ownBin44fresh60 marks every 500 steps. PRIMARY endpoint ignF44 = first mark ownBin44fresh60>=44, censored 30000. Stage2 recipe otherwise identical modern (normon/lr.003/ema-teach/ws.25 cold only).
+
+PASSBAR as line 1. CAP 100,032 HARD.
