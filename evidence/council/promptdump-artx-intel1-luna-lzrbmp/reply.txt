@@ -1,0 +1,9 @@
+| Change | Novel cases and transfer prediction | Independent mechanism signature | Falsifier |
+|---|---|---|---|
+| **Replace staged training with joint, interleaved training across operators, widths, and formats.** Hold out selected *combinations* during training, while showing each component elsewhere in training; also hold out operand pairs. | Test a held-out combination such as **Mul2 × W6 × T5 format**. Criterion: at least **60% exact accuracy** on those untrained cases, reached by **19,200 steps**; predict the staged baseline stays at **0% through 19,200**. This is a prediction, not an established result. | On matched examples that differ in intermediate carry state, patch the corresponding internal state and measure whether the next-digit logits shift in the counterfactual direction—including in the held-out format. That tests causal use of a transition state, not merely whether it is decodable or whether the final answer is right. | Reject the transfer claim if joint training misses 60% by 19,200, fails to beat the staged control, or improves exact accuracy without the predicted causal carry-state effect. |
+| **Evidence and run budget** | Board evidence motivating the test: direct opw3 transfer is **0**, subtraction transfer is **0** in both formats, while joint ternary reached **.605–.952 at 19,200** and staged training was all-zero. Run **3 seeds per arm** at 19,200 steps: 6 runs total. | — | — |
+| **Cap and cost math** | Recompute the parameter total: **65,280 + 32,768 + 1,984 = 100,032**; remaining parameter headroom: **100,032 − 100,032 = 0**. Runtime estimate: \(6 \times (19{,}200/1{,}500) \times 37 = 2{,}841.6\) seconds; rounding each run up to 13 full run-equivalents gives **2,886 seconds (48m 06s)**. | — | — |
+
+**Verdict:** This is a transfer-focused test of whether joint exposure produces a causally used shared transition state—not a claim that more same-task Mul2 training is intelligence.
+
+CAP 100,032
