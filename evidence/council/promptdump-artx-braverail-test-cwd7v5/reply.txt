@@ -1,0 +1,24 @@
+Ask
+All
+Images
+News
+Videos
+Maps
+Goggles
+TASK: rail smoke test. Reply with exactly: BRAVE-RAIL-PONG
+CAP 100,032
+Nothing else, no punctuation after.
+CAP 100,032 last-line
+Show more
+Confirmed simple reply request
++9
+
+BRAVE-RAIL-PONG
+
+Elaborate
+What is a rail smoke test in software engineering?
+How do you design effective smoke tests for CI/CD pipelines?
+What tools are commonly used to automate rail-based smoke testing?
+Copy
+Try again
+AI-generated answer. Please verify critical facts.
