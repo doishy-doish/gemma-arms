@@ -1,0 +1,9 @@
+| Element | Pre-registered test |
+|---|---|
+| Intervention | Patch the block-1 carry-code activation from a matched donor into a recipient. Exact tensor/site, donor-matching rule, and intervention dose: **UNDEFINED**. |
+| Control | Repeat with donor-to-recipient labels shuffled; keep the intervention procedure otherwise identical. Exact shuffle scheme: **UNDEFINED**. |
+| Signature | Use a fixed, pre-registered readout that is independent of final task score and was not directly trained. The readout and its decision criterion: **UNDEFINED**; without them, no signature result can be scored. |
+| Mechanism claim fails; performance survives | Valid patching produces no pre-registered signature change, while final task performance is preserved. This fails to support causal use; stable performance alone does not establish it. |
+| Reverse pattern | Valid patching changes the independent signature, but final task performance is not preserved. This supports a causal effect on the signature, not preserved performance. Shuffled-label outcomes are needed to interpret either pattern. |
+
+**Verdict:** **UNDEFINED**—the supplied facts establish decodability, not causal use; the test’s operational details remain unspecified for the 100,032-parameter model.
