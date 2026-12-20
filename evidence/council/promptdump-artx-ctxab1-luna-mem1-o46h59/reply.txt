@@ -1,0 +1,7 @@
+| Task | Show-work / result | Dose / config / scope |
+|---|---|---|
+| (a) Params per FFN unit | \(65{,}280 \div 170 = 384\) parameters per unit. | Dose: unspecified. Config: board’s FFN. Scope: supplied board. |
+| (b) Units in 1,984 params | \(1{,}984 \div 384 = 5\) remainder \(64\): **5 units**, **64 params left**. | Dose: unspecified. Config: 384 params per unit. Scope: 1,984-param remainder. |
+| (c) Arithmetic check | \(65{,}280 + 32{,}768 + 1{,}984 = 100{,}032\). | Dose: unspecified. Config: listed FFN, attention, and remainder. Scope: total parameter count. |
+
+**Verdict:** The arithmetic matches the supplied cap of **100,032** parameters.
