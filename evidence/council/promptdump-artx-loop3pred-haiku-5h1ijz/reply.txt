@@ -1,0 +1,12 @@
+| Experiment | Arm | Predicted median (exact/60) and P(median ≥36) |
+|---|---|---|
+| L3A | T2 --loop 4 training | **W4: 59, P 0.9**; **W6: 0, P 0.05**; **W7: 0** |
+| L3A | T2 --pos id | **W4: 59, P 0.8**; **W6: 0, P 0.05**; **W7: 0** |
+| L3A | T5 --loop 4 | **W4: 53, P 0.7**; **W6: 0, P 0.05**; **W7: 0** |
+| L3B | T2 @10000, --w6 build | **W6: 59, P 0.85**; **W7: 0, P 0.05**; **W8: 0** |
+| L3B | T5 @10000, --w6 build | **W6: 53, P 0.7**; **W7: 0, P 0.05**; **W8: 0** |
+| L3B | S3 @30000, --w6 build | **UNDEFINED**: the board has no S3 measurement at 10000 or 30000, and the S3@3000 all-zero result doesn't set a value at these settings. |
+
+**Highest-risk assumption:** that the zero at the first untrained width is a stable property of this task, so that training W4–W6 still leaves W7 at 0. If the cliff moves with training budget or the 100,032-parameter cap starts to bind across four widths, the L3B W7 cells are wrong.
+
+Scoring will be against the receipts once the runs finish.
