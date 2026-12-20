@@ -1,0 +1,10 @@
+| Delta | Predicted effect at 1,500 steps, modern recipe, fresh60 | Falsifier | Cap math | Cost |
+|---|---|---|---|---|
+| **Cold-first dose shift:** use the first 300 steps for multiplication training examples, then run the unchanged recipe for the remaining 1,200. Replace steps; do not add them. | Forecast, not a measured result: cold exact-match **0.85–0.90** (51–54/60), with ignition around **900–1,100** steps. This is deliberately more cautious than the incumbent’s untested 0.9+ forecast. | Falsified if pooled cold accuracy across three paired seeds is **≤0.80**, or median ignition is **≥1,200**. Also flag it if the addition guardrail falls below its board baseline of **0.79**. | Sampling change only: **100,032 + 0 new parameters = 100,032**. The listed FFN and attention subtotal is 65,280 + 32,768 = **98,048**, leaving 1,984 for the other listed parameter categories. | Paired baseline and delta: **2 arms × 1,500 steps × 3 seeds × ~37 s = 333,000 s (~92.5 h)**. |
+
+**Why this test:** cold multiplication is **0.80 at 1,500** but **1.00 at 4,500**, while ignition is about **1,200 steps**. Recomputing on fresh60: 0.80 × 60 = **48 successes**; the forecast’s lower bound, 0.85 × 60, is **51**—a three-example gain per seed, not a claim of observed improvement.
+
+**Fatal flaw in the incumbent:** its pair-token effect is an unmeasured prediction, and the board explicitly notes there is no paired mechanism test. Its forecast therefore does not establish either improvement or the proposed cause. This replacement tests a distinct, parameter-neutral schedule change at fixed dose; keep the same three seeds and fresh60 evaluation in both arms.
+
+**VERDICT:** Kill the incumbent’s causal claim pending verification; run the fixed-budget cold-first test. No validated win can be claimed from the board facts alone.  
+CAP 100,032
