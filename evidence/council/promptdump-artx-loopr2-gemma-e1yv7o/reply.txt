@@ -1,0 +1,20 @@
+PASSBAR
+
+(1) Rival Attacks
+* LUNA: Weakest assumption is that state decay is driven by interference. The kill-shot is the Doc333 R2 decay curve; interference produces stochastic degradation, whereas a low-pass filter (Positional Erasure) predicts a specific exponential attenuation of high-frequency positional indices while the low-frequency carry remains stable.
+* HAIKU: Weakest assumption is that routing pattern reuse limits address targets. The kill-shot is a width-invariant position decay test; if the positional index vanishes at a constant rate across different widths while carry survives, the failure is due to the nature of the information (spectral filtering), not the volume of routing targets.
+
+(2) Surviving Test: Positional Erasure (Repaired)
+* Variant: Positional Erasure (Zero-offset).
+* Base Config: holdcarry3, flag-gated doc333 probe harness, guard lifted.
+* Dose: 100k.
+* Signature: Carry R2 stability ($\ge 0.3$) contrasted with Positional Index R2 decay ($< 0.2$) at Pass 3.
+* Falsifier: Positional Index R2 remains $\ge 0.3$ at Pass 3.
+* Parameters: 100,032.
+
+(3) New Reframe
+Frequency-Dependent Attenuation: The loop does not simply erase position or suffer interference, but acts as a spectral filter. It preserves the DC component (the carry) while attenuating the AC components (the positional indices), explaining the gradual R2 decay in Doc333 without requiring routing bottlenecks.
+
+(4) Revised Prediction
+W6med: 21
+P(med >= 36): 0.12 @10000 n=5
