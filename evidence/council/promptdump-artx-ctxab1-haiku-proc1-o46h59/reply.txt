@@ -1,0 +1,30 @@
+## Parameter-cap check
+
+**Three of four configurations exceed 100,032**, so the claim fails on the cap condition before any score is read.
+
+| Configuration | Added params | Total | vs. cap |
+|---|---|---|---|
+| +2 FFN units, 1 block, untied head | +768 | 100,800 | **over by 768** |
+| +2 FFN units, 2 blocks, untied head | +1,536 | 101,568 | **over by 1,536** |
+| +2 FFN units, 1 block, tied head | −64 | 99,968 | **under by 64** |
+| +2 FFN units, 2 blocks, tied head | +704 | 100,736 | **over by 704** |
+
+Assumptions: each FFN unit adds 384 params (from 170×384 = 65,280), and tying the head removes 832. The board sums correctly (65,280 + 32,768 + 1,984 = 100,032). How the gated 3×64 config maps onto the 170-unit count is UNDEFINED.
+
+## Frozen falsifier design
+
+| Element | Frozen definition |
+|---|---|
+| Criterion | PASS only if params ≤100,032 **and** untrained-combo score at 1500 exceeds baseline e15ad110 |
+| Metric | UNDEFINED. The board does not define the untrained-combo score, so none is filled in |
+| Cells | Board dims only: opw3, staged, T5W5, subtraction. Untrained combo list is UNDEFINED |
+| Signature | Parameter count recomputed by instantiation. Independent of score and not trained on |
+| Controls | (a) baseline e15ad110 at 100,032; (b) size-matched attention-width model at ≤100,032; (c) untied +2 FFN, cap test only |
+
+## Prediction (PREDICTION)
+
+**Cap condition: predicted to fail** for the literal and 2-block configurations. **Untrained-combo gain at 1500: predicted to be absent** relative to baseline. Confidence is low because the metric is UNDEFINED.
+
+Verdict: the claim is falsified on the parameter cap under three of four configurations; the improvement half cannot be scored until the metric is defined.
+
+"Count 739" has no defined unit, so I applied the ≤250-word limit instead.
