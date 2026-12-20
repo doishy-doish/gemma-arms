@@ -1,0 +1,25 @@
+## Delta: a 64-parameter learned scale on the tied head
+
+The incumbent's arithmetic closes only if the factorized input adds no net parameters: 100,032 − 832 (untied→tied head) + 768 (2 FFN units × 384) = 99,968. The board does not show the factorized-input shape, so please confirm that. My delta spends the remaining **64-parameter headroom** (100,032 − 99,968 = 64) on one learned per-hidden-dimension output scale applied to the tied embedding before the head projection, initialized to 1. This tests the untested tie-head/factorized-input interaction directly rather than adding capacity.
+
+| Field | Entry |
+|---|---|
+| Change | Keep D5-tie unchanged, add a 64-dim learned output scale on the tied head (init 1.0, no weight decay) |
+| Predicted @1500, modern fresh60 | Cold@1500 **0.90–0.95**, ignition **880–1000**; **35%** chance it beats D5-tie's cold@1500 band (.88–.94) on the 3-seed mean |
+| Falsifier | Kill if 3-seed mean cold@1500 is **< 0.90**, or any seed is **< 0.85**. Also kill if the learned scale stays within ±0.02 of 1.0 on all seeds, since that means the delta did nothing |
+| Cap math | 99,968 + 64 = **100,032**, exactly at cap (headroom 0). Equals base total, so no cap breach |
+| Cost | Core test: 3 challenger + 3 control reruns = 6 runs × 37s = **222s**. Promotion to 5 seeds each: 10 runs × 37s = **370s** |
+
+## Why this delta, and what it would show
+
+The board says the incumbent's expected gain is tiny and its tie-head interaction is untested. A tied head shares its gradient with the input factorization, so the output projection may be forced to serve two roles. A per-dimension scale lets the head re-weight shared embedding dimensions without touching the input path, so it tests whether the interaction is the bottleneck. If the scale learns to near-1 uniformly, the interaction is not the problem, and the delta is killed with a true premise.
+
+The incumbent's own weakness (60% no-separation) means I cannot claim this is likely to win. My 35% estimate reflects that. The 3-seed control is required because the incumbent's band (.88–.94) overlaps with what seed noise alone could produce.
+
+## Recompute (show-work)
+
+- Base: 65,280 (FFN) + 32,768 (attn) + 896 (emb) + 832 (head) + 256 (LN) = 100,032 ✓
+- Incumbent: 100,032 − 832 + 768 = 99,968 ✓
+- Challenger: 99,968 + 64 = 100,032 ✓ (cap-exact)
+
+**Verdict:** The challenger does not clearly beat D5-tie yet. It is a cap-legal, falsifiable test of the tie-head interaction with a 35% chance of improvement. It should be run as a 3-seed core test (222s) before any promotion, and it is killed by the falsifiers above.
