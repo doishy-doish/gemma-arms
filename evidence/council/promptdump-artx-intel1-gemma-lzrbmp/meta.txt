@@ -1,0 +1,6 @@
+model=tinfoil/gemma4-31b
+reasoning=low
+tools=true
+prompt_file=scratch/duck-council-promptdump-artx-intel1-gemma-lzrbmp.md
+prompt_bytes=2074
+reply_bytes=2280
