@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop5pred-brave-w3m1f1.md
+prompt_bytes=1765
+reply_bytes=1539
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"CAP ≤100,032 params (E64 H2 D32 F170 V13) · PASSBAR median ≥36/60 exact (bucket rates ≥50%), n≥5 seeds, dose/config/scope on every claim. Predict-first round LOOP5: NUMBERS per experiment. UNDEFINED beats invented cells. STANDINGS (chair-scored): loop1 chair best; loop2 gemma best; loop3 luna cleanest; loop4 all missed hold3 magnitude (chair least wrong .15 tail). Mistral suspended absent. BOARD LOOP4 MEASURED (base v4 rolled): T5 --holdcarry 3 @10k (training EXCLUDES carry-chain>=3): ignited seeds 9202/9206/9208 score holdout bucket(3+) 26/26, 26/26, 25/26 with control 94/94 — medians ctrl 1.000 holdout .962; 9201/9207 unignited. Same weights W6 width = 0/60. T5","is_navigational":false},"web":{"type":"search","results":[{"title":"v6 g2_e1: cap-evolve config review request (for Osher) · Issue #891 · skillberry-ai/cap-evolve · GitHub","url":"https://github.com/skillberry-ai/cap-evolve/issues/891","description":"","snip
