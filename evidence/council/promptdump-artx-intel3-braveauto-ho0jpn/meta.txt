@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-intel3-braveauto-ho0jpn.md
+prompt_bytes=1824
+reply_bytes=1744
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,text_start,text_delta,text_stop,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"CAP 100,032 ROLE: CHALLENGER intel3. Tables>=40%. Verdicts LAST. VERIFY=board. GOAL: SMARTER — NEVER-GIVEN conclusion in FEWER steps/bits. Same-task = MEMORY = 0/negative. Name novel cases + steps-to-criterion UNTRAINED + mechanism signature indep of score (not directly trained). SCORING: chair post-verification. Lose: invented numbers/dims/baselines, undefined metrics, circular signatures, hedged falsifiers, wrong cap/cost, self-points. Immediate: luna leads at 18 NOW. Outside box or stagnate-close. STANDINGS: luna18 haiku5 brave-auto0(wt capped) gemma-9. INCUMBENT (luna intel2): joint curriculum + mul operand-swap consistency loss; criterion >=60% untrained Mul2xW6xT5 BY 1500 steps; carry-patch+sham signature. Attack surface: swap invariance is trained INSIDE seen formats","is_navigational":false},"web":{"type":"search","results":[{"title":"Luna: A Game-Based Rating System for Artificial Intelligence Link","url":"htt
