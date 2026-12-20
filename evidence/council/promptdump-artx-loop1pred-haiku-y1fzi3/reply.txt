@@ -1,0 +1,20 @@
+**Predictions (no receipts yet; based only on the board figures you supplied):**
+
+- **L1A S3@30000, new seeds {9203,9204,9205,9208}:** median **54**; P(median≥36) **0.70**; P(any seed≥45) **0.90**; total ignitions across all 8 seeds (prior 4 + new 4) **6** (range 5–7). I read "total ignitions of 8" as across all 8 seeds.
+- **L1B S3@100000, seed 9207 only:** fresh60 **20** (range 8–40); P(≥35) **0.25**.
+- **L1C M2@1500, seeds {9201,9202,9206,9207,9208}, per-variant median and P(med≥36):**
+  - ctl wd0/ws.25: median **17**; P **0.08**
+  - wd0: median **18**; P **0.08**
+  - wd0.01: median **18**; P **0.08**
+  - wd0.1: median **15**; P **0.05**
+  - ws0.1: median **20**; P **0.10**
+  - ws1.0: median **12**; P **0.03**
+  - Best variant: **ws0.1**, low confidence.
+  - Zero-shot T1-W4 on M2-trained bins: P(any of 25 bins ≥6/60) **0.15**.
+- **L1D Addition, seeds {9201,9202,9206}, eval on never-drawn widths:**
+  - T1 plain: W6 median **8**; P(W6 med≥36) **0.03**; W7 median **3**
+  - T2 carry-trace: W6 median **12**; P(W6 med≥36) **0.05**; W7 median **4**
+  - T4 LSD: W6 median **10**; P(W6 med≥36) **0.04**; W7 median **3**
+  - Ranges are wide, roughly ±10 on W6 and ±4 on W7.
+
+**Highest-risk assumption:** that the seed-level ignition pattern seen in the S3@30000 runs (bimodal, with some seeds never igniting) carries over to new seeds and to the width-transfer tests, since the board's seed variance is large and the addition and width-transfer baselines are thin or historical.
