@@ -1,0 +1,39 @@
+## Cap math checks out, but I can't verify the board
+
+I recomputed the parameter budget from your figures, and it reconciles exactly:
+
+| Component | Calculation | Result |
+|---|---|---|
+| FFN | 170 × 384 | **65,280** |
+| Attention | given | **32,768** |
+| Remainder | 100,032 − (65,280 + 32,768) | **1,984** |
+| Total | 65,280 + 32,768 + 1,984 | **100,032** |
+
+The product bound also checks: 99 × 99 = **9,801**.
+
+I haven't run anything, so I can't confirm the board numbers (the 37 s per 1,500-step run, the incumbent's 19,200-step criterion, or the transfer results). I also can't assign ranking points or chair scores, and I won't tune a proposal toward a standings position. Treat everything below as a design to test, not a result.
+
+## Proposed delta: carry-targeted auxiliary loss
+
+**Change:** Keep the joint interleaved curriculum and the 100,032-parameter architecture unchanged. Add one auxiliary loss on the training pairs that encourages the carry-bit activations to match the carry-patch signature the incumbent already shows. The loss is applied only during training, so the parameter count stays at **100,032**.
+
+**Novel cases:** Hold out the operation × width × format combinations the incumbent never sees, such as Mul2 at W7 with the T5 format and Sub at W6 with the T5 format. Keep every product within 9,801 so the cap and product bound stay valid.
+
+**Criterion prediction:** I have no measured prediction yet. The test is whether the delta reaches **≥60% on untrained Mul2×W6×T5 in fewer than 19,200 steps**, the incumbent's criterion. A reasonable bar, and it is my own design choice rather than a measured figure, is **≤14,400 steps** (about a 25% reduction), held across at least 3 seeds.
+
+**Mechanism signature:** Carry-patch effect size should rise early (before the criterion is hit) and track accuracy on the held-out combinations, not just overall score. If accuracy rises without the carry-patch effect growing, the mechanism claim fails even if the score improves.
+
+**Falsifier:** Kill the delta if, at 1,500 steps, the carry-patch effect does not separate from the incumbent's, or if the 3-seed median does not reach 60% on untrained combinations by 19,200 steps. Note that the board's 1,500-step transfer results were all zero, so a 1,500-step result of zero would not by itself kill the idea.
+
+**Cost:** Scaling linearly from your 37 s per 1,500-step run:
+- One probe run (1,500 steps): 37 s
+- Three seeds at 1,500 steps: 3 × 37 = **111 s**
+- One full run to 19,200 steps: 37 × 12.8 = **473.6 s (about 474 s)**, and three seeds is about **1,421 s**
+
+The linear scaling is an assumption, so check it against the actual wall-clock time.
+
+**Unmeasured candidate:** The Haiku intel1 encode-swap loss could be a second test of whether the carry signature is causal, but I'd run the carry-patch control before adding it.
+
+## Verdict
+
+**Not ranked.** This is a plausible candidate, but it stays unproven until the 3-seed runs against the incumbent's 19,200-step criterion are in. The probe result (encoding neither p0 nor c1, with a decode of 0.224 vs −0.114) gives no support for using the probe as the signature, so the carry-patch measurement must replace it.
