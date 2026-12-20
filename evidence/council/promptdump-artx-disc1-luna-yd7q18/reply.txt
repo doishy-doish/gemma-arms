@@ -1,0 +1,11 @@
+(a) **Unchanged.** ABST2’s dirTrace is strong (median 1.0, 5/5), but the sham still leaks (63/138) and its trace denominator is zero, so that result does not cleanly validate the mechanism. SEQ2 says the tested carry-warm start underperforms neutral warm-starting; HB3’s threshold replicates; carrypatch gives no W6 win and only mixed W4 effects. Those results qualify mechanism stories, but don’t directly overturn the licensed zero-shot claim: its stated fresh-seed result is still 0.885. The strongest reason is that the new tests mostly assess different endpoints or interventions.
+
+(b) **A, caveated — P(correct): 0.76.** W4 B2 has a P1 lift (1.376 vs A’s 0.071), but P3 is effectively flat (3.412 vs 3.401), and A is better on col3+ P3 (0.587 vs 0.313). That supports a narrow, caveated falsifier—not “mechanism dead.” W6 is zero for A, B1, and B2; B2 never beats A in its five paired runs. B1’s random patch killed two continuations, while B2 preserved all; the W4 ablation was a no-op.
+
+(c) **Warm-start as implemented: dead; broader endpoint/machinery: open.** Carry-warm ignited 1/8 versus 4/8 for both cold and unrelated-warm; on fresh60 the medians were 3 versus 28 and 28.5. The paired carry/cold result is undefined (0/8). My probability that a general meta-test passes with working machinery is **0.30**—a judgment, not a board result.
+
+(d) **P = 0.80** that a fresh-seed replication has dirTrace median ≥0.30. The observed 5/5 median of 1.0 supports it; persistent full-swap leakage and the vacuous sham-trace denominator keep me from assigning a higher probability.
+
+(e) **Next test:** repeat ABST2 on five independent fresh seeds, changing only the sham-trace collection so its denominator is nonzero. Predicted endpoint: dirTrace median **0.9**. Falsifier: dirTrace median **<0.30**. Cost: **5 jobs × 60 dose = 300 job-dose units**. This directly tests whether the high dirTrace survives a replication with an interpretable sham trace.
+
+(f) **None found from the supplied evidence.** The aggregate standings (Luna 32, Haiku 18, Brave 0, Gemma −27; Mistral suspended) aren’t enough to audit individual point awards. The banked-prediction record says Luna was exact at 0, chair/peer hit, and Gemma’s 21 was falsified; it doesn’t establish a scoring error. I’m not claiming any standings points.
