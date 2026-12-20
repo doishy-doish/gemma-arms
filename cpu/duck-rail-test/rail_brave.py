@@ -183,6 +183,7 @@ async def main():
     stream_bodies = []
     pending = []
     model_candidates = []
+    button_texts = []
     picker_pre = ""
     picker_menu = []
     picker_selected = ""
@@ -278,6 +279,21 @@ async def main():
             )
         except Exception:
             model_candidates = []
+        try:
+            button_texts = await page.evaluate(
+                """() => {
+                  const out = [];
+                  for (const e of document.querySelectorAll('button, [role=button], [role=combobox]')) {
+                    const t = (e.innerText || '').trim().replace(/\\s+/g, ' ');
+                    const a = (e.getAttribute('aria-label') || '').trim();
+                    const v = t || a;
+                    if (v && v.length <= 48 && !out.includes(v)) out.push(v);
+                  }
+                  return out.slice(0, 30);
+                }"""
+            )
+        except Exception:
+            button_texts = []
         print("model_candidates=", model_candidates, "picker_selected=", picker_selected, flush=True)
         tag = await composer.evaluate("e=>e.tagName.toLowerCase()")
         if tag in ("textarea", "input"):
@@ -324,12 +340,14 @@ async def main():
                       let best = '';
                       for (const s of sels) {
                         for (const e of document.querySelectorAll(s)) {
+                          if (e.closest('[class*=result i], [class*=web-result i], [id*=result i]')) continue;
                           const t = e.innerText || '';
                           if (t.length > best.length && t.length < 30000) best = t;
                         }
                       }
                       if (!best) {
                         for (const e of document.querySelectorAll('main *')) {
+                          if (e.closest('[class*=result i], [class*=web-result i], [id*=result i]')) continue;
                           const t = e.innerText || '';
                           if (t.length > best.length && t.length < 30000) best = t;
                         }
@@ -371,6 +389,18 @@ async def main():
         f.write("picker_menu=" + " | ".join(picker_menu)[:900] + "\n")
         f.write("picker_target=" + TARGET_MODEL[:120] + "\n")
         f.write("picker_selected=" + picker_selected[:200] + "\n")
+        f.write("button_texts=" + " | ".join(button_texts)[:900] + "\n")
+        all_stream = "\n".join(stream_bodies)
+        stypes = []
+        for m in __import__("re").findall(r'"type"\s*:\s*"([^"]{1,48})"', all_stream):
+            if m not in stypes:
+                stypes.append(m)
+        f.write("stream_types=" + ",".join(stypes[:24])[:600] + "\n")
+        mfields = []
+        for m in __import__("re").findall(r'"model[^"]*"\s*:\s*"([^"]{1,60})"', all_stream):
+            if m not in mfields:
+                mfields.append(m)
+        f.write("stream_model_fields=" + " | ".join(mfields[:8])[:400] + "\n")
         head = " ".join(stream_bodies[0].split())[:1000] if stream_bodies else ""
         f.write("stream_head=" + head + "\n")
     print("REPLY-OK len=", len(reply), flush=True)
