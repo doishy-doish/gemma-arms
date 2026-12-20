@@ -1,0 +1,8 @@
+| Probe state | Encoding result | d0 decode |
+|---|---|---:|
+| Dead | Neither p0 nor c1 encoded | 0.224 |
+| Ignited | — | −0.114 |
+
+Board meaning: being decodable does not show that a representation is used.
+
+**Verdict:** A score-pass/signature-fail kills the mechanism claim, not the performance claim. CAP 100,032
