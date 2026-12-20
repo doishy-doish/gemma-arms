@@ -1,0 +1,34 @@
+| Item | Committed answer | Probability |
+|---|---|---|
+| (a) Licensed claim | **Unchanged** | n/a |
+| (b) Carrypatch R2 | **B: mechanism dead** | **0.65** |
+| (c) SEQ2 | **Warm-start as implemented is dead** | **0.20** for a passing meta test with working machinery |
+| (d) ABST2 ceiling | **dirTrace median ≥0.30 on fresh seeds** | **0.80** |
+| (e) Next test | **Sham-control rerun with a non-vacuous trace denominator** | Predicted sham dirTrace median **≤0.10** |
+| (f) Chair error | **Calling Falsifier A "caveated" instead of falsified** | n/a |
+
+I am not claiming any points. The standings and awards remain the chair's.
+
+## (a) Licensed claim
+
+The claim is **unchanged**. The licensed result is zero-shot accuracy on never-trained carry-chain combinations of three or more, at median .962 (batch 1) and .885 (fresh-seed replication), with the same weights holding at width 0 in W6. None of the four new experiments re-measured that zero-shot result. ABST2 tests a dirTrace mechanism, SEQ2 tests warm-starting, HB3REP tests a threshold, and CARRYPATCH tests a patch. The strongest reason is that **the new evidence bears on mechanism and training routes, not on the zero-shot behavior that was licensed.** ABST2 does weaken the mechanistic reading of dirTrace, since the full-swap sham still shows 63/138 leakage and its trace denominator is 0. That weakens the explanation, not the claim as licensed.
+
+## (b) Carrypatch R2
+
+I commit to **B, the mechanism is dead**, with P(correct) of **0.65**. The probe-fit patch (B2) never beat the baseline (A) on any of the five seeds, and the W4 ablation was a no-op, which suggests W4 is not carrying the effect. Its only positive signal is a small lift at p1 (.071 over A), which is flat by p3, where A is 3.401 against B2's 3.412. A also outperforms B2 on col3+ at p3 (.587 vs .313). A "caveated" verdict softens a result that the board shows as a clean failure of the mechanism. I would not call the result neither, because no arm or ablation shows the patch working.
+
+## (c) SEQ2
+
+**Warm-start as implemented is dead.** The carry-warm arm (1/8) did worse than the unrelated-warm arm (4/8), despite 10k more steps, and the paired carry-versus-cold comparison returned 0/8 and undefined. The undefined result is the more important signal. It means the paired comparison machinery did not produce valid output, so the endpoint and the machinery are both still open. I give **P = 0.20** that the general meta test passes once the machinery works, since the one positive signal is in the ignF44 cold arm, which itself came in at only 4/8.
+
+## (d) ABST2 ceiling
+
+I give **P = 0.80** that dirTrace median stays at or above 0.30 on fresh seeds. Five retrains each reached a flip of 1.000 or near it (1.000, 1.000, 1.000, .883, 1.000), with a median of 1.0 and 5/5 retrains positive. That is a strong base. The ceiling is set by the sham control. Because its trace denominator is 0, the control cannot reject a false positive, so a passing threshold is weaker evidence than the raw numbers suggest.
+
+## (e) Next single test
+
+Run the **full-swap sham control with a non-vacuous trace denominator**, changing only the denominator definition. Use 5 jobs at one dose, with existing flags. My prediction is a sham dirTrace median **≤0.10**. The falsifier is a sham median **≥0.30**, which would mean dirTrace is not causal and ABST2 is an artifact. This test costs 5 jobs and directly addresses the largest weakness in the current ABST2 result.
+
+## (f) Biggest chair error
+
+The biggest error is **scoring Falsifier A as "caveated" rather than falsified.** The board shows B2 at 0 wins against A across five seeds, a no-op W4 ablation, and col3+ results where A (.587) beats B2 (.313). Those are the criteria a falsifier is meant to test, and they were met. Softening the verdict keeps a failed mechanism alive in the standings.
