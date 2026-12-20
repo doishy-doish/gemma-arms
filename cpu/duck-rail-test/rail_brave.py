@@ -3,8 +3,12 @@
 Duck-pattern port (see duckapi_duckai.py header): hand-calling chat endpoints
 gets challenge-rejected because tokens are minted by the app's own send logic,
 so we drive the real Brave Ask UI in system Chrome, let the app build its own
-request, and tee the streamed response body (fallback: DOM text).
+request, and tee the streamed response body (fallback: scoped DOM text).
 Mirrors rail_council.py evidence format: evidence/council/<stamp>/{reply,meta}.txt
+
+v1 (run 50595525773): transport PROVEN — DOM fallback returned BRAVE-RAIL-PONG;
+runtime revealed TAP backend (/api/tap/v1/new, /api/tap/v1/has_current_state,
+/api/tap/v1/stream). v2: drain the TAP stream body properly + scope DOM extraction.
 """
 import asyncio
 import json
@@ -24,12 +28,13 @@ REAL_UA = (
 COMPOSER_SELECTORS = ["textarea", "[contenteditable='true']", "div[role='textbox']", "input[type='text']"]
 
 
-def parse_sse(body):
+def parse_stream(body):
+    """TAP stream body: try SSE data: lines, else per-line JSON; collect text-ish fields."""
     out = []
 
     def walk(o):
         if isinstance(o, dict):
-            for k in ("message", "text", "content", "delta", "token"):
+            for k in ("message", "text", "content", "delta", "token", "answer"):
                 v = o.get(k)
                 if isinstance(v, str):
                     out.append(v)
@@ -41,17 +46,41 @@ def parse_sse(body):
 
     for line in body.splitlines():
         line = line.strip()
-        if not line.startswith("data:"):
-            continue
-        data = line[5:].strip()
-        if data == "[DONE]":
-            continue
-        try:
-            obj = json.loads(data)
-        except Exception:
-            continue
-        walk(obj)
+        if line.startswith("data:"):
+            data = line[5:].strip()
+            if data == "[DONE]":
+                continue
+            try:
+                walk(json.loads(data))
+            except Exception:
+                continue
+        elif line.startswith("{"):
+            try:
+                walk(json.loads(line))
+            except Exception:
+                continue
     return "".join(out)
+
+
+def clean_dom(text, prompt):
+    """Strip page chrome / prompt echo / follow-ups from a DOM text block."""
+    if not text:
+        return ""
+    # cut at Brave follow-up/disclaimer markers
+    for marker in ("\nShow more", "\nCopy\n", "\nTry again", "\nElaborate", "AI-generated answer"):
+        idx = text.find(marker)
+        if idx > 0:
+            text = text[:idx]
+    # drop the echoed prompt if present
+    p = prompt.strip().split("\n")[0]
+    if p and p in text:
+        text = text.split(p, 1)[1]
+    lines = [l for l in text.splitlines() if l.strip()]
+    # drop leading nav chrome lines
+    chrome = {"Ask", "All", "Images", "News", "Videos", "Maps", "Goggles", "Show more", "Copy", "Try again", "Elaborate"}
+    while lines and lines[0].strip() in chrome:
+        lines.pop(0)
+    return "\n".join(lines).strip()
 
 
 async def main():
@@ -71,9 +100,8 @@ async def main():
             try:
                 ct = resp.headers.get("content-type") or ""
                 u = resp.url
-                if "event-stream" in ct or "ndjson" in ct or "json" in ct:
-                    if any(k in u for k in ("ask", "chat", "leo", "tap", "stream", "answer")):
-                        pending.append(resp)
+                if "/api/tap/v1/stream" in u or "event-stream" in ct:
+                    pending.append(resp)
                 if "search.brave.com" in u and any(k in u for k in ("ask", "chat", "leo", "tap")):
                     seen_urls.append(u.split("?")[0])
             except Exception:
@@ -131,13 +159,13 @@ async def main():
         stable = 0
         t0 = time.time()
         while time.time() - t0 < TIMEOUT:
-            await page.wait_for_timeout(2000)
+            await page.wait_for_timeout(1500)
             for resp in list(pending):
                 try:
-                    body = await resp.text()
+                    body = await asyncio.wait_for(resp.text(), timeout=10)
                 except Exception:
                     continue
-                txt = parse_sse(body)
+                txt = parse_stream(body)
                 if txt:
                     stream_texts.append((resp.url.split("?")[0], txt))
                 pending.remove(resp)
@@ -146,14 +174,26 @@ async def main():
             try:
                 dom = await page.evaluate(
                     """() => {
-                      const els = [...document.querySelectorAll('main *, [class*=answer] *, [class*=message] *')];
+                      const sels = ['[class*=answer]', '[class*=message]', '[class*=prose]', 'main article', 'main section'];
                       let best = '';
-                      for (const e of els) { const t = e.innerText || ''; if (t.length > best.length && t.length < 30000) best = t; }
+                      for (const s of sels) {
+                        for (const e of document.querySelectorAll(s)) {
+                          const t = e.innerText || '';
+                          if (t.length > best.length && t.length < 30000) best = t;
+                        }
+                      }
+                      if (!best) {
+                        for (const e of document.querySelectorAll('main *')) {
+                          const t = e.innerText || '';
+                          if (t.length > best.length && t.length < 30000) best = t;
+                        }
+                      }
                       return best; }"""
                 )
             except Exception:
                 dom = ""
-            cand = joined if len(joined) >= 40 else dom
+            dom_clean = clean_dom(dom, prompt)
+            cand = joined if len(joined) >= 40 else dom_clean
             if cand and cand == last_text:
                 stable += 1
                 if stable >= 3 and len(cand) >= 40:
