@@ -1,0 +1,49 @@
+PASSBAR
+
+## 1. Verdict on Gemma's discriminator
+
+**Confounded, so it doesn't pass as a discriminator.** Neural networks have permutation and rescaling symmetries: hidden units can be reordered, and some scales traded between layers, without changing the function. Two independently trained nets therefore have no shared coordinate system, and naive weight transplant between them is not a meaningful intervention. Its outcomes can't be read cleanly:
+
+- **Failure** could mean misalignment rather than the absence of an emergent abstraction.
+- **Success** could mean the two seeds landed in a shared basin, not that a memorized cluster is what transferred.
+- The asymmetric inference ("patch sufficient implies memorized cluster; failure implies emergence") doesn't follow, because a whole-network swap doesn't localize the mechanism either way.
+
+Gemma's functionalist relativization (invariant to chain axis, not to width axis) is a sound framing. The problem is the test. Repairing it in weight space requires a fitted alignment step, which introduces choices that are not 0-param. A cleaner repair is to move to activation space on shared inputs, which is what the merged spec below does.
+
+## 2. Merged activation-patch spec
+
+Both patches are 0-param. Each element is taken from one of the two proposals, and the falsifiers come from Haiku's and Luna's critiques.
+
+### Minimal pairs
+- Pairs of inputs with identical digits and chain length, differing only in incoming carry state.
+- Held-out chains of length ≥3, excluded from training lengths.
+
+### Site and pass
+- Block 0 residual stream at the loop point where carry is consumed.
+- Patch each pass index separately, so per-pass dynamics are visible. This matters because carry is decodable in doc333 but decays across passes.
+
+### Controls
+- **Reciprocal:** swap donor and recipient directions.
+- **Same-carry sham:** donor with the same carry as recipient. It should produce no flip.
+- **Norm-matched random direction:** a patch of matched magnitude in an uninformative direction.
+
+### Signature and preregistered flip criterion
+- Count flips in the predicted output digit at positions the carry rule predicts.
+- Fix the threshold before running. Set it relative to the sham and random controls' flip distributions, with the bound stated in advance and no post hoc adjustment.
+
+### Falsifiers (pre-registered)
+- Flips occur only on trained lengths.
+- Flips occur at rule-wrong positions.
+- Carry is decodable at a pass but produces no flip there.
+
+A positive result still won't separate a relational rule from a compiled procedure that uses the same causal carry state. The spec licenses only the carry-dependence claim, not the mechanism claim.
+
+## 3. Strongest claim licensed today
+
+On the current board, the **holdcarry3 arm, with the same weights (W6=0), reaches a median of .962/.885 on unseen chains of length ≥3 in this single format, and nothing about mechanism or cross-operation transfer is established.**
+
+## 4. Mind-changer
+
+**Cross-operation transfer succeeding on these same weights (currently 0/25) would move me off the single-setup procedural reading.**
+
+Not a licensed claim, not a recommendation: this is an analysis-only response; please verify the board facts against your own run logs before relying on them.
