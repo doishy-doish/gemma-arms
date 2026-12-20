@@ -1,0 +1,5 @@
+| Change | Predicted effect | Falsifier | Cost |
+|---|---:|---|---:|
+| Add a single **operand-boundary pair-token** between the two multiplicands (keep digits separate tokens; no other format change). | Should cut ignition from **~1200** toward **~800–900 steps** and lift fresh60 exact-match from **~0** to roughly **20–30%**; median should move from **52** cold / **58** warm toward **55–60** on fresh60. | If by **1500 steps** the fresh60 exact-match is still near **0** and ignition is not earlier than the current **~1200**, kill it. | **1–3 seeds × 1500 steps**; about **37s per 1500 steps** per seed. |
+
+Why this one: the board already shows the model can do multiplication once warmed (**5/5**, med **58**) but fresh60 is still at the floor, which points to a boundary/format generalization gap more than core arithmetic capacity. A pair-token directly targets that without changing the 100,032-param cap, and it matches the open audit path on **pair-token** / **position carry probe**.

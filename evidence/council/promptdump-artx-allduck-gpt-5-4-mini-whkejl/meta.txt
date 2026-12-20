@@ -1,0 +1,6 @@
+model=gpt-5.4-mini
+reasoning=low
+tools=true
+prompt_file=scratch/duck-council-promptdump-artx-allduck-gpt-5-4-mini-whkejl.md
+prompt_bytes=1693
+reply_bytes=994
