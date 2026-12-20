@@ -1,0 +1,7 @@
+1. Stack ignition: 4 seeds with fresh60>=44, with a probability of 0.4 for this exact count, based on the Chair's estimate that P(stack ignites>=4/5)~0.6 and the proven ignition combo of lr0.0015+ema0.999 in doc281.
+
+2. Holdout chain>=3 among stack-ignited seeds: median rate 0.8, with P(median>=0.50)~0.8, following the Chair's banked probability that holdout holds among ignited seeds at ~0.8.
+
+3. Stack W6 median /60: 21, with a breakthrough P(W6med>=36)=0.10, as the committed number falls within the Carrybeta nonzero width signal plateau of 16-26 (doc386/387) and the breakthrough probability is explicitly banked by the Chair.
+
+4. The biggest chair error risk is the W6 median prediction (likely 0-26). While the Chair relies on the Carrybeta plateau of 16-26 (doc386/387), the design includes --qk; evidence in doc386 indicates that QK solo results in perfect trained widths, which suggests the --qk addition could override the Carrybeta limit and trigger a breakthrough >=36.
