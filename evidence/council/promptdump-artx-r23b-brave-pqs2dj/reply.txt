@@ -1,0 +1,93 @@
+Reviewing training board verification questionsRecomputing parameter counts and timing percentagesVerifying total parameter count against 100,032Reconciling 256-parameter gap against 100,032Evaluating alternative MLP dimension interpretations**Q0:** u
+
+**Q0:** unknown**— Polar % recompute**
+**Q1 — Polar % recompute**| Metric | Arithmetic |Result |
+|---|---|---|
+| polar / o | 14.5 ÷ 22 | **5%** |
+| polar / t| 14.5 ÷ 35.4 | **4%** |
+Board states "58ptSec, ~41 % o
+| Metric | Arithmetic | Result |
+|---|---|---|
+| polar / optSec | 14.5 ÷ 25.2 | **57.5 %** |
+| polar / trainSec | 14.5 ÷ 35.4 | **41.0 %** |
+
+Board states "58 % of optSec, ~41 % of trainSec."."The 58 % is a 0-dp rounding; at the requested 1 dp the value is **57.5 %**, a 0pp gapThe 58 % is a 0-dp rounding; at the requested 1 dp the value is **57.5 %**, a 0.5 pp gapThe trainSec figuretches.The trainSec figure matches.**Q2 — Parameter breakdown**
+**Q2 — Parameter breakdown**| Component | P block | ×H|tal |
+|---|---|---|---|
+| QKV (192×64) | 12,288 | 24,576 |24,576 |
+| Out proj (64×64) | 4,096 | 8,192 | 8,192 |
+| MLP 3×(170×64) | 32,640 | 65,280 |65,280 |
+| 2×LN (64 each, weight-only) | 128 | | 256 |
+| Token embed (13×64) | — |  | 832 |
+| Head (13×64) | — |  | 832 |
+| Final LN (64) | — |— | 64 |
+| **Total** | | | **100,32** ✓ |
+| Sub-total | Ps | 032 |
+|---|---|---|
+| FFN (MLP only) | 65,280 | **6.3 %** |
+| Atn (QKV + Out) | 32,768 | **3%** |
+he 256-param gap between the naive sum (99,776) andhe rpt (100,032) is accounted for by two per-byer-norms (64 params each,eight-only).
+| Component | Per block | ×H=2 | Total |
+|---|---|---|---|
+| QKV (192×64) | 12,288 | 24,576 | 24,576 |
+| Out proj (64×64) | 4,096 | 8,192 | 8,192 |
+| MLP 3×(170×64) | 32,640 | 65,280 | 65,280 |
+| 2×LN (64 each, weight-only) | 128 | 256 | 256 |
+| Token embed (13×64) | — | — | 832 |
+| Head (13×64) | — | — | 832 |
+| Final LN (64) | — | — | 64 |
+| **Total** | | | **100,032** ✓ |
+
+| Sub-total | Params | % of 100,032 |
+|---|---|---|
+| FFN (MLP only) | 65,280 | **65.3 %** |
+| Attention (QKV + Out) | 32,768 | **32.8 %** |
+
+The 256-param gap between the naive sum (99,776) and the receipt (100,032) is accounted for by two per-block layer-norms (64 params each, weight-only).**Q3 — Mul ratesund)**
+**Q3 — Mul rates (dose-bound)**| Config | Rate |Median |
+|---|---|---|
+| warm 0, fresh60, 2-d | 1.0 (5/) | 58 |
+| cold @, fresh60,git | 08 | 52 |
+| cold @4500, fresh60, 2 | 1.0 | — (ntated) |
+Cold @4500 rate 1.0 is a closed- claim; dose + config + scope: **@4500 steps, mope, fresh60,mul.**
+| Config | Rate | Median |
+|---|---|---|
+| warm @1500, fresh60, 2-digit | 1.0 (5/5) | 58 |
+| cold @1500, fresh60, 2-digit | 0.8 | 52 |
+| cold @4500, fresh60, 2-digit | 1.0 | — (not stated) |
+
+Cold @4500 rate 1.0 is a closed-avenue claim; dose + config + scope: **@4500 steps, modern recipe, fresh60, 2-digit mul.****Q4Lineage**
+**Q4 — Lineage**| Item | Value |
+|---|---|
+| Trai| e15ad110 (100,032 params, receed) |
+| Lane state | Re; re go |
+| Roll rule |s PASS ×2 **and** suf 0 |
+**Q5 — VERIFY (bonex)**
+| Item | Value |
+|---|---|
+| Trainer base | e15ad110 (100,032 params, receipt-verified) |
+| Lane state | REJECTED flop candidate; restore e15ad110 pending go |
+| Roll rule | suites PASS ×2 **and** succab ndiff 0 |
+
+**Q5 — VERIFY (board annex)**Onne not checkable from Q1–Q4 numbers: **"Addition srate .79)cells ≥ells)."** No addon metric or cell-count data appears in the Q1–Q4 inputs.
+One board line not checkable from Q1–Q4 numbers: **"Addition solved (wave2 n47 rate .79); W5 holds 229 cells ≥35, W6 max43, W7 max28 (doc317, 395 cells)."** No addition metric or cell-count data appears in the Q1–Q4 inputs.---
+---##| # | Check | ict |
+|---|---|---|
+| Q1 | polar/tSec board "58 %"computed 57.5 % | **MINOR DISCREPANCY** (0-dp vs 1-dp rong) |
+| Q1 | polar/trainSec board "~41 %" vs computed 41.0 % | **S** |
+| Q2 | Param sum matcheceipt 100,032 | **PASS** (with per-block LN infce) |
+| Q3 | Rates consistent with board | **S** |
+| Q4 | Lineage consistent with board | **S** |
+| Q5 | Unverifiable line identified | **CONFRMED** |
+**C,032**## Verdicts
+
+| # | Check | Verdict |
+|---|---|---|
+| Q1 | polar/optSec board "58 %" vs computed 57.5 % | **MINOR DISCREPANCY** (0-dp vs 1-dp rounding) |
+| Q1 | polar/trainSec board "~41 %" vs computed 41.0 % | **PASS** |
+| Q2 | Param sum matches receipt 100,032 | **PASS** (with per-block LN inference) |
+| Q3 | Rates consistent with board | **PASS** |
+| Q4 | Lineage consistent with board | **PASS** |
+| Q5 | Unverifiable line identified | **CONFIRMED** |
+
+**CAP 100,032**
