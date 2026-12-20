@@ -1,0 +1,34 @@
+PASSBAR
+
+**(a) Falsifiable here?** The broad, intrinsic claim “it learned abstraction” is not falsifiable until “abstraction” is tied to a specified relation and test distribution. But narrower claims are falsifiable here: for example, “the model learned a carry rule that generalizes to longer chains within this addition format and width.” The held-out chain test bears directly on that claim; the width and cross-operation tests bear on different claims.
+
+A finite set of matching outputs cannot distinguish a general rule from a compiled procedure that matches those outputs. That is **observational underdetermination**: the two accounts may be behaviorally equivalent on the tests so far. In general, behavioral equivalence can also be undecidable; that does not mean every finite-model case is undecidable. Interventions can distinguish mechanisms that ordinary input-output tests leave tied.
+
+To avoid circularity, define the criterion without using the word “abstract”: specify which input changes should leave the relevant relation intact, and require correct outputs under those changes. In cognitive-psychology terms, this tests **rule-based versus exemplar-based learning** and **stimulus generalization**; those are candidate mechanisms, not proof of a hidden “abstraction” essence.
+
+**(b–c) Three claims, and what the board bears on**
+
+Here, “relational” means a carry procedure that generalizes across longer carry chains *within the tested addition setup*. “Compiled” means a procedure specialized to this setup, potentially with width-bound slots. “Relative” is a scope claim, not a competing mechanism: a model can be fully abstract along one specified axis and not generalize along another.
+
+| Board evidence | Relational carry procedure | Compiled, width-bound procedure | Abstraction relative to chain length in this setup |
+|---|---|---|---|
+| Ignited seeds solve unseen chain length ≥3; fresh-seed replication is also reported | Predicted if the learned relation is applied iteratively | Also possible: a compiled loop can handle longer chains than it saw | Positive evidence for the specified chain-length axis |
+| W6 transfer is 0/60; width cliff persists across reported conditions | Challenges a claim of width-invariant abstraction; does **not** by itself refute a same-width carry rule | Expected if the procedure depends on width-bound slots | Not a contradiction: width transfer is another axis |
+| With training capped at chain 1, chain 2 is weak and chain 3+ fails; cross-operation zero-shot fails; only one format/arm was tested | Consistent with needing adequate experience and with an operation-specific rule; does not establish either | Consistent with a specialized procedure | Limits the claim: these results do not establish abstraction across operators or formats |
+| Carry code is linearly decodable at block 0 but its reported decoding declines over loop passes; the patch test is pending | Compatible with an internal carry representation, but decodability alone does not show causal use | Equally compatible with a code used by a specialized procedure | Neither proves nor disproves the narrow behavioral claim |
+
+So the successful held-out chains are meaningful evidence of **same-setup structural generalization**, not evidence that the system has a topic-general abstraction faculty. The width cliff supports a width-bound interpretation, but it does not prove rote example memorization: a compiled procedure can generalize to unseen chain lengths.
+
+**(d) One discriminator under the parameter cap**
+
+Run a **zero-new-parameter causal activation-swap test** on the existing model. Construct minimal-pair additions whose relevant carry state differs, and swap the block-0 activation from one member of the pair into the other at the relevant loop point. Test the swap on held-out chain-length ≥3 cases. Include reciprocal swaps, same-carry swaps, and sham swaps; score outputs against the exact arithmetic result. Do not train a probe or update model weights. This adds **0 trainable parameters**; the board does not give the model’s parameter count, so the total can only be certified if the existing model itself is within 100,032.
+
+**Signature:** the swap selectively changes the downstream result in the direction required by the donor carry state, with the reciprocal swap reversing that effect; same-carry and sham swaps do not produce the same pattern. That would support the claim that the tested activation carries causally used carry information on those cases.
+
+**Falsifier:** there is no selective carry-dependent effect, or swaps merely corrupt outputs without shifting them as the arithmetic relation predicts. Either outcome would weaken the proposed causal account. Even a positive result would not distinguish a general relational rule from a compiled procedure that uses the same causal state.
+
+**(e) What would change my assessment**
+
+A selective causal-patch signature would move me from “behavioral generalization only” toward “causal carry-state computation in this circuit.” To support a broader abstraction claim, I would also want systematic success under new, separately specified changes—such as a second format or operator—and the corresponding causal signature there, without retraining. Conversely, a failure of the patch alongside performance confined to the tested width and format would strengthen the width-bound, specialized-procedure account.
+
+The defensible current claim is narrow: **the reported results show generalization to unseen carry-chain lengths within one addition setup; they do not settle whether its mechanism is a relational rule or a compiled procedure, and they do not show topic-general abstraction.**
