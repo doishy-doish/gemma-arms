@@ -1,0 +1,22 @@
+**VERIFY** — arithmetic and externally checkable claims first.
+
+- Polar share: \(14.5/25.2=57.54\%\), so the stated “~58% of optimization” checks out.
+- Brave Leo has optional Memories for saved facts/preferences stored on-device; that supports **persistent saved context**, not proof of long-form transcript recall. “Duck-connected Brave” is ambiguous: the evidence supports Brave Leo, not a DuckDuckGo–Brave connection. Duck.ai’s help pages describe chat/history and model access, but do not establish a public backend API for adding it as a seat. <citation src="2,3,6"></citation>
+
+**Q2:** “Cached-norm rounding compounds over 1,500 steps” is not established by the annex: it gives no measured accumulated error. **UNVERIFIABLE-FROM-ANNEX** without the row-level run data.
+
+**Q3a — flop forecast:** treating delta as paired speedup (positive = faster): **<0%: 30%; 0–15%: 55%; >15%: 15%.** Point estimate: **+5%**. The ≥15% target is a useful gate, but add a lower confidence bound above zero and require every correctness/orthogonality gate to pass; report paired results over fixed seeds.
+
+**Q3b — route ranking** (first test for each: one-day proof-of-concept; “memory” means durable context, not just chat history):
+
+1. **Leo seat via Gemma/arms rail** — If “arms rail” means connecting a Gemma endpoint through Leo’s BYOM, test one saved memory and one cross-session recall. Leo’s local Memories are documented; exact “arms rail” mechanism is **unverified**. Blocker: define the bridge and verify availability. Keep credentials out of public code.
+2. **Pack-paste status quo** — Paste the 12,624-character pack at session start; test recall on five cold tasks. Annex says it works but is weaker/cold/no examples. Blocker: manual upkeep and context budget. Redact secrets before pasting.
+3. **Server-relay API** — Relay each turn through a server that injects stored context; test a minimal round trip with five prompts. Blocker: provider/API access and operations. API keys must stay server-side, never in public code.
+4. **Iframe embed** — Embed the existing UI and test load/auth/context in the target page. Blocker: framing restrictions and uncertain shared context. Do not expose tokens in page code.
+5. **Duck.ai backend** — No documented public integration mechanism established here; first test is whether an authorized API exists. Blocker: absent evidence of one. Don’t reverse-engineer private endpoints or publish credentials. Brave Memories and Duck.ai chat history are distinct features. <citation src="2,6"></citation>
+
+**Q3c — fork order:** D1 config audit → D4 pair-token → D2 reopen sub-or-opw3 @30k → D3 cliprow build. Use fixed seeds **11, 23, 37, 53, 71**. Falsifier for the flop thesis: on those five paired seeds, median speedup **<15%** or any gate failure; reject the ≥15% claim. I can’t define numeric D2/D3-specific pass gates from their labels alone.
+
+**Q4:** Against my rankings: annex evidence for pack-paste is only one reported trial, while the Brave evidence establishes saved memories—not that they outperform this pack or integrate through the named rail. For the flop, prior recovery failures and possible accumulated rounding are serious, but their applicability to this candidate is not measured.
+
+**Q5: NO.** Missing: independent two-seat comparison and a predeclared flip receipt. Instrument: blinded five-task crossover, same prompts/context, score retrieval and agreement; flip the add decision only if persistent-seat recall beats pack-paste on **at least 4/5** tasks without new errors.
