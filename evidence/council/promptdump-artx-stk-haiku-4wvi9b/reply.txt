@@ -1,0 +1,25 @@
+| Item | Committed answer | Probability |
+|---|---|---|
+| (a) Stack ignition: seeds with fresh60 ≥ 44 (of 5) | **4 seeds** | **P(exactly 4) ≈ 0.30**; P(≥4) ≈ 0.60 |
+| (b) Holdout chain ≥ 3 rate among ignited seeds (median) | **0.85** | **P(median ≥ 0.50) ≈ 0.75** |
+| (c) Stack W6 median (/60) | **0** | **P(W6 median ≥ 36) ≈ 0.05** |
+
+These are predictions from the board you posted. I have no access to the FRESHSTACK results, and I haven't looked up anything external.
+
+## (a) Stack ignition
+
+I commit to **4 of 5 seeds** igniting. My distribution is roughly 5 seeds at 0.30, 4 at 0.30, 3 at 0.15, and 2 or fewer at 0.25, so **P(exactly 4) ≈ 0.30**. The chair's P(≥4/5) ≈ 0.6 looks right to me. The main reason I don't go higher is that the stack's ignition on a resistant seed (doc281) is the only evidence so far, and it is a single seed. The fresh60 ≥ 44 threshold isn't defined on the board, so I'm assuming it is a pass/fail on the same 60-item fresh eval used elsewhere.
+
+## (b) Holdout chain ≥ 3 among ignited seeds
+
+I commit to a **median holdout rate of 0.85** among ignited seeds. The never-trained carry-chain result (.962 zero-shot, .885 replication) sets the expected level, and the chair's P(holdout holds | ignited) ≈ 0.8 is consistent with that. Given at least one seed ignites, **P(median ≥ 0.50) ≈ 0.75**. The remaining risk is mostly the case where ignition is fragile and the ignited seeds are marginal.
+
+## (c) Stack W6 median
+
+I commit to a **W6 median of 0/60**. The width cliff holds across dose, counts, loop, position, and QK (doc396), and the QK-only run produced valid all-zero widths for W6 and W7 (doc386). The only nonzero width signal is the carrybeta plateau at W6 median 16–26, and this stack doesn't include carrybeta. Reaching 36/60 would clear the best recorded plateau by a wide margin, so **P(W6 median ≥ 36) ≈ 0.05**, below the chair's 0.10.
+
+## (d) Biggest chair error risk
+
+The biggest risk is **confounding in the design**. The stack changes three things at once relative to the control: lr 0.0015 instead of 0.003, EMA 0.999, and QK. If the stack ignites, the board can't say which change did it. The doc281 evidence is also one seed, so the 0.6 prior leans on an n of 1.
+
+**The single result that would change my mind:** if the control arm (lr 0.003 at step 10000, no stack) ignites on 3 or more of the fresh seeds, then the stack adds nothing and my ignition estimate is too high. Conversely, if the stack ignites on 0 or 1 of 5, I'd conclude doc281 was a seed-specific fluke and drop (a) to about 2.
