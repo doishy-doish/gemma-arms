@@ -1,0 +1,52 @@
+## Verdict: the swap-consistency premise is weakly supported, and I can't verify the board
+
+I can't see the board or rerun anything, so I'm working only from the numbers you gave. Those numbers say the incumbent's transfer claim rests on evidence that falls outside its own 1500-step budget. The strongest positive transfer, **hr116 joint at 19200 steps (.605–.952)**, is 12.8× the criterion budget, and every 1500-step transfer arm is at 0. My proposed delta therefore drops the swap loss and changes which cells are held out. It is a prediction to test, not a result.
+
+| Item | Incumbent (luna intel2) | Proposed delta | Source of number |
+|---|---|---|---|
+| Training change | Joint curriculum + mul operand-swap consistency loss | Joint curriculum, **no swap loss**. Train on neighboring cells of the held-out grid cell (Mul2×W{4,5}×T5 and Mul2×W6×{T4,T6}) | Board for incumbent; proposal for delta |
+| Held-out target | Mul2×W6×T5 | Same cell, so results are directly comparable | Incumbent criterion |
+| Criterion | ≥60% on Mul2×W6×T5 by step 1500 | Same | Incumbent criterion |
+| Steps-to-criterion | Not reported beyond "≥60% by 1500" | Measured per seed, first step at ≥60% | Must be measured |
+| Long-run reference | hr116 joint .605–.952 @19200 | Same run length for delta, for comparison | Board |
+| Cost per 1500-step run | 37 s | 37 s (no added compute from loss change) | Board |
+| Parameters | 100,032 | 100,032 (loss-only change) | Board, cap math below |
+
+## Why the swap premise is the weak point
+
+Operand-swap consistency enforces commutativity inside formats the model has already seen. Nothing in that loss says width and format interact, so the held-out cell is a combination the loss never touched. The board's transfer-negative results agree: opw3 at 0, curriculum at 0, and subtraction closed. The one positive signal comes from the joint run at 19200 steps, which is not evidence about the 1500-step criterion.
+
+The delta asks a different question. If the carry mechanism is shared across widths and formats, then the held-out cell should be reachable from its immediate neighbors on both axes. Commutativity is not needed for that. If the mechanism is format-specific, neighbor training will not help, and the falsifier below will catch it.
+
+## Cap math
+
+- FFN: 170 units × 384 params/unit = 65,280. Check: 170 × 384 = 65,280.
+- Attention: 32,768.
+- Remainder: 1,984.
+- Total: 65,280 + 32,768 + 1,984 = **100,032**, which matches the cap exactly.
+- The delta is loss-only, so it adds **0 parameters**.
+- If you want an auxiliary probe head, it must fit inside the 1,984 remainder. A linear head of k outputs with a bias needs 64k + k = 65k parameters, so 65k ≤ 1,984 gives **k ≤ 30**.
+
+I could not verify the 384 params/unit figure from a standard d=64 FFN. Two-matrix FFNs give 2d = 128 per hidden unit, so 384 needs a different architecture (for example, a gated FFN with an extra factor). Please confirm the architecture before this figure goes into a report.
+
+## Cost, step-scaled
+
+Per-run cost is 37 s per 1500 steps, so the cost for N steps is N/1500 × 37 s.
+
+- Arms: (A) incumbent joint + swap, (B) delta, (C) sham-patch control on B, (D) joint without swap. Each arm has n = 3 seeds.
+- 4 arms × 3 seeds × 1500 steps = 12 runs × 37 s = **444 s ≈ 7.4 min**.
+- Reference run for the 19200-step comparison: 19200 / 1500 = 12.8, and 12.8 × 37 s = **473.6 s ≈ 7.9 min per run**.
+
+## Measurement and falsifier
+
+**Criterion:** first step at which accuracy on the held-out Mul2×W6×T5 set is ≥60%, for each seed. The delta is judged on this metric only.
+
+**Signature (not trained directly):** activation patching. For 200 held-out pairs, patch the carry-relevant residual activations from a counterfactual pair that differs only in the carry-determining digit pair. Score the fraction of output-digit changes that match the predicted carry change. A sham patch uses the same activations from a pair with the same carry. The signature is the gap between the two. The gap threshold of **15 points** is a pre-declared choice, not a measured baseline.
+
+**Falsifier (no hedge):** the delta is rejected if, at step 1500, held-out accuracy is below 60% in two or more of the three seeds. It is also rejected if the sham-control accuracy on the held-out set is within 5 points of the delta's, because that would mean the transfer is not carried by the signature.
+
+## What I need from you
+
+- The exact width and format definitions, so the neighbor cells can be specified.
+- The per-seed held-out accuracies at steps 500, 1000, and 1500 for the incumbent, so the steps-to-criterion baseline is measured rather than inferred.
+- Confirmation of the FFN architecture behind the 384 params/unit figure.

@@ -1,0 +1,6 @@
+model=claude-haiku-5-5
+reasoning=low
+tools=true
+prompt_file=scratch/duck-council-promptdump-artx-intel3-haiku-ho0jpn.md
+prompt_bytes=1824
+reply_bytes=4714
