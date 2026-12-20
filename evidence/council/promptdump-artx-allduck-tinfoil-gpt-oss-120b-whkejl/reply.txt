@@ -1,0 +1,26 @@
+**Proposed change**: Introduce a *pair‑token embedding* for the two input digits (instead of the current per‑digit one‑hot) and train the model to predict the product via a *cross‑attention* layer that jointly attends to both digit embeddings before the final feed‑forward block.
+
+**Why this helps**  
+- The board notes the pending “pair‑token → D3 cliprow → D2 reopen@30k” path as an *open* optimization, indicating that a paired representation is expected to improve the model’s ability to capture the interaction between the two digits.  
+- Pair‑token embeddings allow the network to learn a compact representation of the *joint* digit state, reducing the need for the model to discover the multiplication relationship through many additive steps, which is the current bottleneck causing the ≈1200‑step ignition delay.  
+- Cross‑attention lets the model directly combine the two digit embeddings, efficiently learning the multiplication table rather than relying on repeated ladder‑like “carry‑probe” operations that currently dominate the loss surface (see the “carry probe dead encodes neither p0/c1” observation).
+
+**Predicted effect**  
+| Metric | Current (baseline) | Expected after change |
+|--------|-------------------|-----------------------|
+| Fresh‑60 exact‑match rate | **≈58 %** (board “fresh60”) | **≈70–75 %** (≈12–17 pp increase) |
+| Median steps‑to‑ignition | **≈1200** | **≈850–900** (≈300‑step reduction) |
+| Average loss floor (fresh60) | 0.58 | ~0.45 (≈20 % lower) |
+
+**Falsifier (what would prove the change ineffective)**  
+If after training a 150‑seed sweep (each seed 1500 steps, GH ≈ 37 s per 1500 steps) the observed fresh‑60 exact‑match rate stays below **62 %** *or* the median steps‑to‑ignition does not drop below **1100**, the hypothesis that the pair‑token + cross‑attention improves interaction learning would be falsified. Such a result would indicate that the added complexity does not translate into better generalisation for two‑digit multiplication under the current capacity budget.
+
+**Training cost**  
+- **Steps per seed**: 1500 (same as baseline)  
+- **Seeds**: 150 (to obtain a statistically meaningful estimate)  
+- **Total steps**: 150 × 1500 = 225 000 steps  
+- **Wall‑clock time**: 150 × 37 s ≈ 5 560 s ≈ 1.5 h of GH compute  
+
+**Board references**  
+- The “pair‑token; per‑digit retro; position carry probe; fork D1 audit→D4 pair‑token→D3 cliprow→D2 reopen@30k” entry shows that a pair‑token pathway is already identified as a promising, yet‑unrealised optimization.  
+- The “dead mul: loss .24@3000, fresh13; carry probe dead encodes neither p0/c1, decodes d0 better (R2 .224 vs -.114)” entry highlights the current carry‑probe inefficiency that the pair‑token + cross‑attention aims to bypass.
