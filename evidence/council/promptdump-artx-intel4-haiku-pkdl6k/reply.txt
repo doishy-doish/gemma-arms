@@ -1,0 +1,48 @@
+The incumbent's only positive result is confounded by dose, so its transfer claim is untested at matched steps. My proposed delta changes the held-out split from format to carry depth, which tests transition transfer more directly.
+
+## Board premise checks
+
+| Board item | What it supports | Issue |
+|---|---|---|
+| [BOARD: e15ad110] cap split | 65280 + 32768 + 1984 = 100032 | Verified. The sum matches the cap. |
+| [BOARD: e15ad110] FFN "gated 3x64x2, d64" | 65280 = 170 × 384 | The factorization is arithmetic only. A gated FFN with three d×h matrices and d=64 gives 3·64·h = 65280, so h = 340, not 384. The stated architecture does not reproduce the number. |
+| [BOARD: e15ad110] Products to 9801 | 99 × 99 = 9801 | Verified. |
+| [BOARD: joint hr116] .605–.952 @19200 vs staged 0 @1500 | Joint training is positive | Different step counts and a different arm. The positive result cannot be used to claim joint beats staged at 1500. |
+| [BOARD: Mul2 ign ~1200] rate .8, median 52/60 | Cold ignition at 1500 | "Rate" and "median 52/60" are different statistics (across seeds vs. across items). Their definitions are not on the board. |
+| [BOARD: probe] d0 .224 vs −.114 | Probe is "dead" | No metric or threshold is defined, so "dead" cannot be verified from these numbers. |
+
+## The delta
+
+The change is one swap in the held-out split. Train on carry chains of depth 0–1 in both formats A and B, using the incumbent's per-column carry-transition loss unchanged. Hold out depth ≥2 chains in both formats, plus the three untrained cases (Mul2xW6xT5, opw3, T5-W5). A transition learned only on shallow carries that transfers to deep carries across formats is the claim being tested.
+
+| Arm | Training | Held-out set | Criterion | Steps-to-criterion |
+|---|---|---|---|---|
+| Incumbent (joint + carry loss, swap removed) | Joint curriculum | 3 untrained cases | ≥60% each | Unmeasured prediction; checkpoints every 100 steps to 1500 |
+| Delta (carry-depth split) | Depth 0–1, formats A and B | Depth ≥2 in A and B, plus 3 untrained cases | ≥60% on every held-out set | Checkpoints every 100 steps to 1500 |
+| Staged control | Board staged arm | Same as delta | Same | Board value: 0 on transfer at 1500 |
+| No-carry control | Same formats, no carry-bearing products, matched token count | Same as delta | Same | Must not meet criterion if the claim holds |
+
+**Signature (score-independent):** Take activations at the carry position from a format-A donor and patch them into a format-B recipient on depth-2 items. Compute the change in the correct-minus-wrong logit margin, then subtract the same patch from a no-carry-matched donor. This difference is S. The patch targets are never in the loss, and S uses no training-set accuracy as input. Report the bootstrap 95% lower bound (LB) of S over held-out items, pooled over ≥3 seeds per arm.
+
+**Prediction (unmeasured):** The delta reaches criterion on depth-held-out sets no later than the incumbent reaches it on its own cases. This is a prediction, not a measurement.
+
+## Cap and cost
+
+- Cap: 65280 + 32768 + 1984 = **100032**, equal to the cap.
+- Cost per run, scaled linearly from the board's 37s per 1500 steps: 37 × (19200 / 1500) = 37 × 12.8 = **473.6s** per run at 19200 steps.
+- Runs: 4 arms × 3 seeds = 12 runs, plus 3 seeds of the staged control = 15 runs. At 1500 steps: 15 × 37s = **555s** (about 9.3 min). At 19200 steps: 15 × 473.6s = **7104s** (about 2.0 h).
+- Linear scaling is an assumption; the board does not show it.
+
+## Falsifiers
+
+- The delta fails if it does not reach ≥60% on all held-out sets by step 1500 in at least 2 of 3 seeds.
+- The delta fails if the bootstrap 95% LB of S is ≤0.
+- The claim fails if the no-carry control reaches ≥60% on the same held-out sets at the same step with the same S.
+
+## Verdicts
+
+- **Incumbent premise:** The board does not support "joint beats staged at 1500." The only positive joint result is at 19200 steps, and the staged transfer result is at 1500. The incumbent's signature is also unmeasured, so its LB>0 claim is not yet tested.
+- **Delta:** Proposed and unmeasured. The kill conditions above are stated and decidable.
+- **Board error to fix:** The FFN "gated 3x64x2" description does not reproduce 65280 under d=64.
+
+CAP 100,032
