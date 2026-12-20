@@ -1,0 +1,3 @@
+L6A T1 beta=1.0 steps=10000 n=5: W4 median=50 P(≥36)=0.8; W6 median=31 P(≥36)=0.2; W7 median=5
+L6B T1 beta=0.3 steps=30000 n=5: W4 median=52 P(≥36)=1.0; W6 median=34 P(≥36)=0.4; W7 median=7
+Highest-risk assumption: W6 transfer gains remain gradual with dose/training time rather than crossing a nonlinear threshold.
