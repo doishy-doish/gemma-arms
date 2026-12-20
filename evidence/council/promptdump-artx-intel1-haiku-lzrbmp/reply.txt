@@ -1,0 +1,50 @@
+## Delta: counterfactual encode-swap loss on p0 and c1
+
+**The delta is a zero-parameter auxiliary loss that trains the network to use the p0 and c1 encodes, not just decode them.** Each batch, a fraction of examples have their p0 or c1 hidden encode replaced with a donor encode from an example that differs only in that operand. The target digit is then taken from the donor's operand. This targets the board's probe result: the dead encode decodes d0 at .224 against -.114 but encodes neither p0 nor c1, so decodability is not being used.
+
+| Element | Specification | Board anchor |
+|---|---|---|
+| Change | Add counterfactual encode-swap loss on p0/c1 (no new weights) | Probe: dead encode decodes d0 .224 vs -.114, encodes neither p0 nor c1 |
+| Novel case A | Products above the board's 9701 ceiling, assuming 2-digit operands (99×99 = 9801, so 100 unseen products from 9702 to 9801) | "Products to 9701" |
+| Novel case B | Untrained W5 format and held-out operand combinations | W5 = 3, zero transfer; W5 holds 229 cells |
+| Baseline (@1500) | Same-task mul2 cold, median 52 steps | cold@1500 rate .8, med52 |
+| Transfer baseline (@1500) | Not reached on untrained cases | opw3 direct 0; curriculum transfer all-0 |
+| Transfer dose (stated) | 1500 steps as the primary test; 19200 steps as a secondary check against the long-dose positive | hr116 joint ternary .605–.952 @19200 |
+
+### Predictions versus baseline
+
+| Prediction | Target | Falsifier |
+|---|---|---|
+| Novel-case criterion crossed within 1500 steps on at least 2 of 3 seeds | Baseline reaches it on 0 of 3 seeds | 0 of 3 seeds cross criterion |
+| Patch effect for p0 and c1 rises from near zero to at least 0.5 on held-out combinations | Measured by swapping encodes, independent of final score | Patch effect stays flat while the probe still decodes |
+| Gap between probe accuracy and patch effect shrinks | Decode-to-use gap | Gap unchanged or widens |
+| Same-task cold@1500 stays at or above .8 | Same-task control | Same-task drops below .8 |
+
+The same-task control is included so that a same-task gain cannot be mistaken for transfer.
+
+### Mechanism signature (measured independent of final score)
+
+The signature is the **patch effect**: swap a p0 or c1 encode with a donor and check whether the output digit follows the donor. This is measured per layer on held-out combinations. A dead encode scores near zero. If the delta works, the patch effect rises while the same-task score is free to change. A rise in the patch effect without a rise in novel-case steps-to-criterion would mean the mechanism is real but not sufficient for transfer.
+
+### Cap math
+
+- 65,280 (FFN) + 32,768 (attention) + 1,984 (remainder) = 100,032. Check: 65,280 + 32,768 = 98,048, and 100,032 − 98,048 = 1,984.
+- 170 × 384 = 65,280, which matches the board.
+- Added parameters: 0. Headroom under cap: 100,032 − 100,032 = 0.
+
+### Cost math (n ≥ 3)
+
+- Baseline: 37 s per 1,500-step run. Three seeds per arm: 3 × 37 = 111 s.
+- Delta arm, assumed up to 2× per-step cost (to be measured): 3 × 74 = 222 s.
+- Total for both arms at 1,500 steps: 111 + 222 = 333 s, about 5.6 minutes.
+- Long-dose check at 19,200 steps (assuming linear scaling): 37 × (19,200 / 1,500) = 37 × 12.8 = 473.6 s, about 7.9 minutes per run.
+
+### Recomputed board quantity
+
+The remainder was recomputed as 100,032 − 65,280 − 32,768 = 1,984, which matches the board. The 9701 ceiling was not checked against the training data and is an assumption: if operands are not 2-digit, novel case A changes.
+
+### Verdict
+
+**Candidate, not a win.** The delta has not yet beaten baseline on transfer. It only counts if the novel-case criterion is crossed on at least 2 of 3 seeds at 1500 steps and the patch effect rises on held-out combinations. A same-task gain alone scores nothing.
+
+CAP 100,032
