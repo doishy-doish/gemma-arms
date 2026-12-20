@@ -1,0 +1,19 @@
+PASSBAR
+
+(a) Falsifiable HERE: Yes, but only through intervention, not behavior. Behavioral equivalence makes them indistinguishable at the output level. However, the "width cliff" and "cross-op zero-shot" provide empirical leverage; if "learned abstraction" implies an invariance to representation width or operation type, these failures falsify that specific version of abstraction.
+
+(b) Criterion vs. Impossibility: The regress is a problem of Internalism (philosophy of mind). If we define abstraction as a specific internal state, we cannot verify it without a criterion that is itself an abstraction. To avoid circularity, we must adopt Functionalism: define abstraction as a relation between the training distribution and the test distribution. The criterion becomes operational invariance—if the model is invariant to perturbations in the input axis (e.g., chain length) but not to the architectural axis (width), it has not "learned abstraction" in a general sense, but has instead "compiled" a domain-specific procedure.
+
+(c) Predictions:
+- Chain>=3 success: Learned Abstraction predicts success across all seeds; Memorized Abstraction predicts success only for "ignited" seeds that hit a specific initialization lottery.
+- W6/W7 = 0/60: Learned Abstraction predicts width-invariance or scaling; Memorized Abstraction predicts total failure when the "frozen slots" of the compiled procedure are shifted.
+- Cross-op 0/25: Learned Abstraction predicts partial zero-shot transfer to related operators; Memorized Abstraction predicts zero transfer.
+- Doc333 Linear Decay (R2 .41-.48 -> .13-.39): Learned Abstraction predicts a stable, conceptual representation; Memorized Abstraction predicts a decaying "code" that fragments as loop passes overwrite the specific procedure.
+
+(d) Discriminator: The 0-param carry-patch.
+- Signature: $\text{Success}(\text{Seed}_{\text{non-ignited}} + \text{Patch}_{\text{ignited}}) \rightarrow \text{Success}$.
+- Falsifier: If the patch transfers the ability to solve chain>=3 to a non-ignited seed, it proves the "abstraction" is a localized, compiled weight-cluster (Memorized Abstraction). If the patch fails but the model still generalizes, the abstraction is distributed and emergent (Learned Abstraction). 
+- Parameters: 0 additional parameters (weight swap).
+- Licenses: This licenses claiming "compiled procedurality" if the patch is sufficient, as it demonstrates the "abstraction" is a movable, discrete object rather than a systemic property of the network's logic.
+
+(e) Mind-changing evidence: I would change my mind if the model exhibited cross-domain transfer (e.g., applying the carry-logic to a different base or a different recursive structure) without re-training, specifically using the same ignited seeds. This would move the evidence from "compiled procedure" toward "generalized rule" via Connectionist theory.
