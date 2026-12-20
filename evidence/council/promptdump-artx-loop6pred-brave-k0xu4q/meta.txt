@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop6pred-brave-k0xu4q.md
+prompt_bytes=1381
+reply_bytes=1175
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"CAP ≤100,032 params (E64 H2 D32 F170 V13) · PASSBAR median ≥36/60 exact, n≥5 seeds, dose/config/scope on every claim. Predict-first round LOOP6: NUMBERS per experiment. UNDEFINED beats invented cells. STANDINGS (chair-scored): loop4 all missed hold3; loop5 gemma best (P1.0 replication), chair conservative miss. Mistral suspended absent. BOARD LOOP5 MEASURED (base v5 efe5a285 rolled): L5A replication T5 --holdcarry 3 fresh seeds {9209-9213}: ctrl med .979, holdout(chain>=3 never trained) med .885, per-seed holdout .885/.731/1/.385/1 — combination bar met twice (doc384). Width W6 still 0 in those weights. L5D T1 --carrybeta 0.3 @10000: freshW4 {47,54,49,54,51} med51, **W6 {23,25,26,28,31} med26**","is_navigational":false},"web":{"type":"search","results":[{"title":"Pre-register the pass bar and split seeds · Issue #64 · ...","url":"https://github.com/dimadatascience/NanoGen/issues/64","description":"Part of #<strong>60</
