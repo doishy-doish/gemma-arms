@@ -1,0 +1,37 @@
+| Element | Delta D5: factorized pair input |
+|---|---|
+| **Change** | Replace the incumbent's pair-token table with two digit tables, E_tens[a] + E_ones[b], plus 4 special tokens. Output stays V=13. Attention, FFN, and LN stay as-is, with FFN hidden trimmed to fit the cap. |
+| **Predicted effect (@1500, modern, fresh60)** | Ignition **900–1,050 steps** (incumbent predicted 800–1,000). Cold@1500 rate **0.85–0.92**. Fresh60 exact-match stays at the ~0 chance floor, so no gain is claimed there. |
+| **Falsifier** | Ignition ≥1,200 **or** cold@1500 rate ≤0.80 across 5 seeds. Also killed if the role-swap control (Arm C) matches D5 within noise, because that would mean the gain is embedding sharing and not pair structure. |
+| **Cap math** | **100,032 + 640 − 768 = 99,904**, which is ≤100,032. |
+| **Cost** | 3 arms × 5 seeds × 2,000 steps = 30,000 steps. At ~37 s per 100 steps, that is about **3.1 hours**. |
+
+## Cap audit of the incumbent
+
+The board's own numbers leave very little room outside attention and FFN. **FFN 65,280 + attention 32,768 = 98,048**, so the remainder is **100,032 − 98,048 = 1,984**. That remainder closes exactly if the input is a 14-token digit table (14 × 64 = 896), the output head is 13 × 64 = 832, and LN is 2 blocks × 128 = 256. Check: 896 + 832 + 256 = 1,984. This assumes no positional embedding and no attention or output biases, which I could not confirm from the board.
+
+Under that assumption, a pair-token input table of about 100 pairs plus specials (~114 × 64 = 7,296) is roughly **6,400 params more** than the 896 digit table. The incumbent's "input-only pair-token" therefore does not fit the cap unless the FFN was shrunk by a similar amount. The board does not record that shrink. This is the weakness I would fix first, and it needs a receipt before any ignition number is trusted.
+
+## Why D5 is the delta
+
+The factorized input gives the model 2 × 10 digit embeddings (1,280 params) plus 4 specials (256), for 1,536 input params against 896 today. That is **+640**. Trimming FFN hidden by 3 units removes about 768 params (about 256 per unit across both blocks if the FFN has no biases, or about 258 if it does). Either way it covers the 640, and the net total is 99,904.
+
+The factorized form shares digit embeddings across the tens and ones slots. That is a sample-efficiency argument, and it can be tested directly. The role-swap control (Arm C) keeps the same parameter count but swaps tens and ones roles. If pair structure is what matters, Arm C should lose ground to D5. If it does not, the mechanism claim is dead even if D5 wins on ignition.
+
+## Mechanism test (the incumbent's gap)
+
+- **Arm A:** incumbent D4 as described, cap-audited. Five seeds, for a paired reference.
+- **Arm B:** D5 factorized, five seeds.
+- **Arm C:** D5 with tens and ones roles swapped, five seeds. This is the paired mechanism test.
+
+Compare ignition on the same seeds. The board's warm@1500 popsd of **1.85** is a useful reference for seed noise. Differences within about 2 SD should not be read as wins.
+
+## Preconditions
+
+The trainer currently holds the rejected flop candidate, so **e15ad110 must be restored before any arm runs**. Promotion still requires the roll rule: suites PASSx2 and succab ndiff0.
+
+---
+
+**Verdict on the incumbent:** not validated. Its cap feasibility is unverified, and a pair table of this size does not fit the board's own budget. **Verdict on D5:** a viable, falsifiable replacement, but it is an unmeasured prediction. It is not a result. The cost estimate assumes 37 s per 100 steps, which I inferred from the brief. If 37 s is per step, the run takes about 12.8 days, so confirm the unit before scheduling.
+
+CAP 100,032
