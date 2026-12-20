@@ -1,0 +1,60 @@
+**Polar is 57.5% of optSec and 41.0% of trainSec. The 100,032 total reconciles only if the model has two blocks and LayerNorm weights that the board omits.**
+
+## Q1: Polar share of optimizer and training time
+
+| Item | Value | Arithmetic | Status |
+|---|---|---|---|
+| Polar as % of optSec | **57.5%** | 14.5 ÷ 25.2 = 0.5754 | Board's "58%" is this figure rounded to a whole number |
+| Polar as % of trainSec | **41.0%** | 14.5 ÷ 35.4 = 0.4097 | Matches board's "~41%" |
+| trainSec identity | Holds | 25.2 (optSec) + 10.2 (fbSec) = 35.4 | fbSec sits outside optSec |
+| Unaccounted optSec time | **0.5 s** | 25.2 − (10.2 + 14.5) = 0.5 | Not explained by the board |
+
+The 0.5 s gap means optSec contains time that is neither polar nor forward-backward. The board says optSec "includes polarSec" but does not say what the remaining 0.5 s is.
+
+## Q2: Parameter count
+
+With width 64, F=170, and H=2, the per-block figures are 12,288 for qkv, 4,096 for out, and 32,640 for the MLP (3 × 10,880). The board's per-block list does not include LayerNorm, and the total only works if LayerNorm is added. Each block needs 2 × 64 = 128 LayerNorm weights (no biases assumed). The model also needs two blocks, since one block gives about 50,880 parameters.
+
+| Component | Parameters | Share of 100,032 |
+|---|---|---|
+| FFN (2 blocks × 32,640) | **65,280** | **65.3%** |
+| Attention, qkv + out (2 blocks × 16,384) | **32,768** | **32.8%** |
+| Token embedding + head, untied (2 × 832) | 1,664 | 1.7% |
+| LayerNorm, per-block (2 × 2 × 64) | 256 | 0.3% |
+| Final LayerNorm (lnf) | 64 | 0.1% |
+| **Total** | **100,032** | 100% |
+
+Check: 65,280 + 32,768 + 1,664 + 256 + 64 = 100,032. The embedding and head must be untied, because tied weights would give 99,200.
+
+## Q3: Mul 2-digit rates
+
+| Config | Dose | Rate | Median | Other |
+|---|---|---|---|---|
+| Warm | @1500 | **1.00** (5/5) | **58** | popsd 1.85 |
+| Cold | @1500 | **0.80** | **52** | Not on board |
+| Cold | @4500 | **1.00** | **Not on board** | Rate only; n not on board |
+
+Scope for all three: mul 2-digit, with ignition at about 1,200 steps. The cold@4500 median is missing and I cannot fill it from the board.
+
+## Q4: Lineage
+
+| Item | Current state |
+|---|---|
+| Trainer base | **e15ad110**, 100,032 params, receipt-verified |
+| What sits on lanes now | **REJECTED flop candidate**, not the base |
+| Required action | Restore e15ad110, pending go |
+| Roll rule | **Suites PASS×2 + succab ndiff0** |
+
+## Q5: A board line I cannot check
+
+**"Chance floor fresh60 exact-match ~0"** cannot be checked from Q1–Q4. The board gives no raw match counts or sample sizes for fresh60, so the figure cannot be tested. Subtraction closure has the same problem: "closed @1500 both formats" is a dose-bound claim (@1500, modern recipe, fresh60), and the board gives no outcome numbers for it.
+
+## Verdicts
+
+- **Q1: PASS.** The percentages are correct, but the 0.5 s residual in optSec needs an explanation.
+- **Q2: PASS, conditional.** The total matches only with two blocks and LayerNorm weights. The board should add those lines.
+- **Q3: PARTIAL.** Warm and cold@1500 are complete. Cold@4500 is missing its median.
+- **Q4: PASS.** The lanes do not currently hold the base, and restoration is pending go.
+- **Q5: FLAGGED.** The fresh60 exact-match floor cannot be verified from these numbers.
+
+CAP 100,032
