@@ -1,0 +1,19 @@
+hashcat.net › hashcat
+hashcat - advanced password recovery
+World's fastest and most advanced password recovery utility
+microchip.com › content › dam › mchp › documents › OTH › ProductDocuments › DataSheets › 20005292C.pdf
+ 2014-2017 Microchip Technology Inc. DS20005292C-page 1 MCP2221 ...
+REGISTER 1-11:: PASSx7; PASSx6; PASSx5; PASSx4; PASSx3; PASSx2; PASSx1; PASSx0 ·  2014-2017 Microchip Technology Inc · Universal Serial Bus (USB)
+github.com › tennc › fuzzdb › blob › master › wordlists-user-passwd › passwords › pp.txt
+fuzzdb/wordlists-user-passwd/passwords/pp.txt at master · ...
+Dictionary of attack patterns and primitives for black-box application fault injection and resource discovery.
+researchgate.net › publication › 370688161_Prevention_of_shoulder-surfing_attacks_using_shifting_condition_using_digraph_substitution_rules
+(PDF) Prevention of shoulder-surfing attacks using shifting condition ...
+May 10, 2023 - However, most of the graphical password systems are vulnerable to shoulder-surfing attack due to the usage of the visual interface.
+github.com › danielmiessler › SecLists › blob › master › Passwords › Common-Credentials › 10k-most-common.txt
+SecLists/Passwords/Common-Credentials/10k-most-common.txt at master ...
+SecLists is the security tester's companion. It's a collection of multiple types of lists used during security assessments, collected in one place.
+View all
+10
+CAP 100,032 PASSBAR PASSx2+succab NDIFF0
+View all
