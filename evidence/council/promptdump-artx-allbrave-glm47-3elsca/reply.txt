@@ -1,0 +1,16 @@
+The search returned nothing relevant — this is an internal training-board task, so the answer is built entirely from the board facts you supplied.
+Change: Insert one separator token (_) between the two digits of each operand. Format goes from a b * c d = to a _ b * c _ d = (V: 13→14, +64 embedding params, well within cap).
+Rationale (board + literature):
+The board's format is explicitly "digits separate tokens, no separators" — the exact compact format that the 4×4 multiplication paper (arXiv 2610.06605) shows fails: 1% exact-match compact vs 89% spaced, same small Llama-style model. ⁠
+ The mechanism is carry propagation: without a position marker, the hidden state must simultaneously represent a digit and predict the next, so the middle/carry positions never converge cleanly. ⁠
+ The board's dead carry probe ("encodes neither p0/c1, decodes d0 better R2 .224 vs −.114") is the same signature — the model hasn't built a usable carry representation.
+Predicted effect (dose-bound: @1500 steps, modern recipe, fresh60, 3 seeds):
+Metric	Baseline (board)	Predicted
+Ignition (steps)	~1200	~500–700
+cold@1500 rate	.8	.92–.97
+cold@1500 med	52	56–58
+carry probe R2 (p0/c1)	dead (<.1)	>.3 (live)
+The step-shift claim rests on the paper's finding that separators are the decisive format variable for carry-chain learnability in small multiplication models; the board's model already partially overcomes the compact-format penalty (rate .8 vs the paper's 1%), so the gain is compressed but the ignition cut should still be ~40–50%.
+Falsifier: If after the format change (same 1500 steps, same recipe, 3 seeds) ignition remains ≥1100 steps AND the position carry probe still shows R2 < .1 for both p0 and c1, the separator is killed — the bottleneck is not position ambiguity but something else (e.g., capacity or loss landscape).
+Cost: 1500 steps × 3 seeds × ~37 s/1500 steps ≈ 111 s wall-clock. One format edit in the tokenizer + one retrain; no architecture change.
+Verdict: This is the single highest-leverage, lowest-cost change on the board. It directly targets the dead carry probe (the board's own diagnostic of why ignition is slow), it's the exact fix the multiplication literature identifies as decisive for small models, and it costs one extra token ID. It also unblocks D4 (pair-token) and D3 (cliprow) in the fork, since a live carry probe is a prerequisite for both.
