@@ -1,0 +1,15 @@
+| Element | Specification |
+| :--- | :--- |
+| Holdout | Pair $(W_x, F_y)$ not in training; $W_x$ and $F_y$ seen in isolation |
+| Endpoint | $q=100$ steps-to-criterion |
+| Staged Control | Sequential training on components |
+| Same-task Control | Baseline on training-set combo |
+| Criterion | Frozen prior to execution |
+| Width | UNDEFINED |
+| Format | UNDEFINED |
+
+Board evidence `Transfer NEG@1500` and `ignited52-58 chance~0` indicates a failure to reach the $\ge 60\%$ threshold at the 1500 mark. The median performance `med52` further supports a sub-60% outcome.
+
+PREDICTION: Fail.
+
+VERDICT: FAIL
