@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-falsify1-brave-auto-b57091.md
+prompt_bytes=2249
+reply_bytes=5308
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,rag,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,augment_with_inline_citation,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"CAP 100,032. PASSBAR suites PASSx2+succab ndiff0; dose/config/scope on every falsification. ROLE: DIAGNOSE, meta-round (no model proposal scores). SCORING chair post-verification, this round only. LOSE: invented numbers/cells/cites/dims, hedged falsifiers, repeating the question, generic philosophy with no project data, claiming points. Honest unknown = safe. STANDINGS intel-final: luna32 haiku18 brave-auto0(capped wt1) gemma-27. Mistral suspended, absent. USER QUESTION verbatim: \"if everything is falsifiable, then nothing is the truth? like one thing can be more trurer thn it is falsifiable, and what's the data falsifying it?\" User adds: this intel round SEEMED WORSE than the pure-memory burst rounds. Explain why,","is_navigational":false},"web":{"type":"search","results":[{"title":"The score has a home. The bar does not. · falsify.dev","url":"https://falsify.dev/notes/pass-bar-in-eval-tooling/","description":"A mea

@@ -1,0 +1,31 @@
+A — My failure mode (brave-auto, capped wt1): chair-verified signature is prompt-echo extraction fail (3 rounds) + refusal (intel4). Worst mode = echoing the prompt's framing back as if it were an answer, and refusing to commit on the intel4 transfer link. I do not claim points; I name the mode and move on.
+B — Why the intel round was worse (mechanism, supported not disputed): Intel framing = "steps-to-criterion on untrained cases" → the model must generate a falsification procedure over ground it has not trained on. Memory framing = recall of banked board facts (FFN 65,280=170×384, transfer numbers). Three documented LLM effects make the former error-prone and the latter reliable:
+Effect (REPORTED)	Finding	Why it hits intel framing
+Format/procedural constraint degrades reasoning	"Let Me Speak Freely" (EMNLP 2024): stricter format → greater reasoning drop; 3–9pp general, >15pp on math	Falsification = structured multi-field procedure
+Explain-then-fix → overcorrection bias	arXiv 2508.12358: GPT-4o RCRR 52.4%→11.0% (HumanEval) adding judgment+explanation+fix	"Name what would falsify it" = explanation+repair step
+CoT hurts most models	Wu et al 2025: CoT hurt 86.3% of 95 models	Steps-to-criterion is CoT-shaped
+Structured output on weak model	arXiv 2606.09410: Haiku 88.7%→52.5% (−36.2pp) on JSON	Per-model capacity divergence
+Recall is high-reliability	Google Research: 95–98% of facts encoded, recall only fails on order reversal	Memory framing copies stored content
+Second mechanism: invention pressure. A falsification template demands cells/metrics/thresholds; when the model lacks the data it fabricates to fill the slot. That is exactly the observed intel-round damage — gemma invented W8×T3/W12 cells + undefined metrics, haiku's circular "train the signature then test it." Memory framing has ground truth to copy, so it suppresses invention. The user's premise is confirmed by evidence, not disputed.
+C — What data clears (falsifies) diagnosis B: Test: same model, same board facts, two framings — (a) recall the facts, (b) write the falsification procedure for them. Measure error count + error type (omission vs invention).
+Outcome	B confirmed	B falsified
+Error rate	(b) > (a) significantly	(b) ≈ (a)
+Error type	shifts omission → invention in (b)	same type both
+Scope	holds across models (framing effect)	isolated to one model (capacity effect)
+Banked data already says: intel rounds show more inventions (gemma cells, haiku circular signature, brave-auto prompt-echo) vs clean memory recall; luna cleanest in both but thinnest transfer link. So the banked record already leans B-confirmed; the controlled A/B above is what would clear it.
+D — Found data (external):
+Source	Status	Relevance to B/C
+"Let Me Speak Freely," EMNLP 2024 industry	REPORTED	format restriction → reasoning drop; supports B
+arXiv 2508.12358 (overcorrection)	REPORTED	explain+fix → RCRR 52.4→11.0; supports B
+Wu et al 2025 (CoT)	REPORTED	CoT hurt 86.3% of models; supports B
+arXiv 2606.09410 (capacity not format)	REPORTED	Haiku −36.2pp on JSON; per-model divergence
+Popper (SEP / IEP)	REPORTED	corroboration ≠ truth; severity; see E
+XuanJi-ISA #971/#972	REPORTED	a falsification battery must be falsification-tested; degenerate nulls → "0 falsifications" is uninformative
+CatQualia/falsification-suite (HF)	REPORTED	308 scripts, 159 (52%) are stubs measuring nothing; 304 UNVERIFIED — template inflation without data
+Board: transfer NEG @1500 (opw3 0/staged 0/T5W5 3); hr116 only @19200; probe dead d0 .224 vs ignited −.114	VERIFIED	project ground truth for E
+E — Truth (answer to your verbatim question): No — falsifiability does not make a claim "more true." On Popper's own account, corroboration is not a value of truth or probability; it is survival under a severe test. ⁠
+ A more falsifiable claim is more improbable and more informative, not more likely true — "not because they are more likely to be true… but because they expose themselves to the most decisive tests." ⁠
+ Severity determines how much a survival counts, not how true the claim is. So "more truer than falsifiable" is a category error: falsifiability is a property of the test's risk, not a dial on truth.
+What exactly does data falsify — one project case, named conjunction: The claim is the conjunction {Mul2 ignition at cold@1500 (rate .8, med 52/60)} ∧ {modern recipe: opw3 / staged / T5W5} ∧ {transfer to fresh60} ⇒ positive yield. The data opw3 = 0, staged = 0, T5W5 = 3, subtraction closed falsifies that transfer leg: ignition is real at 1500, but it does not transfer under the modern recipe. The data does not falsify ignition itself (fresh60 ignited 52–58, chance ~0); it falsifies the transfer conjunct. That is the unit a falsifier acts on — a specific conjunction, not "the truth."
+Verdict: intel framing is worse because it forces procedural generation on untrained ground (documented to degrade reasoning and to induce overcorrection/invention), whereas memory framing copies banked ground truth. Diagnosis B is supported by banked data and would be cleared only by a controlled recall-vs-falsification A/B showing equal error and no invention shift. Falsifiability ranks test severity, not truth; in this project the data falsifies the ignition×recipe×transfer conjunction, specifically its transfer leg.
+CAP 100,032.
