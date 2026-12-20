@@ -1,0 +1,4 @@
+(1) Confounded; permutation/alignment symmetry ensures that weight-space misalignment is indistinguishable from a lack of shared memorized clusters.
+(2) Minimal pairs differing only in incoming carry; site: block0 activation at loop point; pass: per-pass on held-out chains $\ge 3$; criterion: selective flips in rule-predicted direction at preregistered rate with reciprocal and sham controls.
+(3) The model generalizes to unseen chains $\ge 3$ with high accuracy (.962/.885) despite the carry state's decodability decaying across passes (.41-.48 $\to$ .13-.39).
+(4) Zero-shot transfer to a different base or recursive structure.
