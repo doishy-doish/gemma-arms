@@ -1,0 +1,34 @@
+The incumbent's failure to address the no-separation weakness suggests that increasing FFN density (the +2 units) is a brute-force attempt to solve a structural coordinate problem. The factorized pair input reduces the resolution of the input signal, which, when coupled with a tied head, creates a bottleneck in positional disambiguation. By replacing one FFN unit with a dedicated position probe, the model can explicitly map digit indices to latent space, resolving the separation issue and improving the cold start rate.
+
+| Feature | Incumbent (D5-tie) | Proposed Delta (Probe-S) | Impact |
+| :--- | :--- | :--- | :--- |
+| Input Strategy | Factorized Pair | Standard Pair + Position Probe | Higher spatial resolution |
+| Head Structure | Tied Head | Tied Head | Baseline parity |
+| FFN Capacity | 172 Units (est) | 169 Units | -3 units to fund probe |
+| Primary Target | Raw capacity | Positional separation | Fixes 60% no-sep weakness |
+| Predicted Cold@1500 | .88 - .94 | .95 - .97 | $\approx$ +5% accuracy gain |
+| Predicted Ignition | 900 - 1050 | 800 - 950 | Faster convergence via probe |
+
+The total parameter count is recomputed by subtracting one FFN unit from the base and adding a position probe of equal size to maximize the 100,032 limit.
+
+| Component | Calculation | Subtotal |
+| :--- | :--- | :--- |
+| FFN (169 units) | $169 \times 384$ | 64,896 |
+| Attention | Verified Board Value | 32,768 |
+| Remainder | $896 + 832 + 256$ | 1,984 |
+| Position Probe | $1 \times 384$ | 384 |
+| **Total** | $64,896 + 32,768 + 1,984 + 384$ | **100,032** |
+
+The proposed test utilizes three independent seeds to ensure the gain is not a result of lucky initialization, targeting the specific failure mode of the incumbent.
+
+| Metric | Test Target | Falsifier ($\text{fail if } \dots$) | Seeds ($n$) |
+| :--- | :--- | :--- | :--- |
+| Cold@1500 Rate | $\ge 0.95$ | $\text{avg}(\text{rate}) \le 0.91$ | 3 |
+| Ignition Step | $\le 950$ | $\text{median}(\text{step}) > 1100$ | 3 |
+| Separation Rate | $\ge 85\%$ | $\text{rate} \le 65\%$ | 3 |
+
+Cost for validation: $3 \text{ runs} \times 37\text{s} = 111\text{s}$.
+
+**Verdict:** KILL Incumbent. The D5-tie relies on a marginal FFN increase that ignores the structural cause of no-separation. Replacing the redundant capacity with a position probe addresses the core weakness using the 65,280-based FFN budget and 1,984 remainder.
+
+CAP 100,032
