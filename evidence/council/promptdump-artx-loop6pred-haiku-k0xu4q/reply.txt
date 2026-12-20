@@ -1,0 +1,5 @@
+**L6A** (carrybeta 1.0 @10000, base v5 efe5a285, seeds 9201/9202/9206/9207/9208): freshW4 median **56**, P(≥36) **0.85**; W6 median **30**, P(≥36) **0.30**; W7 median **7**.
+
+**L6B** (carrybeta 0.3 @30000, same seeds): freshW4 median **52**, P(≥36) **0.80**; W6 median **27**, P(≥36) **0.15**; W7 median **5**.
+
+Highest-risk assumption: the W6 result of 26 from L5D is a single 5-seed measurement, and the carrybeta dose-response for width is assumed rather than shown, so the W6 numbers could move by about ±10 on reseed and the plateau-versus-climb call may come down to noise.
