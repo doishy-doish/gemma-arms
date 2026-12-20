@@ -1,0 +1,12 @@
+PASSBAR
+
+1. **Gemma’s cross-seed weight-patch discriminator is confounded.** Independently trained networks can represent equivalent computations with permuted or otherwise misaligned units, so failed transplantation need not mean abstraction is absent; successful transplantation could reflect a shared basin rather than memorization. Replace weight transplantation with a within-model activation swap, which avoids cross-seed alignment while still testing whether the candidate state causally controls the behavior. That test still cannot distinguish an abstract relation from a compiled procedure implementing the same relation.
+
+2. **Merged activation-patch spec**
+   - **Minimal pairs:** Held-out chains of length ≥3, identical in digits and format but differing only in incoming carry, defined by the external task rule.
+   - **Site and intervention:** At the block-0 loop point, swap the donor’s activation into the recipient on each pass where the carry relation is tested; include reciprocal swaps, same-carry swaps, and sham patches.
+   - **Pass criterion:** Before testing, preregister the minimum rate of selective flips. Pass only if patched outputs flip in the donor-required direction at the rule-predicted positions on held-out chains, meet that threshold, and do not show the same pattern under controls. Flips confined to trained lengths, flips at wrong positions, or carry decodability without the predicted causal flips count against the hypothesis.
+
+3. **Strongest claim licensed today:** In the single tested format and arm, holdcarry3 shows strong but setup-specific performance on unseen chains of length ≥3 (median .962/.885), while hold2, cross-operation transfer, and the current evidence do not support a general learned-abstraction claim.
+
+4. **Mind-changer:** Clean zero-shot transfer to a different base or recursive structure would most change my view.
