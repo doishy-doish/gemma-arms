@@ -1,0 +1,6 @@
+model=tinfoil/gemma4-31b
+reasoning=low
+tools=true
+prompt_file=scratch/duck-council-promptdump-artx-allduck-tinfoil-gemma4-31b-whkejl.md
+prompt_bytes=1693
+reply_bytes=1098

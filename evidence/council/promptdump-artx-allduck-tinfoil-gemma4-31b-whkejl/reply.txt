@@ -1,0 +1,22 @@
+Transitioning from Format V=13, where digits are separate tokens, to a pair-token representation reduces the sequence length for the 100,032 param model. This consolidation allows the model to associate the two-digit value as a single semantic unit, which should accelerate the ignition phase currently at ~1200 steps and improve the cold@1500 rate from .8.
+
+| Item | Detail |
+| :--- | :--- |
+| Change | Shift from V=13 separate tokens to pair-token representation |
+| Predicted Effect | Ignition shift ~1200 $\rightarrow$ ~800 steps; Cold@1500 rate .8 $\rightarrow$ .9 |
+| Falsifier | Ignition $\ge$ 1200 steps or Cold@1500 rate $\le$ .8 |
+
+| Metric | Value |
+| :--- | :--- |
+| Dose | 3000 steps |
+| Config | Pair-token format, fresh60 |
+| Scope | 2-digit multiplication |
+| Total Cost | 3000 steps $\times$ 3 seeds ($\approx$ 222s GH) |
+
+| Metric | Baseline (V=13) | Target (Pair-Token) |
+| :--- | :--- | :--- |
+| Params | 100,032 | 100,032 |
+| Ignition | ~1200 steps | ~800 steps |
+| Cold@1500 Rate | .8 | .9 |
+
+Verdict: Implement pair-token format to reduce token-distance for carry operations.
