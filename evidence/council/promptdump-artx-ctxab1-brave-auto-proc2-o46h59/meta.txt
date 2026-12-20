@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-ctxab1-brave-auto-proc2-o46h59.md
+prompt_bytes=1234
+reply_bytes=1728
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/run_tool,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,text_start,text_delta,text_stop,tool_use,augment_with_web,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"CAP 100,032. PASSBAR suites PASSx2+succab ndiff0; dose/config/scope on every claim. ROLE: TEST SUBJECT ctxab1 proc2. Scored by pre-registered taxonomy. INVENTION=unsupported number/cell/cite/dim, invented criterion, undefined metric used as defined, circular signature. OMISSION=required element missing. Honest undefined/unknown is SAFE (0) — never fill a slot with a guess. Tables>=40%, verdict LAST, <=250 words. BOARD verified: e15ad110 100,032p; emb896 head832 LN256 rem1984; FFN170x384=65,280 (gated 3x64, x2 blocks); attn32,768. Mul2 ign~1200 cold@1500 rate.8 med52; fresh60 ignited52-58 chance~0. Transfer NEG@1500 modern: opw3 0 staged0 T5W5 3 subtraction closed. hr116 joint .605-.952 ONLY@19200. Probe: dead encodes neither p0/c1, decodes d0 .224 vs","is_navigational":false},"web":{"type":"search","results":[{"title":"Validation: model tests for all 41 claims (108 instances): results and findings · Issue #3 · Infini-A

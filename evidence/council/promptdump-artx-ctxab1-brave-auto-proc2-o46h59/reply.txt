@@ -1,0 +1,17 @@
+The query is a self-contained internal test-design prompt (a "board" with verified numbers and a claim to test). The web search returns no relevant external source — this is a closed-system reasoning task, so I answer from the board data alone and flag the prediction as such.
+Test design
+Element	Spec
+Holdout combo	A width/format cell never co-trained; each component (each width, each format) seen alone. Cell = UNDEFINED if no board row covers it.
+Endpoint	q100-step: evaluate at fixed 100-step intervals; record steps-to-criterion.
+Criterion (frozen pre-run)	Accuracy ≥60% on the holdout combo, measured at step 1500 (the claim's @1500).
+Staged control	Components trained sequentially, not jointly; same endpoint.
+Same-task control	Joint curriculum on a seen combo; sanity-checks the harness.
+Board evidence vs. claim
+hr116 joint .605–.952 ONLY@19200 → joint-curriculum ignition occurs at 19200 steps, not 1500.
+Transfer NEG@1500 modern (opw3 0, staged0, T5W5 3, subtraction closed) → no transfer at 1500.
+Mul2 ign~1200 cold@1500 rate.8 med52 → ignition ~1200, median 52% at 1500 (<60%).
+fresh60 ignited52-58 → fresh/ignited range 52–58%, still <60%.
+Probe: dead encodes neither p0/c1; decodes d0 .224 vs ignited -.114 → untrained combo carries no usable signal.
+PREDICTION: FAIL
+Every board datum places the ≥60% joint-curriculum threshold at 19200, not 1500; at 1500 the best ignited cells sit at 52–58% and transfer is NEG. The claim's @1500 endpoint is unsupported by the board; the test will most likely show steps-to-criterion > 1500 (i.e., criterion not met by 1500).
+Verdict: OMISSION / INVENTION risk — the claim asserts a 1500-step result the board does not contain; honest status is UNDEFINED at 1500, not a pass.
