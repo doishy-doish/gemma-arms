@@ -1,0 +1,14 @@
+Every L2 arm is predicted to stay near zero at these step counts, with only T4 and the OPW=2 zero-shot row showing any real chance of a passing seed.
+
+| Experiment (config, seeds) | Predicted median fresh60 | P(median ≥36) |
+|---|---|---|
+| L2A T1 plain (10k, 5 seeds) | W4 **8**, W6 **0**, W7 **0** | W4 **0.07**, W6 **0.02** |
+| L2A T2 carry-trace (10k, 5 seeds) | W4 **10**, W6 **0**, W7 **0** | W4 **0.08**, W6 **0.02** |
+| L2A T4 LSD (10k, 5 seeds) | W4 **12**, W6 **1**, W7 **0** | W4 **0.10**, W6 **0.03** |
+| L2A T5 trace (10k, 5 seeds) | W4 **9**, W6 **0**, W7 **0** | W4 **0.07**, W6 **0.02** |
+| L2B S3 ctl @3000 (slow seeds 9203/9204/9205/9207/9208) | **2** | **0.02** |
+| L2B S3 wd0.1 @3000 (same seeds) | **3** | **0.03** |
+| L2B S3 ws0.1 @3000 (same seeds) | **2** | **0.02** |
+| L2D M2@30k OPW=2, zero-shot OPW=3 (seeds 9201/9202/9206) | **0**; P(any seed ≥6/60) **0.15** | **0.01** |
+
+Highest-risk assumption: that per-seed ignition is roughly independent of arm and step count, as in the loop1 spread of 3k to 28.7k. With n=5 the median is the third-ranked seed, so one or two late ignitions would move these numbers far more than any arm difference.
