@@ -1,0 +1,6 @@
+model=mistral-small-2603
+reasoning=low
+tools=true
+prompt_file=scratch/duck-council-promptdump-artx-burst3-mistral-d6qqn5.md
+prompt_bytes=2000
+reply_bytes=2099

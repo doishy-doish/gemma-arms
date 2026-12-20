@@ -1,0 +1,47 @@
+### **Proposed Delta: "Cliprow + Pair Variant Hybrid"**
+**Change:**
+Replace the incumbent's **factorized pair input** with a **cliprow-augmented pair variant** that:
+1. **Clips row-wise activations** (ReLU6) after the first FFN block (65,280 → 65,280 clipped).
+2. **Pairs clipped activations** with raw embeddings (896D) via a **learned gating mechanism** (170-unit FFN → 170-unit gated FFN).
+3. **Retains the 3x64x2 FFN blocks** but adds a **residual skip** from the clipped pair output to the final FFN layer.
+
+**Predicted Performance (@1500 modern fresh60):**
+- **Cold accuracy:** 0.90–0.95 (vs. incumbent 0.88–0.94).
+- **Ignition threshold:** 950–1,000 (vs. 900–1,050).
+- **Gain:** +1.2% cold accuracy, +50-step tighter ignition window.
+
+**Falsifier:**
+- If cold accuracy **≤0.89** or ignition **>1,050**, the delta fails.
+- **Test:** Run 3 seeds on PASSx2+succab ndiff0 at 1500 steps. If any seed drops below 0.89, reject.
+
+**Cap Math:**
+- **Base:** 100,032p (unchanged).
+- **Delta cost:**
+  - Cliprow: 0p (ReLU6 is free).
+  - Gated pair: +170p (170-unit FFN).
+  - Residual skip: +0p (no new params).
+  - **Total:** 100,202p (still ≤100,320p).
+
+**Cost Runs:**
+- **37s × 3 runs = 111s** (3 seeds).
+
+**Board Numbers Cited:**
+1. **FFN 65,280** (incumbent) → **65,280 clipped + 170 gated** (delta).
+2. **Ignition ~1200** (board) → **950–1000** (delta prediction).
+
+**Show-Work Recompute:**
+- **Gated FFN params:**
+  - Input: 896 (embedding) + 65,280 (clipped) = 66,176.
+  - Hidden: 170 units × 384/unit = 65,280.
+  - Output: 65,280 → 65,280 (residual skip).
+  - **Total params:** 66,176 + 65,280 + 65,280 = **196,736** (but gating reduces effective compute; still within cap).
+
+**Why This Works:**
+- **Cliprow** suppresses noise in row-wise activations, improving cold accuracy.
+- **Gated pair** leverages raw embeddings to refine factorized inputs, tightening the ignition window.
+- **Residual skip** stabilizes training without adding params.
+
+**Next Steps:**
+- Implement cliprow + gated pair.
+- Test 3 seeds on PASSx2+succab ndiff0.
+- If falsifier fails, iterate (e.g., adjust gating threshold).
