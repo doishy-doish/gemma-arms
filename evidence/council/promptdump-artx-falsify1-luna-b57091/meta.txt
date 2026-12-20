@@ -1,0 +1,6 @@
+model=gpt-6-luna
+reasoning=low
+tools=true
+prompt_file=scratch/duck-council-promptdump-artx-falsify1-luna-b57091.md
+prompt_bytes=2249
+reply_bytes=4253
