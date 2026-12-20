@@ -1,0 +1,11 @@
+Proposed change: pair-token format (D4)
+Replace the four separate digit tokens (a_hi, a_lo, b_hi, b_lo) with two pair tokens — one per factor — drawn from a 100-value digit-pair vocabulary (00–99). Format becomes NL op PAIR_A PAIR_B = d1 d2 d3. Vocabulary V goes 13 → 112, but the embedding table only grows by 98 × 64 = 6,272 params, keeping the model at ~106,304 — over cap by ~6.3K. To stay within 100,032, drop the per-block LN affine (2×64 = 128 params is negligible; the real save is shrinking d_model from 64→63 or trimming one FFN row). Realistic fit: reduce the output-embedding tie or shave 6,272 from the FFN hidden dim (e.g. 128→120 saves 512 per FFN; need ~12 FFN rows or a 63-dim embedding). Cleanest: d_model 64→62 saves 2×62×62×2 (attn QKV+O) + 2×62×128×2 (FFN) ≈ 38,528, more than enough; re-add 32,256 as extra FFN width.
+Metric	Baseline (board)	Predicted (pair-token)
+Ignition steps	~1,200	~500–700
+cold@1500 rate	0.8	1.0
+cold@1500 median	52	56–58
+warm@1500	5/5, med 58, popsd 1.85	5/5, med 58, popsd ≤1
+Mechanism. With separate digit tokens the model must learn carry propagation across positions (tens-of-a × units-of-b → ones, carry → tens, etc.) in a 4-token input. The dead-mul carry probe (R² 0.224 for d0-decode, −0.114 for p0/c1-encode) shows the carry channel is the bottleneck. Pair-token collapses each factor into one symbol; the model sees "multiply PAIR_A × PAIR_B" as a lookup over 10,000 factor pairs projected into 3 output digits — structurally identical to addition (solved, wave2 rate 0.79) but with a 100×100 table instead of 10×10. The 1,200-step ignition is largely the model discovering the carry structure; pair-token removes that discovery cost.
+Falsifier. If cold@1500 rate ≤ 0.8 AND median ≤ 52 (i.e. no better than baseline) after restoring e15ad110 and applying pair-token with the same modern recipe, the hypothesis is dead: the bottleneck is not input tokenization but capacity in the FFN/attn to hold the 10K-pair mapping.
+Cost. 2,000 steps × 3 seeds = 6,000 steps ≈ 3 × 37 s ≈ 111 s on GH. One run per seed, fresh60 eval at 1,500 and 3,000.
+Board numbers cited: ignition ~1,200; cold@1500 rate 0.8 / med 52; dead-mul carry probe R² 0.224; addition wave2 rate 0.79; V=13, per-block LN 2×64.
