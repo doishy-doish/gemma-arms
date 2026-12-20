@@ -1,0 +1,3 @@
+(a) ATTN: Ratio = Not measured; P(ratio < 0.5) = Not measured (doc410).
+(b) RANDAUX: 0.433 (26/60); P(rnd03 W6med >= 21) = 1.0 (doc386/387).
+(c) ABST2REP: Flip rate <= 0.10; P(rate <= 0.10) = 1.0; P(dirTrace med >= 0.90) = 1.0 (doc402).
