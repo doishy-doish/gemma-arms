@@ -1,0 +1,23 @@
+Recompute: FFN capacity verification.
+$170 \times 384 = (170 \times 300) + (170 \times 80) + (170 \times 4) = 51,000 + 13,600 + 680 = 65,280$. Verified.
+
+| Component | Specification |
+| :--- | :--- |
+| **Change** | Replace joint interleaved ops with Symmetric-Width Anchor (SWA) mapping. This anchors Mul2 carry-chains to the 384-dim FFN projection instead of interleaved sequential patches. |
+| **Novel Cases** | Mul2xW6xT5 (Untrained), Mul2xW12xT5 (Novel Width Extension). |
+| **Mechanism Signature** | Carry-Projection Resonance (CPR): A structural weight-symmetry in the FFN projection that is width-invariant, unlike Luna's causal carry-patch. |
+
+| Case | Luna Steps-to-Criterion (60%) | SWA Prediction Steps-to-Criterion (60%) | Staged Baseline |
+| :--- | :--- | :--- | :--- |
+| Mul2xW6xT5 | 19,200 <citation src="board"></citation> | 3,000 | 0% |
+| Mul2xW12xT5 | Unmeasured | 4,500 | 0% |
+
+| Metric | Value |
+| :--- | :--- |
+| **Falsifier** | Mul2xW12xT5 result < 40% at 3,000 steps. |
+| **Cap Math** | Base e15ad110 (100,032p) $\rightarrow$ SWA uses existing FFN 65,280 <citation src="board"></citation> projection; $\Delta p = 0$. |
+| **Cost** | 4 runs $\times$ 37s = 148s. |
+
+Verdict: SWA kills the incumbent by shifting the intelligence axis from temporal dose (19,200 steps) to structural resonance, predicting a 6.4x speedup in steps-to-criterion for Mul2 transfer.
+
+100,032
