@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-intel4-braveauto-pkdl6k.md
+prompt_bytes=2061
+reply_bytes=2583
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,text_start,text_delta,text_stop,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"CAP 100,032 ROLE: CHALLENGER intel4(final). Tables>=40%. Verdicts LAST. VERIFY=board. GOAL: SMARTER — NEVER-GIVEN conclusion in FEWER steps/bits. Same-task=MEMORY=0/neg. Novel cases + steps-to-criterion UNTRAINED + signature indep of score AND not directly trained. SCORING: chair post-verification. Lose: false premises, invented numbers/dims/cells, undefined metrics, circular signatures, hedged falsifiers, n<3/arm, wrong cap/cost, self-points. Immediate: luna leads 26 NOW. This is the final round — only a validated NEW angle or a true-premise kill of the incumbent scores. STANDINGS: luna26 haiku12 brave-auto0(wt capped) gemma-17. INCUMBENT (luna intel3): joint curriculum + per-column carry-transition loss (swap removed); train transition where width/format separate;","is_navigational":false},"web":{"type":"search","results":[{"title":"B4-CHAL-001 — Independent Adversarial Challenger Execution Loop ...","url":"https://g
