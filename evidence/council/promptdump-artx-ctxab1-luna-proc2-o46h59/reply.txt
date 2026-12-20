@@ -1,0 +1,11 @@
+| Test element | Preregistered specification | Dose/configuration/scope |
+|---|---|---|
+| Holdout | Test the width–format combination; verify neither that combination nor its examples appeared in training, while each component was seen separately. | Exact widths, formats, and dataset split: **UNDEFINED**. |
+| Joint curriculum | Train the components separately, then evaluate on the unseen combination. | Training steps and all other training settings: **UNDEFINED**; specify before the run. |
+| Controls | Include a staged control and a same-task control; match other settings where possible and record any differences. | Exact control schedules/configurations: **UNDEFINED**; specify before the run. |
+| Endpoint | Evaluate every 100 steps through step 1500. Define score as correct items divided by attempted items on a fixed holdout; criterion is at least 60%. Steps-to-criterion is the first sampled step meeting it. | Evaluation set size: **UNDEFINED**; freeze set and scoring procedure before results. |
+| Reporting | Report score at each checkpoint and steps-to-criterion; if threshold is never reached, report “not reached by 1500.” | Scope: this holdout and these runs only; no broader generalization claim. |
+
+**Prediction (not observed result):** Fail to reach 60% by step 1500. Board evidence: modern transfer is negative at 1500; the cited fresh-60 ignition result is 52–58, below threshold. Neither establishes the joint-curriculum outcome.
+
+**Verdict — PREDICTION: FAIL by 1500; width/format cells remain UNDEFINED. CAP 100,032**
