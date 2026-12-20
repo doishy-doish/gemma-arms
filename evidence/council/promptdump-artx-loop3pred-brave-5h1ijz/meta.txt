@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop3pred-brave-5h1ijz.md
+prompt_bytes=1492
+reply_bytes=1249
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"CAP ≤100,032 params (E64 H2 D32 F170 V13) · PASSBAR median ≥36/60 exact, n≥5 seeds, dose/config/scope on every claim. Predict-first round LOOP3: NUMBERS per experiment (median fresh60 exact, P(median≥36)). UNDEFINED beats invented cells. STANDINGS (chair-scored): loop1 chair best; loop2 gemma best (T5 trace-ignition call; chair arm-generalization wrong). Mistral suspended absent. BOARD LOOP2 MEASURED (base v2, modern recipe): @10000x5seeds — T2 carry-trace W4med59 W5med59 **W6med0** (max1); T5 trace W4med59 W5med53 **W6 0/5 seeds**; T1 plain W4med5/W5med50 W6med5(max11); T4 LSD all-zero. S3@3000 slow-seeds: ctl/wd0.1/ws0.1 all med0 (rescue effects do NOT transfer tasks). M2@30000→opw3 zero-shot = 0/0/0 despite opw2","is_navigational":false},"web":{"type":"search","results":[{"title":"[LC-032A] 最终 NWPU-Crowd 独立训练及官方测试预测：共享×双头辅助四组严格对照 · Issue #118 · xinnan369/looped-transform · GitHub","url":"https://github.com/xinnan369
