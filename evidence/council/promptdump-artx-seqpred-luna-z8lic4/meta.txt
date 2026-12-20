@@ -1,0 +1,6 @@
+model=gpt-6-luna
+reasoning=low
+tools=true
+prompt_file=scratch/duck-council-promptdump-artx-seqpred-luna-z8lic4.md
+prompt_bytes=1603
+reply_bytes=834

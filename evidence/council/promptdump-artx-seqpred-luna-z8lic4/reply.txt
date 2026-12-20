@@ -1,0 +1,5 @@
+PASSBAR: (a) predicted median paired ignition-step ratio warm/cold **0.80**; (b) **0.20**; (c) **not numerically specified**—“fresh60” has no definition or scale in the prompt; (d) **0.45**; (e) stage1-ignited **0.70**, stage1-unignited **1.00** (the latter is highly tentative, with few expected paired seeds). **CAP 100,032 HARD; unchanged.**
+
+These are forecasts, not measured board values. I’d bet on **shared-feature better initialization**, not established meta-abstraction; the two-task setup cannot distinguish them.
+
+For (a) and (e), count only seeds that ignite by 30,000 in **both** arms; don’t substitute 30,000 for a censored time. Report censored seeds and paired counts alongside the ratios. For (d), use all five seeds as the denominator, with warm seeds censored at 30,000 not counted as having ignited by the cutoff.
