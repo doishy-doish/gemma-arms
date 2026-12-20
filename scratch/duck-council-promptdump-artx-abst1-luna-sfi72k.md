@@ -1,0 +1,9 @@
+PASSBAR: (a) "learned to abstract" vs "memorized an abstraction" — falsifiable HERE or not? (b) criterion or impossibility argument; (c) apply to the 4 board facts below, what each hypothesis predicts; (d) ONE feasible discriminator (trainer-feasible, <=100,032 params) w/ signature+falsifier, OR best proxy set + what it licenses claiming; (e) evidence that would change YOUR mind. Psychology/philosophy only as mechanism, named. No invented numbers. CAP 100,032 HARD.
+
+BOARD (chair-verified): HALT-R tiny LM, T5 carryCols-trace addition @10000 steps, ignition bimodal by seed, @1500 dose-bound. Training EXCLUDES carry-chain>=3 (--holdcarry3, redraw guard, leak~1e-8, disjoint eval seeds): ignited seeds solve unseen chain>=3 med .962 batch1 / .885 fresh-seed replication. SAME weights: W6 (one wider width) = 0/60. Training max chain1 (--holdcarry2): chain2 med .275, chain3+ 0. Width cliff invariant: dose 100k, 3 trained widths (->W7=0), loop passes, qk all fail width transfer; cross-op zero-shot 0/25; single format/arm tested only. Doc333: block0 carry code linearly decodable, decays across loop passes R2 .41-.48 -> .13-.39. Pending test: 0-param carry-patch (persistence vs readout-access unresolved).
+
+USER QUESTION (core verbatim): "how do i know if it memorised abstraction, or learned abstraction is itself an abstract concept... it fails in other topics so it's only abstracting in one thing." Chair adds the regress: any test for abstraction presupposes a criterion of abstraction — guard against circularity.
+
+Note the live options seats must confront: (i) distinction is behavioral-equivalence-undecidable without interventions; (ii) "memorized abstraction" = compiled procedure w/ frozen slots (width-bound) — spectrum, not binary; (iii) abstraction is a relation training-distribution/test-distribution, not a trait — single-domain success may be full abstraction RELATIVE to that axis.
+
+PASSBAR as line 1. CAP 100,032 HARD.
