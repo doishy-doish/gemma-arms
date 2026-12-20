@@ -1,0 +1,48 @@
+| Field | Delta vs D5 (tie head, widen FFN) |
+|---|---|
+| **Change** | **Tie the output head to the input embedding** (13 output rows reuse 13 of the 14 embedding rows), then spend the freed 832 params on **+2 FFN hidden units** (170 → 172). Nothing else in D5 changes. |
+| **Predicted effect @1500, modern fresh60** | **Ignited count 53–58/60**, roughly the same band as D5's 52–58/60. Ignition step stays **900–1050**. Cold@1500 rate **.88–.94**, versus D5's .85–.92. The expected gain is small and may fall inside noise. |
+| **Falsifier (pre-registered)** | **Kill the delta** if the paired median difference in fresh60 ignited (delta minus D5, same 5 seeds) is **≤ 0**, or if cold@1500 rate is **< .85**. Both thresholds are measured at 1500 steps, which fixes the falsifier@1500 vs cost@2000 mismatch flagged for D5. |
+| **Cap math to 100,032** | **99,968 total (64 headroom)**. Details below. |
+| **Cost** | **10 runs × 37 s = 370 s (≈6.2 min)**: 5 seeds for D5, 5 seeds for the delta, same seeds and 1500 steps. |
+
+## Cap math (checked twice)
+
+The board's split is emb 896 + head 832 + LN 256 = 1,984 remainder. Working backwards, 896 = 14 × 64 (14 input tokens: 10 digits + 4 specials) and 832 = 13 × 64 (13 output tokens: 10 digits + 3 specials). That makes the head exactly the size of 13 embedding rows, which is why tying is clean. The one unused input row (the fourth special) stays as is.
+
+The FFN unit cost is **384 params per hidden unit**. This matches a gated FFN (3 matrices of d=64 per unit) across 2 blocks: 3 × 64 × 2 = 384. So D5's FFN is 65,280 / 384 = **170 units**.
+
+| Component | D5 (board) | Delta |
+|---|---|---|
+| Input embedding | 896 | 896 |
+| Output head | 832 | 0 (tied to embedding rows) |
+| LayerNorm | 256 | 256 |
+| Attention | 32,768 | 32,768 |
+| FFN | 65,280 (170 units) | 66,048 (172 units × 384) |
+| **Total** | **100,032** | **99,968** |
+
+Check: 896 + 256 + 32,768 + 66,048 = 99,968. Headroom is 100,032 − 99,968 = **64 params**, which I leave unused rather than fitting an odd add-on.
+
+## Recomputed board quantity
+
+I recomputed the D5 budget identity, since the board flagged its FFN trim arithmetic as off:
+
+- 65,280 + 32,768 + 1,984 = 100,032 ✓
+- 1,984 = 896 + 832 + 256 ✓
+- 65,280 ÷ 384 = 170 exactly (384 × 170 = 65,280) ✓
+
+So D5's FFN sizing is internally consistent at 384 per unit. The trim problem is in how D5 allocated the remainder, not in the unit cost. Freeing the 832 head params is what makes a clean +2 unit step possible; 832 alone doesn't divide into whole units (832 / 384 ≈ 2.17).
+
+## Why this is a different angle
+
+D5 spends its budget on input structure (factorized pair input, extra specials) and leaves the output path untouched. The delta instead reallocates parameters from the output path to capacity in the FFN. It is also testable on the same board metric, so the result is a paired comparison and not a new story.
+
+Expected effect size is small. With 5 seeds, I can only reliably detect a median gap of roughly 3–4 fresh60 ignitions. Calibrated forecast: about **60%** the delta lands within D5's band with no clear separation, about **25%** a clear gain of at least +3 median ignitions, and about **15%** a loss.
+
+## If the delta is killed
+
+Replacement test at the same cap and the same 10-run budget: **cliprow** on the untied head (keep the 832 params). This tests the board's open item directly, since cliprow was never measured and changes gradient flow on the output side, not the capacity side.
+
+## Verdict
+
+**Delta: tie head to embedding, +2 FFN units. Cap 99,968 of 100,032 (64 headroom). Cost 10 runs × 37 s = 370 s. Kill if paired median fresh60 ignited ≤ 0 or cold@1500 < .85. This is a prediction and has not been measured.**
