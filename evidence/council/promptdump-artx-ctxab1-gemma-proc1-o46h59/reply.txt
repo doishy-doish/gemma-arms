@@ -1,0 +1,14 @@
+Criterion: Total Params $\le$ 100,032.
+Metric: Mul2 `rate` (cold@1500).
+Cells: FFN, rate, Probe d0.
+
+| Element | Control | Test | Dose/Config/Scope |
+| :--- | :--- | :--- | :--- |
+| FFN | 170x384 | 172x384 | Config |
+| Params | 65,280 | 66,048 | Dose |
+| Rate | .8 | $\Delta$ rate | Scope |
+| Signature | Probe d0 .224 | Probe d0 | Dose |
+
+PREDICTION: Falsified. Transfer NEG@1500 suggests that minimal unit expansion in the FFN does not overcome the cold-start rate bottleneck.
+
+Verdict: Falsified.
