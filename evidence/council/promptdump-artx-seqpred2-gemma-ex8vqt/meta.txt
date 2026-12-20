@@ -1,0 +1,6 @@
+model=tinfoil/gemma4-31b
+reasoning=low
+tools=true
+prompt_file=scratch/duck-council-promptdump-artx-seqpred2-gemma-ex8vqt.md
+prompt_bytes=1424
+reply_bytes=70
