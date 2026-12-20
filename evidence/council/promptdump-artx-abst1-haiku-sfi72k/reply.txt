@@ -1,0 +1,44 @@
+**PASSBAR**
+
+**Yes, the distinction is falsifiable, but only with interventions and a named generalization axis. Accuracy on any fixed test set cannot settle it.** The board already shows the abstraction is real along the chain-length axis and absent along width and operation, so the useful question is which axis a claim covers.
+
+## (a) Is the distinction falsifiable here?
+
+Behavioral equivalence is the problem. For any finite set of input-output pairs, many different mechanisms produce identical outputs, so "memorized" and "learned" predict the same accuracy on in-distribution tests. Marr's levels of analysis (computational, algorithmic, implementational) name the gap: two systems can share a computational-level mapping while differing at the algorithmic level. Interventions reach the algorithmic level. If the model carries a variable it actually uses, setting that variable should change outputs in the way the carry rule predicts, including on inputs it never trained on. If it stores a compiled procedure, patching the same site should produce effects tied to the trained positions or widths.
+
+## (b) Criterion or impossibility?
+
+The regress is avoidable if the criterion is external to the model. The task specification defines the invariant: the carry is a function of the two digits and the incoming carry, independent of surface format. "Abstraction" then means that the model's internal variable tracks that external variable under interventions across a declared distribution. The reference is the algorithm, not the model's behavior, so the test is not circular.
+
+The impossibility argument is Goodman's underdetermination point: finite data fits many generalizations, so without a declared axis no behavioral record picks out "the" abstraction. That is why the criterion has to name an axis in advance. Unrelativized abstraction is not a well-defined target.
+
+## (c) The four board facts against three hypotheses
+
+Hypotheses: **H-L** (general learned abstraction), **H-M** (memorized compiled procedure with width-bound slots), **H-R** (abstraction relative to the chain-length axis only).
+
+| Board fact | H-L predicts | H-M predicts | H-R predicts | What it actually does |
+|---|---|---|---|---|
+| Ignition bimodal by seed | Some seeds find a general solution, others get stuck | Same bimodality, from different compiled basins | Same | Shows the data underdetermines the solution. It does not decide the type. |
+| Held-out chain≥3 solved (med .962 / .885 on fresh seeds) | Solved | Solved only if the procedure is length-general through loop recurrence | Solved | Rules out pure lookup of trained chain lengths. It does not distinguish a length-general compiled procedure from a general variable. |
+| Width cliff (W6 0/60, W7 0, dose 100k) | Transfers across width, since a width-invariant variable should not depend on width | Fails | Fails at the width boundary | Strong evidence against unrestricted H-L. Consistent with H-M on the width axis. |
+| Cross-op 0/25, carry decodable but decaying across loop passes (R2 .41–.48 → .13–.39) | Transfers if the carry concept is shared; carry persists | Fails across ops; carry degrades as the procedure is not maintained | Fails on the op axis | Points to a decodable correlate that is not clearly maintained. Single format and single arm limit the claim. |
+
+Read together, the chain≥3 result is the strongest evidence and is real. The width and op failures bound it. "Learned abstraction" is therefore supported only for chain length, in this format, at these widths.
+
+## (d) One feasible discriminator
+
+**The carry-patch test at each loop pass, using existing weights and adding zero parameters.** Take pairs of held-out chain≥3 inputs that differ only in the incoming carry. Patch the carry direction from the carry=1 run into the carry=0 run at pass k, and measure whether the predicted digit flips at the predicted positions.
+
+- **Signature of a causally used carry variable:** patched outputs flip at the rule-predicted positions on held-out chain≥3 inputs, at a rate fixed in advance in a preregistered criterion. Repeating this across passes shows whether the variable persists or is only read out at one pass.
+- **Falsifiers:** (1) flips appear only on trained chain lengths, which indicates memorization; (2) flips occur but not at predicted positions, which indicates a correlate; (3) no flips despite decodability, which indicates readout-only access. Pattern (3) with decay across passes would resolve the pending persistence-versus-readout question in the direction of readout-only.
+
+**What it licenses if it passes:** a causally used carry variable along the chain-length axis, for this format, at these widths. It does not license "the model abstracts." **If it fails or is not run:** the only licensed claim is that chain≥3 generalization holds on this axis with the observed width and op boundaries, with no mechanism claim.
+
+## (e) Evidence that would change my mind
+
+- Patching fails on held-out chain≥3 while the carry remains decodable at every pass. I would move to a decoded-correlate reading.
+- The chain≥3 result disappears under a different redraw-guarded eval set or a stricter leak check. The axis claim would weaken.
+- The chain≥3 result holds only for one digit format. That would make it format-bound, not axis-general.
+- Width transfer appears after a change to the training recipe that does not alter the width itself. That would suggest the cliff is a training artifact, not a fixed slot binding.
+
+I have not independently checked the board values; I took them as stated.
