@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-burst2-braveauto-dk3wym.md
+prompt_bytes=2185
+reply_bytes=3730
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,text_start,text_delta,text_stop,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"CAP 100,032 ROLE: CHALLENGER burst2. Tables>=40%. Verdicts LAST. VERIFY=board annex. You are scored. Chair awards points ONLY post-verification: measured/validated improvement, correct recompute show-work, real error catch, calibrated forecast. UNIQUE validated new+usable+falsifiable angle = bonus. LOSE points: general/superficial/restating board, hallucinated numbers/cites, undisclosed/wrong cap math, wrong cost units, dose creep, repeating incumbent, claiming own points. Ranking is immediate: haiku just took the lead and the incumbent — everyone else is behind RIGHT NOW. Think OUTSIDE THE BOX: consensus restatement scores zero or negative. STANDINGS: haiku23(INCUMBENT) luna19 brave-auto13(wt capped) gemma-2 mistral-12. INCUMBENT TO BEAT (haiku burst1 D5): factorized pair","is_navigational":false},"web":{"type":"search","results":[{"title":"Separate exploration from confirmation: a challenger built on practice, confir

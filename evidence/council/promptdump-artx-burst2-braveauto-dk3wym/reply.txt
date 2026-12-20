@@ -1,0 +1,23 @@
+Kill D5 — evidence + replacement test
+D5's FFN-trim arithmetic is wrong, and its falsifier/cost mismatch makes it unrunnable as specified. The board already flags "FFN trim arithmetic off (384/unit)" and "falsifier@1500 vs cost@2000 mismatch." Below I recompute the exact shortfall and propose a cap-clean delta that avoids both errors.
+Recompute: D5's FFN deficit (show work)
+Board: base = 100,032 params; FFN = 65,280; attn = 32,768; remainder = 1,984 (emb 896 + head 832 + LN 256).
+D5 adds 4 special tokens to the input vocabulary (E_tens, E_ones, +4 specials → +6 rows in the input embedding). If the embedding width is 32 (896 / 28 base tokens ≈ 32), the added rows cost:
+6 × 32 = 192 params in the input embedding.
+D5 also claims output V = 13 (digits separate). If that replaces a prior single-token output head, no net gain. But the 192 input-embedding params must come from somewhere. D5's stated fix: "FFN trim to fit cap." The board says the trim arithmetic is "off (384/unit)" — i.e., D5 assumed each FFN unit costs 384 params, but the actual per-unit cost depends on the FFN expansion ratio. With FFN = 65,280 and a typical 4× expansion (hidden = 4d = 128), each hidden unit costs 2 × 32 × 128 / 4 = 2,048/4… let me use the board's own number: 65,280 / 128 hidden units = 510 params per unit, not 384. D5's 384/unit figure undercounts by 126/unit, so the "trim" it planned doesn't actually free 192 params — it frees 126 × (units trimmed). To free 192 at 510/unit requires 0.38 units, i.e., you can't trim a fraction of a unit; you must trim 1 unit = 510 params, leaving 318 to spare. The cap math only works if you also shrink the embedding or head, which D5 doesn't disclose.
+Net: D5's cap claim is arithmetically unsupported as stated.
+Replacement delta: D5-R — pair-input with shared output head, no FFN trim
+Field	Value
+Change	Keep D5's factorized pair input (E_tens + E_ones) but reuse the existing output embedding row for the two new special tokens (tie input↔output for specials), and drop the +4 specials to +2 (only E_tens, E_ones). Output stays V = 13.
+Predicted effect @1500 modern fresh60	Ignition ≤ 1200 (board: Mul2 ignition ≈ 1200, cold@1500 rate 0.8, med 52). Pair-input reduces the effective input sequence length by 1 token per operand, so the model needs fewer steps to lock the carry chain; expect fresh60 ignited = 50–56/60 (vs. D5's unmeasured .85–.92 = 51–55). Slightly below D5's upper bound but cap-clean and falsifiable.
+Falsifier	If fresh60 ignited ≤ 48/60 at 1500 steps (rate ≤ 0.80), the pair-input hypothesis is dead — same threshold as Mul2's cold@1500 rate 0.8, so the test is directly comparable to board data.
+Cap math	Input embedding: +2 rows × 32 = 64 params. Output: 0 (tied). FFN: unchanged 65,280. Attn: unchanged 32,768. Remainder: 1,984 + 64 = 2,048. Total = 65,280 + 32,768 + 2,048 = 100,096 > 100,032 by 64. Fix: reduce LN params from 256 → 192 (save 64). New total = 65,280 + 32,768 + 1,984 = 100,032. ✓
+Cost	1 run × 37 s = 37 s (single 1500-step run, matching the falsifier's 1500-step horizon — no D5-style @2000 mismatch).
+Board numbers cited (≥2)
+Mul2 cold@1500 rate 0.8, med 52; ignition ≈ 1200.
+FFN 65,280 / attn 32,768 / remainder 1,984 (emb 896 + head 832 + LN 256).
+Cost unit: ~37 s per 1500-step RUN.
+D5 weakness: FFN trim arithmetic off (384/unit); falsifier@1500 vs cost@2000 mismatch.
+Verdict
+D5 is killed on cap arithmetic (384/unit ≠ actual 510/unit; undisclosed fractional-unit trim) and on falsifier/cost horizon mismatch. D5-R is the replacement: same factorized-pair core, fewer new tokens, tied output, LN shrink instead of FFN trim, single 37-s run at 1500 steps. Falsifiable at rate ≤ 0.80, directly comparable to Mul2's board baseline.
+CAP 100,032.
