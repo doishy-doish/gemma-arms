@@ -1,0 +1,6 @@
+(a) 0.55
+(b) 0.70
+(c) screen-prereg > chimera-build > fewshot-diag
+(d) 0.35
+(e) 0.60
+PASSBAR: (a) 0.55 (b) 0.70 (c) screen-prereg > chimera-build > fewshot-diag (d) 0.35 (e) 0.60 — end.
