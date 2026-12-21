@@ -1,0 +1,4 @@
+(a) Localisation R2 (W6) + 100 + $\ge .20$ + 20 + .12
+(b) Width P $\ge 36$ + 100 + $\ge .25$ + 20 + .15
+(c) Efficiency (bits/$10^4$ params) + $10^4$ + $\ge 5.5$ + 10 + 4.8
+(d) Composition (ii) + 60 + $\ge 20/60$ + 5 + .20
