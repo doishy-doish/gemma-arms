@@ -1,0 +1,6 @@
+(a) 0.75
+(b) 0.85
+(c) screen-prereg > chimera-build > fewshot-diag
+(d) 0.35
+(e) 0.80
+PASSBAR: (a) number (b) number (c) ranking (d) number (e) number — end.
