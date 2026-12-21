@@ -1,0 +1,6 @@
+PASSBAR:
+(a) **P(holds)=0.55**. These are judgment estimates from your summary, not measured values. The quantifier "any positional scheme" is what keeps this below 0.7.
+(b) **P(any scale >=36)=0.10**, matching the chair estimate P(>=36)=.10.
+(c) Rank: **1. C1 signed-digit, P(W6med>=36 n=5)=0.12**; **2. C10 RNS, P=0.10**; **3. C4a POSCOUP-flip, P=0.08**. These mirror your bank priors, so they are not independent evidence.
+(d) **P=0.05**. The DFST result depends on an unbounded external environment, which your on-device regime lacks. **C1 bank move now: NO**. Keep C1 on its existing Barriers-TC0 signpost obligation.
+(e) **P=0.10** for a missed primary non-English result moving a bank by at least .05. Unsearched deep indexes (CNKI, CiNii, eLibrary) are the main gap. **Strongest counter to regime-law: "the width cliff is a training-distribution artifact, not a positional-scheme limit,"** supported by Cho's wide-train result (train <=30 digits, generalizes to 200 digits).
