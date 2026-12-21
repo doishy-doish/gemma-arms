@@ -1,0 +1,12 @@
+(a) Subjective priors: sincos-only passes parity and succab-identical ×5: **55%**. Schedule edit was the culprit: **75%**.
+
+(b) Ranked, speculative lossless candidates—each still requires the project’s trajectory-identity gate:
+1. **Remove redundant scalar reads/synchronizations** — **2–5%** saved; avoids host waits without changing training ops.
+2. **Cache invariant masks/indices** — **1–3%**; reuse identical values, with no changed arithmetic.
+3. **Defer nonessential logging/diagnostic formatting** — **1–2%**; leaves training computation and random draws untouched.
+
+(c) `both2` gated W6 median ≥36: **25%**. `both2` median exceeds `state2`: **60%**.
+
+(d) **1** steps-redo; **2** reladdr2; **3** memoriser-bits baseline; **4** coupling standalone; **5** steps-cut recipe test.
+
+(e) `addrSig` frame-only, κ=0, gated W6 median ≥18: **15%**.
