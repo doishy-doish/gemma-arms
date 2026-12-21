@@ -1,0 +1,1 @@
+PASSBAR: (a) 0+.000 (b) 0+.10 (c) C1,C10,C4+.12,.10,.08 (d) 0+no (e) 0+wide-train works
