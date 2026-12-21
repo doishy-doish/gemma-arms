@@ -1,0 +1,12 @@
+PASSBAR: answer (a)-(e) with a probability or ranking for each; anything not an (a)-(e) answer is ignored.
+Project HALT-R: 100,032-param tiny LM, receipt-verified. Combination axis solved zero-shot (.962/.885, carry-chain>=3 never trained). Width axis: W6=0/60 in every family tried; width = operand presentation digits (answer always width+1 digits, W5 training answers already reach 100000).
+Record (receipt-verified): per-width bits W4 .0299 / W5 .0032 / W6 2.844 / W7 5.238 / W8 6.628 tokens. Tfemit at W6: teacher-forced carry .9417, cin 1.000, digit .2944; free-run first errors digit 58/60, cin 0/60. R2b: removing block-0 carry direction at prompt positions only = 3.6% drop; everywhere = 100% drop (production is prompt-side). R3 slot removal seed9686: digit slot damage .9909, cin slot .0000, capture .991. REPLICATION (new): seed9687 healthy (plain 120/120) digit .5000, cin .0000, capture .50; seed9688 plain 88/120 excluded. Contrast transports, magnitude does not. Range wave closed: full width-6 training gave W6 coverage med58 but W7 med0 every cell. Memoriser (direct, no trace) never ignited: efficiency clause unmeasured.
+Queued raw-answers test (running, outcome unknown to you): seed9686 substrate, custom item 99999+1 presented at width5 (99999+00001=) and width6 (099999+000001=), plus standard W4-W8x60 raw generated strings (never captured before; receipts held counts only).
+(a) Your P(width5 presentation 99999+00001 exact) = ? Chair .70.
+(b) Your P(width6 presentation 099999+000001 exact) = ? Chair .05.
+(c) Your P(standard W6 raw first mismatch is a digit-slot token in >=80% of 60) = ? Chair .75.
+(d) Proposed minimum-dose teach: train only width6-presentation items with operands <100000 (leading zero, familiar magnitudes, all W6 codes present), test full W6 operands >=100000 never trained. Your P(gated median >=36/60) = ? Chair .35.
+(e) Rank top-2 readings (direction-only, no points): CODE-BINDING (digit emission bound to trained position codes; showing codes unlocks width) / SHELF-RECOMBINATION (capability = selection among trained fragments; wall = missing pieces; big models just have wider shelves) / DISTRIBUTED-REDUNDANCY (capture drop across seeds = backup copies; single-direction removal understates). Chair: CODE-BINDING > SHELF-RECOMBINATION > DISTRIBUTED-REDUNDANCY.
+Standings luna48/haiku42/gemma-37. (a)(b)(c) settle at rawans eval, (d) at proposed crossing build, (e) direction-only.
+Count 739.
+PASSBAR: (a)-(e) only; probabilities as decimals.
