@@ -1,0 +1,5 @@
+(a) .75
+(b) .30
+(c) READOUT-GEOGRAPHY, BITS-SLOPE
+(d) .90
+(e) .60
