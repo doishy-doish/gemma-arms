@@ -1,0 +1,6 @@
+(a) 0.10
+(b) 0.15
+(c) fewshot-prereg, per-width-bits, recombination-order, memoriser-bits
+(d) 0.227
+(e) 0.962
+PASSBAR: (a) 0.10 (b) 0.15 (c) fewshot-prereg, per-width-bits, recombination-order, memoriser-bits (d) 0.227 (e) 0.962 — end.
