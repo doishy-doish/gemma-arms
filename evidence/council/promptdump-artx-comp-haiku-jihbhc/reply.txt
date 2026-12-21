@@ -1,0 +1,29 @@
+I can give structured priors for all three items, but I can't verify the doc references, and the ITER2 results aren't in the prompt. The numbers below are my estimates from the facts you listed, not measured outcomes. I've used only denominators you stated, and I've marked where the prompt doesn't supply one.
+
+## Predictions
+
+| Item | Endpoint | Denominator | Falsifier | n | Prediction |
+|---|---|---|---|---|---|
+| (a) W5 composition test | Test exact-match median, intermediate ≥10000 | 60 items/seed | Any width-5 seed median ≥36 | 5 seeds | **Median ≈2/60 (plausible range 0–6)**; **P(median ≥36) ≈0.02** |
+| (a) Control (in-distribution) | Ignited items per seed | 60 items/seed | Median <44 on most seeds | 5 seeds | **P(control ≥44/60) ≈0.7**. If it fails, the composition result can't be interpreted. |
+| (b) Option A: carrybeta on T5 | W6 median ≥36 | 60 items (assumed, not stated) | Dose curve stays flat near the T1 plateau (16–28) | ≥5 seeds | **P ≈0.10** |
+| (b) Option B: learned blk1 attention bias | W6 median ≥36 | 60 items (assumed, not stated) | W6 median <18 with the bias applied | ≥5 seeds | **P ≈0.20** |
+| (b) Option C: poseff-clamp dose curve | W6 median ≥36 | 60 items (assumed, not stated) | Iter2 poseff36 screen fails (<18) | ≥5 seeds | **P ≈0.08** unconditional; higher only if iter2 screens positive |
+| (c) attntemp 0.5, W6 exact median | Exact-match median | Not stated in prompt | Median ≥ the 18 screen threshold | Seeds 9521–23 (3) | **Median ≈ 0.15 of items**, meaning a low count |
+| (c) poseff36, screen ≥18 | Pass/fail on the 18 threshold | Not stated in prompt | Screen fails | 3 seeds | **P(pass) ≈0.25** |
+
+## Ranking for ITER3
+
+**My pick is B, the learned blk1 attention bias.** It is the only option that targets the site your localisation identifies: carry R² goes from 0.938 at W4 to 0.128 at W6 at blk1. A and C act elsewhere or only through clamping. Carrybeta has already plateaued at 16–28 on T1 with no dose response, so A is the weakest option. Option C is the least informed by evidence until the iter2 clamp results are in.
+
+My ranking is B > C > A. Unconditionally, B and C are close, and both are low-probability.
+
+The posterior weights you gave (consumer-at-blk1 at .70, and the rest) are not calibrated by any evidence I can see, so I haven't used them as inputs. The predictions above rest on the stated localisation numbers and the carrybeta plateau.
+
+## What would change these
+
+- If the iter2 poseff36 screen passes at ≥18, I'd raise C's probability and reconsider the ranking.
+- If the composition control fails the 44/60 bar, I'd drop the (a) predictions as uninterpretable rather than evidence against composition.
+- I'd update on the actual ITER2 medians once you share them, including the denominator for the attntemp and poseff sweeps.
+
+I haven't factored in the scoring standings. They don't change the estimates above.
