@@ -1,0 +1,13 @@
+(a) W5 test exact median: endpoint 9, denominator 60, falsifier median $\neq 9$, n 5, numeric prediction 9.
+P(median $\ge 36$): endpoint 0.05, denominator 1, falsifier p $\neq 0.05$, n 1, numeric prediction 0.05.
+
+(b) Ranking: B > A > C.
+Option B: endpoint 0.45, denominator 1, falsifier p $\neq 0.45$, n 5, numeric prediction 0.45.
+Option A: endpoint 0.20, denominator 1, falsifier p $\neq 0.20$, n 5, numeric prediction 0.20.
+Option C: endpoint 0.10, denominator 1, falsifier p $\neq 0.10$, n 5, numeric prediction 0.10.
+Pick: B.
+
+(c) attntemp 0.5 median: endpoint 21, denominator 60, falsifier median $\neq 21$, n 3, numeric prediction 21.
+attntemp 0.5 P($\ge 18$ screen): endpoint 0.65, denominator 1, falsifier p $\neq 0.65$, n 3, numeric prediction 0.65.
+poseff 36 median: endpoint 24, denominator 60, falsifier median $\neq 24$, n 3, numeric prediction 24.
+poseff 36 P($\ge 18$ screen): endpoint 0.75, denominator 1, falsifier p $\neq 0.75$, n 3, numeric prediction 0.75.

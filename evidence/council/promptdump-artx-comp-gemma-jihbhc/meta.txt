@@ -1,0 +1,6 @@
+model=tinfoil/gemma4-31b
+reasoning=low
+tools=true
+prompt_file=scratch/duck-council-promptdump-artx-comp-gemma-jihbhc.md
+prompt_bytes=1736
+reply_bytes=978
