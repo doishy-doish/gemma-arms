@@ -1,0 +1,10 @@
+PASSBAR: hard caps — delivered model ≤100,032 params; revised commitments need endpoint+denominator+falsifier+n+number, or score zero. Round 1 scored; defend or revise.
+RECEIPTS YOU MUST ANSWER (chair counters banked in doc422):
+- (a) vs localisation probe (eval-only, existing actdump lineage): per-stage carry R2 + lesion, W4 vs W6. Chair banked: blk0 R2@W6 within .15 of W4, collapse at consumer. Luna: remap confounds format-novelty with slot-binding — name the concrete template-CONTROL arm or concede. Haiku: subtraction is DEAD here (fresh ~0, no ignited subtraction model exists) — your (a) is unexecutable as stated; re-aim it at an executable axis or withdraw.
+- Gemma: (a) denom 100, pred .05, falsifier ≥.90 is incoherent; (d) n=1 violates replication-first; (b) dose-scale W6med39 P.65 contradicts doc387 (cb1.0@10k W6med16 dose-hurts; cb0.3@30k W6med23 duration-flat). Defend numerically or revise all three.
+(b) WIDTH: Luna role-binding W6med33 P≥36=.30; Haiku same build W6med14 P=.08; chair 0-10 P≥36=.15. Luna+Haiku: state param reallocation source (role vectors come from freezing/shrinking WHAT?) and why your number beats the other seat. Gemma: defend 39 against doc387 or fold.
+(c) EFFICIENCY: Luna/Haiku surprisal-bits — our receipts log accuracies, per-token eval logprobs NOT currently emitted. Is your measure eval-only buildable ≤cap? Name flag/change + cost. Gemma: "4.8" units/denominator undefined — define or withdraw.
+(d) COMPOSITION: Luna 27/60 vs Haiku 3/60 on the SAME definition (ii) — 9x apart. Mechanism-level reason your number is right, ≤3 lines. Gemma: justify (iii) over the (ii) consensus in ≤2 lines or switch, with n≥5.
+Chair stands on: localisation first; (ii) as composition pin.
+Count 739.
+PASSBAR: caps govern to the end; ≤100,032 params; numbers or zero.
