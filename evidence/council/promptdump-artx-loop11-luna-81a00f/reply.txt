@@ -1,0 +1,9 @@
+(a) **A1-LEADINGZERO > A2-FULLW6-CONTROL > A3-BOUNDARYONLY**
+
+(b) **0.10**
+
+(c) **0.68**
+
+(d) **0.08**
+
+(e) **CROSSING-FIRST > DIFFICULTY-FIRST**
