@@ -1,0 +1,9 @@
+**(a)** 0.55
+
+**(b)** 0.40
+
+**(c)** 0.60
+
+**(d)** 1. cin-chain break; 2. autoregressive compounding
+
+**(e)** 0.25
