@@ -1,0 +1,5 @@
+PASSBAR: (a) abstain/abstain (b) abstain/abstain (c) abstain (d) abstain/abstain (e) abstain/abstain
+
+I can't give calibrated probabilities here. The run receipts, medians, seeds, and the W6/W7 splits aren't in this chat, and terms like "carrybeta," "teachtape," and "sidecar8" aren't defined anywhere I can check. Any P I wrote would be invented, and that would fail your falsifier requirement. For (c), I can't rank the four items without knowing their effect sizes or costs.
+
+If you paste the run outputs (dose, config, n, per-seed medians, and the W6 held-out results) and define the metrics, I can estimate each probability from that data and state the falsifier for each verdict. I can also reason through how to order the work if you tell me what each item costs and what it would unlock.
