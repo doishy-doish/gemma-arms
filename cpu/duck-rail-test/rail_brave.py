@@ -90,9 +90,15 @@ def clean_dom(text, prompt):
         idx = text.find(marker)
         if idx > 0:
             text = text[:idx]
-    p = prompt.strip().split("\n")[0]
+    ps = prompt.strip()
+    if ps and ps in text:
+        text = text.replace(ps, "\n", 1)
+    p = ps.split("\n")[0] if ps else ""
     if p and p in text:
         text = text.split(p, 1)[1]
+    plines = {l.strip() for l in prompt.splitlines() if len(l.strip()) > 12}
+    if plines:
+        text = "\n".join(l for l in text.splitlines() if l.strip() not in plines)
     lines = [l for l in text.splitlines() if l.strip()]
     chrome = {"Ask", "All", "Images", "News", "Videos", "Maps", "Goggles", "Show more", "Copy", "Try again", "Elaborate"}
     while lines and lines[0].strip() in chrome:
@@ -335,13 +341,14 @@ async def main():
             dom = ""
             try:
                 dom = await page.evaluate(
-                    """() => {
+                    """(head) => {
                       const sels = ['[class*=answer]', '[class*=message]', '[class*=prose]', 'main article', 'main section'];
                       let best = '';
                       for (const s of sels) {
                         for (const e of document.querySelectorAll(s)) {
                           if (e.closest('[class*=result i], [class*=web-result i], [id*=result i]')) continue;
                           const t = e.innerText || '';
+                          if (head && t.includes(head)) continue;
                           if (t.length > best.length && t.length < 30000) best = t;
                         }
                       }
@@ -349,15 +356,19 @@ async def main():
                         for (const e of document.querySelectorAll('main *')) {
                           if (e.closest('[class*=result i], [class*=web-result i], [id*=result i]')) continue;
                           const t = e.innerText || '';
+                          if (head && t.includes(head)) continue;
                           if (t.length > best.length && t.length < 30000) best = t;
                         }
                       }
-                      return best; }"""
+                      return best; }""",
+                    prompt.strip().split("\n")[0][:120]
                 )
             except Exception:
                 dom = ""
             dom_clean = clean_dom(dom, prompt)
-            cand = dom_clean if len(dom_clean) >= 40 else joined
+            plines_long = [l.strip() for l in prompt.splitlines() if len(l.strip()) > 40]
+            echo_like = any(pl in dom_clean for pl in plines_long)
+            cand = dom_clean if (len(dom_clean) >= 40 and not echo_like) else joined
             if cand and cand == last_text:
                 stable += 1
                 if stable >= 3 and len(cand) >= 40:
