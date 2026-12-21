@@ -1,0 +1,11 @@
+**(a) COMPOSITION(ii) — reaffirm low-tail forecast.** Endpoint: W5 test median and \(P(\text{median}\ge36)\). Denominator: five seeds; the event is at least 3 of 5 scores \(\ge36\). **Prediction:** median **3**; probability **0.02**. **Falsifier:** at least 3 of 5 scores reach 36. That would be a sharp miss, though one five-seed batch cannot by itself disprove a 2% forecast.
+
+**(b) ITER3BIAS, Option B — revise down.** Endpoint: best-dose W6 median, plus probability of any seed reaching 18 or 36. Denominator: five seeds per dose; “any” means at least 1 of 5. **Prediction:** median **0**; \(P(\text{any}\ge18)=\mathbf{0.12}\); \(P(\text{any}\ge36)=\mathbf{0.07}\). **Falsifier:** a nonzero W6 median, which would contradict the point prediction.
+
+**(c) Candidate ranking: C2 > C3 > C1.**
+
+- **C1:** Endpoint: W6 median \(\ge36\). Denominator: five seeds. **Prediction:** **0.10**. **Falsifier:** at least 3 of 5 scores reach 36.
+- **C2:** Endpoint: W4 median at clamp 96 \(\le50\). **Prediction:** **0.65**. **n/denominator:** not specified in the prompt, so I won’t invent one. **Falsifier:** the measured median is \(>50\).
+- **C3:** Endpoint: W6 median \(\ge18\). **Prediction:** **0.06**. **n/denominator:** not specified in the prompt. **Falsifier:** the measured median is \(\ge18\).
+
+**(d) Locality theorem:** **Hole:** finite local codes do not, by themselves, make the real-valued parameter and optimizer states finite; exact all-width coverage needs to include those states and transitions too. Endpoint: \(P(H1\ge0.90)\) after C2+C3+iter3bias are all null, and \(P(\text{W6 bits/token}>\text{W4 bits/token})\). **Predictions:** **0.78** and **0.35**, respectively. **n/denominator:** the prompt does not specify the C2/C3 sample sizes or a denominator for the posterior and bits/token comparison, so I’m not supplying one. **Falsifiers:** posterior \(H1<0.90\) after the stated nulls; or measured W6 bits/token \(\le\) W4.
