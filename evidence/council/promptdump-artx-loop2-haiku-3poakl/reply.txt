@@ -1,0 +1,1 @@
+PASSBAR: (a) P=0.35; enrichment-50 point med=10 (**no direct data**, estimate). (b) P=0.10; P(<=10)=0.40. (c) rank4=chimera-build (paperwork-first > priming-arm > joint-width > chimera-build). (d) P=0.25; P=0.20. (e) P=0.15; largest-risk word=proof.
