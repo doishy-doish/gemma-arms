@@ -1,0 +1,11 @@
+**(a) Ranking for first build:** **A1-LEADINGZERO > A2-FULLW6-CONTROL > A3-BOUNDARYONLY.** A1 is the only arm that tests the proposed cause directly: the model has the carry procedure, and the failure is in writing digits at unseen codes. A2 is mostly a control, since full W6 training already reaches median coverage of 58. A3 trains only a narrow boundary family, so it is the least likely to fill the digit-writing hole.
+
+**(b) P(extra loop passes at K=2,3,4 give W6 exact >0/60 at any K):** **0.20.** Extra passes can refine a carry procedure that already works, but the reported failure is at digit-writing for unseen codes, which more passes may not fix.
+
+**(c) P(A1 ignites with own-width exact >=44 on both seeds 9687 and 9688):** **0.40.** The seed split already seen (9687 digit damage .500 versus 9686 at .991) suggests the result is seed-sensitive, so clearing 44/60 on both seeds is less likely than not.
+
+**(d) P(A3 boundary-only unlocks full W6 with gated median >=36/60):** **0.10.** A boundary-only family covers a small slice of the W6 code space, so it is unlikely to produce a broad gated median.
+
+**(e) Next-build priority:** **CROSSING-FIRST (0.65) over DIFFICULTY-FIRST (0.35).** The crossing arms target the mechanism the receipts support, while the spend-more-steps cue is still untested.
+
+These are my estimates from the figures you provided, not verified results.
