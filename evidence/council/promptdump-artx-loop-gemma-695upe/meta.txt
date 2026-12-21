@@ -1,0 +1,6 @@
+model=tinfoil/gemma4-31b
+reasoning=low
+tools=true
+prompt_file=scratch/duck-council-promptdump-artx-loop-gemma-695upe.md
+prompt_bytes=1375
+reply_bytes=110
