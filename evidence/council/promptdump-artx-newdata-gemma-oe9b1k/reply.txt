@@ -1,0 +1,7 @@
+(a) Re-affirm. endpoint: W5_med/P_med36, denominator: 100/1, falsifier: med<3, n: 5, prediction: 3/.03.
+
+(b) Re-affirm. endpoint: W6_med/P_any18/P_36, denominator: 100/1/1, falsifier: med>0, n: 5, prediction: 0/.15/.10.
+
+(c) endpoint: P_C1/P_C3/P_C2, denominator: 1, falsifier: P_C1<.12, n: 5, prediction: .12/.08/.70. Rank: C1, C3, C2.
+
+(d) Hole: SGD rule-exactness ignores floating-point precision and non-deterministic convergence. endpoint: P_H1/P_W6bits, denominator: 1, falsifier: P_H1<.75, n: 1, prediction: .80/.70.
