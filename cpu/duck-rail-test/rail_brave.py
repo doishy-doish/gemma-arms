@@ -73,11 +73,22 @@ def parse_stream(body, prompt):
             continue
         if st in prompt or any(pl in st for pl in prompt_lines):
             continue
-        if s.startswith(out) and out:
+        if s in out:
+            continue
+        if out and out in s:
             out = s
-        elif out and s.startswith(out.strip()):
-            out = s
-        else:
+            continue
+        merged = False
+        for k in range(min(len(out), len(s)) - 1, 5, -1):
+            if out[-k:] == s[-k:]:
+                out = out[:-k] + s
+                merged = True
+                break
+            if out[-k:] == s[:k]:
+                out = out + s[k:]
+                merged = True
+                break
+        if not merged:
             out += s
     return out
 
