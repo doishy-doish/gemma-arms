@@ -1,0 +1,5 @@
+(a) 0.55  
+(b) 0.25  
+(c) 1. IGNITION-GATE; 2. READOUT-GEOGRAPHY  
+(d) 0.60  
+(e) 0.45
