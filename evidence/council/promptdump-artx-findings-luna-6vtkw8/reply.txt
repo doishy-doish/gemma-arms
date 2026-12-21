@@ -1,0 +1,1 @@
+PASSBAR: (a) point W6 median=0; P(holds)=1%; (b) point=0; P(any≥36)=10%; (c) C1 > C10 > C4a; P(W6med≥36, n=5): 12%, 10%, 8%; (d) P(DFST breaks cliff in-regime)=3%; C1 move: no; (e) P(missed primary non-English result moves a bank ≥.05)=10%; strongest counter: “small-range train≤5dig fails ALL schemes.”
