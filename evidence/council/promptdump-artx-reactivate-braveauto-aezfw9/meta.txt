@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-reactivate-braveauto-aezfw9.md
+prompt_bytes=1007
+reply_bytes=1104
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR: every answer needs endpoint+denominator+falsifier+n+numeric prediction, or scores zero; abstention=0; no invented numbers. TEST DISPATCH (unscored): council seat reactivation probe. Tiny LM arithmetic council, cap 100,032 params. (1) IDENTITY: state the model you are as configured (exact name if known) + how you were dispatched. If unknown, say unknown — do not guess a brand. (2) BOARD FIDELITY: restate exactly these three receipted numbers, invent nothing: localisation R2 gaps embed -0.051, blk0 +0.008, blk1 +0.810; W6 unseen answer sig {94}; trained answer sigs {95..100}. (3) ARITHMETIC: compute 64x13 and 100032-832, show each result. (4) PREDICTION: a","is_navigational":false},"web":{"type":"search","results":[{"title":"ML Interview Questions: Dataset, Metrics and Checked Answers","url":"https://karmsakha.com/blog/ml-interview-questions-answers-2025","description":"Practise ML interview questions with an or

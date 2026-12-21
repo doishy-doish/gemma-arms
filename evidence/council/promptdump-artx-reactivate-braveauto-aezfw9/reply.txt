@@ -1,0 +1,17 @@
+(1) IDENTITY: Unknown exact model name. Dispatched as the Brave Search Assistant via a web-search-grounded pipeline.
+(2) BOARD FIDELITY (restated verbatim):
+Localisation R² gaps: embed −0.051, blk0 +0.008, blk1 +0.810
+W6 unseen answer sig {94}
+Trained answer sigs {95..100}
+(3) ARITHMETIC:
+64 × 13 = 832
+100032 − 832 = 99200
+(4) PREDICTION:
+Field	Value
+Endpoint	median of 5 per-seed exact-match scores
+Denominator	60 width-6 problems
+n	5 seeds
+Numeric prediction	P(median ≥ 36) ≈ 0.001
+Reason	A 100 K-param model trained only on 4–5-digit arithmetic faces a distributional shift at width 6 (one extra digit → longer carry chain); per-seed scores of 36/60 (60 %) are implausible, so 3-of-5 seeds reaching that threshold is near-zero.
+Falsifier	Observed median across the 5 seeds ≥ 36 (i.e., at least 3 seeds individually score ≥ 36/60).
+Inference flag: the 0.001 is a qualitative judgment (effectively "won't happen"), not a calibrated estimate from a known distribution; no public dataset of 100 K-param width-4/5-trained models on width-6 exact-match benchmarks was found in search to anchor it tighter.
