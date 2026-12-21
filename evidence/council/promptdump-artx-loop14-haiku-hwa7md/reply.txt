@@ -1,0 +1,9 @@
+**(a)** EFFICIENCY-MEASURE > W8-DOSE-DESIGN > HALTING-FORMB
+
+**(b)** **0.22**
+
+**(c)** **0.30**
+
+**(d)** **0.04**
+
+**(e)** **MEASURE-FIRST** (efficiency) over W8-FIRST
