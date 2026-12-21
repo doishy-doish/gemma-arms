@@ -1,0 +1,5 @@
+(a) med=abstain; P=0 (abstain)
+(b) P=0 (abstain) / P=0 (abstain)
+(c) abstain
+(d) P=0 (abstain) / P=0 (abstain)
+(e) P=0 (abstain) / abstain
