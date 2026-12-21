@@ -1,0 +1,7 @@
+These are forecasts, not results. I’m treating “median” as the median of the per-seed exact counts; the prompt doesn’t specify the eval-item denominator for (b) or (c), so I won’t infer one.
+
+**(a) Composition(ii), W5:** Predict a test exact median of **3/60** and **P(median ≥36/60) = 0.02**, across **5 fresh seeds**. The prediction is falsified if the five-seed median is not 3/60; the low-performance forecast is especially falsified if the test median reaches 36/60. Treat the wave as validated only if the in-distribution control ignites at least **44/60**.
+
+**(b) ITER3 ranking:** **B > C > A.** For each option, the endpoint is whether a W6 per-seed median reaches 36 exact items; the evaluation-set size is not stated. My forecast probabilities across future runs are **B: 0.45; C: 0.30, conditional on a positive ITER2 clamp screen; A: 0.12**. Minimum planned replication: **n≥5 per option**. **Pick B**, the learned blk1 attention bias: it most directly targets the reported blk1 localization. This ranking is falsified if A or C beats B on the ≥36 endpoint in the comparison, or if B’s observed rate is inconsistent with its forecast.
+
+**(c) ITER2:** Predict **attntemp 0.5: exact median 0**; **poseff36: exact median 0**. Predict **P(median ≥18) = 0.05** for attntemp 0.5 and **0.10** for poseff36. Denominator: the existing eval set, whose item count is not given; replication is the stated **3 seeds (9521–23)**. Either ≥18 screen result falsifies the corresponding low-screen forecast; a nonzero exact median falsifies the exact-median point prediction.
