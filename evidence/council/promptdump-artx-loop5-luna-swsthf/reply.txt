@@ -1,0 +1,6 @@
+(a) 0.35
+(b) 0.25
+(c) per-width bits / few-shot prereg / recombination-order / memoriser-bits
+(d) 0.04
+(e) 0.85
+PASSBAR
