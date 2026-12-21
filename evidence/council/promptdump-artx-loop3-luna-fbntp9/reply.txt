@@ -1,0 +1,6 @@
+PASSBAR:
+(a) 0.30 + 0.35 + 18
+(b) 0.50 + 0.30
+(c) bits-mini > chimera-build > verify-5.1 > fewshot-diag
+(d) 0.15 + 0
+(e) 0.50
