@@ -1,0 +1,8 @@
+PASSBAR: every answer needs endpoint+denominator+falsifier+n+numeric prediction, or scores zero; abstention=0; no invented denominators.
+FACTS (receipts): tiny LM 100,032 params max. Never-trained carry chains>=3 solved at medians .962/.885 (doc372 bar, replicated); same weights W6 width+1 = 0 exact under every lever. Localisation (doc426, n=3 seeds): carry linear-readout R2 W4->W6 gaps: embed -0.051, blk0 +0.008, blk1 +0.810 (W4 .938 vs W6 .128) — information intact until blk1 output, then destroyed. Carrybeta aux on T1 recipe: W6 medians 16-28 plateau, dose-flat (doc387/416). Posterior: consumer-at-blk1 .70, precision .24, template .03, embedding .02, dormant .01.
+(a) COMPOSITION(ii) wave next (doc428): train a+b+d chained, intermediate<=9999; test intermediate>=10000, 60 items/seed, n=5 fresh seeds, widths 4-5. Predict W5 test exact median + P(median>=36). Ctrl (in-distribution) must be >=44/60 ignited to validate. Doc422 cluster: test 0-6/60.
+(b) ITER3 options given localisation verdict: A=carrybeta-on-T5 (guard-relax build, dose curve), B=ABC-style learned blk1 attention bias (net-zero params), C=poseff-clamp dose curve (if iter2 clamp screens positive). Rank A/B/C, give P(W6med>=36 n>=5) per option + your pick.
+(c) ITER2 sweeps running now (results not in this prompt): same-bin eval-only poseff clamps 28/36/44 and attntemp 0.5/2.0, seeds 9521-23. Predict W6 exact median for attntemp0.5 and for poseff36 + P(each >=18 screen).
+Scoring: adopted designs + numeric hits score; confident misses negative (doc407 precedent). Standings: luna 38, haiku 33, gemma -31.
+Count 739.
+PASSBAR: every answer needs endpoint+denominator+falsifier+n+numeric prediction, or scores zero; abstention=0; no invented denominators.
