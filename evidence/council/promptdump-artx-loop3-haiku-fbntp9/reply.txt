@@ -1,0 +1,1 @@
+PASSBAR: (a) P(W6med>=36)=0.40; P(<=10)=0.30; pointmed=28 (prior from J coverage med58, unmeasured) (b) P(addr-only>state-only)=0.60; P(both>max(alone)+5)=0.30 (c) chimera-build > verify-5.1 > bits-mini > fewshot-diag (d) P(W6med>=18)=0.35; pointmed=14 (e) P(2505.20278 sec5.1 covers recursive carry and transfers)=0.25
