@@ -1,0 +1,5 @@
+(a) .60
+(b) .02
+(c) .90
+(d) .30
+(e) CODE-BINDING > SHELF-RECOMBINATION
