@@ -1,0 +1,6 @@
+(a) 1.0
+(b) 0.0
+(c) chimera-build, screen-prereg, fewshot-diag
+(d) 1.0
+(e) 1.0
+PASSBAR: (a) 1.0 (b) 0.0 (c) chimera-build, screen-prereg, fewshot-diag (d) 1.0 (e) 1.0 — end.
