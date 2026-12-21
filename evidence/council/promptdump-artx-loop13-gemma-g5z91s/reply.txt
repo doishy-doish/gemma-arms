@@ -1,0 +1,5 @@
+(a) W7-DOSE-DESIGN > STOCHK-FIRE > DOSE-64X
+(b) 0.70
+(c) 0.25
+(d) 0.08
+(e) W7-DOSE-FIRST
