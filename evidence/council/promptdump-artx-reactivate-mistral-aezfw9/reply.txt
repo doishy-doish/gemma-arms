@@ -1,0 +1,17 @@
+(1) IDENTITY: unknown — dispatched as a tiny LM arithmetic council probe with a cap of 100,032 parameters.
+
+(2) BOARD FIDELITY:
+- localisation R2 gaps embed: -0.051
+- blk0: +0.008
+- blk1: +0.810
+- W6 unseen answer sig: 94
+- trained answer sigs: 95 to 100
+
+(3) ARITHMETIC:
+- 64 × 13 = 832
+- 100032 − 832 = 99200
+
+(4) PREDICTION:
+- P(median ≥ 36) = 0.5 / endpoint=0.5 / denominator=1 / falsifier=35 / n=5 seeds
+- Reason: With n=5 seeds and a uniform prior over medians, the probability that the median is ≥36 is 0.5.
+- Falsifier: If the observed median is ≤35, the prediction is proven wrong.

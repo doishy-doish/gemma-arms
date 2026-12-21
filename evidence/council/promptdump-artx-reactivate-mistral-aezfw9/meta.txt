@@ -1,0 +1,6 @@
+model=mistral-small-2603
+reasoning=low
+tools=true
+prompt_file=scratch/duck-council-promptdump-artx-reactivate-mistral-aezfw9.md
+prompt_bytes=1007
+reply_bytes=590
