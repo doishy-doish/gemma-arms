@@ -1,0 +1,11 @@
+**(a)** P(gate v42perwidth PASS) ≈ **0.25**
+
+**(b)** P(W6 gated med ≥18) ≈ **0.35**; P(W6 gated med ≥36) ≈ **0.10**
+
+**(c)** Ranked by likelihood of clearing the W6 bar: **1 = B** (position-coupling), **2 = A** (difficulty ramp), **3 = H** (looped passes + teachtape), **4 = G** (signed-digit/RNS), **5 = C** (pair-token format), **6 = D** (capacity-race measurement), **7 = E** (fewshot eval), **8 = F** (machine search + screen)
+
+**(d)** P(position-coupling standalone W6 gated med ≥36) ≈ **0.12**; P(coupling-alone > reladdr-alone) ≈ **0.55**
+
+**(e)** P(pair-token format zero-shot W6 gated med ≥36) ≈ **0.08**
+
+These are judgment-based priors from the facts you gave, not outputs I can verify. I haven't seen doc461 or the run logs. The 4.39 bits/token aggregate is above the log2(13) ≈ 3.70 bound, so it shouldn't be used as a pass criterion until it is split per width.
