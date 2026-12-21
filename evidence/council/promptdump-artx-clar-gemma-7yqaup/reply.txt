@@ -1,0 +1,7 @@
+(a) Test: Token-Role Permutation. Endpoint: Correctness; Denominator: 100; Falsifier: Accuracy $\ge 0.90$; n=100; Prediction: 0.05.
+
+(b) Test: carrybeta dose scale. Endpoint: W6 accuracy; Denominator: 60; Falsifier: W6med $< 36$; n=5; W6med: 39; $P(\ge 36)$: 0.65.
+
+(c) Measure: Cumulative NLL of correct-token path. Endpoint: Total bits; Denominator: Path length; Falsifier: $\text{bits}_{\text{MET}} \ge \text{bits}_{\text{non-MET}}$; n=100; Prediction: 4.8.
+
+(d) Choice: (iii). Justification: Disentangles single-pass rule synthesis from multi-step iterative recursion. Endpoint: Correctness; Denominator: 60; Falsifier: Accuracy $\ge 40/60$; n=1; Prediction: 11/60.
