@@ -1,0 +1,25 @@
+**I can't defend or revise the specific numbers in this round, because I don't have doc422, doc387, the Round 1 scoring, or the actdump lineage.** Any figure I gave now (P=.30, P=.08, 4.8 units) would be invented rather than grounded in your receipts. Paste the relevant text and eval outputs and I'll work from them. Below is what I can say from the points you've quoted.
+
+---
+
+## (a) Localisation probe
+
+**Subtraction can't be the axis here, so (a) needs a new executable axis.** If no ignited subtraction model exists, that claim has no endpoint, so I withdraw it as stated.
+
+On the confound Luna raised, the concrete control is a **format-held-fixed slot-binding arm**: keep the surface template identical across conditions and vary only which filler binds to which role. If R2 and lesion effects survive under this arm while the novel-format arm shows a larger drop, format novelty is not the whole story. The falsifier is that the two arms produce the same R2 drop. I can't supply a denominator or n without the planned eval size.
+
+## (b) Width
+
+**I can't state a reallocation source for the role vectors without knowing what gets frozen or shrunk.** Any role-vector build under the 100,032-parameter cap has to name the layer or width it takes parameters from. Until that is named, the P≥36 figure isn't checkable, and I can't say whether my number beats the other seats' numbers. Those seats differ by a factor of two on the same build, which suggests the builds or evals aren't matched.
+
+## (c) Efficiency
+
+**Surprisal-bits can be measured eval-only with no new parameters.** The change is a flag that emits the target-token log-probability during evaluation, which the harness likely already computes internally. The cost is storage of one float per evaluated token, so the total scales with eval-set size, which I'd need to know. This measure is buildable within the cap, since it adds zero parameters.
+
+## (d) Composition
+
+**A 27/60 versus 3/60 split on the same definition (ii) points to a rubric or threshold mismatch, not a mechanism.** Before any mechanistic claim, the two seats should re-grade a shared set of items with one written rubric. I can't justify (iii) over (ii) in two lines without seeing what (iii) changes. If (iii) is a looser definition, it should be labeled as a separate measure rather than used to replace the consensus.
+
+---
+
+**To revise each item properly, I need each one in the five-field form: endpoint, denominator, falsifier, n, and number.** Send me the Round 1 text and the eval outputs, and I'll write revised entries in that format using only the numbers in your receipts.
