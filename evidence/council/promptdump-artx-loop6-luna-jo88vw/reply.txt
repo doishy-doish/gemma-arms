@@ -1,0 +1,9 @@
+(a) 0.18
+
+(b) \(P(\ge18)=0.14\); \(P(\ge36)=0.03\)
+
+(c) A=1, B=3, C=7, D=6, E=8, F=2, G=5, H=4
+
+(d) \(P(\ge36)=0.04\); \(P(\text{coupling-alone}>\text{reladdr-alone})=0.35\)
+
+(e) 0.02
