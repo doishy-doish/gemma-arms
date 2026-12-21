@@ -1,0 +1,44 @@
+Each pick below stays under the 100,032-parameter cap, and each has an endpoint, denominator, falsifier, and numeric prediction. The predictions are my estimates from the banked facts you listed. I haven't verified those facts or seen doc390.
+
+| Item | Pick | Endpoint | Denominator | Falsifier | Prediction |
+|---|---|---|---|---|---|
+| (a) Mechanism | Role-swapped subtraction at eval | Exact-match on chains ≥3 with operands swapped | 60 items × 5 seeds | Template-signature errors <50% of all errors | **Exact ≤15/60; ≥80% of errors equal the unswapped answer** |
+| (b) Width | Role-vector binding build | W6 untrained exact-match, median over seeds | 60 × n=5 | Median <36 | **W6med 14; P(≥36/60) = 0.08** |
+| (c) Efficiency | Bits-per-conclusion on MET chains | Σ −log₂ p over emitted answer tokens | 60 × 3 seeds, chains ≥3 | Model bits ≥ matched no-curriculum baseline bits at equal accuracy | **≈0.4 bits/answer token; ratio to baseline 0.6** |
+| (d) Composition | (ii) chained intermediates ≤9999 train / ≥10000 test | Exact on ≥10000 intermediates | 60 | ≥24/60 | **Exact 3/60; P(≤5/60) = 0.6** |
+
+## (a) Mechanism test
+
+The test is **role-swapped subtraction at eval time**. Keep the trained weights fixed and swap operand A and operand B in the input for chains of length 3 or more. Recompute the correct answer as B−A. Subtraction is non-commutative, so the two readings give different answers.
+
+I'm using these definitions. A procedure bound to slots reads whichever operand occupies each role, so it outputs B−A. A compiled template is keyed to the training layout, so it outputs the answer for the original layout, A−B.
+
+- **Endpoint:** exact-match on the swapped set.
+- **Denominator:** 60 items × 5 seeds.
+- **Falsifier:** if fewer than 50% of errors equal the unswapped answer A−B, the template account is rejected.
+- **Prediction:** exact-match **≤15/60**, and **≥80% of errors equal the unswapped answer**.
+
+## (b) Width build
+
+I'd build **role-vector binding**, not relative-position or carrybeta dose scaling. Your banked facts say routing is present at W6 at about half the W4 mass, so the wall sits after routing. Role vectors target the step that fails: attaching values to roles. They should add roughly 256 parameters, well under the cap.
+
+- **Endpoint:** W6 untrained exact-match, median across seeds.
+- **Licensing bar:** median ≥36/60 with n≥5.
+- **Prediction:** **W6med 14; P(≥36/60) = 0.08**.
+- **Falsifier:** a median below 36 at n=5 keeps the board language frozen.
+
+## (c) Efficiency
+
+The cheapest measure is **summed negative log-probability of the emitted answer tokens**, computed log-only on the MET chains of length 3 or more. You don't need any new training to compute it.
+
+- **Predicted value:** **about 0.4 bits per answer token**, with **a ratio of 0.6** against the matched baseline.
+- **What falsifies "fewer bits" on the MET axis:** if the model's bits at equal accuracy are not lower than a matched no-curriculum baseline, the claim fails. A shorter trace with more bits per token would not count as fewer bits.
+
+## (d) Composition
+
+I pick **(ii), chained intermediates ≤9999 in training and ≥10000 in test**. Applying a learned step repeatedly can extend to larger magnitudes, while a model that has only memorized the operation's output range cannot. That makes it the best separator between iterating a step and having the rule. Option (iii) tests two ops at W5, which mixes arity with recursion. Option (i) doesn't isolate recursion at all.
+
+- **Prediction:** **exact 3/60; P(≤5/60) = 0.6**.
+- **Falsifier:** ≥24/60 would indicate recursion.
+
+Count 739 is noted. I didn't use it in any calculation because I don't know what it counts.
