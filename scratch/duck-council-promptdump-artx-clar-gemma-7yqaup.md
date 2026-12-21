@@ -1,0 +1,10 @@
+PASSBAR: hard caps — delivered model ≤100,032 params; every proposal needs endpoint+denominator+falsifier+n+numeric prediction, or it scores zero. No platitudes.
+FACTS (banked; attack with receipts if you dispute): trace transformer ≤100,032p. Chain axis MET: never-trained carry chains≥3 med .962, replicated .885, control dose, same weights W6=0. Width axis: W6 untrained = median 0/60 under EVERY lever incl. full stack; cliff at trained+1. Attention: blk1 prev-routing PRESENT at W6 at ~half W4 mass (ratio med .500) — wall downstream of gross routing. Carrybeta aux: TRUE-target W6med 20 {20,17,16,28,25} vs random-target med 5 (bar 36, sub-bar). Abst patch: causal carry variable, shamOnDir ≤.017 ignited. Seq warm-start harmful (med 3 vs 28). Cross-op zero scoped. Composition NEVER RUN (3 definitions float). MDL/bits-to-conclusion UNMEASURED. L2/L3 machinery absent = untested, not falsified.
+GOAL DEF: intelligence = handles cases NOT given, in fewer bits to same conclusion, beyond more steps + beyond better teaching. Shape now: productivity yes (length), systematicity no (width=arity).
+(a) MECHANISM: name ONE eval-only test separating extracted-procedure-bound-to-slots vs compiled-template (open since doc390). Endpoint, denominator, falsifier, your numeric prediction.
+(b) WIDTH: what single test/build result licenses board language frozen→openable at W6 (bar: med≥36/60, n≥5)? Candidates: relative-pos/ABC-bias build, role-vector binding build, carrybeta dose scale. Pick ONE; predict W6med + P(≥36).
+(c) EFFICIENCY: cheapest log-only bits-to-conclusion measure for current model; predicted value; what falsifies "fewer bits" even on the MET axis?
+(d) COMPOSITION: pick ONE definition — (i) addition→multiplication cheaper than from-scratch, (ii) chained intermediates ≤9999 train / ≥10000 test, (iii) 2-op composed @W5 — best separating iterates-recursion from has-the-rule. Justify ≤3 lines. Predict exact/60.
+RULES: commit numbers; abstention scores 0; cap ≤100,032 params is hard.
+Count 739.
+PASSBAR: first-line caps govern to the end; ≤100,032 params; zero platitudes or zero score.
