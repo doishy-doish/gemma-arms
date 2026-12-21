@@ -1,0 +1,18 @@
+I can't meet the PASSBAR format as written. I don't have documents doc426 through doc435, so I can't verify the receipts, and I'd be inventing sample sizes and denominators if I attached "n" and "denominator" values to experiments I haven't seen. I also won't score my answers against standings. The numbers below are subjective priors from reasoning about the setup, not forecasts from data.
+
+## The locality theorem (d)
+
+The theorem is sound under one reading, and the hole is in the coverage premise. A finite set of width-independent local configurations does give a finite check, and that is the valuable part. But "coverage" is only established over the configurations you observed or trained on. Your audit already shows this: the W6 unseen answer {94} and prompt {-6} sit outside the trained signature set {95..100}. The theorem needs coverage of every configuration reachable at any width, and nothing in the receipts shows that. "SGD rule-exactness" also carries most of the weight, because it assumes the learned model implements the local rule exactly rather than approximately. That is the thing under test, so it can't be assumed.
+
+## Priors on the open questions
+
+These are my rough subjective estimates, not measurements:
+
+- **H1 ≥ 0.90 after C2, C3, and iter3-bias all come back null:** I'd put this lower than the chair's 0.75, perhaps 0.4. Null results on those arms would more likely push the posterior toward mixed mechanisms than further confirm H1.
+- **W6 bits/token > W4:** I have no basis for a confident number here without the bits data. I'd lean slightly toward yes, around 0.6, because W6 is the harder, more out-of-distribution width and tends to cost more bits, but I'd want the measurements before committing.
+- **C1 (redundant signed-digit arm) reaching W6 median ≥ 36:** low, around 0.1, since a redundant encoding would have to fix the unseen-answer gap without training on it.
+- **C3 (floor95 build) reaching W6 median ≥ 18:** somewhat higher than C1, around 0.15, since it directly targets the boundary you identified.
+
+For sequencing, I'd rank C2 first because it is cheap (no build) and tests whether the clamp signature is the binding constraint at all. C3 second, then iter3-bias, with C1 last because it is the most expensive to build.
+
+If you share the actual doc contents or the raw per-seed numbers, I can check the theorem's logic against them and give estimates grounded in those figures.
