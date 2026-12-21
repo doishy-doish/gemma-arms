@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-echoprobeC-wod79p.md
+prompt_bytes=2229
+reply_bytes=22
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,text_start,text_delta,text_stop,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR: reply ONLY in this format, marker required: PROBE-A line, then the two computed numbers. No prose outside the block. Rail probe (unscored): input-size handling test. Compute 37*48 and 1000-173. Neutral filler for probe sizing: the harbour ledger lists crates, tides and lamp oil in the order they arrived. Entry 1 records 7 units. Neutral filler for probe sizing: the harbour ledger lists crates, tides and lamp oil in the order they arrived. Entry 2 records 14 units. Neutral filler for probe sizing: the harbour ledger lists crates, tides and lamp oil in the order they","is_navigational":false},"web":{"type":"search","results":[{"title":"docs(pex): record the T-15 column rail findings and two-corner ...","url":"https://github.com/2AMLogic/sg13g2-aib/pull/585","description":"Summary This PR adds <strong>a</strong> <strong>two</strong>-corner local <strong>probe</strong> <strong>for</strong> <strong>the</strong> T-1
