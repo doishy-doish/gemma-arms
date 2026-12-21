@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-findings-braveauto-6vtkw8.md
+prompt_bytes=2349
+reply_bytes=2142
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR: reply ONLY in this format, numbers required: (a) point+prob; (b) point+P(any>=36); (c) rank+3 probs; (d) prob+C1-move yes/no; (e) prob+strongest-counter-phrase. No prose outside the PASSBAR block. HALTR: tiny LM <=100,032 params, exact addition. Combo bar met: carrychain>=3 never trained, median .962, fresh-replication .885. Width cliff: trained W4/W5 exact, W6 med0 every scheme tried. Unseen codes exactly {94,-6}; localisation gap blk1 +.810 consumer-bound. F1 floor wave: floor95 remap 94->95 eval rescue FALSIFIED (W6 all-zero all seeds); clamp96 W4med0, W6med0 all clamps. Posterior H1=.93. F2 chain(ii): composition FAIL screening (ignition1/5, W5test med0). F3 digging: regime-law CANDIDATE n=3 sources:","is_navigational":false},"web":{"type":"search","results":[{"title":"Pass@k Is Not a Property of a Model: Prompt Format, Decoding, and ...","url":"https://www.preprints.org/manuscript/202608.1495","descriptio
