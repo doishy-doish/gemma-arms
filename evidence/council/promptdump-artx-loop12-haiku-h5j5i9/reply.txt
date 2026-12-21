@@ -1,0 +1,9 @@
+**(a)** DOSE-LADDER > RANDSIG > STOCHASTIC-LOOP
+
+**(b)** 0.25
+
+**(c)** 0.12
+
+**(d)** 0.04
+
+**(e)** DOSE-FIRST
