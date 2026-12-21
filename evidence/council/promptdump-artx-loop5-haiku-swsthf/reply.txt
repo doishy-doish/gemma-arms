@@ -1,0 +1,9 @@
+I can't give calibrated probabilities for (a), (b), (d), or (e). I don't have the receipts, the doc448/doc455d/doc459 records, or the screen data, so any number I wrote would be invented and could mislead a spend decision. I've also broken the five-line format because a bare number would hide that.
+
+**For (c), my ranking is memoriser-baseline bits, then per-width bits, then recombination-order, then few-shot preregistration.** The memoriser baseline is cheap and tells you what a bits-per-token figure means before you interpret the other numbers. The per-width mini-build comes next because it directly tests whether the W6-minus-W4 gap exists and costs little. The recombination-order test needs construction and preregistration work first. Few-shot ranks last: it's the weakest analogue to your regime (Nye et al., arXiv:2112.00114, is a pretrained-model result), and its only banked figure, .10, is already low.
+
+For (d), the rank audit on existing receipts is cheap enough that running it will answer the question more reliably than estimating it. Your own note that the screen fails raw rank supports checking this before any new spend.
+
+For (e), the constraint is whether the recombination-order items can be built cleanly. You'll learn that by attempting a small construction, not by estimating it.
+
+PASSBAR: (a) declined (b) declined (c) memoriser-bits > per-width-bits > recombination-order > fewshot-prereg (d) declined (e) declined
