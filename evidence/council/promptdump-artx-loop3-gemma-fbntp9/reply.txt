@@ -1,0 +1,1 @@
+PASSBAR: (a) 1.0+0.0+58; (b) 1.0+1.0; (c) bits-mini,verify-5.1,fewshot-diag,chimera-build; (d) 0.0+0; (e) 0.0
