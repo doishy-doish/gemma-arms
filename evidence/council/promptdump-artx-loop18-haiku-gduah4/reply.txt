@@ -1,0 +1,7 @@
+PASSBAR:
+(a) 1 FHFIX, 2 W7REP, 3 FEW2FIRE, 4 CROSSRECOMB, 5 W8P3
+(b) 0.35
+(c) 0.15
+(d) 0.30
+(e) 0.50
+(f) The W7 crossing and the W6 and W8 readings all depend on an instrument that collapsed on placebo at lr 0.0003, so any dose effect may be artifact; fix the instrument before spending on new dose tests. (These are judgment estimates from the receipts you gave, not measured values.)
