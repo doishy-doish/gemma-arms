@@ -1,0 +1,1 @@
+PASSBAR: (a) 1.DENSEGAP, 2.W7DOSEPP, 3.MEMORISER-fire, 4.HALTINGB-build, 5.W8REPLICATION (b) 0.90 (c) 0.40 (d) 0.10 (e) 0.75 (f) W8 dose-hardened falsifier
