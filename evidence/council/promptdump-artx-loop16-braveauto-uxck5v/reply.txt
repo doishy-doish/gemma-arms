@@ -1,0 +1,1 @@
+PASSBAR: (a) 1:DENSEGAP 2:W7DOSEPP 3:W8REPLICATION 4:MEMORISER-fire 5:HALTINGB-build (b) 0.15 (c) 0.08 (d) 0.05 (e) 0.45 (f) "W8 falsifier already fired — replication confirms a known null, not a discovery"
