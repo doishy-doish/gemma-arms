@@ -1,0 +1,7 @@
+PASSBAR:
+(a) 1 W10BUILD, 2 ZEROWIDTH, 3 W9P3, 4 V4CTXLOSS
+(b) 0.25 (subjective estimate from the Stage-A/Stage-B receipts; fewshot elicitation is 0 so far)
+(c) 0.20 (subjective estimate; W8 at p=.12 is healthy at med48.5, so the falsifier needs a sharp cliff)
+(d) 0.15 (subjective estimate; the prior rebase stage was inert code)
+(e) 0.10 (subjective estimate; zero-shot width has never crossed, best med33 vs. the 36 threshold)
+(f) Passing the Stage-C gates may reflect in-context memorisation of the W6 examples rather than width generalisation, and the memoriser leg cannot be measured.
