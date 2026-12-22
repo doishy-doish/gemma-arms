@@ -1,0 +1,1 @@
+PASSBAR: (a) 1:W7REP 2:FEW2FIRE 3:CROSSRECOMB 4:FHFIX 5:W8P3 (b) 0.50 (c) 0.12 (d) 0.40 (e) 0.80 (f) FHFIX must precede W7REP — placebo collapse at lr.0003 means the warm+headonly instrument is unvalidated, so W7's 4/4 healthy may be instrument artifact rather than a real effect to replicate.

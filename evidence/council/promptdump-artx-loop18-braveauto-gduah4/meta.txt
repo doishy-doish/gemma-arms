@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop18-braveauto-gduah4.md
+prompt_bytes=1517
+reply_bytes=293
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,thinking_summary,text_stop,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR: reply ONLY in this format, numbers required: (a) rank 1-5; (b) P(fewshot2 W6>=30); (c) P(W8 p.12 med>=36); (d) P(cross-width recomb>=36); (e) P(W7 p.12 fresh rep>=36); (f) strongest-counter phrase. No prose outside the PASSBAR block. HALTR tiny LM <=100,032 params. Standings luna48/haiku42/gemma-37/braveauto0 (loop17 unanimous harvest, no points moves since). Receipts: combo .962/.885. W6 dose crossed+replicated. W7 CROSSES at p=.12 (med48 4/4 healthy, doc512). W8 dose flicker only at p=.015 (fresh med0.5). Efficiency TF HIT; memoriser leg unmeasurable (T4 never ignites 30k). NEW: M2 recomb HIT trained widths (60/60/59, 60/60/56). M6 negatives hurt. M3 scheduled loops neutral.","is_navigational":false},"web":{"type":"search","results":[{"title":"Lesswrong","url":"https://www.lesswrong.com/posts/bxaWTNrdgJpkLXmgm/single-forward-pass-evals-on-fable-opus-5-and-gpt-5-6-sol","description":"This is a research update
