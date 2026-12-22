@@ -1,0 +1,7 @@
+PASSBAR:
+(a) 1 RECOMBEXT, 2 FEWSHOTFIX, 3 MEMPRICE, 4 SUBTRAIN, 5 HALTB
+(b) 0.75
+(c) 0.40
+(d) 0.20
+(e) 0.45
+(f) SHOWSCALE W7-W10 med0 contradicts RECOMBEXT's W7 target
