@@ -1,0 +1,1 @@
+PASSBAR: (a) W7EXT, SHOWSCALE, FROZENHEAD, MEMORISER, ROUTEPENALTY; (b) .25; (c) .85; (d) .30; (e) .15; (f) route-penalty steering unsafe
