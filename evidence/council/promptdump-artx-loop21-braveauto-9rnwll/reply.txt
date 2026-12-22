@@ -1,0 +1,7 @@
+PASSBAR:
+(a) 1=ZEROWIDTH 2=V4CTXLOSS 3=W9P3 4=CTXEXT2
+(b) 0.08
+(c) 0.25
+(d) 0.18
+(e) 0.06
+(f) "Rebase margin 0 on healthy seeds falsifies the combined mechanism; queue spends on extensions of a closed FALSE."
