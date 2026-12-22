@@ -1,0 +1,7 @@
+PASSBAR:
+(a) 1 RECOMBEXT, 2 FEWSHOTFIX, 3 MEMPRICE, 4 SUBTRAIN, 5 HALTB
+(b) 0.45
+(c) 0.30
+(d) 0.20
+(e) 0.30
+(f) "Recombination only exact at trained widths (W4/W5), so extending it to W6 may just memorise a two-width pattern; test an untrained width before spending on more arms."
