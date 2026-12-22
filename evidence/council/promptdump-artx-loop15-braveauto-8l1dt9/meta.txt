@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop15-braveauto-8l1dt9.md
+prompt_bytes=1807
+reply_bytes=482
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR: reply ONLY in this format, numbers required: (a) rank 1-5; (b) P(frozen-head>=36); (c) P(memoriser settles clause); (d) P(W7ext med>=36); (e) P(show-scale both heldout>=36); (f) strongest-counter phrase. No prose outside the PASSBAR block. HALTR tiny LM <=100,032 params. Standings luna48/haiku42/gemma-37 (brave-auto re-seated post echo-fix doc502, scored pending, wt cap 1.0). Receipts: combo chains>=3 never trained med .962/.885. W6 dose crossed: D2 med55, replication fresh med48, 7/9 seeds >=36. W7 dose partial med27.5 {42,12,58,13}, falsifier no-fire. W8 gate PASS+rolled 4cd66d28; W8 wave fired, unscored at dispatch (doc501 bank W8D2>=36 chair .20, dose-hardened falsifier med<=10). Efficiency HR515 HIT:","is_navigational":false},"web":{"type":"search","results":[{"title":"Phase P: the scoring pass as a record, atomic admission, and the ancestor look by rosenfieldben · Pull Request #79 · rosenfieldben/LM-Comp
