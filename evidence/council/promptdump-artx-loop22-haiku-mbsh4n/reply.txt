@@ -1,0 +1,7 @@
+RANK: c>b>a>d
+A: 0.20
+B: 0.25
+C: 0.35
+D: 0.05
+739. COUNT739
+PASSBAR
