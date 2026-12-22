@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop22-braveauto-mbsh4n.md
+prompt_bytes=1221
+reply_bytes=51
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop22, HALT-R width problem). Reply ONLY in the format below. No preamble, no prose outside the format. CONTEXT (receipts): 100,032-param model solves any width it is shown (W6-W10 medians 42-55 as taught-width coverage) but zero-shot width never crossed (best W7 med32.5, W8=0). Training W10 zeroes W8/W9: slot machine, not number machine. Segment-signing position variants all zero; same-significance-same-code coupling never implemented. Examples-at-test-time = 0 everywhere (closed). Frozen-head valid zero (closed). Literature: Cho coupling 1-30 to 200 digits, 1 layer suffices; McLeish abacus to 99%@100 digits, injection+loops 92.9 to 99.1 OOD; looped-transformer","is_navigational":false},"web":{"type":"search","results":[{"title":"Lean: the chain's last pass start is wide; no halt through the 29 halting families by fractal-geometry-explorer · Pull Request #55 · fractal-geometry-explorer
