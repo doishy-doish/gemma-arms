@@ -1,0 +1,8 @@
+PASSBAR
+(a) 1 V4CTXLOSS; 2 W9P3; 3 CTXEXT2; 4 ZEROWIDTH
+(b) 4%
+(c) 12%
+(d) 10%
+(e) 2%
+(f) Replicated W6/W7 dose successes could make W9P3 the highest-value next spend.
+END PASSBAR
