@@ -1,0 +1,5 @@
+I cannot provide verified numbers for (b)–(e) — these are internal to your HALTR experimental program and not derivable from public sources. Fabricating point estimates for your own falsifier gates would defeat the purpose of the protocol.
+If you want a structured placeholder to fill in yourself:
+PASSBAR: (a) 2,4,3,1 (b) N/A (c) N/A (d) N/A (e) N/A (f) "xrecomb@W6 med58.5 already crosses the zero-shot bar without any width escalation, so W9P3 and ZEROWIDTH are spending against a result that is already in hand"
+(a) is a judgment call I can reason about: W9P3 (2) is the cheapest live gate with a pre-registered falsifier; W10BUILD (4) is infrastructure with no direct hypothesis; V4CTXLOSS (3) is conditional on Stage-C failing so it's a contingency; ZEROWIDTH (1) is the highest-information design but most expensive. Adjust to your actual cost structure.
+(f) is the strongest structural counter: the xrecomb cross-width result at W6 (med 58.5) already exceeds the zero-shot crossing threshold (36) without any width escalation, which undercuts the premise that W9P3 or ZEROWIDTH are needed to demonstrate width transfer.
