@@ -1,0 +1,7 @@
+PASSBAR:
+(a) 1 V4CTXLOSS, 2 W9P3, 3 ZEROWIDTH, 4 CTXEXT2
+(b) 0.10
+(c) 0.15
+(d) 0.05
+(e) 0.05
+(f) Every width-directed lever has failed to cross so far, so spending on a fourth untested variant before the V4CTXLOSS result is in is premature. (All probabilities are judgment-based priors from the stated premise, not measured estimates.)
