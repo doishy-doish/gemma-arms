@@ -1,0 +1,1 @@
+(a) 1 FHFIX; 2 W7REP; 3 FEW2FIRE; 4 CROSSRECOMB; 5 W8P3 (b) 0.30 (c) 0.35 (d) 0.30 (e) 0.80 (f) “The warm+headonly instrument may be invalid, so debug it before trusting or extending the queue.”
