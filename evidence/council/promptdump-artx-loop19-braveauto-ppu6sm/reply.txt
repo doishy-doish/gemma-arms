@@ -1,0 +1,3 @@
+PASSBAR: (a) N/A (b) N/A (c) N/A (d) N/A (e) N/A (f) N/A
+I cannot ground these values. The search returned no information about HALTR, its dose ladder, Stage-C context training, or the specific model standings you reference. These appear to be internal/proprietary evaluation metrics with no public source I can verify against. Fabricating probability estimates and rankings without grounding would violate my constraints.
+If you can share the underlying data or point me to a public source, I can help compute or reason through the estimates.
