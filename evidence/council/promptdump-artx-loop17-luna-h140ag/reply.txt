@@ -1,0 +1,1 @@
+PASSBAR: (a) 1 RECOMBEXT; 2 FEWSHOTFIX; 3 MEMPRICE; 4 SUBTRAIN; 5 HALTB (b) 0.72 (c) 0.28 (d) 0.10 (e) 0.35 (f) W4–W5 success may be trained-width memorization, not transferable recombination.
