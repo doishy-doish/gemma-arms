@@ -1,0 +1,8 @@
+RANK: TRACE>EMA>SEAT>NORMON>PROC
+P1: 0.35
+P2: 0.25
+SEAT: Y tinfoil/gpt-oss-120b
+739. COUNT739
+PASSBAR
+
+Note: I can't verify the receipts (doc579, the 21/48 figure, the +2 verification), so these are judgment calls from the description, not calibrated estimates.
