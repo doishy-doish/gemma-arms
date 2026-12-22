@@ -1,0 +1,1 @@
+PASSBAR: (a) 1:W7REP, 2:CROSSRECOMB, 3:FEW2FIRE, 4:FHFIX, 5:W8P3 (b) 0.80 (c) 0.20 (d) 0.70 (e) 0.95 (f) FHGENTLE collapse implies instrument failure
