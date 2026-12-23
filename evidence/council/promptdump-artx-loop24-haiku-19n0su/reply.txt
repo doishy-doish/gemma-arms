@@ -1,0 +1,9 @@
+RANK: WALL2>DYNAMICS>EDGES>ADDRESS>GRADOVERLAP>CROSSTALK>DENSITY>CONFWRONG>COPY
+P1: n/a
+P2: n/a
+P3: n/a
+EASY-KILL: E
+739. COUNT739
+PASSBAR
+
+Note: I moved WALL2 above DYNAMICS because the receipts mark the wall-2 death as HARD, and COPY stays last since it was already downgraded. I left P1–P3 unestimated because the supplied context has no base rates or run-level data to calibrate them, and any number I gave would be invented. I picked E for easy-kill because a universal claim ("bigger balls are confidently wrong everywhere") falls to a single counterexample, whereas A can be tested by measuring the saturation width directly.
