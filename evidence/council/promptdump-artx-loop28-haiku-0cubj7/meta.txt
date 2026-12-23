@@ -1,0 +1,6 @@
+model=claude-haiku-5-5
+reasoning=low
+tools=true
+prompt_file=scratch/duck-council-promptdump-artx-loop28-haiku-0cubj7.md
+prompt_bytes=1286
+reply_bytes=77
