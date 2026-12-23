@@ -1,0 +1,16 @@
+I can't produce calibrated probabilities for P1–P3 from this. I don't have Doc595, the battery outputs, or the resume audit, so the numbers would be guesses dressed up as estimates. If you paste the receipts, I can check each claim against them and give you numbers tied to specific evidence.
+
+From the summary alone, I'd rank the six names by how checkable they are:
+
+RANK: FERMI > BASERATES > DESCEND > POSTERIOR > CASESPLIT > PREMORTEM
+
+- **FERMI** rests on simple arithmetic you can recheck. The open question is whether the ~1e3-bit carry estimate stays flat as width grows. If it does, capacity stays far from binding at 1M params (about 2e6 bits of capacity against 1e3 bits of carry). If it grows with scale, the conclusion changes.
+- **BASERATES** are raw counts, but the samples are small (4/20 for W5, 6/10 and 1/10 elsewhere), so the intervals are wide.
+- **DESCEND** is measured, but the key comparison is one sign (-0.046 against a split-half reference of +0.650), and that reference is the weak point.
+- **POSTERIOR** is explicitly judgement-based and flagged as non-discriminating, so the 0.71 figure can't carry much weight.
+- **CASESPLIT** is a claim of exhaustiveness, which is the strongest kind of claim and the easiest to break.
+- **PREMORTEM** lists failure modes without evidence for any of them.
+
+KILL: D
+
+One banked W7 death outside the five cells would falsify the case-split's exhaustiveness claim, and that is a single receipt. The Fermi result, by contrast, would need a capacity-binding measurement at scale to fall, which is harder to produce with one document.
