@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop26-braveauto-8p8de2.md
+prompt_bytes=1608
+reply_bytes=48
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,text_start,text_delta,text_stop,reasoning_progress,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop26 HALT-R). Reply ONLY in the format below. No preamble, no prose outside the format. CONTEXT (receipts, cap 100,032 params): Doc595 ran the full reasoning battery from scratch on the sheet theory. Descend-subtract rules: cross-width gradient cos sign = centre-alignment sign (measured -0.046 vs split-half ref +0.650); extension decays ~x0.2 per hop step; honest W7 failure = single groove-end cliff (TF bits 0.0265 -> 1.9697). Fermi: carry rule ~1e3 bits vs ~2e5 bits capacity at 100,032 params => capacity NOT binding (matches banked verdict), saturation width A dead as banked-death","is_navigational":false},"web":{"type":"search","results":[{"title":"Pass 6: what the register could reach, and the measurement that was not one by jeb2-spec · Pull Request #43 · jeb2-spec/Oath · GitHub","url":"https://github.com/jeb2-spec/Oath/pull/43","description":"","snippet":"Where two findings pulled 
