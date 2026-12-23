@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop24-braveauto-19n0su.md
+prompt_bytes=1797
+reply_bytes=36
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,text_start,text_delta,text_stop,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop24 HALT-R). Reply ONLY in the format below. No preamble, no prose outside the format. CONTEXT (receipts, cap 100,032 params fixed): Doc592 hole-poke vs owner sheet/balls v2. HARD: wall-2 dead (pure ternary @19200 ignites 3/5, .495 ~= mixed; 0/15 was <=9600 artifact, registry L399). Dead seeds reach ignited-level loss without ignition = wrong basin (HR230). Three edges split: ctx32 canvas ceiling / groove-end at exactly +1 (frozen plain exact 0 over 28,000 prompts) / saturation width A>>6 unmeasured. Frozen+1 substrate-dependent: abacus .20-.30 at +1, decay 79.9->16.4->1.9, ctx48 hops 75-97%, mixture","is_navigational":false},"web":{"type":"search","results":[{"title":"Alchemy: the body map pass, and its stills in the cave's own look by wendell-britt · Pull Request #436 · wendell-britt/Six-faces-council · GitHub","url":"https://github.com/wendell-britt/Six-faces-council/pull/436","des
