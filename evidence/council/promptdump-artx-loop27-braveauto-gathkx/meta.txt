@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop27-braveauto-gathkx.md
+prompt_bytes=1812
+reply_bytes=115
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,text_start,text_delta,text_stop,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop27 HALT-R). Reply ONLY in the format below. No preamble, no prose outside the format. CONTEXT (receipts, cap 100,032 params): Manual line-by-line reread (doc597) found a missing cause cell: instrument/implementation invalidity (form bugs, write-only flags, cache-key gaps, eval caps) — chair revised case-split exhaustiveness .70->.35, Fermi capacity-not-binding .80->.75, groove-end top-cause .55->.50. Dose-cost ladder from receipts: W6 crosses ~1,208 presentations, W7 partial ~18,500 then crosses, W8 ~36,000; W9/W10 flat ~36,000 is design cap. Axis table: chain-count YES, within-width recombination YES, width NO, frozen arity NO, operation transfer NO. Presence-vs-engagement: decodable need","is_navigational":false},"web":{"type":"search","results":[{"title":"fix(council)!: follow-ups from the judge-reading work and the 4.19.0 cut; CI deepseek seat by BourbonDog · Pull Request #340 · 
