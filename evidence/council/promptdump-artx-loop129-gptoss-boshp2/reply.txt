@@ -1,0 +1,9 @@
+MODEL: gpt-oss 120B  
+PRED1: NO 0.12  
+PRED2: NO 0.20  
+PRED3: YES 0.85  
+PRED4: NO 0.15  
+BUILD: Deploy a loop131 lever that performs a global vector census across all active loops. Collect cosine similarity statistics for every sibling‑pair and non‑sibling pair, then apply the decisive thresholds (≥0.80 for h‑e pairs, ≥0.50 for iti2 pairs, <0.30 for cross‑loop h‑h pairs). The lever records any violations and flags the corresponding vectors for transplant audit, ensuring systematic detection of anomalous similarity patterns.  
+KILLED: NONE  
+KILL: The weakest point is the reliance on a single cosine‑threshold without accounting for distribution variance across loops, which could let subtle drift go unnoticed.  
+FALSIFIER: If a subsequent audit finds that any sibling pair exceeds the opposite‑direction cosine bound (e.g., iti0 h‑e similarity drops below 0.80 while non‑siblings rise above 0.30), the lever’s threshold logic is falsified and must be recalibrated.  
