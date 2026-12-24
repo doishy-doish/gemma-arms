@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop61-braveauto-aca0sh.md
+prompt_bytes=1427
+reply_bytes=52
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop61 HALT-R, causal neuron-drop round on banked bins). Loop60 truth: offline per-neuron attribution of donor mlpout (token4-donor) gap is concentrated — top-10 neurons 71% of |contrib| median, single top neuron median +1.72 of +2.17 gap, same neuron (47) top in all 33 f14 non-flips, Wdown column norm unremarkable (38th pct). Loop61 tests causality in-trainer: subtract top-k donor hid-neuron contributions (k=1 and k=10, computed trainer-side) from the transplanted mlpout row at col6, alpha=1. If f14 flips jump, attribution is causal. Flip = patched argmax equals donor token. Reply ONLY in the","is_navigational":false},"web":{"type":"search","results":[{"title":"barryhpr/LLM_Modularity_attribution · Datasets at Hugging Face","url":"https://huggingface.co/datasets/barryhpr/LLM_Modularity_attribution","description":"","snippet":"Make sure to review how to configure the dataset viewer, and 
