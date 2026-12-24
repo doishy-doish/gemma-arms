@@ -1,0 +1,17 @@
+MODEL: Claude Haiku 5.5
+
+PRED1: NO, 0.35 (uninformed prior; I have no access to the hybrid38 dumps or loop128/129 results)
+
+PRED2: NO, 0.45 (uninformed prior, same caveat)
+
+PRED3: YES, 0.60 (uninformed prior, same caveat)
+
+PRED4: NO, 0.40 (uninformed prior, same caveat)
+
+BUILD: Vec transplant audit on hybrid38 dumps. For every iteration (iti0, iti1, iti2), compute all donor-vector pairwise cosines. Label pairs sibling (same seed family: {h11,e11}, {h13,e13}, {h14,f14,e14}) or non-sibling. Decisive metric: ROC-AUC of cosine for separating sibling from non-sibling pairs, with a 1000-shuffle permutation null. Thresholds: same-family cos >= 0.80 (iti0), >= 0.50 (iti1, iti2); cross-family cos < 0.30. Kill the sharing hypothesis if AUC < 0.70 or the permutation p > 0.05.
+
+KILLED: NONE (I cannot verify the loop129 chair result, so I am not conceding anything).
+
+KILL: My predictions are priors, not computed values. I cannot read the hybrid38 dumps or check loop128/129 claims, so every PRED is unverified.
+
+FALSIFIER: The hypothesis is dead if the sibling-vs-non-sibling AUC from the hybrid38 donor-vector cosines is below 0.70, or if the permutation p-value exceeds 0.05. It is also dead if same-family cosines for iti0 fall below 0.80 while cross-family cosines are at or above 0.30.
