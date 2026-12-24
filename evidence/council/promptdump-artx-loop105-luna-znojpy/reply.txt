@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: NO + 0.72
+PRED2: NO + 0.55
+PRED3: NO + 0.68
+PRED4: YES + 0.65
+BUILD: For loop107, tabulate each head’s winning token and tok2 margin for iti1vec_h12; report the full 8-head map, tok5 count among the 7 non-h12 heads, and tok2-argmax count. Use exact counts; distinguish argmax from margin peak.
+KILLED: PRED1 YES; PRED3 YES
+KILL: No banked matrix or loop106 tally was supplied, so estimates beyond the stated loop105 facts are weak.
+FALSIFIER: The offline tally contradicts any predicted YES/NO count or either margin comparison; specifically, any f14head tok2 margin below -5.0 falsifies PRED3: NO.
