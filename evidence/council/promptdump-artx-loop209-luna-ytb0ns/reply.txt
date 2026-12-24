@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: NO + 50%
+PRED2: NO + 50%
+PRED3: NO + 50%
+PRED4: NO + 50%
+BUILD: No next instrument: the row data, metric definitions, and validation procedure are unavailable, so a useful or safe lever cannot be specified.
+KILLED: centering-help thread; all modal centered-minimum pair claims
+KILL: No underlying measurements or definitions are provided; the loop summaries don’t establish these predictions.
+FALSIFIER: Provide the relevant row-level values and metric definitions; any prediction contradicted by those measurements is falsified.
