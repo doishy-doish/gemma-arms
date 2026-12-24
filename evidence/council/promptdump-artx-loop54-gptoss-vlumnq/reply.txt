@@ -1,0 +1,9 @@
+MODEL: DEAD  
+PRED1: NO (≈ 12 %)  
+PRED2: NO (≈ 28 %)  
+PRED3: YES (≈ 67 %)  
+PRED4: NO (≈ 9 %)  
+BUILD: Deploy loop55 lever – audit the winner‑token flow while transplanting donor‑x1 into the recipient slot. Insert a gate‑up norm checkpoint at the cross‑transplant junction to monitor the median donor‑logit shift; if the shift exceeds +5.0 the system forces a hard‑reset of the beta‑mixing coefficient to 0.0, otherwise it retains the 0.5 mix. This isolates the f14 flip source and lets us confirm whether the donor‑carry‑out token dominates the argmax.  
+KILLED: loop53 PRED1 YES, PRED4 YES (down‑projection‑mixing account of f14 deficit)  
+KILL: The residual‑add pathway that directly passes donor‑mlpout into xn2 without any gating, allowing the donor token to dominate the argmax regardless of beta.  
+FALSIFIER: If, under a beta = 0.0 setting, the f14 flip ratio falls below 30 % / 60, the hypothesis that donor‑carry‑out alone drives the flip is disproven, indicating another hidden mixing factor.
