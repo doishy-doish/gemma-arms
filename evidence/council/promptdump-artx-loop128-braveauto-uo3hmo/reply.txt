@@ -1,0 +1,10 @@
+I cannot ground these predictions. The "loop128/129" framework, "iti" labels, head/token indices (h11, e11, tok3, tok2), and "hybrid38 dumps" reference an internal research pipeline with no public documentation. I have no data to assign calibrated probabilities to PRED1–PRED4, and fabricating them would be irresponsible.
+MODEL: DEAD
+PRED1: NO DATA
+PRED2: NO DATA
+PRED3: NO DATA
+PRED4: NO DATA
+BUILD: Cannot construct a grounded instrument without access to the hybrid38 dump schema, the cos-similarity matrix, or the iti-label assignment table.
+KILLED: NONE
+KILL: No public source exists for this internal loop framework; any numeric prediction would be ungrounded.
+FALSIFIER: N/A — no claim made to falsify.
