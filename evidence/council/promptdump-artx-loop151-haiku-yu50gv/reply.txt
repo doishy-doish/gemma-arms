@@ -1,0 +1,11 @@
+I don't have the hybrid38 dumps or the loop150–152 data, so these are low-confidence priors from the summary numbers alone, not computed results.
+
+MODEL: **Claude Haiku 5.5**
+PRED1: **YES at 0.50** (no directional basis in the summary)
+PRED2: **NO at 0.55** (attn1 is lower in damaged items while xin is higher, a weak hint of negative association)
+PRED3: **NO at 0.70** (five pair means make >0.50 a high bar)
+PRED4: **YES at 0.50** (no basis for a direction)
+BUILD: Pair-independent audit: from the raw hybrid38 dumps, recompute the five sibling-pair means for each of the six stations for attn1, xin, x1r, hidD, vec, and head-tok2. Compute all pairwise Spearman correlations across stations. Run a permutation test that shuffles pair labels within each station (5! orderings) to get exact p-values. Report every coefficient with its p-value, and treat any result with p > 0.10 as undetermined rather than as support.
+KILLED: NONE
+KILL: All four predictions rest on summary sentences with n=5 pairs and no raw data, so the directional calls are close to coin flips.
+FALSIFIER: The loop152 recomputation shows a sign opposite to the predicted one for PRED1, PRED2, or PRED4, or PRED3's coefficient is at or below 0.50, or the exact permutation p-value for any reported coefficient exceeds 0.10, in which case that prediction is counted as failed or undetermined.
