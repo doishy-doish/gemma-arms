@@ -1,0 +1,9 @@
+MODEL: lin-contrib-mWD (offline, rms-renorm audit)
+PRED1: YES + 0.62
+PRED2: NO + 0.58
+PRED3: NO + 0.60
+PRED4: YES + 0.85
+BUILD: rms-renormalized predictor: rescale each node dropped-contrib by its realized/linear ratio (loop61 rms factor), recompute per-row flip iff renormalized sum > mWD. Decisive cell: db (lowest actual 47, largest relative over-prediction). Metric: per-arm signed residual + per-row agreement. Thresholds: agreement >=75%, |pred-actual|<=6, residual median <0.
+KILLED: chair PRED2 YES, chair PRED3 YES, luna 4/4
+KILL: PRED1 leans on mWD being stable across arms; if mWD drifts, near-threshold rows misclassify and the 75% bar breaks.
+FALSIFIER: loop73 rms-renorm predictor shows median per-arm residual >= 0 (renorm under-corrects, realized now exceeds predicted) OR per-row agreement < 75% on 2+ arms -> linear-contrib framing falsified, model DEAD.
