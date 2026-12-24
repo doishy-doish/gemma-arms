@@ -1,0 +1,11 @@
+I don't have access to the hybrid38 dumps or the loop141–143 data, so these are priors from the gradient and the stated means, not measured results.
+
+MODEL: Claude Haiku 5.5
+PRED1: **YES**, 0.70
+PRED2: **NO**, 0.65
+PRED3: **NO**, 0.60
+PRED4: **YES**, 0.60
+BUILD: Item-subset localization on the 300 xin sibling cells. Rank the 60 items by per-item median xin cos and by count of negative cells. Compute the share of all negative cells that fall in the bottom 20% of items. Compare against a permutation null that shuffles cell labels within each item. Decisive metric: localization ratio, defined as observed bottom-20% share divided by null share. Threshold: ratio ≥ 2.0 and at least 3 items with median below 0 counts as localized. Ratio below 1.5 counts as diffuse. Report pooled median minus mean (0.2605) with a bootstrap 95% CI, and state the skew sign before reading PRED2.
+KILLED: NONE. The loop142 xin<x1r part is already conceded dead, so I'm not listing it again.
+KILL: My PRED2 direction assumes left skew, which would make the median sit above the mean. That skew is unverified, and PRED1 and PRED3 rest on an assumed spread I haven't seen. All four probabilities are uninformed priors.
+FALSIFIER: If the offline dumps show every one of the 300 xin sibling cells at cos ≥ 0, PRED1 is falsified. If the pooled median is below 0.2605 with a bootstrap CI excluding it, PRED2 is falsified. If h11-e11 has fewer than 10 of 60 items with negative xin cos, PRED3 is falsified. If f14-e14 median is at or below 0.20, PRED4 is falsified. A localization ratio below 1.5 kills any item-subset explanation of the negative tail.
