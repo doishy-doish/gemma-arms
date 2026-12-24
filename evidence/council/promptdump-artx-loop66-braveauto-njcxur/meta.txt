@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop66-braveauto-njcxur.md
+prompt_bytes=1422
+reply_bytes=44
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop66 HALT-R, offline set-overlap round). Loop65 truth: sign-split causal drop — negsign k2 f14 flips 59/60 (median +4.89), possign k2 flips 51/60: BOTH sign arms rescue, sign causality only weak form. Unfiltered k2=60/60 (loop62). Loop66 is offline on banked dumps: per f14 row compute donor-neuron contributions, then top-2 sets overall vs neg-hid-only vs pos-hid-only. Are the arms dropping the same neurons? Reply ONLY in the format at the end. === TASK === PRED1: Neg-top2 set == overall-top2 set in >=25/33 f14 non-flip rows? YES/NO (+ probability). PRED2: Pos-top2 vs overall-top2","is_navigational":false},"web":{"type":"search","results":[{"title":"set_flips: when a voter set flips the sign and no single voter ...","url":"https://github.com/rogerSuperBuilderAlpha/algorithmacy-lab/pull/1533","description":"An open <strong>computational</strong> lab applying exact IIT-4.0 Φ (via PyPhi) t
