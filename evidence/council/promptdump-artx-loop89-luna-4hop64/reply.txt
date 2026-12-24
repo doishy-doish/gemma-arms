@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: NO + 0.78
+PRED2: NO + 0.72
+PRED3: NO + 0.62
+PRED4: NO + 0.58
+BUILD: For each bin, project all 60 rows onto the fixed (h12head−f14head) gain direction; report mean and bootstrap CI, plus h12’s 26-win vs 34-rest means and a permutation test. Regress h12 ownMargin on projection; report Spearman ρ with bootstrap CI. Call coupling decisive only if ρ>0.5 and its 95% CI excludes 0. Audit direction construction on held-out rows to rule out circularity.
+KILLED: PRED1/PRED2 YES
+KILL: Loop89 donor alignment does not establish absolute projection scale, cross-bin rank, or coupling to ownMargin.
+FALSIFIER: Reverse PRED1/PRED2 if loop90 shows h12 mean >1.5 or highest of eight bins, respectively. Reverse PRED3 if Spearman ρ>0.5; reverse PRED4 if h12−h13 mean projection >1.0.
