@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: NO + 0.82
+PRED2: NO + 0.78
+PRED3: NO + 0.66
+PRED4: YES + 0.80
+BUILD: Loop68: rank trainer contributions with exact-xn2 RMS, then audit rX source. On the same 33 f14 non-flip rows, report exact set-match counts for neg vs offline neg and trainer neg vs overall, plus overall-arm inclusion count for neuron 47 and possign modal top-1. Thresholds: 25/33, 30/33, and 5/33 as specified; include per-row deltas to isolate ranking-source effects.
+KILLED: Chair’s PRED1-YES and PRED3-YES claims.
+KILL: Approx-xn2 ranking may preserve the same top neurons despite changing exact RMS; offline results alone do not establish trainer-side set matches.
+FALSIFIER: Exact-xn2 loop68 results show neg trainer/offline set equality in ≥25/33 rows or possign modal top-1 is 167 in ≥25/33; either reverses the corresponding NO.
