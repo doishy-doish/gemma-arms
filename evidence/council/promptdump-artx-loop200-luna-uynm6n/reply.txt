@@ -1,0 +1,11 @@
+MODEL: DEAD
+PRED1: YES + 0.58
+PRED2: YES + 0.62
+PRED3: NO + 0.68
+PRED4: NO + 0.64
+BUILD: On banked o9 dumps, compute per-row-normalized centered sibMin pair identities and sib-minus-nonsib gaps for E5/E6, separately for up1w/up0w. Compare against raw values; report top pair, gap, and bootstrap interval. Freeze preprocessing and thresholds before scoring.
+KILLED: centering-help thread
+KILL: Prior loop results give little evidence that centering yields stable pair identities or meaningful sib-nonsib separation across layers.
+FALSIFIER: Any predicted pair is absent, or either gate’s measured gap crosses 0.10 in the opposite direction under the frozen per-row-normalized centered calculation.
+739. COUNT739
+PASSBAR
