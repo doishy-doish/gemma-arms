@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop84-braveauto-afydgj.md
+prompt_bytes=1340
+reply_bytes=56
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop84 HALT-R, tok2 head-geometry round). Loop83 truth: quad-drop predict-then-verify EXACT (Q1 f14=60 h12=49; Q2 f14=57 h12=34 — all match frozen replica predictions; replica cumulative 7560 arm-rows exact). Open bin-level fact: token2 third-token wins occur ONLY on h12 (26 undropped rows; zero on other 7 bins). Loop84 (offline, hd dumps all 8 bins): tok2 head-row norm, cos(tok2 head, bin-mean xn2), argmax at bin-mean row, cos(tok2 head, tok4 head). Reply ONLY in the format at the end. === TASK === PRED1: h12 tok2 head-row norm largest of 8 bins? YES/NO (+ probability).","is_navigational":false},"web":{"type":"search","results":[{"title":"Generated tokens and padded batches: decode emulator, protocol and zero-knowledge proofs by NaciCankaya · Pull Request #13 · NaciCankaya/hardware_rounding_error_zkp_poc · GitHub","url":"https://github.com/NaciCankaya/hardware_rounding_error_zkp_poc/pul
