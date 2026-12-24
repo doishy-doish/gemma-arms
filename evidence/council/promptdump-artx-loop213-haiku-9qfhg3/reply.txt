@@ -1,0 +1,3 @@
+I can't give these predictions in the requested format. The loop truth values, row ranges, and "banked o9 dumps" aren't in this chat, and I have no access to them. Any YES/NO answer with a probability would be a guess presented as a finding.
+
+If you share the actual data or the code that computes these metrics (centered vs. raw sibling-minus-nonsibling differences, sibMin pairs, row ranges), I can check the calculations, look for normalization or centering errors, and help you write predictions that can be tested against held-out rows. I can also help design a falsifiable test, such as stating in advance what result would count against the centering claim.
