@@ -1,0 +1,11 @@
+I can't make these predictions. The loop176/177 results, the sibMean and cosine values, the .0793 threshold, and hybrid47 aren't anywhere I can see, and I have no tool that returns them. Any YES/NO with a probability would be invented, so I'm leaving the calls unassessed.
+
+MODEL: UNASSESSED
+PRED1: NO CALL (no cosine data for sibMean aligned attn0.qkv)
+PRED2: NO CALL (no attn0.out or attn0.qkv values to compare)
+PRED3: NO CALL (no nonsib attn0.qkv mean)
+PRED4: NO CALL (no attn1.qkv pair values; loop177 PRED4 is already marked dead)
+BUILD: NONE until the measured values are available
+KILLED: NONE, since I can't verify any part of loop177 as dead or live
+KILL: The predictions depend entirely on numbers I haven't seen, so any call I gave would be a guess presented as a result.
+FALSIFIER: If the measured aligned cosines for attn0.qkv, attn0.out, and attn1.qkv are pasted here, I can check each threshold comparison against them and give calibrated probabilities based on that data.
