@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO (0.35). Without the block1 Wdown and hid dumps, this is a prior. With 170 neurons, gap mass is usually spread out, so top-10 holding at least 50% is less likely than not.
+PRED2: NO (0.30). A median top-neuron contribution above +0.5 logits would be a large single-neuron effect, which is uncommon in linear decompositions of this kind.
+PRED3: NO (0.60). Mean hid rows from two groups at the same position often share a large common component, so a cosine at or above 0.5 is more likely than below it.
+PRED4: YES (0.55). Neurons selected for large contribution tend to have large Wdown column norms, but that link is weak enough that I would not put much weight on it.
+BUILD: Causal patch on block1 at col5, under xn2 rms scale. Zero-ablate the top-1, top-3, and top-10 hid neurons by (token4 minus donor) contribution, then rerun the forward pass. Metric: fraction of the token4-donor logit gap recovered, per f14 non-flip, median and 10th percentile. Decisive threshold: top-10 recovers at least 80% of the gap median across non-flips, and the offline linear sum matches the measured mlpout gap within 10%. If either fails, the neuron-level story is not causal. Add a cross-bin Wdown column-norm audit for PRED4.
+KILLED: luna PRED1 NO (conceded dead)
+KILL: I have no loop59 dumps, weights, or per-neuron data in this conversation, so I cannot verify the "33/33", "median share 1.29", or "cos .99" figures. These predictions are priors, not measurements, and should not be treated as results.
+FALSIFIER: Falsified if the offline per-neuron sum misses the measured mlpout gap by more than 10% on f14 non-flips, or if zero-ablating the top-10 neurons recovers under 50% of the token4-donor gap median. Also falsified if top-10 neurons hold under 50% of sum|contrib|, which would contradict the PRED1 framing.
