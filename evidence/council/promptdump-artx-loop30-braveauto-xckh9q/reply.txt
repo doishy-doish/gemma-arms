@@ -1,0 +1,19 @@
+github.com › cybasoft › passbar
+GitHub - cybasoft/passbar · GitHub
+Resource metadata (name, username, URL) is decrypted locally after unlock (v5 shared/personal metadata keys, plus plaintext v4 metadata).
+vuink.com › home › github - cybasoft/passbar · github
+GitHub - cybasoft/passbar · GitHub | Vuink.com
+October 8, 2026 - No telemetry, no third-party servers. A macOS menu-bar client for Passbolt API.
+community.passbolt.com › community feedback › passbar: a macos menu-bar client for passbolt api (open source, beta)
+PassBar: a macOS menu-bar client for Passbolt API (open source, ...
+October 9, 2026 - Source (MIT): https://github.com/cybasoft/passbar · I built PassBar, a small native macOS menu-bar app for searching your Passbolt vault…
+github.com › omacom › omarchy-plugin-marketplace › issues › 2840
+[Plugin]: Passbar · Issue #2840 · omacom/omarchy-plugin-marketplace
+August 27, 2026 - Repository URL https://github.com/epicbagel/passbar Category Productivity Tags security Suggest a missing tag No response Maintainer…
+huggingface.co › datasets › mteb › nq
+mteb/nq · Datasets at Hugging Face
+test19 · doc579 · 1 · We’re on a journey to advance and democratize artificial intelligence through open source and open science.
+View all
+10
+passbar v4-min doc579 github
+10
