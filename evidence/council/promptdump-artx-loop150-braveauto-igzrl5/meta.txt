@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop150-braveauto-igzrl5.md
+prompt_bytes=1223
+reply_bytes=65
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop150 HALT-R, flip round). Loop149 truth: u135 pair-private, item-specific. Loop150 truth: damaged-unit sets disjoint across pairs (Jaccard .05); u5 3/7, u75 3/4 per-item majorities; u135-neg xin .301 vs pos .313. Loop151 (offline, hybrid38 dumps): pooled damaged (16 items) vs undamaged sibling items (284) station-mean contrasts. Reply ONLY in the format at the end. === TASK === PRED1: damaged xin mean > undamaged xin mean? YES/NO (+ probability). PRED2: damaged attn1 mean < undamaged attn1 mean? YES/NO (+ probability). PRED3: repair-set hidD mean > pooled sibling hidD mean .2601? YES/NO (+","is_navigational":false},"web":{"type":"search","results":[{"title":"feat(council)!: set the seats in one file, follow the newest model of each line, and let Patrol run on one model family by luisgui1757 · Pull Request #5 · lgmr-dev/sentinel · GitHub","url":"https://github.com/lgmr-dev/sentinel/pul
