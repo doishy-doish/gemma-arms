@@ -1,0 +1,9 @@
+MODEL: HALT-R
+PRED1: NO + 0.65
+PRED2: NO + 0.80
+PRED3: NO + 0.75
+PRED4: NO + 0.70
+BUILD: Drop centering entirely. Loop215 lever: raw per-row-norm sib-nonsib gap (no centering) on gate0 rows68-88, threshold 0.10. If raw gap clears, the signal is structural not centering-induced. Cross-check with rank-invariant sibMin: take the median sib-nonsib pair across rows (not min, not modal) and test whether it exceeds 0.05 — a robustness floor that survives row-range shifts. This isolates whether the gap is a real separation or an artifact of centering amplifying noise in small windows.
+KILLED: centering-help thread; all modal centered-minimum pair claims
+KILL: Row-range shift (68-88 vs 47-67) may change sibling composition; if the new rows include non-sib pairs with larger raw gaps, the threshold test becomes trivially YES regardless of structure.
+FALSIFIER: If raw (uncentered) per-row-norm sib-nonsib gap on gate0 rows68-88 also clears 0.10, then centering was never the active variable and the kill of the centering-help thread is wrong — the signal is structural and the entire HALT-R framing collapses.
