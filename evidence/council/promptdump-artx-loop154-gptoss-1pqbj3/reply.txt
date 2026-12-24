@@ -1,0 +1,10 @@
+MODEL: gpt-oss-120B
+PRED1: NO 0.96
+PRED2: YES 0.98
+PRED3: YES 0.97
+PRED4: NO 0.95
+BUILD: Deploy loop156 as an “embedding‑add” lever that isolates the block‑0 residual component. Compute the cosine similarity of each sibling‑pair output vector against the block‑0 seed (xin = 0.2605) and against the full embedding centroid (emb = 0.7584). Use a decision threshold of Δ = |cos‑sibling‑emb − cos‑sibling‑xin| ≥ 0.15 to flag dominant embedding influence; otherwise treat the residual as a viable “dial‑in” signal for downstream routing. Apply this metric across all block‑0 stations, rank by Δ, and select the top‑k stations (k = 5) to feed into the next hybrid loop. This lever maximizes separation between sibling and non‑sibling dynamics while preserving the dilution‑adjusted signal flow. < 600 chars
+KILLED: NONE
+KILL: The weakest point is the marginal overlap where sibling cosine values dip toward the non‑sibling range (< 0.65), potentially causing misclassification in block‑0 residual extraction. < 200 chars
+FALSIFIER: If future measurements show min sibling‑pair cosine ≤ max non‑sibling‑pair cosine or sibling mean moves within 0.10 of xin, the current lever’s premise collapses, invalidating the embedding‑add decomposition strategy. < 300 chars
+739. COUNT739
