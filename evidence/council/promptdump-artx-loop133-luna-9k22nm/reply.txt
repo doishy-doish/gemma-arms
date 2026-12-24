@@ -1,0 +1,11 @@
+MODEL: DEAD
+PRED1: YES + 0.58
+PRED2: YES + 0.52
+PRED3: YES + 0.63
+PRED4: NO + 0.78
+BUILD: Census all final-norm gain vectors; compute normalized pairwise cosines, separating sibling/non-sibling pairs. Report both distributions, min sibling, max non-sibling, and their gap; bootstrap pair resampling. Call separation decisive only if the 95% bootstrap CI for the gap is entirely above 0.
+KILLED: PRED2 floor>=3.0
+KILL: No Loop134 cosine measurements were supplied; these are low-confidence priors, not dump-based findings.
+FALSIFIER: Replace these forecasts with measured values if the dump shows PRED1/2 below 0.80, PRED3 at or above 0.30, or any non-sibling cosine at least as high as the minimum sibling cosine.
+739. COUNT739
+PASSBAR
