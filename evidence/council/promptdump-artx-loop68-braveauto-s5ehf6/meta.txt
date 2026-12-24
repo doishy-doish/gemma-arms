@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop68-braveauto-s5ehf6.md
+prompt_bytes=1592
+reply_bytes=1039
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop68 HALT-R, intersection audit on banked loop67 payloads). Loop67 truth (trainer dropped-set emit, verified): trainer neg-top2 == offline exact-rms neg-top2 in 33/33 f14 non-flip rows; trainer overall-top2 includes neuron 47 in 33/33; trainer possign top-1 == 167 in 33/33; trainer neg set == overall set in 0/33. Approx-rX trainer ranking == exact-rX ranking at set level. Loop68 (offline, no new fires): per-row intersection of the three arm dropped sets, set constancy across rows per arm, and cross-bin set identity f14 vs e14. Reply ONLY in the format at the end.","is_navigational":false},"web":{"type":"search","results":[{"title":"[simulation] R04.c2: governance at a seat (lane FA, 16 rows, MOVER) ...","url":"https://github.com/jordanelias/ttrpg/pull/704","description":"Contribute to jordanelias/ttrpg development by creating an account on GitHub.","snippet":"Phase 1 (premise-check ski

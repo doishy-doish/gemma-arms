@@ -1,0 +1,9 @@
+MODEL: HALT-R loop68
+PRED1: YES + 0.75
+PRED2: YES + 0.85
+PRED3: YES + 0.70
+PRED4: NO + 0.60
+BUILD: Cross-bin set map: for each of 60 iti-matched rows, emit (f14-overall-set, e14-overall-set, Δ) as a 33×2 neuron-presence matrix; decisive cell = (neuron 47, e14-overall) — if 47 absent in e14 in >=15/30 rows, cross-bin identity fails and PRED4 flips YES. Secondary: per-arm row-to-row Hamming distance (set-jitter) to confirm neg constancy (expect mean Hamming <=1/33) and pos second-element entropy (expect H >= 2.0 bits if PRED3 holds).
+KILLED: luna PRED1-3 NO dead; chair 4/4
+KILL: PRED3 hinges on pos being top-2 (not top-1); if "pos dropped set" is genuinely top-1 = {167} in 33/33, modal count is 33 and PRED3 is trivially NO — the "second element varies" premise is unverified.
+FALSIFIER: If pos dropped set is confirmed top-1 only (no second element), PRED3 is vacuous and this seat's PRED3 is killed; if neg set shows Hamming >=3 in >5/33 rows, PRED2's "near-constant" framing collapses and PRED1's independence assumption weakens.
