@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: NO + 50% (uninformed P[YES])
+PRED2: NO + 50% (uninformed P[YES])
+PRED3: NO + 50% (uninformed P[YES])
+PRED4: NO + 50% (uninformed P[YES])
+BUILD: Loop42: instrument W7 block1-out col3–5 and W6 block0-out col5 on identical bins. Decisive metric: per-plateau centroid accuracy over 60 trials, with label shuffles and confidence intervals; no donor patch until measured.
+KILLED: W7 last-column carry-out decodability; W6 block1-out row-k decodability remains conceded.
+KILL: No payloads, activations, or evaluation method supplied; boundary predictions are unidentifiable.
+FALSIFIER: On held-out bins, any specified cell reaches ≥50/60 centroid accuracy on all three plateaus under the stated evaluation.
