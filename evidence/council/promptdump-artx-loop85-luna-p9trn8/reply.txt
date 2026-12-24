@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: YES + 0.60
+PRED2: NO + 0.80
+PRED3: NO + 0.75
+PRED4: YES + 0.65
+BUILD: Loop86: transplant xn2 rows only, keeping recipient tok2 head fixed; score third-token-winner count on undropped donor-truth-tok3 rows. First decisive cell: h12 recipient rows × f14 xn2 rows; compare with baseline 26. Then test h12 head × e14 xn2 rows. Lever supported if row transplant alone drives h12 to ≤5; head dependence if it stays >5.
+KILLED: PRED2/PRED3 YES claims; loop84 static-geometry isolation of h12’s errors
+KILL: No transplant outcomes or row counts are provided; these probabilities are weak priors, not measured results.
+FALSIFIER: Any exact replica result contradicting a prediction’s threshold kills it; especially, h12 with f14 head remaining >5 falsifies PRED1.
