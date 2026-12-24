@@ -1,0 +1,4 @@
+Encrypted & Private History
+Your chat history is encrypted and auto-deleted after 24 hours of inactivity by default. The encryption key is stored locally on your device. Brave does not retain your IP address.
+Learn more
+Got it

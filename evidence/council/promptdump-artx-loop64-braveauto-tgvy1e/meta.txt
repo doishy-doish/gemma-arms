@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop64-braveauto-tgvy1e.md
+prompt_bytes=1509
+reply_bytes=226
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop64 HALT-R, offline sign-split round). Loop63 truth: e14 donor rows have no token4-writing neuron (median top-1 contrib +0.17 vs f14 +1.72); f14's top neuron 47 works by sign-flip — median donor hid activation -79 (strongly negative) times a donor-ward Wdown direction (u=-0.022) equals +1.72 token4 contribution. H12's recipient win is mlpout-carried (+1.33 of +1.40), x1 ~0. Loop64 splits the f14 non-flip gap by hid activation sign, offline on banked dumps (contrib definition as loops60/63). Reply ONLY in the format at the end. === TASK === PRED1: F14 non-flips: negative-hid neurons'","is_navigational":false},"web":{"type":"search","results":[{"title":"test: #269's council, flow and gate items (1 of 2) by dimonb · Pull Request #339 · dimonb/skills · GitHub","url":"https://github.com/dimonb/skills/pull/339","description":"","snippet":"council tests: the pin-vs-launch-record remedy is as
