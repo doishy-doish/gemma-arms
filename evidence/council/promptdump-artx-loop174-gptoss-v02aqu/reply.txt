@@ -1,0 +1,9 @@
+MODEL: gpt‑oss‑120B  
+PRED1: NO 0.12  
+PRED2: NO 0.08  
+PRED3: NO 0.05  
+PRED4: YES 0.07  
+BUILD: Loop176 lever – implement a combined centered‑norm and aligned‑1 weighting matrix that emphasizes columns with high sibling similarity while damping non‑sibling variance; cap total weight at 1.0, enforce a max deviation of 0.15 from baseline, and include a fallback reset after 150 iterations to prevent drift.  
+KILLED: NONE  
+KILL: The weakest point is the reliance on a single‑pass correlation estimate, which can be skewed by outlier columns and cause early convergence to suboptimal alignment.  
+FALSIFIER: If the centered‑norm difference between sibling and non‑sibling columns falls below 0.10 in block 0, the prediction set collapses, rendering all subsequent alignment metrics unreliable.
