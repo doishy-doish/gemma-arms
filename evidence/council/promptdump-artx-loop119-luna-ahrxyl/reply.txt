@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: YES + 55%
+PRED2: NO + 77%
+PRED3: YES + 60%
+PRED4: YES + 50%
+BUILD: Loop121 cross-head norm audit: for each of 24 donor vectors and 7 foreign heads, record cosine-vs-logit argmax agreement and gain-weighted row norms. Report agreement rate and per-head rates; flag <85%. For h12, report all 13 row norms, max/min, tok2 rank, and tok3-vs-tok2 gain-weighted norm difference.
+KILLED: NONE
+KILL: Predictions lack loop120 measurements; loop119 own-head agreement does not establish cross-head agreement or h12 norm ordering.
+FALSIFIER: Any measured loop120 outcome opposite a prediction falsifies it; in particular, cross-head agreement below 85% falsifies PRED3.
