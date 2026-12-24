@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: YES + 65%
+PRED2: YES + 75%
+PRED3: YES + 65%
+PRED4: YES + 90%
+BUILD: Compute the 16×8 iti1 donor-vector × head matrix using tok2-minus-tok3 logit margin; report each row’s argmax head, positive-margin cells, and bootstrap stability across examples. Call h12-specific only if the h12 margin is positive and exceeds every other head’s margin with a 95% bootstrap interval excluding zero.
+KILLED: NONE
+KILL: Cross-pair outcomes are not determined by the reported single-vector/single-head anomaly; these probabilities are weak extrapolations.
+FALSIFIER: Any held-out matrix showing h12 is not the maximum for iti1vec_h12, or that the proposed h12 margin advantage fails the stated interval test, kills the locus claim.
