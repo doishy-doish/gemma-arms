@@ -1,0 +1,9 @@
+MODEL: DEAD  
+PRED1: NO 0.12  
+PRED2: NO 0.08  
+PRED3: NO 0.15  
+PRED4: NO 0.10  
+BUILD: Deploy loop53 lever as a gate‑up normalization audit at column 6, followed by a down‑projection patch that mirrors the donor‑row scaling observed in loop52. Insert a per‑token scaling factor post‑projection to equalize carry‑out magnitudes across the entire 170‑dim hid row, then re‑apply the SiLU activation before the final argmax. Monitor the median dlogit shift and flip counts on plateau cells e14, f14, h13; stop when flips exceed 40 / 60 on at least two plateaus and median dlogit gain surpasses +2.  
+KILLED: chair, luna, haiku (PRED3 YES dead), gate/up‑attenuator‑only (dead)  
+KILL: The weakest point is the single‑component banked swap at x1, which cannot propagate the donor carry‑out token across the full hid row, limiting flip amplification.  
+FALSIFIER: If after loop53 the full‑row x1 flip count on any plateau (e14, f14, h13) reaches or exceeds the 40 / 60 threshold and the median dlogit gain exceeds +2, the hypothesis that the full‑row transplant outperforms the component swap is falsified.
