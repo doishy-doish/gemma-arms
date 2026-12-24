@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: YES + 0.68
+PRED2: YES + 0.66
+PRED3: YES + 0.72
+PRED4: YES + 0.81
+BUILD: Isolation-pair census: for h12, compute tok2-row cosine against each of the 7 bins using the same normalization and snapshot. Report max cosine and qualifying-pair count at ≥0.50; falsify isolation if any pair meets threshold. Separately log iti2 sibling margins per head, with ≥1.0 as pass.
+KILLED: Loop128 PRED4 argmax component (R-grade contaminated); margins component retained.
+KILL: The iti2 predictions extrapolate from stated loop128 sibling behavior; no loop129 dumps or measured scores are supplied here.
+FALSIFIER: Any iti2 sibling margin below 1.0 falsifies PRED4; any h12 tok2-row cosine ≥0.50 falsifies PRED3. Actual head argmax other than tok3 falsifies PRED1 or PRED2.
