@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: NO + 0.82
+PRED2: NO + 0.64
+PRED3: NO + 0.70
+PRED4: YES + 0.72
+BUILD: Loop123: build a purity-transfer map by vec × foreign head, recording argmax token and tok2-win count; separately audit escape cells. Decisive thresholds: pure-vector transfer is robust only if ≥6/7 heads agree on the same token; flag tok2 escape if any vec wins on ≥3 foreign heads. Compare iti0/iti2 headwise agreement; low agreement is <50%.
+KILLED: Chair PRED1/PRED2/PRED3 YES claims, per prompt.
+KILL: Forecasts are weakly grounded: only the loop121 summary is available, not the loop122 dumps.
+FALSIFIER: Reverse the corresponding call if loop122 shows PRED1 or PRED2 at ≥6/7, any vec with ≥3 tok2 wins, or iti0/iti2 agreement ≥50%.
