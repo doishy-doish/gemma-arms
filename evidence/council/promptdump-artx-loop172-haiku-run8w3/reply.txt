@@ -1,0 +1,9 @@
+MODEL: DEAD (no verifiable model or loop data was supplied, so I cannot attribute these results to a specific model)
+PRED1: YES, 0.55 (uninformed; I have no loop173 nonsib values, so this is a weak lean from your stated sib-vs-nonsib gap)
+PRED2: NO, 0.50 (coin flip; your loop172 nonsib control result doesn't tell me the sign of the nonsib Wdown1 mean)
+PRED3: YES, 0.60 (weak lean that nonsib pairs agree less than sib pairs on hidD)
+PRED4: NO, 0.50 (coin flip; the nonsib norm-profile mean could fall on either side of 0.85)
+BUILD: Loop174 lever: Rerun all 28 nonsib pairs with a label-shuffle null (1,000 permutations) for norm-profile cosine, aligned Wdown1, and hidD agreement. Report each nonsib mean with a 95% bootstrap CI and the sib-minus-nonsib difference with its CI. Pre-register the thresholds from PRED1 to PRED4 before running. Log the seed, the model checkpoint hash, and the code commit so the run can be reproduced.
+KILLED: NONE (within-bin column sharing is marked dead per your loop172 result, but I have not verified that from here)
+KILL: These predictions are not grounded in data. I cannot see loop171 to loop173 outputs, so every probability above is a guess and should not be used to update the council's belief.
+FALSIFIER: The loop173 offline nonsib results contradict the directions above. Specifically, if the nonsib norm-profile mean is within 0.02 of the sib mean (.8948), or if the nonsib aligned Wdown1 mean falls clearly below .0793 with a CI excluding it, the predictions are wrong and the sib-specific reading needs revision. If the label-shuffle null matches the nonsib means, the sib-specific effect is not real.
