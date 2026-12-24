@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: NO + 0.74
+PRED2: YES + 0.78
+PRED3: YES + 0.68
+PRED4: YES + 0.56
+BUILD: Loop115: run a second-straddle audit across all 8 bins. Record iti1vec cosines to tok2/tok3 rows and label-row maxima; classify pure only if tok3 is the unique maximum and its cosine is positive. Report counts and per-bin margins; treat ≥6/8 as the census threshold.
+KILLED: NONE
+KILL: The loop113 summary gives aggregate geometry, not per-bin variation; bin-level row scaling could reverse several classifications.
+FALSIFIER: Reverse the corresponding prediction if the census finds fewer than 6/8 pure bins for PRED1–3, or any non-h12 bin with iti1vec cos(tok2row)>0 for PRED4.
