@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: NO + 0.78
+PRED2: NO + 0.82
+PRED3: NO + 0.76
+PRED4: NO + 0.55
+BUILD: At block0-out, paired donor-projection and norm/angle-matched random-u patches across the plateau. Measure donor-token Δlogit and flip fraction; decompose block1 attention and MLP contributions with matched clean/patch runs. Decisive signal: donor-specific logit lift in at least 2/3 cells, with one pathway mediating >50% of the lift and random controls below 15/60 flips.
+KILLED: Chair YES predictions for PRED1/PRED2/PRED4; binary read-vs-gated framing.
+KILL: PRED4 is weakest: prior random controls were only 4–8/60, but the stated constraint rules out carrying that YES forward.
+FALSIFIER: Any plateau cell reaches PRED1’s 30/60 or PRED3’s +2 median threshold; f14 reaches 35/60; or every random-u x4 cell stays below 15/60.
