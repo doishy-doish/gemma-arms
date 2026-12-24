@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: YES + 0.35
+PRED2: YES + 0.85
+PRED3: YES + 0.35
+PRED4: YES + 0.90
+BUILD: Loop83: blinded, non-actuating replay on held-out traces. Compare predicted and observed flip counts per row; report calibration error and misses at the ≥44 and >35 cutoffs. No physical dose changes.
+KILLED: NONE
+KILL: Forecasts are anchored to frozen predictions, not observed fired outcomes; exact counts are especially uncertain.
+FALSIFIER: Audited trainer results showing h12 below 44 or not above T1’s 35 falsify PRED2 or PRED4; any count other than 56 or 60 falsifies the respective exact-count prediction.
