@@ -1,0 +1,9 @@
+MODEL: DEAD (no item-level data, unit definitions, or lift computations were supplied, so I can't evaluate this loop)
+PRED1: YES 0.60 (selection inflation makes a holdout drop below 25% of .0728, roughly .018, more likely than not, but this is a prior, not a computed result)
+PRED2: YES 0.60 (same selection-inflation logic applied to the pooled sibling lift)
+PRED3: NO 0.50 (no basis to separate a positive holdout lift1 from zero)
+PRED4: NO 0.70 (argmin of noisy per-unit lifts is usually unstable across item halves)
+BUILD: Run the split-half protocol with both directions (rank 0-29, test 30-59; rank 30-59, test 0-29). For each unit, report in-sample and holdout lift at k=1 and k=10, with a bootstrap 95% CI over items. Add a permutation null: shuffle unit labels within each half 1,000 times and report where the observed holdout lift falls. Also report Spearman correlation of unit rankings between halves, and whether the argmin unit matches across halves. Pre-register the thresholds above before running.
+KILLED: NONE (none supplied in this turn)
+KILL: All four probabilities are priors, not outputs of a computed model. I have not seen the loop163/164 data, the h11-e11 or h13-e13 unit definitions, or the stated truth values, so I cannot confirm them.
+FALSIFIER: If the reverse-direction split (rank 30-59, test 0-29) gives holdout lift10 at or above 25% of its in-sample value for h11-e11, PRED1 is falsified. If the permutation null puts the observed pooled holdout lift10 above the 95th percentile, the selection-inflation explanation in PRED2 is weakened. If the argmin unit for h11-e11 matches across both halves, PRED4 is falsified. A confidence interval for h13-e13 holdout lift1 that excludes 0 on the positive side falsifies PRED3's NO.
