@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop168-braveauto-kq18fu.md
+prompt_bytes=1000
+reply_bytes=56
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop168 HALT-R, flip round). Loop167 truth: NO/NO/YES/NO. Loop168 truth: YESx4 (gate cos splits by sign mask: agree +.6231, disagree -.5617; overall cos is sign-mixture average). Loop169: sign-agreement RATES per station (pa0/yn0/gate0/up0/hid0) offline. Reply ONLY in the format at the end. === TASK === PRED1: sibMean agree(yn0) >= sibMean agree(gate0) - 0.02? YES/NO (+ probability). PRED2: sibMean agree(up0) < sibMean agree(gate0)? YES/NO (+ probability). PRED3: h11-e11 agree(hid0) is sibMin pair? YES/NO (+ probability). PRED4: sibMean agree(pa0) > 0.65? YES/NO (+ probability). BUILD: loop170 lever (max 600 chars). KILLED: none (loop168 chair","is_navigational":false},"web":{"type":"search","results":[{"title":"Council skill by danielmiessler/LifeOS | Agent-Skills.md","url":"https://agent-skills.md/skills/danielmiessler/LifeOS/Council","description":"","snippet":"Puts one decision or qu
