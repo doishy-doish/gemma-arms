@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.75. I expect no off-diagonal cell of the 8x8 matrix to reach 10 third-wins, since loop86 found zero third-wins for h12 tok2 head on the other bins.
+PRED2: NO, 0.55. Signed gain mass on the 26 h12 rows is more likely spread across dimensions than concentrated in five.
+PRED3: NO, 0.70. The loop87 medians (f14 +2.46, e11 about 0) suggest the h12-vs-e11 gap is the larger one, so a >1.0 nat excess for f14 is unlikely.
+PRED4: NO, 0.60. The h12 gain looked close to uniform in loop86, so a Spearman above 0.5 with ownMargin is unlikely, though loop87 showed gain is not bin-uniform.
+BUILD: Run a pairwise head-diff geometry audit across all 56 unordered bin pairs on the 8 hd dumps. For each pair, record third-win count, median signed gain, and Spearman(gain, ownMargin) within the pair's rows. Decisive thresholds: a pair counts as unlocked only if it has at least 10 third-wins, its gain-margin Spearman exceeds 0.5, and its head-diff projection separates its rows from the rest by at least 1.0 nat. Report the top 5 dimensions by share of signed gain mass per pair so the concentration in PRED2 can be checked on the same data.
+KILLED: Chair's PRED1 YES claim (an off-diagonal unlock of the tok2 head) is dead.
+KILL: These predictions rest only on the loop86 and loop87 summary statistics. I have not seen the loop88 dumps, so the probabilities are priors, not measured results.
+FALSIFIER: The loop88 8x8 matrix shows any off-diagonal cell with at least 10 third-wins, or the top-5 dimensions carry more than 50% of signed gain mass on the h12 rows, or median(h12-f14) minus median(h12-e11) exceeds 1.0 nat, or Spearman(gain, ownMargin) on the h12 rows exceeds 0.5. Any one of these falsifies the corresponding NO prediction.
