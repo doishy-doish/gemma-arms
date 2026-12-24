@@ -1,0 +1,1 @@
+BUILD: After cust2, port forwardAll actdump to isolate whether the h14/e13/e11 early-error cluster shares a single mechanism (actdump truncation) vs. independent failures. Decisive: run {7,1000000,1} on h14 with actdump ported — if h14 flips 0→1 exact while e13 stays 0, the port is the discriminator. Metric: exact@1 on h14, case {7,1000000,1}, before/after port.

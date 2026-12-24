@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop37-braveauto-rielfh.md
+prompt_bytes=1674
+reply_bytes=364
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop37 HALT-R). Loop36 offline results: failed-case trace agreement low everywhere (e14 .333, e13 .125, h11 .417); W7 leading-zero fePos split confirmed (e11/e13=1, h12=22, e14/f14/h13=25). Next measurement: 8 NEW custom cases (cust2) appended to the rawans list, run on the same 8 hybrid bins. New cases: {7,9999999,9999999} {7,1234567,7654321} {7,5000000,5000000} {7,1000000,1} {7,2222222,8888888} {7,8999999,1} {8,99999999,1} {8,12345678,87654321}. Exact = full generated trace+answer == gold. Random-item exact at W7/W8 = 0/60 on all bins (banked). Trained-width custom exact (loop35, of 14): h11 10, h12 11, h13 14, h14 1, f14 14, e11 8, e13 6,","is_navigational":false},"web":{"type":"search","results":[{"title":"Audit follow-up: fix continual-learning comparisons, Grand PPO evaluation and reproducibility before scaling · Issue #1 · EviLore/clausewitz-rl · GitHub","url":"https://github.com/
