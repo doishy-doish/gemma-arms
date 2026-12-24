@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO (0.50). I have no winner-logit data for h12head or f14head, so this is an uninformed coin flip, not a measurement.
+PRED2: NO (0.12). I can't see the 8-head winner-logit profile, so I'm assuming a small prior that h12head is the minimum, not a finding.
+PRED3: NO (0.50). Without the head-by-head spread, I can't judge whether the range exceeds 3.0.
+PRED4: NO (0.33). Without the runner-up identities, I'm treating the three-way split between candidate tokens as roughly even and tilting down because tok3 is only one option.
+BUILD: Per-head decomposition of winner-logit into the winner's unembedding direction versus the runner-up direction, reported as margin (max-other) by head, with the runner-up token identity tallied for each head. Decisive metrics: the h12head margin relative to the 8-head median, and the fraction of heads whose runner-up equals tok3. Thresholds: a h12head margin below the 8-head minimum supports PRED2 YES; a runner-up match rate above 0.5 supports PRED4 YES. Report the spike-row geometry (cosine of iti1vec_h12 with each head's output direction) alongside the margins.
+KILLED: NONE. I can't confirm the loop107 concessions, since they aren't in anything I can access.
+KILL: My predictions are unfounded because I have no loop107/108 dumps or hybrid38 outputs in this conversation. Every probability above is a prior, not a result, and should be discarded until the profiles are actually computed.
+FALSIFIER: If the offline decomposition shows h12head's winner-logit above f14head's, the minimum at a different head, a cross-head range at or below 3.0, or a runner-up that is not tok3 at h12head, then my predictions are wrong. Each prediction fails on its own. The PRED2 prior is weakest, since it rests on nothing but the assumption that h12 is the outlier head.
