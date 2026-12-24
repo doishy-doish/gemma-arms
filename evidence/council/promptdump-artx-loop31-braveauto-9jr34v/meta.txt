@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop31-braveauto-9jr34v.md
+prompt_bytes=3038
+reply_bytes=1279
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,rag,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop31 HALT-R). Loop30 produced PLCR (haiku), PGCB (luna), HCC-v1 (gptoss). Their cheap falsifiers were RUN (doc611, below). UPDATE your model with results, predict further, or concede dead parts. Reply ONLY in the format at the end. === LOOP30 MODELS (condensed) === PLCR (haiku): per-pair phase-locked readout; W13 col0 rebound >=30/60; pair1-zeroing rescues W7 col1 >=25/60; Spearman rho>=0.80 W4-W14. PGCB (luna): 3-function split routing/clock/readout; col0 may rebound while col1+exact stay dead; pc narrow-coordinate sensitive (jitter kills); LOSO @3000 precision drops to 80-90%. HCC-v1 (gptoss): adaptive gate ceiling driven by cursor-error signal.","is_navigational":false},"web":{"type":"search","results":[{"title":"[Coordinator / Round 3] Light-bank memory plus unified four-seat science challenge · Issue #69 · JesseBrown1980/asolaria-stone-to-moss · GitHub","url":"https://github.com/J

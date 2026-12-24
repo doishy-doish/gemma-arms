@@ -1,0 +1,7 @@
+MODEL: HALT-R v1 (Asymmetric Per-Seat Resonance)
+PRED1: h11 col0 W7 <= 8/60 (left-side cliff below peak at W11–12; F1 shows W8=2, W9=6, W10=5 already collapsing)
+PRED2: f14 col0 W4–W7 each <= 15/60 (left-side cliff below peak at W8=60; symmetry of the cliff mechanism predicts sharp drop left of peak)
+BUILD: Pair1 rotation (F3 load-bearing) sets a per-seat peak width W*. Col0 = resonance(W−W*) × gate. Resonance is asymmetric: sharp cliff on low-W side (width too small to resolve pair1 phase → engagement collapses), gradual slope on high-W side (excess width adds noise but preserves signal). f14: peak W8, right-side 53,34,25,28,13,5 = gradual. h11: peak W11–12, left-side 2,6,5 = cliff. W12 bump in f14 (28>25) = secondary resonance or noise.
+KILLED: Universal phase-lock (F2 rho .482/−.011); W13 col0 >=30 rebound (F1 14/13); pair1-zeroing rescue of col1 (F3 col1 6/60); Spearman >=0.80 (F2); LOSO 80–90% (F5 .9639).
+KILL: f14 W12 bump (28>25) unexplained by single-peak asymmetric model; needs a second resonance term or is noise — either way adds an unfalsified free parameter.
+FALSIFIER: Run FR colbits W4–W14 (known missing). Kill if FR col0 flat (<5/60 all widths) or peaks at W13–14 (contradicts per-seat peak-width mechanism). Cheapest: single FR dump, 14×60 reads.
