@@ -1,0 +1,9 @@
+**MODEL:** PASSBAR  
+**PRED1:** NO – 0.35  
+**PRED2:** YES – 0.68  
+**PRED3:** YES – 0.82  
+**PRED4:** YES – 0.74  
+**BUILD:** Deploy loop95 lever focusing on the attention‑output dump and norm‑interaction audit. Capture the block‑0 origin of the x1r displacement, compute the delta vector (xn2 − x1r) and its inner products with D_xn2 and D_mR, and record the magnitude of D_mR. Use a cosine‑threshold of 0.7 for D_delta·D_xn2, 0.5 for D_mR·D_xn2, and a magnitude threshold of 3.0 for D_mR. Log any violations for downstream pruning.  
+**KILLED:** PRED1, PRED3 (both marked YES dead)  
+**KILL:** The weakest point is the low cosine (0.061) between x1r and the target direction, which limits the ability of D_delta to align strongly with D_xn2.  
+**FALSIFIER:** If the computed cosine between D_delta and D_xn2 exceeds 0.7 or the magnitude of D_mR drops below 3.0, the current hypothesis is falsified.  
