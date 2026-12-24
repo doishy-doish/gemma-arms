@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: NO + 0.75
+PRED2: YES + 0.60
+PRED3: YES + 0.70
+PRED4: YES + 0.65
+BUILD: On the same 8 dumps, compute per-bin median gain (h12head−f14head), own-head tok2 margin, and mean xn2 projection onto the normalized head-diff direction. Bootstrap rows for CIs. Call the shift bin-uniform only if every bin’s median gain is ≥+3 nats; otherwise h12-row-specific. Check alignment by whether h12 has the uniquely highest projection with non-overlapping 95% CIs.
+KILLED: Loop86 PRED1 YES dead; no direct evidence yet for loop87’s f14-row median.
+KILL: These probabilities are weak priors: loop86’s h12-row gain and cross-bin win pattern do not determine loop87’s distributions.
+FALSIFIER: Kill the row-specific prediction if all 8 bins’ median gain is ≥+3 nats with bootstrap CIs excluding lower values; revise the margin/alignment calls if their measured medians or projections contradict them.
