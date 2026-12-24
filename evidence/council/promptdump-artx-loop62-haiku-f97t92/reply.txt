@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, p=0.65 (P(YES)=0.35)
+PRED2: NO, p=0.55 (P(YES)=0.45)
+PRED3: NO, p=0.55 (P(YES)=0.45)
+PRED4: NO, p=0.60 (P(YES)=0.40)
+BUILD: Sign-split causal drop on the banked dumps. For k in {2,3,5,10}, ablate the top-k neurons by direct effect separately from positive-contributing and negative-contributing sets, holding head-rms renormalization fixed. Decisive metrics: flips/60 and median dlogitD per cell. Decisive thresholds: a monotone dose curve with at least 0.15 flip-rate gain per added neuron between k5 and k10, and a sign-split gap of at least 10 flips at k5. Report alongside the summed offline linear attribution to test the renormalization gap.
+KILLED: chair PRED1 and PRED3 YES claims; single-neuron causal dominance
+KILL: These predictions are extrapolations from three banked points (k0=27, k1=33, k10=60), not measurements. I have no access to the dumps, and the renormalization nonlinearity could make the curve steeper than interpolation suggests.
+FALSIFIER: Kill the curve model if K2 flips are at or below 27 (no gain over k0), or if K5 flips are at least 55 while median dlogitD at K5 is at or below +5.5, since that breaks the flip-logit link. PRED1 is falsified if K3 flips reach 45 or more.
