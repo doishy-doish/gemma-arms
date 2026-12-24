@@ -1,0 +1,8 @@
+MODEL: PASSBAR
+PRED1: 0.72
+PRED2: 18/60
+BUILD: Retain the phase‑locked readout core (PLCR) for col0 rebound predictions, but restrict its applicability to fresh bins only; keep the 3‑function split routing/clock for col0 activity while treating col1 as permanently dead after rebound (per F6); introduce a stochastic gate‑state lottery that toggles between init and saturated regimes, calibrated to the observed 0.9639 precision at 3000 logs and 0.7056 at 1000 logs. The model now treats universal V‑PHASE‑LOCK as dead, V‑CLOCK‑BLIND as active only within narrow‑coordinate windows, and V‑RECOVERY as a one‑directional offset per bin.
+KILLED: V‑PHASE‑LOCK universal (dead), universal saturation rim, dose‑cost separator, pair1‑zeroing (F3), Spearman rho expectation (F2).
+KILL: The assumption of a robust universal phase‑locked readout across all bins is invalidated by the bin‑specific rebound pattern and low Spearman correlation.
+FALSIFIER: RUN (doc611) – F3 kill threshold (W7 col0 ≥50/60) failed with 6/60, confirming the pair1 rotation load‑bearing hypothesis is dead. 739. COUNT739
+PASSBAR
