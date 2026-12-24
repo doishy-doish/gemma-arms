@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: NO + 0.55
+PRED2: NO + 0.65
+PRED3: NO + 0.75
+PRED4: YES + 0.99
+BUILD: For loop81, compute per-row tok2 margin at baseline and after each ranked permutation dose, then plot median reduction and Spearman rank correlation against baseline. Decisive checks: median full-triple reduction ≥0.3 nats; baseline-to-T1 Spearman >0.8; iti56 T1 margin <0.
+KILLED: PRED3 YES conceded dead; loop79 half-triple/pair flip-set equality does not establish margin-rank stability.
+KILL: No per-permutation margin data; the single-rank ordering and full-triple effect size are underdetermined.
+FALSIFIER: Reverse these calls if loop80 shows perm0 has the largest median single-rank reduction, median full-triple reduction ≥0.3, or baseline-to-T1 Spearman >0.8.
