@@ -1,0 +1,9 @@
+MODEL: HALT-R (inference-only, no loop142 data)
+PRED1: YES + 0.80
+PRED2: YES + 0.70
+PRED3: NO + 0.55
+PRED4: YES + 0.90
+BUILD: Loop143 lever: block-entry localization via per-head Δcos(xin, head_output) across layers 1–4; decisive metric = argmax layer of sibling-vs-non-sibling cosine gap (threshold: gap > 0.15 at a single layer localizes the write site). Pair with embedding census: for each sibling pair, project xin onto the embedding-subspace basis (top-50 PC of token embeddings); metric = mean R² of that projection across pairs (threshold: R² > 0.40 confirms embedding-dominated entry).
+KILLED: NONE
+KILL: No direct loop142 numbers; all predictions extrapolated from the stated gradient (attn1→x1r→hidD) assuming linearity of cosine under subtraction, which is not guaranteed.
+FALSIFIER: If loop142 mean sibling xin cos lands outside [0.05, 0.19] (i.e., below attn1 level or above x1r level), the subtraction-linearity assumption breaks and all four predictions are unreliable; PRED3 is the first to flip.
