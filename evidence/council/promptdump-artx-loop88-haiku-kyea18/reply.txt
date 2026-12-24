@@ -1,0 +1,11 @@
+I can't give grounded predictions here because the loop87–89 dumps, the 64-pair gain matrix, and the donor ranking aren't in this conversation, so any YES/NO or probability would be a guess.
+
+MODEL: Claude Haiku 5.5
+PRED1: NO, not determinable from this chat (no G matrix provided); probability withheld
+PRED2: NO, not determinable from this chat (no h12 donor row provided); probability withheld
+PRED3: NO, not determinable from this chat (no within-rowbin spreads provided); probability withheld
+PRED4: NO, not determinable from this chat (no alignment values provided); probability withheld
+BUILD: Paste the loop89 outputs: the 64-pair G matrix, the h12 donor ranking, the per-rowbin headbin gains, and the h12-row alignment values for each donor. With those, I can check each predicate against a threshold fixed before looking, and test whether gain tracks margin or head-difference norm.
+KILLED: NONE (I can't verify the loop88 concession from this chat)
+KILL: The numbers in your note (+1.98, +4.70, 26 third-wins, 50.4%) aren't backed by any data here, so I can't check them, and any probability I gave would be invented.
+FALSIFIER: If the pasted loop89 matrix shows max over non-h12 rowbins of G[rowbin][h12] at or above +2.0, PRED1 is wrong; if h12 is not the largest within-rowbin spread, PRED3 is wrong; if fewer than 6 of the 7 donors show positive alignment, PRED4 is wrong.
