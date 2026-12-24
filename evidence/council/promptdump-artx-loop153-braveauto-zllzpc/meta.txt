@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop153-braveauto-zllzpc.md
+prompt_bytes=1119
+reply_bytes=56
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop153 HALT-R, flip round). Loop152 truth: station rankings consistent (mean rho .70). Loop153 truth: lone escape also raw (margin 2.65 vs 1.58 gained). Loop154 (hybrid39 dumps, hdr.emb 13x64): token-embedding sibling cosines vs non-sibling pairs. Reply ONLY in the format at the end. === TASK === PRED1: mean cos(emb_h11, emb_e11) over 13 tokens >= 0.30? YES/NO (+ probability). PRED2: mean sibling emb cos > mean non-sibling emb cos? YES/NO (+ probability). PRED3: cos(emb tok2 h11, emb tok2 e11) >= 0.30? YES/NO (+ probability). PRED4: min sibling-pair mean emb cos > max","is_navigational":false},"web":{"type":"search","results":[{"title":"Summary and transcript, and a review pass that scores the council by richer-richard · Pull Request #47 · richer-richard/socratic-council · GitHub","url":"https://github.com/richer-richard/socratic-council/pull/47","description":"","snippet":"Argument map
