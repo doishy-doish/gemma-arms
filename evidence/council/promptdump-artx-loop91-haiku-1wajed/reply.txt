@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO (0.70). With each gain direction at cos 0.405-0.441 to D, a shared component would need to sit close to those directions to exceed 0.6.
+PRED2: NO (0.55). Near-identical cosines to D don't establish that the seven gain directions are mutually collinear.
+PRED3: NO (0.50). If the common direction is close to the gain directions, cos(D, common) would land near 0.43, too close to the 0.430 threshold to call.
+PRED4: YES (0.55). Averaging over a subset usually shrinks the norm, but the chair's YES on this item is conceded dead, so treat this as a weak prior.
+BUILD: Pairwise head-diff geometry. Compute the 7x7 cosine matrix of the gain directions (h12head minus each donor head), plus cos(D, each direction) and cos(D, their mean). Decisive: if min pairwise cos >0.8 and cos(D, common) >0.6, the account is a shared component; otherwise the effect is diffuse per donor. Also bootstrap row subsets for D27 (dlab==1) and report the 95% CI of its norm; the threshold is whether the CI excludes 7.525.
+KILLED: Chair PRED1 and PRED4 YES, as conceded in the loop91 truth.
+KILL: No loop90-92 dumps or raw numbers are in this chat. Every probability here is a prior derived from the stated cosines (0.405-0.441), not a measurement. PRED2 is the weakest because pairwise collinearity was never reported.
+FALSIFIER: The loop92 dumps overturn these priors if cos(D, common) is above 0.6, or min pairwise gain cos is above 0.8, or D27 norm is at least 7.525 on dlab==1 rows. The PRED3 call is also falsified if cos(D, common) falls clearly outside the 0.40-0.46 band.
