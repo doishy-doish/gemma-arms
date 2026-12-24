@@ -1,0 +1,9 @@
+MODEL: HALT-R-162
+PRED1: NO, 0.65
+PRED2: NO, 0.60
+PRED3: YES, 0.70
+PRED4: NO, 0.55
+BUILD: Test block0 concentration causality: for each of 5 sibling pairs, remove ONLY the block0 worst unit (not global worst) and measure mean hid0 cos lift. If block0-concentrated removal matches global-worst removal lift within 0.01, concentration is causal. If block0-only removal lift < 0.02 while global worst removal lift > 0.05, the worst unit is NOT in block0 and loop163 concentration is a statistical artifact of block0 having more units. Control: random unit removal in block0, 100 seeds, report mean ± std lift.
+KILLED: NONE
+KILL: PRED4 hinges on h11-e11 vs h14-f14 sign disagreement gap (.4497 vs .4571) being only 0.0074 — within noise, so "largest lift" claim is underdetermined.
+FALSIFIER: If loop164 block0-only removal lift < 0.02 for h11-e11 while global worst removal lift >= 0.05, then loop163 concentration is spurious and all PRED1/PRED3/PRED4 predictions are invalidated.
