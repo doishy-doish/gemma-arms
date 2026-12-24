@@ -1,0 +1,9 @@
+MODEL: gpt-oss 120B
+PRED1: NO 0.32
+PRED2: NO 0.27
+PRED3: YES 0.61
+PRED4: YES 0.58
+BUILD: Deploy loop114 as a “singleton‑family census” lever. Pull the full set of iti‑vectors from the current loop, compute the aggregate cosine similarity of each vector with the sum‑axis (the vector sum of all token‑gradients). If the median similarity exceeds 0.55, flag the loop for a boundary‑side audit; otherwise retain the current configuration. This lever isolates the single most influential family (the token set with the highest aggregate weight) and uses its deviation from the sum‑axis as the decisive metric, staying within the 600‑character limit.
+KILLED: PRED1, PRED2, PRED4
+KILL: The weakest point is the reliance on a single cosine threshold for the diff‑axis without accounting for variance across token‑gradients, making the decision fragile when gradient magnitudes shift.
+FALSIFIER: If the observed cosine between iti1vec and the diff‑axis flips sign (becomes ≤ 0) or the median similarity of the census falls below 0.45, the current loop114 lever is invalidated. 739. COUNT739
