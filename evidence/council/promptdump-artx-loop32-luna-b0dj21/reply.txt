@@ -1,0 +1,8 @@
+MODEL: carry-retention hypothesis (low confidence)
+PRED1: e11 NO, e13 NO, e14 NO
+PRED2: e11 W12, 16–30/60; e13 W8, >45/60; e14 W12, 31–60/60
+PRED3: <=15/60, 0.75
+BUILD: Candidate measurable property: post-ignite carry-gate retention margin, estimated from saved weights by measuring how persistently the carry gate remains in its retaining state across relevant inputs. That could distinguish a brief early response from a later sustained peak before colbits are run. The supplied summaries don’t include this measurement, so the proposed mechanism is unverified; ignition step and bitsW7 alone are only weak proxies, not a phase schedule.
+KILLED: Universal phase schedule; pair1-zeroing; pc_fake intercept rescue.
+KILL: No candidate gate-state measurements or calibration linking them to rebound; peak forecasts mostly extrapolate same-seed references despite training-path dependence.
+FALSIFIER: Any strict rebound in e11/e13/e14 falsifies the all-NO PRED1. Also reject the retention hypothesis if pre-measurement gate-retention ordering fails to track the observed peak timing/magnitude across these bins.
