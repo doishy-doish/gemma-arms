@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop36-braveauto-k3ckco.md
+prompt_bytes=2033
+reply_bytes=1325
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop36 HALT-R, offline round — no new runs). Loop35 all-9s customs measured on 8 hybrid bins (parity perfect). Trained14 exact counts: h11 10, h12 11, h13 14, h14 1, f14 14, e11 8, e13 6, e14 13. W7 customs exact 0 on all bins. On {7:9999999+1}, bins e14/f14/h13/h12 generated correct trace rows cols0-5 then failed at the last trace row (first-error pos 26); e11/e13/h14 failed from pos1 with a wrong trace template. +1 pure-chain cases (999999+1, 100000+1, 899999+1, 99999+1 at W6) failed on h11/e11/e13 while double-9s (999999+999999) passed on 7/8","is_navigational":false},"web":{"type":"search","results":[{"title":"Derive the sweep pass bar per example from a measured control arm (#1315) by bedaHovorka · Pull Request #1428 · bedaHovorka/interlockSim · GitHub","url":"https://github.com/bedaHovorka/interlockSim/pull/1428","description":"","snippet":"| example | arm | entered/exited/unfinish

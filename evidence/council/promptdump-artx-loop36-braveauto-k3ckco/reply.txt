@@ -1,0 +1,8 @@
+MODEL: HALT-R loop36
+PRED1: e14 >=.80 p=0.85 / e13 <=.50 p=0.70 / h11 .51-.79 p=0.60
+PRED2: e11e13 <=3 p=0.90 / h12 >=14 p=0.85 / e14f14h13 >=14 p=0.85
+PRED3: .35-.66 p=0.65
+BUILD: (a) New W7 custom family: add {7:1999999+1} and {7:0999999+9} to the eval case-list. Decisive bin: e13. Decisive metric: first-error position on {7:1999999+1}. Rationale: e13/e11 fail from pos1 on all-9s (template error). If they also fail from pos1 on 1999999+1 (non-uniform carry), the template is structurally wrong (not carry-specific), killing the "carry-boundary" hypothesis and pointing to a row-format mismatch in the e-bin family. If they pass 1999999+1, the error is carry-length-dependent and a forwardAll actdump (option b) on e13 at {7:9999999+1} row 0 would expose the exact template token.
+KILLED: PRED2 exact first-error position (dead since loop35); band 0-4 for first-error pos (dead); h14 as a discriminator (passes only zero-carry, no signal).
+KILL: e13 PRED1 band — 8/14 fails is high variance; if even 3 of the 8 are near-misses (>=.80 each), the mean could cross .50.
+FALSIFIER: If measured mean traceRowAgree for e13's 8 trained14 fails is >=.50, the template-error assumption is wrong and the e-bin failure mode is not a row-0 template swap but a mid-sequence carry drop, invalidating the BUILD discriminator's premise.
