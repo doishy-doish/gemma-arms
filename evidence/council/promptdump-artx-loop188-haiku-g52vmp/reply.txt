@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.50 (uninformed; no dump rows were provided, so this is a coin flip)
+PRED2: NO, 0.50 (uninformed; the sibMean values for rows0-21 and rows148-169 aren't in this prompt)
+PRED3: NO, 0.50 (uninformed; up0w values aren't in this prompt)
+PRED4: NO, 0.50 (uninformed; up1w cols0-15 and cols48-63 aren't in this prompt)
+BUILD: Dump-backed instrument. Load the banked o9 dumps for gate0, gate1, up0w, and up1w. For each, compute sibMean over the four row or column ranges named in PRED1-4, using the same ranges and the same sibling definition as loops187-188. Print each mean with its pairwise comparison and the margin, then check the loop188 truths (NO/YES/YES/YES) against the script output before trusting it for loop190. Report any mismatch before going further.
+KILLED: NONE. The loop189 note says E3/E6 rebound and blk1/up eighths were taken offline, but I can't verify those results from this prompt, so I'm not conceding any part as dead on my own authority. The early-Q3-dip kill stands only as you stated it.
+KILL: The predictions rest on no data. The four calls are coin flips, and the loop188 truths are only restated by you, not checked against the dumps. Nothing here shows the sibMean ordering holds in the banked dumps.
+FALSIFIER: The lever is falsified if the banked-dump script does not reproduce the loop188 truths (NO/YES/YES/YES) using the same ranges, or if the four loop189 comparisons come out with the opposite sign to the coin-flip calls above. Either outcome means the sibMean ordering is not stable enough to build loop190 on, and the lever should be dropped before any further predictions are made.
