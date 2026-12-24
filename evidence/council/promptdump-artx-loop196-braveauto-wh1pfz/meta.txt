@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop196-braveauto-wh1pfz.md
+prompt_bytes=1133
+reply_bytes=68
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop196 HALT-R, flip round). Loop195 truth: NO/NO/YES/YES. Loop196 truth: YES/NO/YES/NO (gate0 E1 centered .0719>raw .0718 hairline YES; gate0 norm centered .0517<0.10 NO; gate1 E1 centered sibMin f14-e14 YES; gate0 E8 centered .0532<raw .0535 NO). Loop197: centered blk1 segments + up0w norm + gate0 E5 centered offline on banked o9 dumps. Reply ONLY in the format at the end. === TASK === PRED1: gate1 E8 centered sibMean > raw E8 sibMean 0.0374? YES/NO (+ probability). PRED2: up0w per-row-norm centered sib-nonsib diff >= 0.10? YES/NO (+ probability). PRED3: gate0 E5 centered sibMean","is_navigational":false},"web":{"type":"search","results":[{"title":"harness(gate): assertions derive; a binding term gets a measured ...","url":"https://github.com/RafeHatfield/catacombs-of-yarl/pull/196","description":"Your two rulings of 2026-09-08, implemented, proved and <strong>banked</strong>. Nothing 
