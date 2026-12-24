@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: YES + 0.68
+PRED2: YES + 0.62
+PRED3: YES + 0.64
+PRED4: NO + 0.56
+BUILD: For each sibling pair, compute per-unit hid0 cosine over items and mean |gate|; rank all 170 units. For h11-e11, recompute gate0 removal lift for worst-10 units, then form worst-10 sets independently on item halves A/B and report Jaccard. Include pairwise results and bootstrap uncertainty.
+KILLED: Selection-inflation worry; holdout lifts match in-sample.
+KILL: Aggregate holdout lift and stable argmin units do not establish bottom-quartile ranks, worst-10 overlap, or low gate magnitude.
+FALSIFIER: Reject these predictions if fewer than 4/5 pairs put the worst unit in hid0’s bottom quartile, or fewer than 4/5 put worst-unit mean |gate| below the median; also reject PRED2/PRED3 if gate lift is ≥0.0728 or Jaccard <0.5.
