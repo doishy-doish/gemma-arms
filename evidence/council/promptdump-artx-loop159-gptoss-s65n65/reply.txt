@@ -1,0 +1,10 @@
+MODEL: gpt-oss 120B  
+PRED1: NO (insufficient data)  
+PRED2: NO (insufficient data)  
+PRED3: NO (insufficient data)  
+PRED4: NO (insufficient data)  
+BUILD: Unable to construct loop161 lever without the sibling cosine values for yn0, which are not provided in the current context. Additional measurements of yn0’s output cosine similarity are required to define a decisive metric or threshold.  
+KILLED: NONE  
+KILL: No actionable weak point can be identified because the necessary sibling statistics for yn0 are missing.  
+FALSIFIER: A contradiction would arise if future data showed the sibling mean cosine for yn0 exceeds the stated thresholds (e.g., >0.1516 or >0.30) while the current predictions assert otherwise.  
+739. COUNT739
