@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: NO (0.73)
+PRED2: YES (0.81)
+PRED3: NO (0.68)
+PRED4: NO (0.71)
+BUILD: Deploy a loop‑54 audit that isolates the down‑projection output at col 6 and measures its contribution to the residual‑add stream (xn2). Insert a probing gate/up norm probe before the residual add to capture the SiLU‑activated signal magnitude. Compare the median dlogitD of the transplanted donor token against the baseline full‑hid transplant at the same position. If the down‑projection mixing reduces the median move below +4.5 or the f14 flip rate stays <35/60, the hypothesis of competition at the head/residual context is supported; otherwise, it suggests dilution by the down‑projection. Use a threshold median dlogitD > +4.5 and f14 flip ≥ 35/60 as success criteria.
+KILLED: loop52 chair PRED1/PRED3, 1‑dim u16_hid carrier
+KILL: The residual‑add (xn2) mixture where the down‑projection output overwrites the transplanted token, potentially suppressing its signal before the final argmax.
+FALSIFIER: If the loop‑54 audit shows a median dlogitD increase ≥+4.5 and f14 flip ≥35/60 despite the down‑projection, the hypothesis of competition at the head/residual context is falsified.
