@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: NO + 50%
+PRED2: NO + 50%
+PRED3: NO + 50%
+PRED4: NO + 50%
+BUILD: Loop224: obtain the banked o9 dumps for rows 24–155; compute per-row-normalized centered and raw sib/nonsib metrics, then evaluate all four predicates directly. No directional prediction without those measurements.
+KILLED: centering-help thread; modal centered-minimum pair claims
+KILL: The referenced row values and loop224 measurements are not provided, so these outcomes cannot be inferred reliably.
+FALSIFIER: Any direct calculation on the specified rows that yields outcomes inconsistent with these low-confidence guesses.
