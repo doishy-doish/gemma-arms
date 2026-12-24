@@ -1,0 +1,11 @@
+MODEL: DEAD
+PRED1: NO + 55%
+PRED2: NO + 65%
+PRED3: YES + 60%
+PRED4: NO + 55%
+BUILD: Loop173: compute Wdown1 sibMean aligned-column cosine and pooled within-bin cosine using the same alignment, binning, and normalization as Wdown0; bootstrap across bins and seeds. Report paired deltas and uncertainty. Also compute Wdown0 sibMean column-norm-profile cosine and hidD sign-agreement rates for all five sib pairs, with the h11-e11 versus other-four contrast and uncertainty.
+KILLED: Wdown0 column-share, aligned and within-bin forms
+KILL: Predictions are weak priors: Wdown1 and hidD measurements are not available here.
+FALSIFIER: Reverse any prediction if its specified statistic crosses the threshold in the opposite direction under matched procedures and uncertainty excludes the predicted direction.
+739. COUNT739
+PASSBAR
