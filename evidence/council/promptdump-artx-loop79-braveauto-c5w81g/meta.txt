@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop79-braveauto-c5w81g.md
+prompt_bytes=1522
+reply_bytes=48
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop79 HALT-R, h12 tok2-margin audit round). Loop78 truth: triple-drop predict-then-verify EXACT (T1 full triple: f14=60, h12=35 flips; T2 half triple: f14=42, h12=34 — all match frozen replica predictions). Replica record now 7200 arm-rows exact. h12 background: token2 (digit 0) wins 26 undropped rows (all donor-label=1 rows where donor token loses to tok2); every pair/single/half-triple arm flips the same 34; full triple flips 35 (exactly one tok2 row yields). Loop79 (offline): tok2 logit margins over donor token on the 26 rows from dumps, identity of the yielding row, margin rank correlation.","is_navigational":false},"web":{"type":"search","results":[{"title":"Fourth pass: council audit, corrections, independent checks, sampler ...","url":"https://github.com/justinalick/wizard-game-theory/pull/2","description":"Game theory of the card game Wizard: a proved bidding rule, an <strong>ex
