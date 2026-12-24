@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: NO + 0.62
+PRED2: NO + 0.58
+PRED3: YES + 0.68
+PRED4: YES + 0.57
+BUILD: Loop174: run the preregistered nonsib specificity test on all 28 pairs for hidD agreement and norm-profile similarity. Report pair-level values, means, sib-minus-nonsib gaps, and bootstrap intervals; keep aligned Wdown1 as a separate measure. Do not use within-bin column sharing.
+KILLED: within-bin column sharing (both blocks)
+KILL: Predictions are weak: the supplied loop172 summary gives sib values and a nonsib-control result, but not the nonsib means or hidD agreement.
+FALSIFIER: Reconsider if loop173’s full 28-pair results show a reliable nonsib norm-profile mean below 0.8448, aligned Wdown1 below 0.0793, or hidD agreement at least as high as sib agreement.
