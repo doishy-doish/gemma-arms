@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: NO + 0.50
+PRED2: NO + 0.50
+PRED3: YES + 0.50
+PRED4: NO + 0.50
+BUILD: Loop183: compute all eight-bin ln cosine matrices with paired sib/nonsib labels; record signed entries and sib means/minima. Report counts, effect sizes, and bootstrap confidence intervals. Blind labels until metrics are fixed; compare predictions against observed values.
+KILLED: NONE
+KILL: No loop181/182 measurements or definitions are available here; predictions are ungrounded.
+FALSIFIER: Any prediction is falsified by the measured loop182/183 values falling on the opposite side of its stated threshold or ordering.
