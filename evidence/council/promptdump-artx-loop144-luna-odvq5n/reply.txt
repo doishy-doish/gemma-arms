@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: YES + 0.62
+PRED2: YES + 0.55
+PRED3: YES + 0.58
+PRED4: YES + 0.67
+BUILD: Synthesize loop145 station minima per item and sibling pair from all 5 dumps. For each pair, record min(hidD), count(attn1<0), min(x1r) for h11-e11, and mean(hidD−xin). Thresholds: hidD pass iff every pair min>0; attn1 criterion iff ≥3 pairs have a negative minimum; test PRED3 by x1r min<0; test PRED4 by comparing pairwise mean gains.
+KILLED: loop144 PRED3 attn1-neg<=5 part conceded dead (chair YES dead)
+KILL: Loop144’s repair and attn1 counts may not generalize across five pairs; no loop145 dump values are supplied.
+FALSIFIER: Any loop145 pair with hidD min≤0; fewer than 3 attn1-negative pairs; h11-e11 x1r min≥0; or another pair has a larger xin→hidD mean gain.
