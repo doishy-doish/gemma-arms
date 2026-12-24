@@ -1,0 +1,11 @@
+MODEL: DEAD
+PRED1: NO + 0.50
+PRED2: NO + 0.50
+PRED3: NO + 0.50
+PRED4: NO + 0.50
+BUILD: Loop217 instrument: load the specified row dumps; compute per-row norms, center each row using a documented baseline, label sibling pairs, and report sibMin, sibMean, and sib–nonsib differences with raw-versus-centered comparisons. Validate row indices and emit intermediate values; make no predictions when inputs are missing.
+KILLED: centering-help thread; all modal centered-minimum pair claims
+KILL: No row-level data, baseline definition, or prior calibration is provided, so the requested outcomes cannot be inferred.
+FALSIFIER: Supply the referenced dumps and a precise centering/baseline procedure; recomputed metrics that contradict any recorded prediction falsify it.
+739. COUNT739
+PASSBAR
