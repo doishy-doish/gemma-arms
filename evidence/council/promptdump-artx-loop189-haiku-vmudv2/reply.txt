@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.50 (no sibMean values or rows 22-42 / 128-147 data were provided, so this is an uninformed coin flip)
+PRED2: NO, 0.50 (no dump values for rows 107-127 or 85-106, so this is a coin flip)
+PRED3: NO, 0.50 (no dump values for rows 0-21 or 148-169, so this is a coin flip)
+PRED4: NO, 0.50 (no dump values for cols 16-31 or 32-47, so this is a coin flip)
+BUILD: Pull the banked o9 dumps into the session and compute sibMean for each specified row and column slice, reporting the means and the sign of each difference with the sample size per slice. Add a bootstrap interval on each difference so each YES/NO call carries a confidence bound rather than a point guess. Run the same computation on the loop189 truth table (NO/YES/YES/NO) to confirm the four gate and up checks reproduce before using them as a baseline for loop190.
+KILLED: E6-rebound, as you specified. Rebound is E8-only, so no E6 rebound term should appear in the loop191 lever.
+KILL: My four predictions are not derived from data. Without the o9 dumps I cannot compute any sibMean, so every probability above is a placeholder at chance and carries no information.
+FALSIFIER: Loop191 is killed if, once the banked o9 dumps are loaded, the computed sign of any PRED1 to PRED4 difference disagrees with its stated call, or if the loop189 truth table fails to reproduce (NO/YES/YES/NO) from the same dumps. It is also killed if any bootstrap interval on a difference spans zero while the call is still reported as decided, or if the E6-rebound term reappears in the lever after being conceded dead.
