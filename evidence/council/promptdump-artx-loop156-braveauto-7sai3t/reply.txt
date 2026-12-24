@@ -1,0 +1,9 @@
+MODEL: HALT-R
+PRED1: YES, 0.85
+PRED2: YES, 0.70
+PRED3: YES, 0.72
+PRED4: YES, 0.60
+BUILD: hid0 census: dump per-head cos(hid0_i, hid0_j) for all sibling pairs at layer 0 (pre-MLP). Decisive metric: Δsib = sib_mean(hid0) − sib_mean(mlp0out). If Δsib < 0.05, mlp0 is not the anomaly source → pivot to interference-angle audit (cross-pair angular variance at pa0 vs b0out, threshold σ > 0.15). If Δsib > 0.05, confirm mlp0 as birth point, proceed to per-head attribution.
+KILLED: NONE
+KILL: PRED4 rests on b0out→mlp0out monotonicity; if mlp0out sibling mean rebounds above .26 (b0out level), PRED4 inverts and the "anomaly born at mlp0" narrative weakens.
+FALSIFIER: If sib_mean(mlp0out) ≥ .4088 (pa0 level), PRED1 fails and mlp0 is not a differentiator — loop157 framing collapses. If h11-e11 is NOT min at mlp0out AND sib_mean ≥ .26, anomaly is not mlp0-localized.
