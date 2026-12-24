@@ -1,0 +1,9 @@
+MODEL: PASSBAR
+PRED1: NO + 56%
+PRED2: YES + 58%
+PRED3: YES + 72%
+PRED4: NO + 54%
+BUILD: Loop197: offline-only paired analysis of banked dumps. For each gate, compute raw and centered E1/E8 sibMeans; calculate gate0 per-row-normalized centered sib–nonsib differences; record whether gate1 E1 sibMin remains f14-e14. Repeat across fixed rows and report counts, effect sizes, and uncertainty. No live access or changes.
+KILLED: NONE
+KILL: Predictions are weak: prior loop results do not determine these centered E1/E8 comparisons.
+FALSIFIER: Reverse a prediction if the prespecified offline paired measurements consistently cross its threshold in the opposite direction, with uncertainty intervals excluding that threshold.
