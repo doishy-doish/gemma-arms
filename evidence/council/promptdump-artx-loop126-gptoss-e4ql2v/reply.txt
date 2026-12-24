@@ -1,0 +1,9 @@
+MODEL: gpt-oss 120B
+PRED1: YES 0.86
+PRED2: YES 0.81
+PRED3: YES 0.77
+PRED4: YES 0.71
+BUILD: Deploy loop128 lever as a **sharing‑graph component census**. Enumerate all pairwise vectors, segment them into connected components of shared rows, then compute a composite similarity metric (average tok2 cosine × row‑overlap fraction). Flag any component whose metric exceeds 0.78 as a candidate cluster pair; otherwise treat as non‑cluster. This yields a decisive, threshold‑driven selection within 600 chars.
+KILLED: loop126 PRED2 digit‑row‑clean part (chair YES) – conceded dead
+KILL: The uncertainty in non‑cluster pair row overlap could let a marginal cosine slip above 0.80, breaking PRED2.
+FALSIFIER: If any non‑cluster pair exhibits a tok2 cosine ≥ 0.80 **and** shares ≥ 2 rows, the cluster‑pair exclusivity claim fails, falsifying PRED1‑PRED4.
