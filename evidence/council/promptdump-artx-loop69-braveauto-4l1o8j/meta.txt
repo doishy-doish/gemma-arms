@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop69-braveauto-4l1o8j.md
+prompt_bytes=1447
+reply_bytes=50
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop69 HALT-R, single-rank drop round on banked bins). Loop68 truth (offline audit of loop67 payloads): dropped sets are row-group constants — f14 non-flip rows share overall {47,167}, neg {47,166}, pos {130,167}; triple intersection empty 33/33; e14 sets differ from f14 in 60/60 rows. Known: dropping overall top-1 (47) alone flips f14 33/60 (loop61); dropping top2 {47,167} flips 60/60. Loop69 drops the SECOND-ranked neuron alone per arm (overall perm[1]=167, neg perm[1]=166, pos perm[1]=130 on NF rows) via new --droprank flag. Reply ONLY in the format at the end. === TASK ===","is_navigational":false},"web":{"type":"search","results":[{"title":"docs(experiments): RL-loop evidence log — rolling index of banked measurements by jjoshua2 · Pull Request #1451 · jjoshua2/DeepFin · GitHub","url":"https://github.com/jjoshua2/DeepFin/pull/1451","description":"","snippet":"Docs only. Adds docs/ex
