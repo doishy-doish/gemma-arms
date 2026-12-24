@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, about 35% YES (tok2 argmax for iti0vec_h14 on h14head)
+PRED2: NO, about 40% YES (tok4 margin of iti0vec_f14 under e13head above +0.5)
+PRED3: NO, about 30% YES (iti1vec_h12 {tok2,tok4} subspace energy below 0.15)
+PRED4: NO, about 25% YES (argmax of iti2vec_e11 on e11head equals tok3)
+BUILD: Norm-weighted profile audit. For each head in the hybrid38 dumps, compute the logit argmax of each whisper vector, weighting by vector norm, and tabulate the argmax token by head. Also compute the {tok2,tok4} subspace energy for iti1vec_h12 and the tok4 margin for iti0vec_f14 under e13head. Decisive thresholds: a head counts as tok2 or tok4 only if its norm-weighted argmax leads the next token by at least 0.2 in normalized logit. Report the fraction of heads per token. Ship only if the same counts reproduce on a held-out split of heads.
+KILLED: NONE
+KILL: I have not seen the hybrid38 dumps, iti0vec/iti1vec/iti2vec data, or any loop117 output, and I ran no computation. These probabilities are priors informed only by the loop117 summary you gave (tok4 on 3 of 8 heads, subspace energy 0.291), not measurements. The weakest point is that PRED3 and PRED2 rest on an energy and margin I can't check, and the 0.2 threshold in BUILD is my choice, not a value from the data.
+FALSIFIER: The loop is falsified if the norm-weighted audit on the hybrid38 dumps gives a different head-level argmax than the unweighted loop117 counts (tok4 on 3/8 heads), or if the {tok2,tok4} energy for iti1vec_h12 is at or above 0.15 on the held-out split. Either result means the loop117 taxonomy does not survive the norm weighting and needs revision before any PRED is scored.
