@@ -1,0 +1,9 @@
+MODEL: gpt-oss 120B  
+PRED1: NO 0.22  
+PRED2: NO 0.18  
+PRED3: NO 0.25  
+PRED4: NO 0.20  
+BUILD: Deploy loop126 as a row‑selective sharing map that flags rows whose h14‑f14 cosine exceeds 0.75. For each flagged row, compute the differential between its tok2‑cluster mean cosine and the overall h14‑f14 mean; if the differential surpasses 0.08, mark the row for vector‑side audit. This dual‑threshold approach isolates rows with unusually high cross‑head similarity while controlling for cluster‑wide effects, enabling precise attribution of any residual sharing to non‑tok2 mechanisms.  
+KILLED: loop124 PRED4 (tok2‑specificity) — conceded dead (chair YES dead)  
+KILL: The current metrics lack a robust baseline for non‑cluster similarity, making it hard to distinguish genuine tok2 sharing from background correlation.  
+FALSIFIER: If any row exhibits a h14‑f14 cosine ≥ 0.85 while its tok2‑cluster mean remains ≤ 0.02 above the overall mean, the hypothesis that tok2 drives the observed similarity is falsified.  
