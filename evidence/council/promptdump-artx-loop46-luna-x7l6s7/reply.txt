@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: NO + 0.72
+PRED2: NO + 0.63
+PRED3: NO + 0.61
+PRED4: NO + 0.78
+BUILD: Run paired centroid leave-one-out probes at W7 st0 nidx19, st1 nidx19, and st2 nidx18/19. At st1 nidx19, inject the normalized col5 direction into the col6 slot at x1/x2/x4; compare against sham and random-direction controls. Decisive rescue: ≥45/60 flips on all e14/f14/h13, with median Δlogit ≥1.0, and ≥15 more flips than both controls.
+KILLED: luna PRED2/PRED4; col6-attenuation
+KILL: The weakest inference is carrying W6 nidx16 behavior over to W7; the stage and slot mismatch may dominate.
+FALSIFIER: Any predicted threshold outcome contradicted by the 60-example centroid leave-one-out result; especially, a col5-direction injection that fails to beat sham and random controls falsifies the rescue hypothesis.
