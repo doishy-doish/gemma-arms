@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: UNDETERMINED, 0.50. I have no access to the hybrid38 dumps, the iti1vec_h12 values, or the f14head weights, so this is a coin-flip prior, not a prediction.
+PRED2: UNDETERMINED, 0.50. The count of 16 flip cells and their vector labels are not in this conversation, so I cannot assess which vectors they involve.
+PRED3: UNDETERMINED, 0.50. Concentration depends on the per-cell vector labels, which I have not seen.
+PRED4: UNDETERMINED, 0.50. The f14 row-norm ranking for tok2 is not available to me. I also note that the loop120 figures are unverified here: 152/168 does equal 90.5%, but I cannot confirm the other numbers.
+BUILD: Build a cross-head winner map. For each of the 24 heads, record the argmax token under logit readout and under cos-argmax for each iti vec, then tabulate flips by (head, vec) pair. Metric: flip rate per head pair with a Wilson 95% interval. Threshold: a pair is "hot" if its flip rate is at least 2x the median pair rate and it has at least 3 flips. Test concentration by the share of flips held by the top 3 vecs, compared against a null built by permuting vec labels 1000 times.
+KILLED: Per your note, the loop120 chair's PRED2 and PRED4 YES positions are conceded dead.
+KILL: The predictions are priors, not findings. Without the loop121 dumps I cannot check the flip-cell anatomy, the tok2 rank, or the cos-argmax result, so every probability above is uninformative.
+FALSIFIER: Each prediction is killed by its opposite outcome in the loop121 data. PRED1 fails if cos-argmax(iti1vec_h12, f14head) returns tok5. PRED2 fails if fewer than 9 of the 16 flip cells involve iti0vecs. PRED3 fails if the flip cells span more than 3 vecs. PRED4 fails if tok2's f14 row-norm rank falls outside 6–12.
