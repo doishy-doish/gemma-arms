@@ -1,0 +1,9 @@
+MODEL: DEAD (aggregate data only; per-row margins and contributions unavailable)
+PRED1: NO + 0.65
+PRED2: NO + 0.80
+PRED3: NO + 0.70
+PRED4: YES + 0.65
+BUILD: Loop73: freeze all 14 arms and 60 rows; log each row’s unpatched mWD, dropped-contribution sum, scaling, and observed flip. Compare raw vs RMS-renormalized predictions on held-out rows. Report agreement, per-arm predicted/actual counts, and median signed residual (actual−predicted); audit margin definition before tuning. Thresholds: ≥75% agreement; db within ±6; dc < da; median residual <0.
+KILLED: PRED2 YES; PRED3 YES
+KILL: The aggregates do not identify per-row predictions; the earlier underperformance note suggests residual direction, not its magnitude or consistency across arms.
+FALSIFIER: Kill these calls if the frozen 14×60 evaluation yields ≥75% agreement, db within ±6, dc predicted above da, or median residual ≥0.
