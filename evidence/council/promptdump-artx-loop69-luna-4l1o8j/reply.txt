@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: NO + 0.78
+PRED2: YES + 0.72
+PRED3: YES + 0.88
+PRED4: YES + 0.60
+BUILD: On the same 60 NF rows, run each arm’s rank-2-only drop and log per-row f14 flip masks; compare overall vs neg counts and their overlap. Decisive cells: overall count ≥55; pos count ≤35; neg count at least 11 below overall. Include rank-1 replication as a control.
+KILLED: Chair’s PRED3 YES claim conceded dead.
+KILL: Rank-2 effects cannot be inferred from the two-neuron joint drop; the second neuron may be redundant with rank 1 or act differently alone.
+FALSIFIER: Any measured count outside the predicted threshold regions falsifies the corresponding prediction; rank-1 control outside 30–36 falsifies PRED3.
