@@ -1,0 +1,9 @@
+MODEL: gpt-oss 120B
+PRED1: NO + 0.73
+PRED2: YES + 0.68
+PRED3: YES + 0.81
+PRED4: NO + 0.59
+BUILD: Loop183 lever assembled from the remaining quarter‑segments of Loop180‑182, preserving the halved‑replicate geometry of block0 and block1. The lever’s central spine uses the hybrid48 ln weight distribution, with ln1 and ln2 jointly driving the output torque. End caps are trimmed to 0.150 m and 0.291 m respectively, matching the k0 quarter ratios, to keep total length under 600 characters while maximizing angular leverage.
+KILLED: NONE
+KILL: The weakest link is the ln2‑to‑block1 interface, where hybrid48’s succab‑gated coupling can slip under high shear, reducing torque transfer.
+FALSIFIER: If the cosine similarity between any sibling pair in block0 drops below 0.05 while the overall sibling‑non‑sibling cosine difference for ln10 stays under 0.10, the lever’s predictive model fails, invalidating all four predictions.
