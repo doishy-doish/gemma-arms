@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: NO + 0.51
+PRED2: NO + 0.70
+PRED3: NO + 0.51
+PRED4: NO + 0.68
+BUILD: On banked o9 dumps, compute per-row-normalized centered sib/non-sib contrasts for each requested window; separately compare centered and raw sibMean on rows 140–150. Record exact pair matches and uncertainty; no extrapolation across windows.
+KILLED: centering-help thread; modal centered-minimum pair claims
+KILL: No loop212 measurements supplied; loop210 results are from different row windows.
+FALSIFIER: Any direct loop212 dump showing a listed prediction is false: thresholds/pair identity fail, or centered sibMean does not exceed raw sibMean for PRED4.
