@@ -1,0 +1,10 @@
+MODEL: gpt-6-luna
+PRED1: YES + 0.55
+PRED2: NO + 0.70
+PRED3: NO + 0.95
+PRED4: YES + 0.60
+BUILD: For each of 24 donor-vector/head pairs, record cosine and norm-weighted logit margins and both argmaxes. Report agreement count; flag flips when the absolute logit-margin difference exceeds 1.0. Stratify by vector norm and head. Treat ≥22/24 agreement and any >1.0-margin flip as the decisive thresholds.
+KILLED: PRED3 YES
+KILL: PRED3 NO is inferred from the stated concession, not independently supported by the underlying vectors.
+FALSIFIER: The loop119 dump shows iti1vec_h12’s norm-weighted logit argmax is tok2; that directly falsifies PRED3 NO.
+739. COUNT739
