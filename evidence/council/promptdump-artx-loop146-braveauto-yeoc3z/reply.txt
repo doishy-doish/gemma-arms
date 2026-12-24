@@ -1,0 +1,9 @@
+MODEL: HALT-R-146
+PRED1: NO + 0.80
+PRED2: NO + 0.85
+PRED3: NO + 0.75
+PRED4: YES + 0.70
+BUILD: loop148 lever: hid-unit damage audit on the 16 items. Decisive metric: per-item hidD-min (most negative hidden-unit activation) correlated against (xin_cos - x1r_cos) gap. Threshold: if |gap| > 0.05 on >=12/16 items AND hidD-min < -0.20 on the same subset, MLP-decorrelation mechanism is confirmed as the dominant damage channel; if gap is flat (<0.05), shift to attention-rerouting hypothesis and re-audit attn1 sign structure on the same 16.
+KILLED: loop146 PRED3 h14-f14>=5 (conceded dead, chair YES)
+KILL: 11/16 items lack per-station dumps; only h13-e13's 5 are directly characterized. PRED4 and PRED1 extrapolate from 5 to 16 with no independent data on the other 11.
+FALSIFIER: If loop147 dump shows >=8/16 items with x1r_cos < xin_cos (i.e., MLP is amplifying not decorrelating), the decorrelation mechanism is refuted and PRED1/PRED4 flip; if attn1_cos < 0 on >=10/16, PRED2 flips and attention is the damage channel, not MLP.

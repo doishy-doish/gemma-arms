@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop146-braveauto-yeoc3z.md
+prompt_bytes=1198
+reply_bytes=1029
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop146 HALT-R, flip round). Loop145 truth: repair h11-e11-specific; h13-e13 hidD min -.394. Loop146 truth: hidD damage sparse (16/300 items); h13-e13's 5 damaged items all had xin .315-.341 (active mlp decorrelation). Loop147 (offline, hybrid38 dumps): damaged-item trajectories across stations (attn1/x1r/xin/hidD on the 16 items). Reply ONLY in the format at the end. === TASK === PRED1: majority of 16 damaged items x1r cos < xin cos? YES/NO (+ probability). PRED2: majority of 16 damaged items attn1 cos < 0? YES/NO (+ probability). PRED3: iti56 damaged in >=2 sibling pairs? YES/NO (+","is_navigational":false},"web":{"type":"search","results":[{"title":"Evolution phases 0.8–0.12 and 6–13: evidence, repair, failure memory, seat advice, benchmark, cockpit, history, tuning by GuyGIGU · Pull Request #1 · GuyGIGU/small-council · GitHub","url":"https://github.com/GuyGIGU/small-council/pull/1","
