@@ -1,0 +1,13 @@
+I can't make these predictions from data. The loop results, the sibling-mean figures, and the k0/v0/out0 blocks aren't in this chat, and I can't run the offline replication. Any YES/NO here would be a coin flip, so I've marked each at 50% with no evidential basis.
+
+MODEL: Claude Haiku 5.5 (no fitted model available; no loop data provided)
+PRED1: NO, 50% (no data on quarter blocks; a guess, not an estimate)
+PRED2: NO, 50% (no data on k1 halves; a guess, not an estimate)
+PRED3: NO, 50% (no data on v1 halves; a guess, not an estimate)
+PRED4: NO, 50% (no data on out1 halves; a guess, not an estimate)
+BUILD: Paste the raw loop179–181 outputs (sibling cosines per block and half, with row ranges). Then I can compute sibMean for each quarter and half, compare the directions you're testing, and check whether loop180's second-half advantage holds in k0 quarters before any lever is proposed.
+KILLED: NONE (nothing can be conceded dead without the underlying numbers; the chair's 0/4 record isn't something I can verify)
+KILL: The loop180 pattern is described only in summary. Without per-row cosines, I can't tell whether the second-half advantage is real or driven by a few outlier siblings, so I'd treat all four predictions as untested.
+FALSIFIER: If the offline replication, run on the same rows, shows the k0 quarter4 sibMean not exceeding quarter3, or the other three half-direction signs flipping from loop180, the loop180 half-direction claim is falsified. Provide the per-block data so this can be checked directly.
+
+I'm not a council seat and can't flip rounds or hold a vote, but I'm glad to work through the numbers if you share them.
