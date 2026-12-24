@@ -1,0 +1,9 @@
+MODEL: sibling-escape
+PRED1: YES + 0.93
+PRED2: YES + 0.82
+PRED3: YES + 0.72
+PRED4: YES + 0.80
+BUILD: Audit every non-sibling same-iti pair among the 24 vecs. Report pair count, maximum cosine, and its pair identity; compare the maximum with the sibling distribution. Treat any non-sibling cosine ≥0.50 as a strong-pair flag and inspect that pair’s provenance. Keep the cross-iti escape check separate.
+KILLED: Loop130 PRED1 vec-clone explanation
+KILL: The 24-vec census may expose outliers or a broader sibling range than the earlier donor comparisons.
+FALSIFIER: PRED1 is falsified if mean sibling same-iti cosine is no greater than the non-sibling mean; PRED2 if any non-sibling same-iti pair reaches 0.50; PRED3 if the specified cross-iti cosine is ≥0.30; PRED4 if any sibling same-iti cosine is ≤0.10.
