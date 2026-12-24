@@ -1,0 +1,9 @@
+MODEL: loop40-HALT-R
+PRED1: YES + 0.65
+PRED2: YES + 0.55
+PRED3: YES + 0.50
+PRED4: NO + 0.45
+BUILD: loop41 = donor-patch the carryIn slot of row k+1 (the cell PRED1 targets) with a no-carry donor; decisive metric = output-flip rate on carry-out(col4) items vs. no-carry controls, read at the answer slot. If flip rate >=60% on carry items and <=20% on controls, the slot is causally necessary. Run on W6 first (cleanest), then W7.
+KILLED: trace-row-start position for carry-out (loop38/39 conceded: 33/60, at chance).
+KILL: Serial-timing hypothesis could be wrong — carry-out may be computed in a later layer or a different head not captured by the block-row actdump; the carryIn slot might merely correlate with, not cause, the carry.
+FALSIFIER: PRED1 centroid accuracy <=38/60 on any plateau member (e14, f14, h13) kills the serial-timing hypothesis; carry-out is not in the carryIn slot and the all-position actdump must be re-targeted to later layers or non-block heads.
