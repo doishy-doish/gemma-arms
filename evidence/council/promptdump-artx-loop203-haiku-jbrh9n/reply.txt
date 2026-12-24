@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO + 0.50 (uninformed; I have no access to the o9 dumps or row-level centered sibMin values, so this is a coin flip, not a forecast)
+PRED2: NO + 0.50 (uninformed; no row data available to compute the centered sib-nonsib difference)
+PRED3: NO + 0.50 (uninformed; the loop203 truth values cannot be checked against any data I can see)
+PRED4: NO + 0.50 (uninformed; I cannot compare centered and raw sibMeans for rows 22-42)
+BUILD: Paste the banked o9 dump for gate0, gate1, and up1w as raw per-row values (rows 22-147, including the h/e/f/g columns for sibling pairs). With that, compute per-row-norm centering, then report: (a) the argmin pair of sibMin per block, (b) the sib-nonsib mean difference per block, (c) the sibMean for centered versus raw in rows 22-42. Also state the centering formula used, so each result can be reproduced.
+KILLED: NONE
+KILL: The four predictions rest on loop-labeled "truth" values and segment results I cannot see or verify, so any probability I give would be invented. The only honest output at present is the 0.50 placeholders.
+FALSIFIER: If the pasted o9 dumps, recomputed with the stated centering formula, give a different argmin pair or sign than the 0.50 placeholders imply for any of PRED1-PRED4, or if the loop202/203 truth values do not reproduce from the same dumps, the predictions and the loop203 truth record are both falsified and should be discarded.
