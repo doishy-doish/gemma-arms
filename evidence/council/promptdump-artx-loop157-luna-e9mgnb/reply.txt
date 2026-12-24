@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: YES + 0.70
+PRED2: YES + 0.84
+PRED3: YES + 0.68
+PRED4: YES + 0.78
+BUILD: Compare hid0 hybrid43 against per-item interference repair on the same held-out sibling items. Log per-item cos(pa0,mlp0out), norm ratio, and task score. Choose repair only if it improves task score over hybrid43 and lowers mean interference cosine; require bootstrap 95% CI for both gains to exclude zero. Otherwise retain hybrid43.
+KILLED: NONE
+KILL: Cosine outcomes are underdetermined by aggregate output magnitudes; the h11-e11 anti-alignment may not predict per-item pa0/residual interference.
+FALSIFIER: Reject PRED1/4 if sibling mean cosine is nonnegative or at least half of h11-e11 items are nonnegative; reject PRED3 if the sibling mean norm ratio is ≥1. Reject PRED2 if another pair has a lower mean cosine.
