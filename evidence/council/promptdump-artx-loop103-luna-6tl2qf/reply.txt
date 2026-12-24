@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: YES + 0.72
+PRED2: NO + 0.91
+PRED3: NO + 0.88
+PRED4: NO + 0.86
+BUILD: Rank donor rows by tok2 margin (logit tok2 − strongest alternative), then audit full logits and record argmax/share per bin under each own head. Map recipient dilution by comparing donor-only vs recipient-plus-donor margin. Decisive thresholds: margin > +1; tok2 argmax in ≥4/8 bins; x1r-alone wins ≤5/27.
+KILLED: PRED2/PRED3/PRED4 YES dead
+KILL: PRED1 hinges on interpreting the reported h12 argmax as the own-head donor-row census result.
+FALSIFIER: Kill PRED1 if the loop104 own-head census shows iti1_h12 donor argmax is not tok2; kill PRED2–4 if their loop104 counts or margins cross the specified thresholds.
