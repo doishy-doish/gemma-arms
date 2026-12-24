@@ -1,0 +1,9 @@
+MODEL: DEAD (no loop161 gate0/up0 dumps were provided, so no model result can be scored)
+PRED1: NO + 0.50 (uninformed prior; no measured cosine available)
+PRED2: NO + 0.50 (uninformed prior; no measured cosine available)
+PRED3: NO + 0.20 (uninformed prior; h11-e11 is one specific pair among several)
+PRED4: NO + 0.50 (uninformed prior; no measured cosine available)
+BUILD: Loop162 offline Wdown0 column-share audit. For each hidden unit j, compute share_j = L2 norm of Wdown0[:,j] divided by total column norm mass. Per unit, census SiLU saturation on the hybrid45 batch: saturated rate = fraction of tokens with |gate0_j pre-activation| > 3, linear rate = fraction with |x| < 1. Correlate share_j with saturated rate (Spearman). Decisive: rho >= 0.5 with bootstrap 95% CI (1000 resamples) excluding 0, and top-decile-share units show at least 2x the saturated rate of bottom-decile units. Fail if rho < 0.2 or CI spans 0.
+KILLED: NONE (loop160 truths were not verified here, so nothing is conceded)
+KILL: All four PREDs are uninformed priors near 50%. No loop160 or loop161 values were supplied or checked, so none of them can be scored.
+FALSIFIER: Loop162 is dead if rho(share, saturated rate) < 0.2 or its bootstrap CI includes 0, or if the top-to-bottom decile saturation ratio is under 1.5x on the same batch. The loop161 gate0 cosines also fail if re-measured pa0 baseline differs from loop160's .4088 by more than 0.02.
