@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: NO + 0.50
+PRED2: NO + 0.50
+PRED3: NO + 0.50
+PRED4: NO + 0.50
+BUILD: Loop194: capture raw sibMean values for each specified row/column slice, plus sample counts and missingness; compute each paired difference and record its sign. Do not infer from prior-loop labels alone.
+KILLED: NONE
+KILL: The prompt gives prior-loop outcomes but no measurements for these slices or validated rule connecting past outcomes to them.
+FALSIFIER: Any supplied ground-truth measurements showing the four comparisons and their outcomes; revise predictions to match those measurements.
