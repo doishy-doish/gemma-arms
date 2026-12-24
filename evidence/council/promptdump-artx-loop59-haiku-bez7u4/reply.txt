@@ -1,0 +1,11 @@
+No row dumps came with this message, so every probability below is an uninformed prior, not a measurement from the audit.
+
+MODEL: Claude Haiku 5.5
+PRED1: NO, about 0.40. Without the donor mlpout rows, I can't confirm whether the donor mlpout projection favors token4 in at least 25 of 33 non-flips.
+PRED2: NO, about 0.45. I have no component-share decomposition to check whether the mlpout share exceeds the x1 share.
+PRED3: YES, about 0.55. Residual-stream rows often share a large common direction, which would push pairwise cosines high, but I haven't seen the xn2 rows.
+PRED4: YES, about 0.60. If the flips are defined by the donor token overtaking token4, donor-token projection exceeding token4 in most flip rows is likely, but I haven't checked the 60 rows.
+BUILD: Dump the five named row sets (transplanted xn2, recipient x1, donor mlpout, recipient mlpout, and head rows for tokens 2/3/4 plus the final rms gain) for the 33 f14 non-flips and 60 E14 flip rows. Apply the final rms gain and head-direction projections exactly as the head does. For each non-flip row, compute the token4-minus-donor gap and split it into mlpout and x1 components. Decisive metrics: count of rows where the donor mlpout projection favors token4 (PRED1, threshold 25/33), median mlpout-vs-x1 share (PRED2), median pairwise cosine of normalized xn2 rows (PRED3, threshold 0.9), and count of flip rows where donor projection exceeds token4 (PRED4, threshold 50/60). Also run a head bias audit, because a bias term not included in the projection would shift every gap.
+KILLED: Chair PRED1 YES (accepted as conceded, not verified here); magnitude account (accepted as dead, not verified here).
+KILL: The predictions are priors with no data behind them. The whole audit depends on the row dumps, and none were supplied. Until those rows are computed, nothing here confirms or rules out the direction-binding claim.
+FALSIFIER: The direction-binding account fails if, across the 33 f14 non-flips, the donor mlpout projection favors token4 in fewer than 25 rows, or if the median mlpout share of the gap is at or below the x1 share, or if the 60 E14 flip rows show donor projection above token4 in fewer than 50. Any of these, measured on the actual dumps, would kill it.
