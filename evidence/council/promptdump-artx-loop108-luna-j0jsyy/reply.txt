@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: NO + 0.65
+PRED2: NO + 0.80
+PRED3: NO + 0.75
+PRED4: NO + 0.55
+BUILD: Compute per-head tok2−tok3 gaps for iti0vec and iti1vec at h12head, then report Δ = gap(iti0vec) − gap(iti1vec). Decisive: Δ > 0 supports PRED4; Δ ≤ 0 rejects it. Also decompose the tok2 spike into its largest activation dimensions and test whether removing them changes the gap’s sign.
+KILLED: PRED1/PRED2/PRED3 YES
+KILL: No loop109 dumps or measurements are provided; numerical predictions beyond the conceded eliminations are weakly grounded.
+FALSIFIER: A measured h12head Δ > 0 falsifies PRED4=NO; any supplied results showing PRED1, PRED2, or PRED3 true would contradict the stated killed-part constraint.
