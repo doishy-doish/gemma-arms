@@ -1,0 +1,9 @@
+MODEL: DEAD (no data access for Loop172 offline results)
+PRED1: NO + 0.35
+PRED2: NO + 0.30
+PRED3: YES + 0.55
+PRED4: NO + 0.45
+BUILD: loop173: test Wdown1 column-norm profile cos (sibMean) against Wdown0 norm-profile baseline; if Wdown1 norms are non-uniform across rows, a norm-profile alignment > 0.20 would indicate shared geometry in the spectral envelope even when column directions are orthogonal. Pair with per-bin Wdown1 Frobenius-norm ratio (max/min) to detect bin-specific anisotropy.
+KILLED: Wdown0 column-share both forms (within-bin cos .0002, across-bin ~0)
+KILL: All four predictions are ungrounded — no access to Loop172 offline Wdown1 geometry, norm profiles, or hidD sign tables; probabilities are priors only.
+FALSIFIER: If PRED3 (Wdown0 norm-profile cos > 0.30) returns NO, the norm-profile lever is dead and loop173 must pivot to Wdown1 row-norm or cross-bin spectral-radius ratios instead.
