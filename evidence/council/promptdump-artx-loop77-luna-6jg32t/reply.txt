@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: YES + 0.82
+PRED2: YES + 0.72
+PRED3: YES + 0.68
+PRED4: YES + 0.86
+BUILD: Per-bin residual audit: score all 840 arm-rows per bin; report exact agreement, mismatch count, and residuals by dose/arm. Map third-token winners on undropped rows, then run triple-drop predict-then-verify. Decisive gate: >=98% agreement in every bin and no unexplained residual cluster; flag any bin with >=10 third-token winners.
+KILLED: NONE
+KILL: The exact prior validation may not generalize to new bins; rare argmax changes could push aggregate agreement below 99%, especially in h14.
+FALSIFIER: Any bin below 98% agreement, aggregate below 99% across all 4200 rows, or zero bins with >=10 third-token winners falsifies the corresponding prediction.
