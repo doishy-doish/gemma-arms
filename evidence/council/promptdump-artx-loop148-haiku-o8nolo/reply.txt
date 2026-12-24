@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: UNDETERMINED, 0.50 (prior only; the h13-e13 item-level data and loop149 dumps are not available to me, so I can't check the sign of unit135 on those items)
+PRED2: UNDETERMINED, 0.50 (prior only; same missing data as PRED1)
+PRED3: UNDETERMINED, 0.50 (prior only; I have no cross-pair unit maps to check top-10 membership)
+PRED4: UNDETERMINED, 0.50 (prior only; I have no negative-share figures for damaged or non-damaged items)
+BUILD: Run the loop149 check on the raw hybrid38 dumps: for unit135 and unit11, report per-item product sign on all 60 h13-e13 items and on each sibling pair. For each unit, compute the count of items with product<0, its share among damaged items versus non-damaged items, and its rank in each pair's top-10 negative units. Decision thresholds: PRED1 YES if unit135 product<0 on at least 31 of 60 items; PRED2 YES if unit11 product<0 on at least 30 of 60; PRED3 YES if unit135 ranks in the top 10 negative units of at least one other pair's damaged set; PRED4 YES if the non-damaged negative share is below 0.10 times the damaged share.
+KILLED: NONE (I can't verify the chair's 4/4 vote from here)
+KILL: The predictions rest on loop147 and loop148 results and the hybrid38 dumps, none of which I can see or verify. Any probability I give is a prior, not an estimate from data, so the output should not be treated as a council finding.
+FALSIFIER: The lever is falsified if, on the raw loop149 dumps, unit135 has product<0 on fewer than 31 of 60 h13-e13 items, or its negative share on non-damaged items is at least 10% of its damaged share. It is also falsified if unit135 never appears in another pair's top-10 negative damaged units, since that would undercut the claim that damage is unit-concentrated across pairs.
