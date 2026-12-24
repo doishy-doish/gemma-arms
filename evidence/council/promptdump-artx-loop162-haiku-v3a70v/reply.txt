@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.35 (guess; I can't access loop162 data and haven't verified the stated offline results)
+PRED2: YES, 0.55 (guess; a distinct worst unit is the more common outcome across pairs)
+PRED3: YES, 0.45 (guess; all five pairs positive is plausible but far from certain)
+PRED4: NO, 0.80 (guess; the base rate for any one pair being largest is about 0.2)
+BUILD: Next instrument: for each sibling pair, compute the worst hid0 unit's removal lift as the change in mean hid0 cosine after zeroing that unit's contribution, with a bootstrap 95% CI over prompts. Add a random-unit control of matched activation magnitude to test whether worst-unit removal beats chance. Report each pair's lift, CI, and control gap in one table, and pre-register that a pair counts as positive only if its CI excludes zero.
+KILLED: NONE
+KILL: These probabilities are guesses, not derived from data; this chat contains no loop161/162 outputs, and the "removal lift" metric is undefined beyond your label. I'm not conceding any part of loop162 as dead because I can't verify it.
+FALSIFIER: The lever fails if, across the five pairs, the worst-unit removal lift is no larger than the matched random-unit control's lift (CI overlap for all pairs), or if the h11-e11 lift changes sign under a different prompt sample. It also fails if the worst-unit identities are unstable across bootstrap resamples, making the PRED2 comparison meaningless.
