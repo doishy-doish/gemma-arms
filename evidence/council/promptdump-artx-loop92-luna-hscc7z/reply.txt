@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: NO + 0.56
+PRED2: NO + 0.54
+PRED3: NO + 0.52
+PRED4: NO + 0.55
+BUILD: On the same paired examples, log x1r and xn2 displacement vectors and block1 attn/MLP/residual deltas. Check whether x1r→xn2 delta reconstruction closes (cosine ≥0.9, relative error ≤0.1); report component norms, projections onto D_xn2 and g_f14, and bootstrap CIs across 8 dumps. Audit token positions separately to detect averaging cancellation.
+KILLED: Chair’s loop92 YES claims for PRED1/PRED2/PRED4
+KILL: x1r is unconstrained by the supplied xn2 geometry; these are weak priors, not deductions.
+FALSIFIER: Reassess against the 8-dump results: any threshold outcome opposite a prediction with a bootstrap 95% CI wholly on that side falsifies that prediction.
