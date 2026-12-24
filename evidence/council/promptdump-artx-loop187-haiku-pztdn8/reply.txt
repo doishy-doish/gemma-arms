@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.50 (no row values were provided, so this is a coin-flip prior, not an analysis)
+PRED2: NO, 0.50 (no row values were provided, so this is a coin-flip prior, not an analysis)
+PRED3: NO, 0.50 (no column values were provided, so this is a coin-flip prior, not an analysis)
+PRED4: NO, 0.50 (no column values were provided, so this is a coin-flip prior, not an analysis)
+BUILD: Paste the banked o9 dump values for gate0 rows, up1w rows and quarters, and gate1/up1w columns. Then I'll compute each sibMean and its paired difference with sample counts, and state the sign and margin before reading the result. Keep the loop187 truths as a separate check that the dumps must reproduce.
+KILLED: NONE. I can't verify the loop187 chair tally (3/4), so I'm not conceding or killing anything.
+KILL: The predictions rest on no data in this message. The loop186/187 "truths" and the sibMean comparisons are unverified, so PRED1–4 are priors, not evidence.
+FALSIFIER: If the actual dump means don't reproduce the loop187 values (for example, gate0 E1 .0718 vs E8 .0535, or up1w rows .0644 vs .0193), the loop187 record is wrong and the loop188 localization can't build on it. If the recomputed sibMean ordering for any PRED1–4 comparison is reversed from my prior, that prediction is falsified, and I'll say so.
