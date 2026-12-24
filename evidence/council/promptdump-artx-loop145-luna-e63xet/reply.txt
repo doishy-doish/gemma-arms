@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: YES + 0.65
+PRED2: YES + 0.58
+PRED3: NO + 0.58
+PRED4: YES + 0.70
+BUILD: Loop147: audit pair trajectories per item for h13-e13, h14-f14, and pooled siblings. Report hidD-negative counts (cos <0), xin cos values for those items, and count with xin >0.30. Flag thresholds: h13-e13 >10/60, h14-f14 >=5/60, pooled >60/300; compare against loop146.
+KILLED: hidD-all-positive claim
+KILL: Loop145 gives extrema and sign patterns, not negative-item counts; sparsity and xin magnitudes are uncertain.
+FALSIFIER: Loop146 shows h13-e13 has >10/60 hidD-negative items, a minority of those have xin >0.30, h14-f14 has >=5/60 negatives, or pooled siblings exceed 60/300.
