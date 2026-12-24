@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: YES + 0.57
+PRED2: NO + 0.63
+PRED3: YES + 0.54
+PRED4: YES + 0.56
+BUILD: Loop153: pair-independent audit. Freeze the five sibling pairs and six station metrics; compute all 15 pairwise Spearman correlations across the five pairs, plus mean rho. Report exact permutation intervals and leave-one-pair-out ranges. Call synthesis only if mean rho >0 and its interval excludes 0; otherwise keep station-specific results and label inconclusive.
+KILLED: NONE
+KILL: Five pairs make rank correlations coarse and fragile; Loop151’s group-level contrasts do not establish pair-level correlations.
+FALSIFIER: Any prediction is falsified if its prespecified correlation falls on the opposite side of the stated threshold in the frozen Loop152 data.
