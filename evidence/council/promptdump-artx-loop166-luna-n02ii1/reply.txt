@@ -1,0 +1,9 @@
+MODEL: PASSBAR
+PRED1: YES + 0.65
+PRED2: YES + 0.68
+PRED3: NO + 0.55
+PRED4: YES + 0.56
+BUILD: Compute per-unit up0 sibling cosine across items; rank within the full unit set and test whether each pair’s worst unit lands in the bottom quartile. Compare loud-restricted mean with .1337. For unit125, measure h11/e11 sign disagreement across 60 items. Compare sibling means for silu(gate0) and gate0; bootstrap item-level confidence intervals.
+KILLED: Quiet-unit PRED4
+KILL: No raw per-unit/item measurements are supplied; these are weak, prompt-conditioned forecasts, not evidence-backed estimates.
+FALSIFIER: Reject each prediction if the measured result crosses its stated threshold the other way: PRED1 below 4/5; PRED2 at or above .1337; PRED3 at or below .40; PRED4 at or below .2491.
