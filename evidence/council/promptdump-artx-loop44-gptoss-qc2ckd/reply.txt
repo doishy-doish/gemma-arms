@@ -1,0 +1,9 @@
+MODEL: gpt‑oss‑120B  
+PRED1: NO 0.15  
+PRED2: NO 0.20  
+PRED3: YES 0.80  
+PRED4: YES 0.75  
+BUILD: Deploy a loop45 lever that injects a scaled version of the W6 col5 nidx16 projection into the earlier column of the target slot, using a magnitude‑dependent gain calibrated on the plateau’s average carry‑signal strength. This approach amplifies the carry‑out cue without crossing the boundary, preserving directionality while boosting the flip rate above the 40/60 threshold observed for the positive control.  
+KILLED: chair + haiku PRED3 NO dead; REV≤FWD dead; rotation dead  
+KILL: The weakest point is the attenuation of the W7 carry signal near the boundary, which prevents sufficient activation of the donor projection to trigger a flip.  
+FALSIFIER: If, after applying the loop45 lever, the flip rate in the plateau for W7 col6 nidx19 remains below 30/60 despite maximal scaling, the hypothesis that same‑direction attenuation can be compensated is falsified.
