@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop67-braveauto-wnkdvb.md
+prompt_bytes=1512
+reply_bytes=58
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop67 HALT-R, trainer dropped-set round on banked bins). Loop66 truth (offline exact-rms sets): neg-top2 == overall-top2 in 0/33 f14 non-flip rows, yet neg arm rescues 59/60 and overall 60/60 in-trainer; possign modal top-1 = neuron 167 (33/33, median hid +83.9). Trainer droptk ranks contributions at approx-xn2 rms (x1r+donor-mlpout), not exact xn2 rms. Loop67 emits trainer-side dropped neuron ids per row (arms: overall k2, neg k2, pos k2) and compares sets trainer-side and vs offline. Reply ONLY in the format at the end. === TASK === PRED1: Trainer neg-top2 set ==","is_navigational":false},"web":{"type":"search","results":[{"title":"Result of Row-and-column n-tuple network trained by temporal-coherence TD on the Rust engine, screened as the leaf of the depth-3 seven-stratum fair search · Drop7 Research","url":"https://drop7.dev/results/RS-20260905T215332Z-95d18a5a","description":"","sn
