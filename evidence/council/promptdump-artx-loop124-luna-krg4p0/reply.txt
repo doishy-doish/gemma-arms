@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: YES + 0.72
+PRED2: NO + 0.78
+PRED3: YES + 0.82
+PRED4: YES + 0.68
+BUILD: Map all 13 rows’ gain-scaled cosine similarities for h14–f14, h14–h12, and cluster-vs-noncluster pairs. Report per-row values, mean, median, minimum, and bootstrap CIs. Flag sharing as broad if h14–f14 mean ≥0.80; row-selective if at least one row <0.50; h14–h12-separated if mean <0.30. Audit vector norms/gain scaling before interpreting.
+KILLED: tok2-specificity
+KILL: The weakest point is inferring the all-row distribution from a few token-cluster rows; non-cluster rows could shift the mean or produce low-cosine outliers.
+FALSIFIER: PRED1 fails if the 13-row h14–f14 mean is <0.80; PRED2 fails if its minimum is ≥0.50; PRED3 fails if h14–h12 mean is ≥0.30; PRED4 fails if the cluster-minus-all-row mean difference is ≥0.10.
