@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop42-braveauto-79xk8g.md
+prompt_bytes=1688
+reply_bytes=1070
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop42 HALT-R, offline round on banked all-position actdump payloads). Loop41 centroid truth (doc636): W7 block1 digit-slot carry-out, plateau {e14,f14,h13}: col6 nidx19 = 25-36/60 (~majority 33, absent); col5 nidx16 = 60/45/45 (maj31); col4 nidx13 = 45/51/58 (maj30); col3 nidx10 = 43/43/56 (maj35). W6 block0(st1) digit-slot nidx16 centroid = 40/39/37 (maj33), while W6 block1 same cell = 59-60 (block1-specific). So W7 digit-slot signal is graded erosion cols3-5, not a cliff, and collapse bins sometimes match plateau at cols3-4. Loop42 asks: does a leave-one-out linear probe (logistic, 300 epochs) recover levels centroid missed?","is_navigational":false},"web":{"type":"search","results":[{"title":"M2: sixth pass, check of #90 (c37, one run c1-c37; REPORT §13) by zwolk46 · Pull Request #94 · zwolk46/vote · GitHub","url":"https://github.com/zwolk46/vote/pull/94","description":"","snippet":"

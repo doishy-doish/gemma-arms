@@ -1,0 +1,9 @@
+MODEL: loop42-HALT-R
+PRED1: NO + 0.65
+PRED2: NO + 0.88
+PRED3: NO + 0.95
+PRED4: NO + 0.78
+BUILD: Donor patch at W7 block1 nidx16 col5 (f14, h13 at 45/60 vs 50 threshold). Metric: leave-one-out logistic probe accuracy on carryOut[5] label after injecting +5 activation into the donor cell. Threshold: if patched cells reach ≥50/60, the gap is signal-deficit not feature-absence; if they stay <50, the linear direction is genuinely absent at this slot. Control: same patch on W6 block1 nidx16 (already 59-60) should show no change.
+KILLED: chair PRED1-3 YES dead; boundary-cliff claim dead
+KILL: PRED1 is my weakest — 45→50 is only 5 points; if the probe captures a direction centroid compresses, both f14 and h13 could cross 50 simultaneously, flipping PRED1 to YES and undermining the "graded erosion" framing.
+FALSIFIER: If the leave-one-out logistic probe (300 epochs) yields f14 ≥50 AND h13 ≥50 on W7 block1 nidx16, PRED1 NO is killed; if it also pushes e14/f14 ≥55 on nidx10, PRED2 falls too, collapsing the erosion gradient into a probe-recoverable single threshold.
