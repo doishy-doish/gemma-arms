@@ -1,0 +1,9 @@
+MODEL: UNDERDETERMINED
+PRED1: YES + 50%
+PRED2: YES + 50%
+PRED3: YES + 50%
+PRED4: YES + 50%
+BUILD: Loop170: log per-sibling, per-station sign-agreement rates, including sample count and uncertainty; compute sibMean and sibMin directly. Store h11–e11 hid0 separately. Compare predictions with observed values; do not infer rates from aggregate cosine.
+KILLED: NONE
+KILL: No Loop169 per-station rates or sibling-level values are provided; Loop168’s aggregate cosine does not determine them.
+FALSIFIER: Any observed Loop169 rates or sibling-level measurements that contradict the four predictions falsify the corresponding prediction.
