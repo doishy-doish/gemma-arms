@@ -1,0 +1,11 @@
+No loop141 hidD dumps or loop139/140 measurements came with this message, so the predictions below are priors, not results from data.
+
+MODEL: Claude Haiku 5.5 (no council-seat model identity was provided, so I'm answering as myself)
+PRED1: **YES, 0.55** (post-SiLU activations are mostly positive, which tends to push cosines up, but the h11/e11 pairing is unverified)
+PRED2: **YES, 0.70** (the same positivity bias makes sibling cosines above 0.10 likely, though the threshold is close to the baseline)
+PRED3: **YES, 0.55** (this depends on how strongly the siblings align, and I have no data for that)
+PRED4: **YES, 0.50** (non-sibling cosines could plausibly sit near 0.30 under the same bias, so this is close to a coin flip)
+BUILD: Run a station-gradient synthesis on the hybrid38 dumps. For each same-iti recipient row, compute sibling and non-sibling hidD cosines per layer, then compare the sibling-minus-non-sibling gap against the attn1 .10 to x1r .19 to vec .48 to head .90 gradient. Decisive metric: whether the sibling gap grows monotonically across stations. Thresholds: gap ≥ 0.05 at each station with a monotone increase, and a non-sibling max below 0.30. Report per-layer means with the count of pairs.
+KILLED: NONE (the loop140 attn1 ≥ 0.30 part is already conceded dead, and I have nothing new to kill).
+KILL: The predictions rest on a guessed post-SiLU positivity bias. If the dumps are centered or the activations are signed, every PRED threshold near 0.10 to 0.30 becomes uninformative.
+FALSIFIER: If the mean sibling hidD cosine comes in at or below 0.10, PRED2 fails, which would show the sibling signal does not survive the post-SiLU stage and the gradient is not carried forward. If the non-sibling max exceeds 0.30, PRED4 fails and the sibling-specific claim weakens. Either result should be reported with the per-layer table before any station-gradient conclusion is drawn.
