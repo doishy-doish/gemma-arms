@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop122-braveauto-0o029v.md
+prompt_bytes=1346
+reply_bytes=1065
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop122 HALT-R, flip round). Loop121 truth: flips diffuse (14 vecs). Loop122 truth: pure h12 vecs win 0/7 foreign heads (purity head-locked); one escape family iti0_h14 tok2 on 3/7 foreign (h11/f14/e14), iti0 mutual wins among h14/f14/e14; 11 tok2 cells of 168. Loop123 (offline, hybrid38 dumps): escape-cell audit — cos-argmax agreement, logit margins, runner-up tokens on escape cells. Reply ONLY in the format at the end. === TASK === PRED1: cos-argmax==tok2 on all 3 iti0_h14 escape cells (h11/f14/e14)? YES/NO (+ probability). PRED2: median escape logit margin (tok2 minus runner-up) on those 3","is_navigational":false},"web":{"type":"search","results":[{"title":"oh-my-opencode-slim/src/agents/council.ts at master · alvinunreal/oh-my-opencode-slim · GitHub","url":"https://github.com/alvinunreal/oh-my-opencode-slim/blob/master/src/agents/council.ts","description":"","snippet":"Synthesis Pro

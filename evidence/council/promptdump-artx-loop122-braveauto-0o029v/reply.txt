@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: NO + 0.0 (ungrounded — no access to hybrid38 dump; cannot verify cos-argmax on escape cells)
+PRED2: NO + 0.0 (ungrounded — no logit margin data available)
+PRED3: NO + 0.0 (ungrounded — no runner-up token data available)
+PRED4: NO + 0.0 (ungrounded — no mutual escape cell data available)
+BUILD: Cannot build loop124 lever without access to the hybrid38 dump or escape-cell audit outputs. All four predictions require direct logit/cosine measurements on the 11 tok2 cells of 168 that I do not possess. Next step: provide the audit table (per-cell cos-argmax, tok2 logit, runner-up logit, runner-up token id) so predictions can be grounded.
+KILLED: loop122 PRED1/PRED2 purity-transfer parts (conceded dead per chair); additionally all loop123 escape-cell predictions are ungrounded and therefore dead.
+KILL: No access to the underlying dump data; every prediction is a fabrication risk.
+FALSIFIER: If the hybrid38 audit table is provided and any single prediction matches it, this seat's DEAD status is overturned; if none match, DEAD is confirmed.
