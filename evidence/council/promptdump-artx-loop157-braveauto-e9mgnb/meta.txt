@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop157-braveauto-e9mgnb.md
+prompt_bytes=1133
+reply_bytes=60
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://imgs.search.brave.com/pBL5KIemIY567Pz2dbab--0wFqZz4xX34kleouTAfSY/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvY2Q4NjlkZjMz/NDIwNzQwNzhhM2Vi/ZTQ1YWQzZDZiZDBm/YzZmNDM5OTY4OTdl/YzA1MmRjMTVlMzVi/Mjg3YzRhYi9jb2Rl/Zm9yY2VzLmNvbS8,https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop157 HALT-R, flip round). Loop156 truth: pa0 sibling .4088, b0out .2605. Loop157 truth: mlp0out (=b0out-pa0) sibling mean .0980 vs non-sibling .0311; h11-e11 -.1231 sibMin (anti-aligned). Loop158 (offline): interference cos(pa0, mlp0out) per item. Reply ONLY in the format at the end. === TASK === PRED1: mean cos(pa0,mlp0out) over sibling items < 0? YES/NO (+ probability). PRED2: h11-e11 has minimum sibling-pair mean cos(pa0,mlp0out)? YES/NO (+ probability). PRED3: mean ||mlp0out||/||pa0|| over sibling items < 1.0? YES/NO (+ probability). PRED4: >50% of h11-e11 items have cos(pa0,mlp0out) < 0? YES/NO (+ probability). BUILD: loop159 lever","is_navigational":false},"web":{"type":"search","results":[{"title":"Dashboard - Codeforces Round 872 (Div. 2) - Codeforces","url":"https://codeforces.com/contest/1825","description":"","snippet":"| A | LuoTianyi and the Palindrome String standard inp
