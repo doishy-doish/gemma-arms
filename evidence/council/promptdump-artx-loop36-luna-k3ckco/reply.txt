@@ -1,0 +1,8 @@
+MODEL: loop36 HALT-R
+PRED1: e14 >=.80 +.82 / e13 <=.50 +.78 / h11 <=.50 +.62
+PRED2: e11e13 <=3 +.99 / h12 >=14 +.99 / e14f14h13 >=14 +.99
+PRED3: <=.34 +.58
+BUILD: (a) Add a W7 leading-zero +1 case list varying carry depth; decisive comparison: e14/f14/h13/h12 vs e11/e13/h14 on traceRowAgree and first-error position. This tests localized final-row failures against wrong-template failures without conflating them with the existing case.
+KILLED: PRED2 first-call dead — exact one was the double; band 0–4 dead.
+KILL: h11’s failed trained14 mean may land above .50; the +1-chain failures do not establish its trained14 row agreement.
+FALSIFIER: Any measured band differs from PRED1/PRED3, or any PRED2 bin group lands in the opposite call category.
