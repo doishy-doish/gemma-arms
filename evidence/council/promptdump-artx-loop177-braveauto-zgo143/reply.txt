@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: YES + 0.72
+PRED2: YES + 0.64
+PRED3: YES + 0.81
+PRED4: NO + 0.88
+BUILD: loop179 lever: test whether succab-gate threshold in hybrid47 shifts attn0.out alignment above qkv by >0.01 when sibMean is centered at .7593; measure delta(out−qkv) cos on h14-f14 pair only (sibMin anchor), compare to Wdown1 baseline .0793; if delta>0.01 confirm out-block dominance, else centering-inert claim holds and out≤qkv.
+KILLED: loop177 PRED4 (h11-e11 emb sibMin) dead
+KILL: PRED2 rests on hybrid47 emitting both blocks symmetrically; if succab-gate suppresses out-block contribution under centered emb, out cos could fall below qkv, inverting the prediction.
+FALSIFIER: If loop179 measurement shows sibMean aligned attn0.out cos ≤ attn0.qkv cos (i.e. PRED2 flips to NO), the hybrid47 dual-block emission model is wrong for centered embeddings and the succab-gate is not neutral; kill the out>qkv structural claim.

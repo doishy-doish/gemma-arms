@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop177-braveauto-zgo143.md
+prompt_bytes=1062
+reply_bytes=914
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop177 HALT-R, flip round). Loop176 truth: NO/YES/YES/NO. Loop177 truth: YES/YES/YES/NO (centered emb sib .7593 — real tilt, centering inert; sibMin = h14-f14). Loop178: attn weight geometry via hybrid47 (qkv/out emits both blocks, succab-gated). Reply ONLY in the format at the end. === TASK === PRED1: sibMean aligned attn0.qkv cos > .0793 (Wdown1 aligned sibMean)? YES/NO (+ probability). PRED2: sibMean aligned attn0.out cos > sibMean aligned attn0.qkv cos? YES/NO (+ probability). PRED3: nonsib aligned attn0.qkv mean < 0.02? YES/NO (+ probability). PRED4: h11-e11 aligned attn1.qkv cos is sibMin pair? YES/NO (+","is_navigational":false},"web":{"type":"search","results":[{"title":"fix(evals): stop false council passes from a wait event, a commentary reply or one model launched twice by luisgui1757 · Pull Request #58 · luisgui1757/sentinel · GitHub","url":"https://github.com/luisgui1757/se
