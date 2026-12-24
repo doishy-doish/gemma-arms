@@ -1,0 +1,9 @@
+MODEL: gpt-oss 120B
+PRED1: YES 0.78
+PRED2: YES 0.94
+PRED3: NO 0.63
+PRED4: NO 0.71
+BUILD: Construct a loop‑94 diagnostic lever that isolates the block 1 delta by decomposing attention and MLP contributions per token. First, replay the block 1 forward pass on the original input (x₁ʳ) and on the perturbed output (xₙ₂), recording per‑head attention matrices and MLP activation vectors. Compute the per‑position delta vectors Δ = Dₓₙ₂ – Dₓ₁ʳ, then project each Δ onto the common direction (g_f14) and onto the orthogonal subspace. Use cosine similarity thresholds (≥0.5 for alignment, ≤0.3 for orthogonal) to flag positions where attention drift dominates versus MLP drift. Aggregate these flags to a scalar “attn‑vs‑mlp dominance score” and compare against a pre‑tuned cutoff (≈0.62) to decide whether the observed displacement is primarily attention‑driven or MLP‑driven. This metric guides whether to apply further fine‑grained embedding‑origin audits or to adjust the lever’s weighting scheme. (≈560 chars)
+KILLED: PRED1 YES, PRED2 YES, PRED4 YES
+KILL: The weakest point is the assumption that cosine similarity alone captures the complex interaction between attention and MLP pathways; without accounting for modulation by residual connections, the lever may misattribute displacement sources. (≈170 chars)
+FALSIFIER: If a full‑rank linear probe on the block 1 output reveals that the dominant eigenvector of Δ aligns with the residual stream rather than any specific head or MLP component (cos < 0.4), the lever’s attn‑vs‑mlp dominance score will drop below the cutoff, falsifying the hypothesis that attention drift is the primary cause. (≈260 chars)
