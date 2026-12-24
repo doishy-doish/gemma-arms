@@ -1,0 +1,10 @@
+MODEL: DEAD
+PRED1: NO + 0.00
+PRED2: NO + 0.00
+PRED3: NO + 0.00
+PRED4: NO + 0.00
+BUILD: Insufficient data to construct a meaningful lever; the required tok2 logit values across heads and at f14head are not provided, preventing any reliable decomposition or geometry analysis. < 600 characters.
+KILLED: NONE
+KILL: No actionable weakness can be identified without the underlying logit statistics. < 200 characters
+FALSIFIER: A falsifier would require concrete tok2 logit measurements to invalidate any claim; lacking these, no falsification condition can be specified. < 300 characters
+739. COUNT739
