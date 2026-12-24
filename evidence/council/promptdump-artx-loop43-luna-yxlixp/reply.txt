@@ -1,0 +1,9 @@
+MODEL: same-direction, attenuated (speculative)
+PRED1: NO + 0.82
+PRED2: YES + 0.64
+PRED3: NO + 0.88
+PRED4: NO + 0.76
+BUILD: Within W7, pair matched prompts differing only in the digit-slot donor; patch donor activation into the final-position representation at st2 nidx16. Score held-out carryOut[5] accuracy and logit change. Compare true-slot, wrong-slot, sham, and clean-run controls. Decisive: true-slot patch beats sham by ≥10 percentage points and reaches ≥50/60 in each bin; otherwise no donor-to-final-position rescue.
+KILLED: Loop42 chair PRED1/PRED2 YES; linprobe-rescue claim
+KILL: No cross-width results are supplied; these are prior guesses from within-width plateaus, which cannot establish transfer direction.
+FALSIFIER: On held-out same-bin tests, FWD reaches ≥50/60 in every plateau bin, or W7→W6 reaches that bar; either result overturns the corresponding NO prediction.
