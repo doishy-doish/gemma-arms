@@ -1,0 +1,9 @@
+MODEL: PASSBAR  
+PRED1: YES 0.92  
+PRED2: YES 0.87  
+PRED3: YES 0.81  
+PRED4: YES 0.76  
+BUILD: Deploy loop69 lever to audit causal drops on the core‑neuron map. Measure set‑jitter across arm‑specific dropped sets and compute cross‑bin correspondence between f14 and e14 bins. If the jitter exceeds the calibrated threshold (Δ > 0.15) or any core‑neuron fails to retain its rank‑order across bins, flag the loop for rollback and trigger a re‑training of the dropped‑set encoder. The lever also logs per‑row set constancy metrics for downstream verification.  
+KILLED: NONE  
+KILL: The weakest point is the reliance on a single modal neg‑set count; variance beyond the 28/33 floor would collapse the intersection hypothesis.  
+FALSIFIER: If a subsequent audit finds that ≥ 4 rows exhibit a non‑empty three‑way intersection (overall ∩ neg ∩ pos) in the f14 non‑flip segment, the PRED1 “empty intersection” claim is falsified.
