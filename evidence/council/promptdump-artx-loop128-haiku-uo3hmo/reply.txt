@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.50 (uninformed; I have no iti2 or e11 dump values, so this is a coin flip)
+PRED2: NO, 0.50 (uninformed; same reason as PRED1)
+PRED3: YES, 0.50 (uninformed; I cannot compute tok2-row cosines against the seven bins)
+PRED4: NO, 0.50 (uninformed; margins for these cells are not available to me)
+BUILD: Run an isolation-pair census on the hybrid38 dumps. For each iti2 sibling cell (h11/e11, h13/e13) record the argmax and the margin, defined as the top logit minus the runner-up logit. Mark each cell as PASS if argmax equals tok3 and margin is at least 1.0. For h12, compute cosine between its tok2 row and each of the seven bins, and count pairs at or above 0.50. Report counts for each family and flag any cell whose margin is within 0.1 of 1.0 as borderline. Also run the iti-label asymmetry audit (iti0 vs iti1 vs iti2) under the same metric, so the census can be compared across labels.
+KILLED: NONE. I cannot check the loop127, loop128, or loop129 results, so I have no basis to confirm or kill the conceded PRED4 argmax part.
+KILL: All four predictions rest on loop data I cannot access, so they are guesses, not measurements. The "truth" statements are unverifiable here, and I have no hybrid38 dumps to check them against.
+FALSIFIER: The census shows iti2 sibling cells with argmax tok3 and margins at least 1.0 on both e11 and e13 heads, or h12 tok2-row cosines all below 0.50. Either result would flip PRED1 through PRED4 to the opposite values, since the predictions are uninformed. The loop128 margin claims (4.0 to 7.4) would be falsified if recomputed margins on the same dumps fall below 1.0 for iti0 or iti1 controls.
