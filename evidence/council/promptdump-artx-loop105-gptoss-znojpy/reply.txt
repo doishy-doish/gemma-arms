@@ -1,0 +1,9 @@
+MODEL: gpt-oss 120B  
+PRED1: NO 0.78  
+PRED2: NO 0.71  
+PRED3: NO 0.65  
+PRED4: YES 0.73  
+BUILD: Deploy loop107 lever as a per‑head winning‑token map. For each head, compute the token whose margin exceeds the next‑best token by ≥1.2; if no token meets this, assign the second‑highest‑margin token as the fallback. The map becomes the decisive metric, allowing downstream loops to reference a single token per head (or a secondary token when the primary fails) while staying within the 600‑character limit.  
+KILLED: loop105 parts conceded (PRED1 YES, PRED3 YES)  
+KILL: The reliance on a single‑head argmax for tok5 creates a single point of failure when any non‑h12 head deviates.  
+FALSIFIER: If any non‑h12 head shows an argmax token other than tok5 in ≥4 of 7 cases, the loop107 lever’s map collapses, falsifying the current predictions.  
