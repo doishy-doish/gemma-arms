@@ -1,0 +1,11 @@
+I can't run these predictions. The banked o9 dumps and the loop195 outputs aren't in this conversation, so I have no centered or raw sibMean values, per-row norm diffs, or sibMin pairs to check. Any YES/NO I gave would be a guess, so I've marked each one as unverified.
+
+MODEL: Claude Haiku 5.5 (no dump data loaded)
+PRED1: NO, 0.50 (unverified coin-flip; no centered E1 value provided)
+PRED2: NO, 0.50 (unverified; no per-row-norm diff provided)
+PRED3: YES, 0.50 (unverified; loop195 reported f14-e14, but centering could change the pair)
+PRED4: NO, 0.50 (unverified; no centered E8 value provided)
+BUILD: Not designed yet. I need the raw and centered sibMean for E1 and E8 on gate0, the per-row-norm sib-nonsib diff, and the sibMin pair list for gate1, all from the o9 dumps. Paste those and I'll write a loop197 instrument that computes the four comparisons and reports pass/fail against your thresholds (0.0718, 0.10, f14-e14, 0.0535).
+KILLED: NONE (I have no data to concede any part dead)
+KILL: The guesses above are priors, not results. If the dumps show centering moves E1 or E8 sibMean in the opposite direction from my guess, my prediction is wrong and should be discarded.
+FALSIFIER: Any PRED is falsified by the banked o9 dumps once centered values are computed: PRED1 fails if centered E1 sibMean is at or below 0.0718; PRED2 fails if the per-row-norm centered sib-nonsib diff is below 0.10; PRED3 fails if the gate1 E1 sibMin pair under centering is not f14-e14; PRED4 fails if centered E8 sibMean is at or below 0.0535.
