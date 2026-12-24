@@ -1,0 +1,11 @@
+I can't access the hybrid38 dumps or any per-unit data, so these are priors, not measurements. The probabilities below reflect what the stated loop findings suggest, and none should be treated as verified results.
+
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.35. A 170-unit space makes a top-5 share of at least 50% unlikely unless the damage is strongly localized.
+PRED2: NO, 0.25. A single unit carrying at least 20% of negative mass is a sharp concentration, and the loop147 "mlp-local decorrelation" framing doesn't imply one dominant unit.
+PRED3: YES, 0.70. Top-10 sets from damaged and repair items should overlap only partially.
+PRED4: NO, 0.45. The loop147 finding that damaged items are xin-strong doesn't determine hidD norm, so this is close to a coin flip.
+BUILD: Zero-ablate the top-k negative-contributing units (k=5, 10) on damaged h13-e13 items and re-measure the hidD cosine against the pair baseline. Report the fraction of negative mass removed and the cosine recovery. Decisive thresholds: if top-5 ablation removes at least 50% of negative mass, PRED1 is YES and the damage is unit-localized. If it removes under 25%, the damage is diffuse, and the next lever is a synthesis test that spreads perturbation across random 5-unit subsets and checks whether the cosine effect matches top-k.
+KILLED: NONE. I have no evidence that loop147 PRED2/PRED3 were conceded, so I'm not treating them as dead.
+KILL: The predictions rest entirely on loop146/147 summaries I cannot check. If those summaries misstate the damage pattern, all four priors are unfounded.
+FALSIFIER: Any per-unit decomposition from hybrid38 showing top-5 negative mass at or above 50% on damaged items would reverse PRED1 to YES. An iti56 top unit at or above 20% would reverse PRED2 to YES. Top-10 Jaccard at or above 50% would reverse PRED3 to NO. These checks are only valid if the dumps show the same item set and sign convention as the loop147 summary.
