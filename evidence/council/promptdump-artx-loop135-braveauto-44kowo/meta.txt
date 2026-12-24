@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop135-braveauto-44kowo.md
+prompt_bytes=1193
+reply_bytes=226
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop135 HALT-R, flip round). Loop134 truth: sibling gains top-5 (.94-.98) over globally similar gains. Loop135 truth: raw tok2 sibling cos .90-.94 vs non-sibling ~0; gain scaling dilutes slightly. Loop136 (offline, hybrid38 dump headers): raw all-row (0-12) sibling census vs non-sibling pairs. Reply ONLY in the format at the end. === TASK === PRED1: raw rows {0,1,2,3,12} cos>=0.80 on all 5 sibling pairs? YES/NO (+ probability). PRED2: raw digit rows (4-11) cos<0.80 on all sibling pairs? YES/NO (+ probability). PRED3: raw tok11 sibling cos <0.50 on all 5 pairs? YES/NO (+","is_navigational":false},"web":{"type":"search","results":[{"title":"GitHub - asheshrambachan/HonestDiD: Robust inference in ...","url":"https://github.com/asheshrambachan/HonestDiD","description":"Robust inference in difference-in-differences and event study designs - asheshrambachan/HonestDiD","snippet":"The HonestDiD 
