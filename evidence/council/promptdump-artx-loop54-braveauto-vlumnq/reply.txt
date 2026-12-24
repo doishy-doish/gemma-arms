@@ -1,0 +1,10 @@
+PassBar is an open-source macOS menu-bar client for the Passbolt API, built by cybasoft. ⁠
+ It lets you search your Passbolt vault and copy credentials (password, username, or TOTP) directly from the menu bar without opening a browser. ⁠
+Key details:
+Platform: macOS 14+, Apple Silicon & Intel (SwiftUI) ⁠
+Status: v1.0.3 (released Nov 2026) — detects active Chrome/Safari tab for autofill ⁠
+Install: brew install --cask cybasoft/tap/passbar or download the notarized .dmg ⁠
+Security: No telemetry, no third-party servers; private key stored in macOS Keychain; OpenPGP via GopenPGP ⁠
+License: MIT
+Note: Not officially affiliated with Passbolt; community-driven project ⁠
+PassBar

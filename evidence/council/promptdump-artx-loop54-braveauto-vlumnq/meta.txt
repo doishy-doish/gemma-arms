@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop54-braveauto-vlumnq.md
+prompt_bytes=1633
+reply_bytes=677
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,rag,thinking_summary,inline_entity,augment_with_inline_citation,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop54 HALT-R, residual-context beta sweep round on banked bins). Loop53 truth: mlpout-row transplant (donor col5 -> recipient col6, pre residual-add) flips plateau 60/27/60, median donor-token logit moves +7.61/+4.41/+6.87 — almost identical to the loop52 full-hid transplant (60/27/60, +7.71/+4.51/+6.89). Moving the patch past the down-projection changed nothing: down-projection mixing is NOT what dilutes f14. Remaining competitor: the recipient x1 row inside xn2 = x1 + mlpout at col6, read by the head together with donor mlpout. Loop54 sweeps that context: xn2 = beta*x1_recip + mlpout_donor with beta=0.5 and beta=0.0 (beta=1.0 banked","is_navigational":false},"web":{"type":"search","results":[{"title":"P-5803","url":"https://cibmtr.org/Manuscript/a028W00001j6aebQAA/P-5803","description":"JAMA Oncology | 2024 · Dillon LW, Gui G, Ravindra N, Andrew G, Mukherjee D, Wong ZC, Huang Y, Gerho
