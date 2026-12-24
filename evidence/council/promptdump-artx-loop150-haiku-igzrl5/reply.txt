@@ -1,0 +1,13 @@
+I can't access the loop150/loop151 data or the hybrid38 dumps, so these predictions are coin-flips with no evidential basis. Treat every probability below as uninformed.
+
+MODEL: Claude Haiku 5.5
+PRED1: **NO, 0.50** (no data to support either direction)
+PRED2: **NO, 0.50** (no data to support either direction)
+PRED3: **NO, 0.50** (I don't know the hidD pooled value relative to the .2601 threshold)
+PRED4: **NO, 0.50** (no pair-level data available)
+BUILD: Run the loop151 pooled contrast from the hybrid38 dumps, with damaged (16 items) and undamaged siblings (284) as separate station-mean vectors. For each of xin, attn1, and hidD, report the difference in means, a bootstrap 95% CI clustered by station, and a permutation p-value. For PRED4, use paired differences within each f14-e14 pair. Decision rule: call a predicate only if the CI excludes zero; otherwise mark it unresolved.
+KILLED: NONE from my side. I accept your concession that the loop150 PRED1 u5-majority part is dead.
+KILL: I have no dataset in this chat, so nothing I say about xin, attn1, or hidD is grounded in observation. The 0.50 values only restate that I have no information.
+FALSIFIER: The BUILD analysis, run on the actual dumps, would falsify these predictions if any of the four contrasts has a CI excluding zero in the direction opposite to the one predicted, or if the PRED3 pooled sibling mean is not near .2601 under the same station-clustered bootstrap.
+
+I aren't a lawyer or financial advisor, so none of this should be used for legal or financial decisions.
