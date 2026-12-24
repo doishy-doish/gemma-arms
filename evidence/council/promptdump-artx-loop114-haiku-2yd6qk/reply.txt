@@ -1,0 +1,11 @@
+I can't run the hybrid38 dumps or compute these cosines, so the predictions below are priors based on the values you gave, not measurements. I also can't verify the loop113 and loop114 truths, so I'm not conceding any part of them.
+
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.85. The stated cosLabel for tok4 is 0.295, which is just under 0.3, so this only holds if that label is accurate.
+PRED2: NO, 0.50. I have no profile data, so this is close to a coin flip.
+PRED3: YES, 0.50. I have no iti0vec_h12 data, so I can't estimate this beyond chance.
+PRED4: NO, 0.50. I have no h14 row data, so this is again close to chance.
+BUILD: Run an nPos census over the impurity family, grouping every iti0, iti1, and iti2 vector by its number of positive-cosine token rows. For each group, record the fraction whose maxTok is not its own bin's dominant token, and the cross-bin alignment, meaning whether the same token wins in the same bin across families. Decisive metrics: impurity rate per nPos level, and the cos>0.3 hit rate against a shuffled-token null (1000 permutations). Threshold: a family counts as impure only if its rate exceeds the null's 95th percentile. Also report f14-iti0's full ranked cosine profile so PRED2 and PRED4 can be checked directly.
+KILLED: NONE
+KILL: The weakest point is that every prediction rests on a single label (0.295) and on chance-level priors for the rest. Without the dumps, nothing here tests the loop114 census or the f14 profile.
+FALSIFIER: PRED1 fails if a recomputed cos(f14-iti0, tok4) is ≥0.3. PRED2 fails if tok2 is not second-highest in the full profile. PRED3 fails if the recomputed cos(f14-iti0, h12-iti0) is ≥0.3. PRED4 fails if h14's second positive row is not tok3. The lever is dead if the shuffled-null impurity rate equals the observed rate in every nPos group.
