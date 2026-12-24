@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop183-braveauto-12wgoo.md
+prompt_bytes=1092
+reply_bytes=435
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop183 HALT-R, flip round). Loop182 truth: YES/NO/YES/NO. Loop183 truth: YES/YES/NO/YES (gate0 diff .0461 YES; gate0 sib .0433 > up0w .0211 YES; gate1 sib .0531 > gate0 NO; negative gate0 entries 44097 YES). Loop184: gate/up row-block + input-col splits offline on banked o9 dumps (rows 0-84 vs 85-169; cols 0-31 vs 32-63). Reply ONLY in the format at the end. === TASK === PRED1: gate0 sibMean(rows0-84) > sibMean(rows85-169)? YES/NO (+ probability). PRED2: up0w sibMean(rows85-169) > sibMean(rows0-84)? YES/NO (+ probability). PRED3: gate0 sibMean(cols0-31) > sibMean(cols32-63)? YES/NO (+ probability). PRED4: gate0 rows0-84 sib-nonsib","is_navigational":false},"web":{"type":"search","results":[{"title":"Make the council a mode, and give it a judge and a gate by uausername · Pull Request #3 · uausername/ruti · GitHub","url":"https://github.com/uausername/ruti/pull/3","description":"","snippe

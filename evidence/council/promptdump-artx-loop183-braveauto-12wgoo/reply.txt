@@ -1,0 +1,2 @@
+I can't produce these predictions. The metrics you're referencing (gate0/up0w sibMean over specific row and column blocks of "banked o9 dumps") are internal system measurements I have no access to, and no public source confirms the values or splits described. Fabricating probabilities for them would be misleading.
+If you can share the actual data or a reference to where these dumps live, I'm happy to help reason through the splits.
