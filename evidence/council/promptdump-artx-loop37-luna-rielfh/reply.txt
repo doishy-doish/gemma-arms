@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: 1-4 + 0.40
+PRED2: <=4 + 0.65
+PRED3: first call 0 + 0.70 / second call 0 + 0.65
+PRED4: late-group YES + 0.70 / early-group YES + 0.65
+BUILD: Compare the full generated trace and answer for each cust2 case across all eight bins, then report per-case exactness and fePos. Decisive check: {7,9999999,9999999}, fePos by bin—does the late/early split recur, or was the loop36 split case-specific?
+KILLED: Loop36 trace-agreement generalization; W7 leading-zero fePos uniformity; random-item exactness at W7/W8 (0/60); broad transfer from trained-width custom accuracy.
+KILL: Predictions are weakly grounded: aggregate exact counts do not identify outcomes for these particular cases.
+FALSIFIER: Any cust2 result outside a predicted band falsifies that prediction; the fePos group calls fail if even one member falls outside its stated threshold.
