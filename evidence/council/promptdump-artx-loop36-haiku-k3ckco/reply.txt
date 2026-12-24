@@ -1,0 +1,8 @@
+MODEL: Claude Haiku 5.5
+PRED1: e14 ≤.50 p0.40 / e13 ≤.50 p0.55 / h11 .51-.79 p0.40
+PRED2: e11e13 call ≤3 p0.70 / h12 call ≥14 p0.65 / e14f14h13 call ≥14 p0.60
+PRED3: ≤.34 p0.55
+BUILD: Eval-only case-list change: run {7:999999+1} on e11, e13, and h12 with per-row trace logging, and report first-error position and traceRowAgree for each. Also run the +1-chain set (99999+1, 999999+1, 100000+1, 899999+1) on h11 and e11, and report traceRowAgree per case. Decisive check: whether e11/e13 fail at pos ≤3 on the leading-zero W7 case, and whether h12 fails at pos ≥14. If both hold, the wrong-template failure is confirmed as early-onset, and the carry-chain effect is isolated from the leading-zero effect.
+KILLED: NONE
+KILL: I have no case-level outputs, only the aggregate counts, so these bands are priors from the failure pattern, not measurements. The PRED1 and PRED3 probabilities are the weakest.
+FALSIFIER: If e11 or e13 on {7:999999+1} first fails at a position from 4 to 13, the PRED2 call is wrong. If h11's failed-case traceRowAgree is at or above .67, the PRED3 ≤.34 band is wrong. If the eval-only run changes the first-error position on any bin, the single-template explanation is wrong.
