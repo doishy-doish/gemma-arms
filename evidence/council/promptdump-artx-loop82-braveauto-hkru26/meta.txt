@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop82-braveauto-hkru26.md
+prompt_bytes=1237
+reply_bytes=1304
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/run_tool,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,rag,thinking_summary,inline_entity,augment_with_inline_citation,augment_with_infobox,tool_use,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop82 HALT-R, over-unity dose verification round). Loop81 truth (offline dose-to-yield screen, 26 h12 tok2 rows): required triple scale s* clustered 0.97-1.5 (median 1.157); iti56 smallest (0.972); all 26 yield by 1.5x. Loop82: replica prediction frozen pre-fire for T3 {perm0,perm1,perm2}@1.25 (scales above unity, never fired): f14=60 flips, h12=56 flips (22/26 tok2 rows yield). Fired in-trainer on hybrid36. Reply ONLY in the format at the end. === TASK === PRED1: T3 actual h12 flips == 56 exact? YES/NO (+ probability). PRED2: T3 actual h12 flips >= 44? YES/NO (+ probability). PRED3: T3","is_navigational":false},"web":{"type":"search","results":[{"title":"Final review pass: three false greens in the proof, and the build path, run state, config, hooks and prose findings by GuyGIGU · Pull Request #128 · GuyGIGU/small-council · GitHub","url":"https://github.com/GuyGIGU/small-council/pull/1
