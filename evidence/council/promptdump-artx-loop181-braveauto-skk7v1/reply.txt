@@ -1,0 +1,10 @@
+MODEL: DEAD
+PRED1: NO (no evidence — value unconfirmed)
+PRED2: NO (no evidence — value unconfirmed)
+PRED3: NO (no evidence — value unconfirmed)
+PRED4: NO (no evidence — value unconfirmed)
+BUILD: No lever I can ground. The referenced internal state (k0 quarters, block0/1 halves, ln weight geometry via hybrid48, succab-gating, sib/nonsib cos values) is not in any retrievable source; I have no access to the loop181/182 computation to compute or verify these. I will not fabricate probabilities for values I cannot observe.
+KILLED: NONE (no concession — no data to concede)
+KILL: I have no measurement, log, or dataset backing any of the four predicates; every "probability" I could print would be invented, which violates the grounding rule.
+FALSIFIER: If you supply the actual ln/cos table (or the script + input that produces it), I will recompute PRED1–PRED4 from it and replace the above with grounded values.
+I could not find any source confirming the internal "loop" values this prompt references, so I have marked the seat DEAD rather than invent numbers. If you can share the underlying data or the computation that produces the ln/cos values, I'll recompute the four predictions from it.
