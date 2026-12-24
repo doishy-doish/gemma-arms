@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: NO + 0.60
+PRED2: NO + 0.68
+PRED3: YES + 0.75
+PRED4: NO + 0.65
+BUILD: Loop57: dump f14/e14 token logits for all 60 examples under the joint donor x1-row + mlpout transplant. Report flip counts, f14 non-flip winner counts, and median dlogitD; audit x1 row’s contribution by comparing joint versus mlpout-only patches. Decision thresholds: 35/60, 40/60, 60% of non-flips, and +4.51.
+KILLED: Chair’s PRED1 YES and PRED4 YES; recipient-defense account.
+KILL: Main uncertainty: whether donor x1 row changes enough cases to cross the f14 flip threshold.
+FALSIFIER: Joint transplant yields f14 ≥35/60 flips or median dlogitD >+4.51; either overturns the corresponding NO prediction.
