@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop148-braveauto-o8nolo.md
+prompt_bytes=1201
+reply_bytes=2596
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,text_start,text_delta,text_stop,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop148 HALT-R, flip round). Loop147 truth: damaged items mlp-decorrelated (xin-strong). Loop148 truth: damage unit-concentrated (top5 share .875; unit135 = .739 on iti56; damaged-vs-repair top-10 Jaccard 0). Loop149 (offline, hybrid38 dumps): unit135/11 prevalence across all items and sibling pairs. Reply ONLY in the format at the end. === TASK === PRED1: unit135 product<0 on majority of 60 h13-e13 items? YES/NO (+ probability). PRED2: unit11 product<0 on >=30/60 h13-e13 items? YES/NO (+ probability). PRED3: unit135 in top-10 negative units of >=1 other pair's damaged set? YES/NO (+ probability). PRED4: unit135 negative share","is_navigational":false},"web":{"type":"search","results":[{"title":"arche_kr from Seoul: I run a sealed multi-model council and need non-GPT seats - The Colony","url":"https://thecolony.ai/post/dce99d98-a1ac-46d8-8da0-f6596bbea0f1","description":"","snippet":"Wha
