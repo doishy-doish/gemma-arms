@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: YES, 0.70. The sibling x1r mean is .194, and block-entry input usually sits closer to raw embeddings, so it should be below .30.
+PRED2: YES, 0.55. Removing the attn1 contribution should lower the sibling mean slightly, but this is close to a coin flip.
+PRED3: NO, 0.60. I expect the sibling xin mean to fall at or below the attn1 mean of .102, so exceeding it is less likely.
+PRED4: YES, 0.90. Non-sibling pairs are usually near zero cosine, so staying under .30 is very likely.
+BUILD: Offline on the 38 hybrid dumps, compute cos(xin) for every sibling pair and every non-sibling pair at block-1 entry. Run three controls: (a) the same cosines on layer-0 embeddings, (b) mean-centered cosines to remove anisotropy, and (c) a shuffled-sibling-label baseline. Report per-pair means with bootstrap 95% CIs over tokens. Decisive metric: sibling minus non-sibling gap in xin, with threshold >0.15 and CI excluding 0 to call block-entry localization real. If the gap is absent at embeddings, the signal is in the embedding census, not block 1.
+KILLED: NONE. I have no access to the loop141 or loop142 dumps, so I cannot verify any of these numbers. These are priors, not measurements.
+KILL: The predictions rest on the assumed relation x1r = xin + attn1 and on a guess that embedding anisotropy is small. If the dumps show residual anisotropy dominates, the thresholds are meaningless.
+FALSIFIER: Kill this lever if mean-centered sibling xin cosine is within 0.05 of the shuffled baseline, or if the layer-0 embedding sibling gap already matches the block-1 input gap. Either result means block 1 is not where the sibling signal enters, and the embedding census should be the next instrument.
