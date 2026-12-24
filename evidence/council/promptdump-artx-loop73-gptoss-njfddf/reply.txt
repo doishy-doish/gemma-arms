@@ -1,0 +1,9 @@
+MODEL: loop73
+PRED1: NO 0.22
+PRED2: YES 0.91
+PRED3: YES 0.84
+PRED4: NO 0.09
+BUILD: Deploy a full‑argmax replica audit on the head‑site dump (loop74). Compute the decisive cell as the row‑wise RMS gap between the post‑renorm residual matrix and the tok4 head direction; flag any cell where the gap flips sign relative to the offline replica. This metric isolates hidden‑weight subtraction errors that drive the residual drift observed in loop72.
+KILLED: PRED1,PRED2,PRED3
+KILL: The model’s agreement falls 12.9 % below the 85 % threshold, driven by systematic under‑prediction across many arms.
+FALSIFIER: Observation of ≥85 % agreement across all 14 arms for 60‑row predictions would falsify the current renorm model.
