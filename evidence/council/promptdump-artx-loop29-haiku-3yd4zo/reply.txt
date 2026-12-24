@@ -1,0 +1,8 @@
+P1: 0.35
+P2: 0.30
+P3: 0.40
+PHASE: DISAGREE 0.30. The RoPE arithmetic checks out (0.415 x 2 = 0.83 rad, cos ≈ +0.68; 1.66 rad, cos ≈ -0.09), but the pc_fake residual (MAE 0.39 rad) is about half the 0.83 rad shift, so the phase model can't resolve the claimed effect at this scale. I have not verified the receipts, and the phase-mechanism claim remains unmeasured.
+BLOCKS: BIND:R DELTA:R PROMO:R. All three restate published or already-banked ideas (temporary binding, compression progress, wake-sleep library learning) rather than adding a new construction.
+KILL: A
+NEWBLOCK: Re-roll the dead cursor from a predictor into a causal probe. Instead of using pc as a clock, inject a known phase offset (e.g., +0.83 rad and +1.66 rad) into the query head's RoPE rotation at W7 and W8 only, and measure whether col0 exact-match flips with it. This tests the phase hypothesis directly and separates it from the chair's clock design, which uses the same signal as a control mechanism.
+FALSIFIER: If injecting a +0.83 rad offset at W8 does not raise col0 exact-match above 10/60 (baseline 2/60), the RoPE-phase explanation for the W7/W8 col0 split is dead. The chair's own falsifier also stands: if W7 col1 bits stay above 2.5, the clock construction fails.
