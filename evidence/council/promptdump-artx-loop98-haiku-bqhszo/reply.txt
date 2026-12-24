@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.45 (the loop97 overall donor cos of 0.43 sits just under threshold, and h12 was not extreme in loop98)
+PRED2: YES, 0.6 (if the third-win rows fall within the 26/27 iti1-fed dlab==1 rows, all 26 would be iti1-donor)
+PRED3: YES, 0.55 (one iti2-donor row is a weak basis for a win, but its outcome is unknown)
+PRED4: NO, 0.5 (norms of 7.08-8.63 times cos near 0.4 put the projection near 3.0, so this is a coin flip)
+BUILD: Per-row donor-recipient audit over all dlab==1 rows in the hybrid38 dumps. For each row, record donor identity (iti1 or iti2), the donor-minus-recipient displacement, and its projection onto g_f14. Report (a) fraction of third-win rows with iti1 donor, (b) mean and SD of g_f14 projection for iti1-donor win rows versus the iti2-donor row, and (c) the modal donor's projection with bootstrap CI over rows. Decisive thresholds: PRED2 holds if the win-row iti1 fraction is at least 0.95; the iti2 row is flagged if its projection is more than 2 SD from the iti1 mean.
+KILLED: Chair PRED4 YES (conceded dead)
+KILL: I have no access to the loop97/98 or hybrid38 dumps. Every figure here comes from your message, and the probabilities are priors, not measurements. The PRED2 and PRED3 estimates depend on row-level win data I have not seen.
+FALSIFIER: The loop100 audit shows that the third-win rows include any iti2-donor row, or that the modal donor projection on g_f14 is at or below +3.0 with bootstrap CI overlapping it, or that the iti2-donor row wins tok2. Any of these overturns the corresponding prediction above.
