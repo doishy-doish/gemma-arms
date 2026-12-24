@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: NO + 50%
+PRED2: NO + 50%
+PRED3: NO + 50%
+PRED4: NO + 50%
+BUILD: Loop222: freeze the banked o9 dumps and row selections; compute per-row-normalized centered sibMin, sib-nonsib difference, and sibMean alongside their raw counterparts. Log exact formulas, sample counts, and uncertainty; make no pair-identity claims without a preregistered test and held-out validation.
+KILLED: centering-help thread; all modal centered-minimum pair claims
+KILL: No underlying dumps or metric definitions are available here, so directional predictions would be unsupported.
+FALSIFIER: A reproducible calculation on the specified rows, using the frozen dumps and declared formulas, establishes any requested threshold or pair identity with held-out confirmation.
