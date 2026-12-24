@@ -1,0 +1,9 @@
+MODEL: hid-feature transfer
+PRED1: NO + 0.78
+PRED2: NO + 0.82
+PRED3: YES + 0.56
+PRED4: YES + 0.91
+BUILD: Loop52: At f14, compare hid-stage x4 against a down-projection patch using the same donor col5 contribution; include matched-norm random-u control. Record flip/60 and median donor-token dlogitD, plus plateau consistency. Call down-projection decisive if it reaches ≥40/60 flips and dlogitD >+2, while random-u stays <15/60.
+KILLED: chair+seats PRED3 NO; rms-as-main-loss
+KILL: The hid direction may not survive the down projection; x4 success could reflect scale or plateau-specific effects rather than a transferable feature.
+FALSIFIER: Reject the hid-feature transfer model if real hid-stage x4 f14 is <40/60, or matched-norm random-u reaches ≥15/60; reject broad x1 transfer if any plateau reaches ≥30/60 flips.
