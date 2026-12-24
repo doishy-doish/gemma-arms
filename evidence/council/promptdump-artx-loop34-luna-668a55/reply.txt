@@ -1,0 +1,8 @@
+MODEL: class-conditional prior
+PRED1: e14 high, h14 high, f14 high, h13 high, e11 low, e13 low, h12 low, h11 low
+PRED2: 0.55
+PRED3: h11 R7 mid + 0.40
+BUILD: If separation fails: test sibling/ignition/gate-tail as functional properties on fresh bins. If it holds: refine by comparing P1 vs P2/P3 to identify which perturbation carries the signal.
+KILLED: gptoss gate rule; fitted-rule-as-validation; pure-W7-alone as a validated rule.
+KILL: These are class-based priors, not measured R evidence; the perturbation-level signal is unknown.
+FALSIFIER: On the defined 60-item probe, any plateau R8 not exceeding every collapse+h11 R8 falsifies full separation.
