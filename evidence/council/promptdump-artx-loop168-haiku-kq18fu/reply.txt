@@ -1,0 +1,12 @@
+I can't give you grounded YES/NO answers or probabilities for these predicates, because the loop169 sign-agreement rates for pa0, yn0, gate0, up0, and hid0 aren't in your message, and I have no access to them. Any probability I wrote would be invented, so I've left the format unfilled.
+
+Here is how each predicate would resolve once you have the numbers:
+
+- **PRED1** is **YES** if the sibMean agreement for yn0 is at least the sibMean for gate0 minus 0.02.
+- **PRED2** is **YES** if the sibMean agreement for up0 is strictly below the sibMean for gate0.
+- **PRED3** is **YES** if the hid0 pair h11-e11 has the lowest agreement value among the sibling pairs (sibMin).
+- **PRED4** is **YES** if the sibMean agreement for pa0 is above 0.65.
+
+The loop168 cosine values (+0.6231 and -0.5617) don't bear on these four predicates. They describe the gate0 split by sign mask, not the per-station agreement rates, so they can't settle any of them.
+
+If you paste the per-station sibMean values and the hid0 pair results, I can evaluate each predicate directly and give you the YES/NO answers in your format. I can also draft the BUILD lever and the KILL and FALSIFIER lines once the numbers are in front of us.
