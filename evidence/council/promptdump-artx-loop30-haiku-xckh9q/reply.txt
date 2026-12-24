@@ -1,0 +1,17 @@
+MODEL: Phase-Locked Column Readout (PLCR)
+
+PRED1: W13 col0 teacher-forced colExact ≥ **30/60**, and W10 col0 colExact ≤ **6/60** (pair0 phase cos ≈ +0.89 at W13 vs ≈ −0.98 at W10).
+
+PRED2: Across W4–W14, Spearman ρ between cos(0.83·(w−6)) and col0 colExact is ≥ **0.80**.
+
+PRED3: Zeroing RoPE pair1 on banked W7 bins leaves col0 colExact ≥ **50/60** and raises col1 colExact to ≥ **25/60**, with no change in the free-run cursor slope (within ±**0.03** of 0.42).
+
+BUILD: Head0 reads each column with a query rotated by pc·THETA, so retrieval works only when the test-width phase is near the trained phase. For col0, Δφ = 0.83·(w−6) rad: W7 cos +0.675 (survives), W8 −0.09 (dies), W9 −0.80, W10 −0.98, W11 −0.54, W12 +0.27, W13 +0.89, W14 +0.94. This predicts the W8–W11 failures and a realignment near W13. A1 (col1 dies first) is attributed to pair1, whose THETA[1]=0.562 shifts col1 on a different schedule. The cursor is a progress clock (slope ≈0.41), decoupled from content, so it stays invariant while error-blind (A2). Hybrid gates stay at warmscale init on survivors (A4) and saturate at clip on failures, which removes gradient. Answer-wrong with perfect trace (A3) means the carry chain is right but the final column reads at the wrong phase. A5 is a residual-stream bypass. A6 and A7 are off-manifold phase noise.
+
+OWNER-GAP: The sheet/ball/dent frame calls W7 a coverage gap, but the data show phase geometry, not memory coverage. v4-min (3) says extension needs address×hop-dose, yet the phase model predicts zero-dose realignment near W13. Dose-cost (5) cannot separate zero-shot from coverage. The owner ignores the three hybrid bypasses, the per-pair structure of THETA, and the fact that the model stores a 200-entry digit table plus macro and builds no new structure.
+
+KILL: The single-pair linear phase assumption. THETA[1] coupling and per-pair RoPE contribution are unmeasured. If W12–W14 col0 colExact does not track cos, PLCR is dead.
+
+METRIC: Checked logs. Per-pair RoPE contribution is absent (KNOWN MISSING, verified). Present: colbits W4–W10 teacher-forced, curdump TF+FR per-token cursor/top1/sink. Slice wanted: W7 and W13 col0/col1 pair0 vs pair1 attention energy on banked bins, plus FR colbits.
+
+FALSIFIER: Eval-only on banked bins with existing weights, no training. Run teacher-forced colbits at W9, W10, W12, W13, W14 for col0 and col1. KILL if W13 col0 colExact < 15/60, or W10 col0 > 15/60, or ρ(cos, colExact) < 0.6 over W4–W14. Pair1 zeroing at W7 is a second kill: if col1 is unchanged, drop pair1 from the model.
