@@ -1,0 +1,9 @@
+MODEL: full-argmax replica
+PRED1: YES + 0.91
+PRED2: YES + 0.62
+PRED3: YES + 0.98
+PRED4: YES + 0.99
+BUILD: Dump logits for all 13 tokens at each renormalized rowNew; audit winner identities against the banked outcomes for every arm. Report exact-match rate and mismatch row IDs separately for h12, f14, and e14. Decisive thresholds: ≥98% agreement in each requested aggregate; for PRED2, ≥20/26 h12 binary-miss rows share one undropped winner; for PRED4, identical h12 miss-row sets across all 14 arms.
+KILLED: Loop74 PRED1/PRED3 binary-only claims dead
+KILL: The 26 third-token wins may not be reproduced by logits at renormalized rowNew; agreement could fall below threshold.
+FALSIFIER: Kill PRED1 if h12 full-argmax agreement is <98%; PRED2 if fewer than 20/26 share a winner; PRED3 if combined f14/e14 agreement is <98%; PRED4 if any arm’s binary-miss set differs.
