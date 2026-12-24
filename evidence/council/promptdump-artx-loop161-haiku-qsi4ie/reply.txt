@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.50 (I have no access to the gate0/up0 dumps, so this is close to a coin flip.)
+PRED2: NO, 0.75 (The loop161 kill leaves no basis for ranking h11-e11 first among the five pairs.)
+PRED3: NO, 0.35 (Eight bin-level points make a Spearman of 0.5 or more plausible but not likely.)
+PRED4: NO, 0.70 (The mean of silu(gate)*up is not the product of the sibling means, so a match within ±0.01 of .1516 is unlikely without the dumps.)
+BUILD: loop163 lever: From the gate0 and up0 dumps, compute per-unit sibling cosine, saturation rate (|gate|>=3 in either sibling), and sign-disagreement rate for all 5 pairs. Split cosine by saturated versus unsaturated units. Compute the Spearman correlation between Wdown0 column-norm share and saturation rate over 8 bins x 170 units. Compare the replica's hid0 = silu(gate0)*up0 sibling mean against the captured .1516 and report the residual. Report each metric with its n and a bootstrap CI.
+KILLED: loop161 PRED2 (sibMean up0 > .1516) dead.
+KILL: All four predictions are unverified priors, not results. I have no access to the dumps or replica, so the probabilities cannot be checked against the data. The "healthy in gate" and "killed at SiLU product" labels are undefined in what I was given, so PRED2 could be ranking the wrong quantity.
+FALSIFIER: The loop163 lever is falsified if the saturation-split cosine difference has a bootstrap CI spanning zero, or if the replica hid0 sibling mean differs from .1516 by more than 0.01 after the silu(gate)*up interaction is computed per unit rather than from means. PRED1 and PRED4 fail if their signs reverse on the offline dumps. Any PRED3 Spearman below 0.5 with a CI that includes 0.5 counts as NO.
