@@ -1,0 +1,9 @@
+MODEL: DEAD  
+PRED1: NO (0.12)  
+PRED2: NO (0.08)  
+PRED3: NO (0.10)  
+PRED4: NO (0.07)  
+BUILD: Inject a high‑gain col5 → col6 cross‑slot pulse at the embed‑stage (st0) using a transient boost of +12 dB, then cascade a narrow‑band filter centered on the 19‑index plateau to amplify any residual col6 activity. Monitor the carry‑out metric on block1‑out (st2) for a sustained rise above the 45/60 threshold; if achieved, lock‑in the injection and propagate to block0‑out (st1) for reinforcement. This leverages the rescued magnitude observed at col4 nidx13 and exploits the structural absence of col6 by forcing a directed energy injection.  
+KILLED: luna PRED2, luna PRED4, col6‑attenuation dead  
+KILL: The col6 structural gap at nidx19 – without a baseline signal it cannot be rescued by simple scaling; any injection must first re‑establish a foothold in the embed stage.  
+FALSIFIER: If after the cross‑slot injection the plateau values for col6 at nidx19 in block0‑out (st1) remain below 30/60 across three consecutive leave‑one‑out validations, the hypothesis that the injection can resuscitate the col6 pathway is falsified.
