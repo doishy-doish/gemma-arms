@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: NO + 0.65
+PRED2: NO + 0.75
+PRED3: NO + 0.70
+PRED4: NO + 0.60
+BUILD: Loop111: compute all 13 row cosines to vec, plus tok2/tok3-span projection energy; report raw and normalized values. Decompose diff by dimension: top-5 |diff| mass fraction, full spectrum energy, and top-dim index. Control tok0-row cosine after gain matching. Thresholds: PRED1 >0.50; PRED2 >0.30; PRED3 <0.10; PRED4 index 24.
+KILLED: PRED2 YES; PRED3 YES
+KILL: Estimates lack loop110 measurements; loop109’s alignment does not establish loop110’s concentration or tok0 specificity.
+FALSIFIER: Any measured loop110 result contradicting a prediction at its stated threshold kills that prediction.
