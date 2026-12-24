@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: NO + 0.72
+PRED2: NO + 0.68
+PRED3: YES + 0.61
+PRED4: NO + 0.64
+BUILD: Loop125: extract gain-scaled tok2 and tok3 head rows from matched hybrid38 dumps; normalize rows and report all pairwise cosine matrices plus within-{h14,f14,e14} mean versus h14-to-other-5 mean. Bootstrap across dumps. Call PRED3 positive only if the within-group mean exceeds baseline with 95% CI; flag any pair ≥0.80. Add vec-side cosine audit as an independent check.
+KILLED: Loop123 PRED2/PRED4 flat-noise assumptions.
+KILL: Predictions rely on sparse aggregates; no Loop124 row-level cosines or uncertainty estimates are given.
+FALSIFIER: Loop124 shows either h14–f14 or h14–e14 tok2 cosine ≥0.80; within-group tok2 mean does not exceed the h14-to-other-5 mean; or every tok3 pair is <0.80.
