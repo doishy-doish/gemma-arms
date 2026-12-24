@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: NO + 55%
+PRED2: YES + 55%
+PRED3: NO + 60%
+PRED4: NO + 65%
+BUILD: Loop205: blindly score fresh, banked o9 dumps offline. Freeze row ranges and gate/up labels first; calculate per-row norms, center each row, then sibMin pair, sibMean, and sib–nonsib difference. Preserve raw scores as paired controls; report all four predictions with uncertainty before unblinding. No tuning on these rows.
+KILLED: centering-help thread; h14-f14 modal centered minimum
+KILL: Sparse, adjacent-loop observations may not transfer across gates, windows, or summary statistics.
+FALSIFIER: Kill the directional predictions if blinded loop205 results contradict them; kill the instrument if row-range labels or centering procedure change after unblinding.
