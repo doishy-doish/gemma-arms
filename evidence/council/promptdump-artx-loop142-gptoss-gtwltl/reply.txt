@@ -1,0 +1,9 @@
+MODEL: gpt-oss 120B  
+PRED1: NO (0.12)  
+PRED2: NO (0.07)  
+PRED3: NO (0.05)  
+PRED4: NO (0.09)  
+BUILD: Deploy loop144 as a focused lever that isolates a targeted subset of items (e.g., the top‑quartile by gradient magnitude) and applies a localized census to refine the upstream design. Use the median of the subset’s xin cosine as the decisive metric; if it exceeds the established threshold (≈0.22) the lever activates, otherwise it remains idle. This keeps the instrument within the 600‑character limit while providing clear decision logic.  
+KILLED: NONE  
+KILL: The weakest point is the reliance on a single median xin cosine threshold, which could be skewed by outliers in a small subset, limiting robustness.  
+FALSIFIER: If the observed median xin cosine for the selected subset falls below the activation threshold despite prior expectations, the lever’s premise is falsified, indicating the design does not capture the intended upstream signal.   739. COUNT739
