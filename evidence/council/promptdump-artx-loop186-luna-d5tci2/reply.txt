@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: NO + 0.52
+PRED2: YES + 0.53
+PRED3: YES + 0.62
+PRED4: NO + 0.52
+BUILD: Loop188: on banked o9 dumps, compute sibMean for all requested row/column partitions per gate/up1w/up0w; report signed deltas, sample counts, and bootstrap confidence intervals. Compare against loop187 preregistered predictions; no live-data claims.
+KILLED: NONE
+KILL: Predictions beyond the repeated up0w column split have little supporting evidence; prior loop truths may not generalize.
+FALSIFIER: Mark any prediction wrong if its measured comparison is opposite the predicted direction. Reassess confidence if intervals span zero.
