@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.55 (prior only; I have no access to the hybrid38 attn1 dumps, so this is not a measured result)
+PRED2: YES, 0.50 (prior only; no dump data available to me)
+PRED3: NO, 0.60 (prior only; the 0.1942 threshold is x1r-specific and does not transfer to attn1)
+PRED4: YES, 0.60 (prior only; non-sibling pairs usually sit below sibling pairs, but this is unverified)
+BUILD: Run a paired census of attn1 cosines on same-iti rows. For each row, compare the sibling pair cosine with its non-sibling pairs, using the same row for both. Report sibling mean, non-sibling mean, and the difference with a bootstrap 95% CI over rows. Add a shuffled-sibling-label baseline of 1,000 permutations to measure chance overlap. Decisive metric: sibling minus non-sibling difference. Threshold to count as signal: difference at least 0.15 with CI excluding 0 and the shuffled baseline mean below 0.05. Report all four predictions against these numbers.
+KILLED: NONE
+KILL: I cannot see the hybrid38 dumps, loop139 results, or loop140 outputs, so every probability above is an unanchored prior, not a forecast from data. The "truth" values in your message are also unverifiable from my side. The x1r threshold of 0.1942 is likely a poor anchor for attn1, so PRED3 may be meaningless.
+FALSIFIER: The signature is not real if the shuffled-sibling-label baseline mean is within 0.05 of the sibling mean, or if the sibling minus non-sibling difference has a CI that includes 0. Any PRED result that lands on the wrong side of its threshold is a miss, and three or more misses across PRED1 to PRED4 kills the attn1 sibling claim as stated.
