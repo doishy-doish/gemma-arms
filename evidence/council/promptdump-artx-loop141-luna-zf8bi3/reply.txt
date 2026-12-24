@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: YES + 0.62
+PRED2: YES + 0.58
+PRED3: YES + 0.72
+PRED4: YES + 0.80
+BUILD: Loop143: localize the shift by measuring paired cosine means for sibling and non-sibling pairs at x1r, attn1, and xin=x1r−attn1; report pair counts and bootstrap 95% CIs. Decisive: xin sibling mean below .1942 and above .1018, while non-sibling mean stays below .30. Also report h11–e11 mean with CI.
+KILLED: NONE
+KILL: Subtracting attn1 can change cosine unpredictably; the supplied means give no norms or cross-term covariance.
+FALSIFIER: Reject each prediction if its corresponding measured mean falls on the opposite side of its threshold; treat a CI spanning the threshold as inconclusive.
