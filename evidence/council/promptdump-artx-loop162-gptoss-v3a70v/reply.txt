@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: NO 0.12
+PRED2: NO 0.08
+PRED3: NO 0.05
+PRED4: NO 0.04
+BUILD: Deploy loop164 lever to increase gate modulation while monitoring hidden unit activations for any emergent lift; keep total instruction length under 600 characters.
+KILLED: PRED1 saturation‑scrambler, PRED2 sign‑special
+KILL: Remove the weakest gate‑unit coupling that consistently shows negative lift across siblings.
+FALSIFIER: If removal of the identified worst‑unit fails to produce at least a 0.05 lift in mean hid0 cosine similarity, the prediction is falsified.
