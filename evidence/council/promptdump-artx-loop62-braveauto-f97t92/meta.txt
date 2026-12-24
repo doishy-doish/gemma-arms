@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop62-braveauto-f97t92.md
+prompt_bytes=1283
+reply_bytes=61
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop62 HALT-R, K dose-response round on banked bins). Loop61 truth: causal top-k neuron drop from transplanted mlpout row — f14 flips k0=27, k1=33, k10=60/60 (full rescue, median donor logit +6.69 at k10). Single-neuron realized effect << offline linear attribution (head rms renormalization). Loop62 maps the dose curve at k=2,3,5 (k0/1/10 banked), same gated trainer, no new build. Flip = patched argmax equals donor token. Reply ONLY in the format at the end. === TASK === PRED1: K3 flip f14 >=45/60? YES/NO (+ probability). PRED2: K5 flip f14 >=50/60? YES/NO (+","is_navigational":false},"web":{"type":"search","results":[{"title":"GitHub - CEA-LIST/Disentangling-the-Good-From-the-Bad-Quantiza...","url":"https://github.com/CEA-LIST/Disentangling-the-Good-From-the-Bad-Quantization-Induced-Flips-Are-Not-Random","description":"Contribute to CEA-LIST/Disentangling-the-Good-From-the-Bad-Quantizat
