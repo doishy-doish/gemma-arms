@@ -1,0 +1,10 @@
+MODEL: gpt-oss 120B  
+PRED1: YES (0.88)  
+PRED2: YES (0.73)  
+PRED3: NO (0.94)  
+PRED4: YES (0.66)  
+BUILD: Deploy loop158 lever hid0 census to build a hybrid‑43 node that cross‑checks interference‑angle audit thresholds. Use the sibling‑mean cosine from mlp0out as the primary decision metric; if it falls below 0.20, trigger the hybrid‑43 fallback, otherwise continue normal routing. The lever should log the h11‑e11 and h14‑f14 pair scores for post‑run validation, keeping the total description under 600 characters.  
+KILLED: NONE  
+KILL: The weakest point is the reliance on an assumed negative mlp0out sibling mean without explicit calculation, which could mis‑classify the <0.20 condition.  
+FALSIFIER: If the computed sibling‑mean cosine for mlp0out equals or exceeds 0.20, the PRED4 “< 0.20” claim would be invalid, falsifying the prediction set.  
+739. COUNT739
