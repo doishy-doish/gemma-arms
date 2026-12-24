@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop143-braveauto-ayaruh.md
+prompt_bytes=1192
+reply_bytes=426
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,thinking_summary,text_stop,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop143 HALT-R, flip round). Loop142 truth: xin sibling mean .261. Loop143 truth: 4/5 sibling pairs all-positive per-item xin (min .13-.25); only h11-e11 has 18/60 negative xin items yet strongest hidD (.409). Loop144 (offline, hybrid38 dumps): h11-e11 per-item station trajectories (xin-negative subset vs hidD/attn1 same items). Reply ONLY in the format at the end. === TASK === PRED1: hidD cos > xin cos on majority of h11-e11 xin-negative items? YES/NO (+ probability). PRED2: h11-e11 hidD per-item min > 0? YES/NO (+ probability). PRED3: h11-e11 attn1 negative items <= 5/60? YES/NO (+","is_navigational":false},"web":{"type":"search","results":[{"title":"core, seat, council: ymir answers every verb, the extension root follows the pin, council seats can read by zerwiz · Pull Request #1044 · zerwiz/ymir · GitHub","url":"https://github.com/zerwiz/ymir/pull/1044","description":"","snippet":"Th

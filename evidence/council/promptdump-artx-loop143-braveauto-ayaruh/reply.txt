@@ -1,0 +1,2 @@
+I cannot ground these predictions — the referenced framework (loop143/144, hybrid38 dumps, h11-e11 station trajectories, xin/hidD/attn1 metrics) is not documented in any public source I can find, and I have no access to the underlying per-item data. I won't fabricate probabilities for internal experimental results.
+If you can share the relevant data or point me to a public source, I can help reason through the predictions.
