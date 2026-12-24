@@ -1,0 +1,11 @@
+MODEL: gpt-6-luna
+PRED1: YES + 0.76
+PRED2: YES + 0.68
+PRED3: NO + 0.65
+PRED4: NO + 0.57
+BUILD: Loop162: compute Wdown0 column-share offline (normalized pairwise cosine among columns; report mean, max, and h11–e11 rank), alongside SiLU saturation census (% gate preactivations with |x|≥3 and derivative <0.1). Attribute the sibling-cosine loss to column sharing if mean column cosine ≥0.15 and h11–e11 is unusually low; favor saturation if ≥20% are saturated and column mean <0.05.
+KILLED: NONE
+KILL: Predictions extrapolate from hid0/yn0, but those are post-activation/product measurements and may not predict gate/up pre-activation geometry.
+FALSIFIER: Kill P1/P2 if either measured sibling mean is ≤0.1516; P3 if h11–e11 is the minimum gate0 pair; P4 if gate0 mean exceeds up0 mean.
+739. COUNT739
+PASSBAR
