@@ -1,0 +1,9 @@
+MODEL: B
+PRED1: B + 0.46
+PRED2: NO + 0.98
+PRED3: Explicit reusable program/library induction with a compression objective; imitation alone need not discover or reuse latent rules.
+PRED4: P + 0.76
+BUILD: Cell: train 5 independent seeds, each under the parameter cap and identical forward-pass imitation budget, on DSL tasks from several families; withhold a compositional target family entirely by construction. Test 60 fresh target instances per seed, no adaptation. Require median exact ≥36/60, ≥15-point advantage over a parameter/data/compute-matched lookup-memory control, and no leakage. Failure on any threshold rejects the claim.
+KILLED: C and E as compliant candidates: their described RL loop/reward or evaluator-guided search violates the trainer constraint. F is a benchmark framing, not a mechanism. None is established to meet doc372.
+KILL: B is the closest conceptual match, but library compression on solved tasks does not establish zero-shot transfer to a never-seen class under forward-pass imitation.
+FALSIFIER: Kill the compression-transfer claim if the trainer misses 36/60 exact on the withheld class in the median across five seeds, or if its matched memory control comes within 15 points.
