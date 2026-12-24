@@ -1,0 +1,9 @@
+MODEL: MLP-as-signal-former (gate/up + SiLU stage)
+PRED1: NO — 0.15. x1-stage flips were 7/8/8; yn is only RMS-norm away, still pre-matmul. The signal is not yet formed; the MLP must transform it. Reaching 30/60 in all three cells would require the MLP to be near-pass-through, contradicting the x1→post-block1 gap.
+PRED2: NO — 0.20. x1 median dlogit was ~0–0.7; post-block1 was +1.0…+4.3. yn sits before the matmuls, so the median should remain in the x1 regime, not exceed +2 in all cells.
+PRED3: NO — 0.20. x4 f14 at x1-stage was 29. Moving from x1 to yn (RMS norm only) does not add the non-linear transformation that produces the post-block1 signal; 35/60 is unlikely.
+PRED4: YES — 0.85. Random-u carries no donor-specific direction; with x4 directed at 29, a random control should sit well below 15/60 in every plateau cell.
+BUILD: hid-stage patch — inject after SiLU(gate·up), before down matmul, same col5/donor-projection recipe, scales x1/x4 + random control. Decisive: if hid flips ≥30/60 & median dlogit > +1.5 at f14, signal is formed in gate/up+SiLU and yn fails because the matmul hasn't run yet; if hid also <20/60, formation is in the down projection and loop52 patches post-down (pre-residual-add). Threshold: 30/60 flips, median > +1.5, in all three plateau cells.
+KILLED: (1) attention-as-loss-site — x1 ≡ st1, both dead; (2) chair PRED3-YES (x4 f14 ≥35 at x1-stage) — 29, missed by 6.
+KILL: The col5 yn-row direction may be a single-component projection of a distributed signal; if the carrier spans >3 rows, the scalar projection underestimates the true injected norm and all flip counts deflate.
+FALSIFIER: If yn-stage x1 flips reach ≥20/60 in any plateau cell (vs. 7–8 at x1), the "MLP forms the signal" story is wrong — the signal is already present at yn and only needs scale, not the gate/up transformation. Loop51 hid-stage becomes unnecessary.
