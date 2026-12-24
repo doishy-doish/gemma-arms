@@ -1,0 +1,11 @@
+I can't run this analysis. I don't have the weights, the loop178/179 results, or a definition of "sibMean," and I have no offline tool to compute cosine similarities. The probabilities below are uninformed 50% priors, not predictions, and I can't confirm or concede the loop179 kills.
+
+MODEL: UNKNOWN (no model weights or loop data provided)
+PRED1: **NO, 0.50** (no basis to favor either row half)
+PRED2: **NO, 0.50** (no basis to favor either row half)
+PRED3: **NO, 0.50** (no basis to favor either row half)
+PRED4: **NO, 0.50** (no basis to favor either row half)
+BUILD: Load the layer-0 q, k, v, and out projection weights. For each matrix, split rows into 0-31 and 32-63, then into the three column thirds. For each row, compute cosine similarity to the matching row in each sibling matrix (q, k, v, out) and average within each half and third. Report sibMean for every cell, with the rows-0-31 minus rows-32-63 difference and its sign. Also report the loop179 thirds ordering to check it reproduces before testing loop180.
+KILLED: NONE (I can't verify the loop179 kills, so I'm not conceding any parts)
+KILL: Every prediction is a coin flip. I have no data, the loop178/179 truth values can't be checked, and "sibMean" is undefined, so the test may not measure what the labels say.
+FALSIFIER: Run the BUILD instrument on the actual weights. If the loop179 thirds ordering (k > v > q for attn0; v > k > q for attn1) doesn't reproduce, the loop180 setup is invalid and these predictions can't be scored. If it does reproduce, the predictions hold only if each row-half difference matches its stated direction with a gap larger than the spread across rows. Any difference within that spread counts as a miss.
