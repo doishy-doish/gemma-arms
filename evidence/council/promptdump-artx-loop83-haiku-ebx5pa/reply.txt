@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.20. Exact h12=49 requires the quad drop to match the replica's frozen prediction, and the stated tok2 yield (15/26) is a fresh count with no prior quad data to anchor it.
+PRED2: YES, 0.45. The replica predicted f14=60 exactly under triple, and its 7320-row exact record suggests f14 is the more stable metric, though quad-drop is untested territory.
+PRED3: NO, 0.30. The f14 prediction at quad@0.5 is a sub-unity scale, where the replica's record is less tested than at over-unity.
+PRED4: NO, 0.15. Exact h12=34 at quad@0.5 is the narrowest of the four targets, and h12 has shown the most scale sensitivity (tok2 s* clustered 0.97-1.5).
+BUILD: Loop84 should test perm3 directly: run the quad drop with perm3 removed (perm0-2 only) and with perm3 alone, at scales 0.9, 1.0, 1.1, 1.25. Decisive cell is h12 on the 26 tok2 rows; decisive metric is exact flip-count match to the replica at each arm. Threshold: perm3's marginal contribution to h12 must be at least 5 flips at s=1.0 to count as a real residual. If perm3 alone adds under 2 flips, drop it from the quad and rerun the screen with the wider droprank5 set.
+KILLED: NONE
+KILL: The predictions rest only on the summary you gave me. I have no access to the replica code, the frozen prediction files, or the loop81/82 logs, so I cannot check whether the replica's exact record holds for four-neuron drops. The probabilities are judgments, not derived from data.
+FALSIFIER: Loop83 is refuted if the replica's frozen predictions miss on any of the four targets by more than 0 flips on f14 or more than 2 flips on h12, or if quad@1.0 yields fewer than 10 of 26 tok2 rows on h12. Either outcome means the replica does not reliably extend from triple to quad drops and the Loop84 perm3 audit must come before any further quad predictions.
