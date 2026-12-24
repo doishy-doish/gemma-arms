@@ -1,0 +1,9 @@
+MODEL: diffuse-accumulation
+PRED1: YES + 0.68
+PRED2: YES + 0.79
+PRED3: YES + 0.61
+PRED4: NO + 0.64
+BUILD: For each pair, measure cumulative lift after removing the top k units at k=1, 5, 10, 20, and 40; compare with matched random-removal baselines. Bootstrap across units and examples for uncertainty. Also report per-unit contributions and worst-20 set overlap, so diffuse accumulation is distinguishable from a sparse block.
+KILLED: Sparse block0 damage for h11-e11.
+KILL: The loop163 single-unit lift does not determine how effects combine under cumulative removal; interactions or redundancy could flatten the curve.
+FALSIFIER: Kill diffuse-accumulation if the measured h11-e11 curve crosses either threshold in the opposite direction, or if matched random removals explain its cumulative lift as well as top-ranked removals.
