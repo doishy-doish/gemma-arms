@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.40 probability of YES. This is a prior only, since I have no loop107 hybrid38 tok2 logit values.
+PRED2: NO, 0.12 probability of YES. This is roughly the base rate for one specific head (1 in 8) being the minimum, not a measured result.
+PRED3: NO, 0.50 probability of YES. I have no sign information for the tok2 logits, so this is close to a coin flip.
+PRED4: NO, 0.35 probability of YES. This is a prior, not a calculated range.
+BUILD: Per-head winner-side logit decomposition. For each of the 8 heads, split the tok2 logit into the iti1vec_h12 direction contribution and the residual. Report the per-head tok2 logit, its std, min head, mean, and max-min range, plus the share of variance from h12. Decisive thresholds: std >2.0, mean <0, range >6.0, and whether the minimum lands on f14head. Run it on the same hybrid38 dumps and check that h12 is the only head with a tok2 spike.
+KILLED: Loop106 chair claims that PRED1 and PRED3 resolve YES, as stated in the KILLED line.
+KILL: I do not have the loop107 hybrid38 dumps or any tok2 logit values in this conversation. These answers are priors, so they carry no evidence and should not be counted as results.
+FALSIFIER: Any PRED is falsified once the hybrid38 dump gives the actual per-head tok2 logits. Specifically: PRED1 fails if the 8-head std is above 2.0, PRED2 fails if the minimum is at f14head, PRED3 fails if the mean is at or above 0, and PRED4 fails if max-min is above 6.0. The loop108 build is also killed if h12 does not stand out as the only tok2 spike.
