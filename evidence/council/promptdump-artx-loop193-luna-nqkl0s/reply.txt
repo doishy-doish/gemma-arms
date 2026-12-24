@@ -1,0 +1,10 @@
+MODEL: DEAD
+PRED1: YES + 0.50
+PRED2: YES + 0.50
+PRED3: YES + 0.50
+PRED4: YES + 0.50
+BUILD: Loop195: run a read-only, blinded measurement on the specified row/column pairs; record sample counts, means, and uncertainty intervals. No writes or banked dumps. Compare against the stated thresholds and preserve raw measurements for independent review.
+KILLED: NONE
+KILL: No underlying measurements or calibrated mapping from prior loops to these new comparisons.
+FALSIFIER: Any repeatable, independently measured result showing a listed comparison goes the opposite direction falsifies that prediction.
+739. COUNT739
