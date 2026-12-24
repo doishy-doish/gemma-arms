@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO (about 0.30 probability that all three plateau cells reach at least 40/60 flips)
+PRED2: NO (about 0.35 probability that the full-row x1 median dlogitD exceeds +2 in all plateau cells, since f14 is the bottleneck)
+PRED3: NO (about 0.35 probability that f14 reaches at least 35/60 flips under the full-row transplant)
+PRED4: YES (about 0.60 probability that the full-row median exceeds the component-swap median in all plateau cells, since the full row is a superset of the banked component)
+BUILD: Run the loop52 full-row hid transplant at col6 on the 60-prompt x1 set, with paired component-swap controls on the same prompts. Log per-cell flip count, median dlogitD, and the norm of the patched hid row and its down-projection output, separately for gate and up. Decisive cell: f14. Pass if f14 has at least 35/60 flips and median dlogitD above +2. Fail if f14 median stays below +1 while e14 and h13 stay above +3, which would mean the f14 hid direction carries little of the donor-token signal even when the full row is supplied. Then run a down-projection-only patch to separate the hid contribution from the down-projection readout.
+KILLED: NONE. The predictions above are priors from the loop51 numbers you gave, not measured results, so no loop51 part is conceded by this reply.
+KILL: The predictions rest on loop51 medians and flip counts I have not verified. The 35/60 and 40/60 cutoffs are arbitrary, and PRED2 and PRED4 may be sensitive to outliers in the median.
+FALSIFIER: If the full-row x1 transplant gives f14 at least 35/60 flips and a median dlogitD above +2, PRED1 through PRED3 as stated are wrong and the carrier is distributed beyond u16_hid. If the full-row median is at or below the component-swap median in any plateau cell, PRED4 is falsified. If f14 stays below +1 median while the full row is patched, the f14 underperformance is not caused by a lack of hid-row information.
