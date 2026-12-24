@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: NO + 78%
+PRED2: YES + 65%
+PRED3: NO + 62%
+PRED4: NO + 82%
+BUILD: At x1, transplant the complete block1 mlpout row col5→col6 on the same 60 examples. Record per-example donor-token dlogitD and argmax flip, separately for e14/f14/h13; compare with full-hid medians. Audit col6 gate/up and down-projection norms to explain attenuation. Decisive: f14 flip ≥35/60 and median dlogitD >+4.51.
+KILLED: chair PRED1/PRED3 YES; 1-dim u16_hid carrier
+KILL: Down-projection may preserve the distributed donor signal, but residual/head competition can still suppress f14 argmax flips.
+FALSIFIER: Any plateau below 40/60 flips falsifies PRED1 YES; any plateau median dlogitD ≤+2 falsifies PRED2 YES. f14 ≥35/60 or median >+4.51 falsifies the corresponding NO.
