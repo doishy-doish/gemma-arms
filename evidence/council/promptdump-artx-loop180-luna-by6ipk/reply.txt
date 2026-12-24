@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: YES + 55%
+PRED2: NO + 50%
+PRED3: NO + 50%
+PRED4: NO + 50%
+BUILD: Offline instrument: compute sibMean for k0 in four fixed row blocks (0–15, 16–31, 32–47, 48–63), then compare quarter4 vs quarter3. For block1, separately compute h1−h0 for k1, v1, and out1. Record sample counts and missingness; no directional inference from prior half results.
+KILLED: Loop180 half-direction guesses; all four dead.
+KILL: No directional evidence for block1; k0’s overall second-half lift may not extend to quarter4 versus quarter3.
+FALSIFIER: Any prediction is falsified if the corresponding measured comparison has the opposite sign; a tie falsifies either strict direction.
