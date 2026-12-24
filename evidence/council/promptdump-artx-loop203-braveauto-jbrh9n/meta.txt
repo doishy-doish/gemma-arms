@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop203-braveauto-jbrh9n.md
+prompt_bytes=1179
+reply_bytes=59
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop203 HALT-R, flip round). Loop202 truth: NO/YES/NO/YES. Loop203 truth: NO/YES/NO/YES (gate1 rows43-63 centered sibMin f14-e14; up0w rows85-106 diff .1810; gate0 rows127-147 sibMin h13-e13; up1w rows22-42 centered sib .5461 < raw .9659). Loop204: fresh centered segments offline on banked o9 dumps. Reply ONLY in the format at the end. === TASK === PRED1: gate1 rows85-106 per-row-norm centered sibMin pair = h13-e13? YES/NO (+ probability). PRED2: gate0 rows64-84 per-row-norm centered sib-nonsib diff >= 0.10? YES/NO (+ probability). PRED3: up1w rows43-63 per-row-norm centered sibMin pair = h13-e13? YES/NO (+ probability). PRED4: gate1 rows22-42","is_navigational":false},"web":{"type":"search","results":[{"title":"Add an offline controlled Council language gate by bdamokos · Pull Request #375 · bdamokos/EP-open-data-portal · GitHub","url":"https://github.com/bdamokos/EP-open-data-portal/pu
