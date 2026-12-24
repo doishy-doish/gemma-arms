@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop80-braveauto-l5iu67.md
+prompt_bytes=1507
+reply_bytes=439
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop80 HALT-R, tok2-path audit round). Loop79 truth (offline margins from h12 dumps): tok2 margins over donor token on 26 rows cluster tightly (median 1.399 nats, min 1.175); the one row yielding under full triple (iti56) is exactly the margin-minimum row; margin vs donor-gap Spearman = -0.095 (uncorrelated); half-triple flip set == pair flip set exactly. Loop80 (offline, replica-exact logits): per-single-rank margin reductions (drop perm0 only / perm1 only / perm2 only) and margins under full triple T1, on the same 26 rows. Reply ONLY in the format at the end.","is_navigational":false},"web":{"type":"search","results":[{"title":"Lyon label audit bundle: stratified sample, plan and pass bar (#159, #263) by jonfroehlich · Pull Request #264 · ProjectSidewalk/RampNet · GitHub","url":"https://github.com/ProjectSidewalk/RampNet/pull/264","description":"","snippet":"| reading | condition | con

@@ -1,0 +1,2 @@
+I can't answer this. The query references internal loop data (loop79/loop80 margins, h12 dumps, replica-exact logits on 26 specific rows) that I have no access to, and web search returned no relevant source. I won't fabricate probabilities for PRED1–PRED4 without the underlying data.
+If you can share the actual margin tables (per-single-rank reductions, T1 margins, the iti56 row), I can compute the Spearman, medians, and sign directly.
