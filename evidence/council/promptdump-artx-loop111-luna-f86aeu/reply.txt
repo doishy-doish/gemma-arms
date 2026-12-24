@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: NO + 0.53
+PRED2: NO + 0.58
+PRED3: NO + 0.56
+PRED4: NO + 0.58
+BUILD: Loop113: run an iti2vec cone audit against all token rows; report max/runner-up token, minimum token, and cosine to tok3row, with bootstrap CIs. Also compute cosine(iti2vec,iti1vec). Pre-register thresholds: profile hit if max=tok2 and runner-up=tok3; min hit if tok10; cone hit if vec-vec >0.3 and tok3row >0.2. Census profile families across dumps; distinguish stable families only when CIs exclude thresholds.
+KILLED: PRED2=YES, PRED3=YES
+KILL: Predictions rely on weak transfer from iti1vec; iti0vec may have a different profile or direction.
+FALSIFIER: Any validated loop112 dump showing PRED2 or PRED3 is YES kills the corresponding forecast; any threshold-crossing result with a CI excluding the cutoff overturns the relevant NO.
