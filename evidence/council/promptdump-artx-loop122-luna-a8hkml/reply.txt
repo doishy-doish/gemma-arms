@@ -1,0 +1,9 @@
+MODEL: head-locked escape
+PRED1: YES + 0.65
+PRED2: YES + 0.60
+PRED3: NO + 0.58
+PRED4: YES + 0.55
+BUILD: Loop124: audit h14/f14/e14 paired head similarity on matched escape contexts. Measure cosine similarity of each head’s token-specific residual contribution and compare with tok2-vs-runner-up margin. Call similarity predictive only if all four mutual cells show cosine ≥0.8 and margin <1.0; otherwise run a dose sweep and track escape rate.
+KILLED: loop122 purity-transfer parts of PRED1/PRED2
+KILL: Only 3 escape cells; cosine alignment and margin claims are fragile at this sample size.
+FALSIFIER: Any audited h11/f14/e14 cell with cos-argmax ≠ tok2 kills PRED1; median margin ≥1 kills PRED2; fewer than two tok3 runners-up kills PRED3; median mutual-cell margin ≥1 kills PRED4.
