@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop78-braveauto-v4nq6d.md
+prompt_bytes=1388
+reply_bytes=1007
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop78 HALT-R, triple-drop predict-then-verify round). Loop77 truth: full-argmax renorm replica exact on remaining 5 bins too — 4200/4200 arm-rows, zero misses anywhere (6960 total). Third-token-winner rows: 0 on h11/h13/h14/e11/e13 (h12 tok2 attractor unique to h12). Loop78: triple drops never fired before (all banked arms drop <=2 neurons). Replica predictions frozen pre-fire (hybrid36 --droprank3): T1 {perm0,perm1,perm2}@1.0 -> f14=60, h12=35 flips (one extra h12 row vs 34 for every pair/single arm); T2 {perm0,perm1,perm2}@0.5 -> f14=42, h12=34. Reply ONLY in the format at the end. === TASK === PRED1: T1 actual f14 flips","is_navigational":false},"web":{"type":"search","results":[{"title":"docs: D4 round 2 — seat control closed, F12 swap arms, recalibrated value by jjoshua2 · Pull Request #1425 · jjoshua2/DeepFin · GitHub","url":"https://github.com/jjoshua2/DeepFin/pull/1425","descrip

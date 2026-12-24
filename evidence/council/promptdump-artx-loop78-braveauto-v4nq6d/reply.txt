@@ -1,0 +1,9 @@
+MODEL: HALT-R (loop78)
+PRED1: YES + 0.90
+PRED2: NO + 0.40
+PRED3: YES + 0.92
+PRED4: YES + 0.88
+BUILD: tok2-margin audit on h12 under triple-drop: for each of the 35 predicted h12 flip rows, compute tok2 logit margin (winner−runner-up) pre/post-drop. Decisive cell: the single "extra" row (35th vs 34th) — if margin < 0.1 nats, full-argmax renorm is the error source (near-tie under 3-neuron removal). Thresholds: <0.05 nats = replica suspect; >0.2 nats = replica confirmed. Cross-check: re-run --droprank3 with explicit tie-break log to isolate whether the 35th row is a genuine attractor flip or a tie artifact.
+KILLED: NONE
+KILL: PRED2 assumes the 35th h12 row is a genuine attractor flip, not a tie artifact under 3-neuron removal. If renorm introduces a 1-ulp difference flipping a near-tie, count becomes 34 or 36.
+FALSIFIER: If T1 actual h12 ≠ 35, PRED2 dead. Tok2-margin on 35th row: <0.1 nats confirms tie-artifact; >0.2 nats with wrong count means systematic triple-drop renorm bug, not a tie issue.
