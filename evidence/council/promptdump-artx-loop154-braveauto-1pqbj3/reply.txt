@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: YES + 0.93
+PRED2: YES + 0.88
+PRED3: YES + 0.72
+PRED4: YES + 0.94
+BUILD: emb-add decomposition: project b0out onto span(emb) → residual r = b0out − proj_emb(b0out). Decisive metric: mean sib cos(r) vs mean nonsib cos(r). If sib-residual cos > 0.10 while nonsib-residual cos < 0.05, signal is block0-generated (not emb pass-through). Threshold: sib/nonsib residual gap > 0.05 confirms independent contribution; gap < 0.02 kills the "block0 adds structure" claim and reduces to pure emb dilution.
+KILLED: NONE
+KILL: "xin" may be mid-block0, not b0out; if b0out < xin (.26), PRED4 distance shifts but PRED1/PRED2 unaffected. Cosine drop from .76→.26 is direction change, not norm scaling (cos is norm-invariant), so mechanism must be additive noise or rotation — unspecified.
+FALSIFIER: If b0out sibling mean > 0.50 (dilution much weaker than stated) OR min sib-pair b0out < max nonsib-pair b0out (separation collapses through block0), the seed-signature-through-block0 claim is dead and the entire loop154/155 chain rests on an artifact of the hybrid40 dump procedure.
