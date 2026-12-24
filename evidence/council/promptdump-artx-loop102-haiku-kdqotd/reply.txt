@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.50. I have no access to the loop101-103 dumps or the hybrid38 data, so this is an uninformed prior, not a computed median.
+PRED2: NO, 0.40. Without the per-row x1r contributions, I can't say whether x1r alone reaches tok2 on 13 or more of the 26 win rows.
+PRED3: YES, 0.60. Donor vectors are described as bin-specific and the chair is 0/4, so donor-alone disagreeing with tok2 is the more likely outcome, but this is a guess.
+PRED4: NO, 0.35. A Spearman above 0.5 needs a strong monotone link between donor share and margin, which I can't verify.
+BUILD: Run an x1r-alone boundary audit across all bins. For each of the 26 win rows, record the x1r-alone argmax, the donor-alone argmax, the tok2 logit split pre-renorm (x1r part and donor part), and the renorm factor. Decisive metrics: count of rows where x1r-alone argmax equals tok2 (threshold 13/26), median donor share (threshold 0.5), and Spearman(donorShare, tok2margin) (threshold 0.5). Report per bin so bin-specific effects stay visible.
+KILLED: NONE. I have no loop102 results to concede, and I can't confirm the chair 0/4 or the -3.35 and +4.67 values.
+KILL: The whole task depends on loop102 and loop103 data (hybrid38 dumps, per-row logit splits) that aren't in this chat, so I can't verify any figure. The probabilities above are priors from the wording alone and should not be treated as results.
+FALSIFIER: If the hybrid38 dump shows the median donor share of tok2 logit at or below 0.5, or x1r-alone argmax matching tok2 on 13 or more of 26 win rows, PRED1 or PRED2 is falsified. If donor-alone argmax equals tok2 on most win rows, PRED3 is falsified. If Spearman(donorShare, tok2margin) on win rows is at or below 0.5, PRED4 is falsified. Any mismatch in the per-row sums against the reported blended totals also invalidates the decomposition.
