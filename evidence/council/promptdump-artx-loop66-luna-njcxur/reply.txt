@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: YES + 0.55
+PRED2: YES + 0.60
+PRED3: YES + 0.52
+PRED4: YES + 0.55
+BUILD: Loop67: per f14 row, compute signed donor-neuron contributions for overall, neg-hid-only, and pos-hid-only; report each arm’s top-2 overlap with overall and with the other arm. Decisive metrics: exact-set match rates and median Jaccard; thresholds PRED1 ≥25/33, PRED2 <0.5, PRED3 ≤10 mismatches. Include top-1 possign donor-hid median.
+KILLED: Chair PRED2 NO-call and PRED3 YES dead; strong sign-causality dead.
+KILL: No banked dumps or contribution values are provided, so these are low-confidence prior predictions, not data-derived findings.
+FALSIFIER: The loop66 dump contradicts the corresponding call: neg/overall match count below 25/33, possign/overall median Jaccard ≥0.5, neg/overall mismatches >10, or modal possign top-1 donor-hid median ≤+20.
