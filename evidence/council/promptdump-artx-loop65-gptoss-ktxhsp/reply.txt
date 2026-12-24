@@ -1,0 +1,9 @@
+MODEL: gpt-oss 120B
+PRED1: YES + 0.78
+PRED2: NO + 0.64
+PRED3: NO + 0.71
+PRED4: YES + 0.69
+BUILD: Deploy loop66 as a **set‑overlap audit lever** that records the intersection of donor‑positive and donor‑negative hidden‑neuron contributions across all rows. Enable a gate that logs any instance where the overlap exceeds the median‑based threshold (α = 1.0) and automatically dumps the sign‑split contributions for post‑hoc causal analysis. This minimal causal set isolates the decisive cell (top‑2 donor contribution) while preserving the existing rescue‑k ≥ 2 behavior. The audit logs feed downstream metrics to adjust future α‑scaling.
+KILLED: NONE
+KILL: The weakest point is the reliance on a single k=2 split; a slight shift in donor‑negative activation can collapse the flip signal.
+FALSIFIER: If loop66 audit shows that dropping the top‑2 donor contributions does **not** change the patched argmax outcome for f14 in ≥ 50 out of 60 trials, the predicted flips are falsified.
