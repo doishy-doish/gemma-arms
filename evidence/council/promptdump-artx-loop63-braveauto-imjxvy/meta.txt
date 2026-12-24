@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop63-braveauto-imjxvy.md
+prompt_bytes=1639
+reply_bytes=61
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop63 HALT-R, offline cross-bin audit round). Loop62 truth: K dose on f14 saturates sharply — flips k0=27, k1=33, k2=60/60, k3=60, k5=60, k10=60 (donor-logit medians rise smoothly underneath). Loop63 is offline only, on banked row dumps (per bin: block1 Wdown, head rows tokens 2/3/4, rms gain, donor hid rows, xn2 rows). Questions: why does e14 lack a token4-writing neuron pair (its undropped transplant flips 60/60), where does f14 neuron 47's direction value rank, and what carries h12's recipient win (its donor mlpout favors the donor token by -6.52 median gap, yet","is_navigational":false},"web":{"type":"search","results":[{"title":"LGA-07B first-science report: native donor transfer null with physical-dose diagnosis by patrickdugan · Pull Request #192 · MoralityLabAI/LoopedTransformers · GitHub","url":"https://github.com/MoralityLabAI/LoopedTransformers/pull/192","description":"","sni
