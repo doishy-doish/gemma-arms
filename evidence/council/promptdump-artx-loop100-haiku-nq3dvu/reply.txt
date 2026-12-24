@@ -1,0 +1,11 @@
+I can't access the hybrid38 dumps or any loop data, so these answers rest only on the figures in your message. Where the message gives no per-bin data, the probabilities are estimates.
+
+MODEL: Claude Haiku 5.5
+PRED1: **NO, 0.40.** The message reports 0.499 for D0 but gives no values for the other seven bins, so it can't be confirmed as the maximum.
+PRED2: **YES, 0.60.** The message says the iti0 row carries the D0 alignment, and cross-bin cosines of a shared donor row would likely sit below 0.5, but no matrix is given.
+PRED3: **NO, 0.40.** The message compares D0 (8.923) only with D1 (8.476), so the claim that it is the largest of 8 bins is untested.
+PRED4: **YES, 0.55.** Label-singleton donor pools (dlab0 drawing iti0, dlab1 drawing iti1 and iti2) make near-orthogonal D0 and D1 plausible. I'm not relying on the conceded chair prediction.
+BUILD: Build a donor-row by head-bin cosine matrix: rows iti0, iti1, iti2 for each dlab, columns the 8 bins, plus the iti0 mR row cosine across h12 and f14. Decisive metrics: (a) whether the iti0 row ranks h12 first in own-pair cosine with g_f14; (b) bin-specificity, own-bin cosine divided by mean off-bin cosine, with a pass threshold of 1.5; (c) D0 vs D1 cosine with a threshold of 0.3; (d) norms for all 8 bins, to test PRED3.
+KILLED: NONE
+KILL: The per-bin data behind PRED1 and PRED3 is absent, and the loop100 figures are reported without a dump I can inspect. Those two predictions are close to guesses.
+FALSIFIER: The loop102 matrix shows that, across the 8 bins, the iti0 row's own-pair cosine with g_f14 is not the maximum, or that h12 is not the top bin by D0 norm. Either result would flip PRED1 or PRED3. A D0/D1 cosine at or above 0.3 would flip PRED4. An iti0 mR row cosine at or above 0.5 between h12 and f14 would flip PRED2.
