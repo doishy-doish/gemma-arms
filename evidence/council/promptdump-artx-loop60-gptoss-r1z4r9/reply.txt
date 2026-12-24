@@ -1,0 +1,9 @@
+MODEL: gpt‑oss‑120B  
+PRED1: NO + 0.12  
+PRED2: NO + 0.07  
+PRED3: YES + 0.68  
+PRED4: NO + 0.22  
+BUILD: Deploy loop61 as a “few‑neuron causal patch”: isolate the top‑contributing hidden neuron identified in loop60, zero its downstream Wdown column, and re‑run the donor‑mlpout projection on a held‑out batch. Measure the change in token‑4 gap and the cosine shift between f14‑non‑flip and e14‑flip hidden‑row means. If the gap collapses > 80 % and the cosine rises > 0.3, confirm the neuron’s causal role; otherwise iterate by targeting the next‑largest contributor.  
+KILLED: loop59 PRED1 (NO) dead.  
+KILL: The assumption that a single hidden neuron can capture ≥50 % of the total contribution in the median f14‑non‑flip case.  
+FALSIFIER: If the top‑10 hidden neurons together account for < 40 % of the absolute contribution sum in a repeat of loop60, the model’s premise of a dominant few‑neuron effect is falsified.
