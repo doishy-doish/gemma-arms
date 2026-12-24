@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: NO + 50%
+PRED2: NO + 50%
+PRED3: NO + 50%
+PRED4: NO + 50%
+BUILD: Loop190: capture fresh, unbanked tensors; compute the four specified sibMean pairs directly, with row/column ranges and masks fixed in advance. Log raw means, deltas, and sample counts; avoid inferring these comparisons from prior-loop summaries.
+KILLED: early-Q3-dip localization
+KILL: No raw loop190 measurements or validated link from prior-loop trends to these sibMean comparisons.
+FALSIFIER: Any direct loop190 measurement showing a predicted comparison’s sign differs from its stated direction falsifies that prediction.
