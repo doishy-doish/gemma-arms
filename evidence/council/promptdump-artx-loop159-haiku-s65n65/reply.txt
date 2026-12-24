@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.55. LayerNorm centers the vector, which usually lowers cosine similarity between vectors that share a common mean direction, so yn0 should land below hid0's .1516 unless the learned gain amplifies shared dimensions.
+PRED2: YES, 0.80. Each step in the chain (emb .7584, pa0 .4088, hid0 .1516) has lowered sibling cosine, and yn0 is a further transform of hid0, so it should sit well below .4088.
+PRED3: NO, 0.35. The minimum pair at hid0 is a weak predictor here, since centering and per-dimension gain can reorder pairs with close values.
+PRED4: NO, 0.70. This follows from PRED1 and the hid0 value, and I'd put the chance that yn0 exceeds 0.30 at about 0.30.
+BUILD: Gate-only vs up-only pre-activation census on the block0 MLP, using the hybrid44 yn0 dumps. For each sibling, compute gate pre-activations (W_gate·yn0) and up pre-activations (W_up·yn0) per neuron. Report sibling mean cosine for each projection, the sibMin pair for each, and the fraction of neurons whose sign agrees across siblings. Decisive: gate-pre mean cos above .30 with up-pre below .15 means gating carries the shared signal; the reverse means the up-projection does.
+KILLED: NONE. I can't verify the loop159 or loop160 results, so I haven't conceded anything.
+KILL: These predictions are priors from reasoning about LayerNorm, not measurements. I don't have the loop160 yn0 dumps, so every probability above is unverified.
+FALSIFIER: Falsified if the yn0 sibling mean lands within ±.02 of .1516 and h11-e11 is not the minimum pair, so PRED1 and PRED3 both miss. Also falsified if the gate and up census show the same sign-agreement pattern, meaning no separation. Finally, falsified if LayerNorm gain amplifies shared outlier dimensions and pushes yn0 cosine above .30.
