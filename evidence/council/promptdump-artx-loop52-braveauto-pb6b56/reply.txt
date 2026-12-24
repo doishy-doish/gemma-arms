@@ -1,0 +1,9 @@
+MODEL: halt-r
+PRED1: NO, 0.72
+PRED2: NO, 0.68
+PRED3: YES, 0.52
+PRED4: YES, 0.82
+BUILD: Loop53: down-proj patch at f14 col6. Transplant donor post-down residual into recipient f14 col6 residual stream. Decisive: if post-down flip >=40/60 while full-row pre-down f14 <35/60, W_down is the f14-specific filter. Metric: paired Δflip(post-down vs pre-down) at f14; threshold Δ>=15 isolates down-proj as bottleneck. Secondary: norm-ratio ‖hid_donor‖/‖hid_recip‖ at col6 across plateau to check scale mismatch masking signal.
+KILLED: chair+luna+haiku PRED3-YES (f14 component-swap >=35) dead; gate/up-attenuator-only hypothesis dead
+KILL: f14 x1 underperformance may be timing (signal not yet formed at x1 for f14) rather than component distribution; full-row test conflates "distributed carrier" with "down-proj filter"
+FALSIFIER: If full-row f14 x1 flip <20/60 AND e14/h13 >=40/60, distributed-carrier is dead; f14 issue is down-proj or timing. If ALL three <35/60, x1 hid stage is not the carrier and the entire hid-transplant line is dead.

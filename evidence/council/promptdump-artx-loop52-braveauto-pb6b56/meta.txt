@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop52-braveauto-pb6b56.md
+prompt_bytes=1582
+reply_bytes=1036
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop52 HALT-R, full-row transplant round on banked bins). Loop51 truth: hid-stage component swap at x1 moves donor-token logit in e14/h13 (medians +4.53/+4.09, flips 21/15) but not f14 (+0.46, 15); x4 flips 60/32/60. Signal is formed by gate/up+SiLU (pre-hid stages all ~0 at x1) yet f14's hid direction specifically underperforms. Loop52 transplants the WHOLE donor hid row (170-dim, from donor col5) into the recipient col6 hid row pre-down-projection, vs the banked single-component swap — testing whether the carrier is distributed beyond u16_hid. Flip = patched argmax equals donor carryOut5 token. Reply","is_navigational":false},"web":{"type":"search","results":[{"title":"@darthweenies (claimed score: 0.792343): Validate submission ...","url":"https://github.com/Layr-Labs/matrices-fast/pull/541","description":"Contribute to Layr-Labs/matrices-fast development by creating an account on Git
