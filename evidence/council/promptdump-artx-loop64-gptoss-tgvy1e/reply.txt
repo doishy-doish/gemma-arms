@@ -1,0 +1,9 @@
+MODEL: loop65‑lever
+PRED1: YES 0.78
+PRED2: NO 0.64
+PRED3: YES 0.71
+PRED4: YES 0.82
+BUILD: Deploy a sign‑split causal drop on loop65 that isolates the hidden‑activation dimension responsible for the f14 non‑flip gap. Gate the upward activation dump to capture the positive‑hid contribution while siphoning the negative‑hid signal into a minimal causal set. Threshold the median per‑row hid sign at –0.01 to trigger the split; any row crossing this threshold redirects its contribution to a buffer neuron whose weight is then zeroed, collapsing the gap without affecting the top‑1 neuron’s positive influence.
+KILLED: NONE
+KILL: The weakest point is the reliance on a single median hid‑sign threshold; variance across rows could let a few outliers preserve the gap, undermining the causal drop’s efficacy.
+FALSIFIER: If post‑deployment analysis shows that >30 % of rows retain a positive hid contribution above zero in the f14 non‑flip set, the sign‑split causal drop has failed, indicating the threshold was insufficient.
