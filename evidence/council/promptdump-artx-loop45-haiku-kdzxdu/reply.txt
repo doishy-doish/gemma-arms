@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.20 probability of YES
+PRED2: NO, 0.20 probability of YES
+PRED3: YES, 0.45 probability
+PRED4: YES, 0.70 probability
+BUILD: Run a final-position injection at W7 col6 nidx19 with the donor-recipient projection difference scaled x1, x2, x4, plus a norm-matched random-direction control and a shuffled-donor sham. Score flip counts and median delta-logit (correct token) per plateau cell {e14,f14,h13}, and fit a dose-response slope across scales. Decisive threshold: causal if x4 gives at least 30/60 flips and median delta-logit below -2 in all three cells, while the random and sham controls stay under 20/60.
+KILLED: chair+brave PRED1 YES and PRED4 YES; luna PRED2 NO
+KILL: The plateau {e14,f14,h13} was chosen after the fact, and x4 scaling may push activations off-distribution, so flips could reflect disruption rather than the head reading direction.
+FALSIFIER: Loop45 kills the W7 col6 nidx19 causal claim if x4 flips stay under 30/60 in any plateau cell, or if the random-direction control reaches the donor patch's x4 flip rate. It kills the magnitude-readout claim if W7 col4 nidx13 at x2 does not exceed 30/60 on f14.
