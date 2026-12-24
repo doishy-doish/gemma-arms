@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.30 probability of YES. This is a prior only. I don't have the hybrid38 dumps or the loop130/131 data, so I can't compute r.
+PRED2: NO, 0.30 probability of YES. Same caveat: a prior, not a measurement.
+PRED3: YES, 0.50 probability. A coin-flip prior with no data behind it.
+PRED4: NO, 0.25 probability of YES. A 100% argmax criterion is strict, so failure on even one cell is likely.
+BUILD: Threshold-localization and binary-vs-dose test. Across the 56 cells per label, bin pair tok2-row cos at several cutoffs and fit a step function. Compare it with a linear dose fit, using R² and a permutation null (10,000 shuffles of the margins). Decisive metrics: step-fit R² beats linear by at least 0.10, and the best cutoff holds on both labels. Report the sibling-minus-non-sibling margin gap with its permutation p-value.
+KILLED: NONE. I can't confirm the loop131 chair result, so I'm not conceding anything.
+KILL: I have no access to the hybrid38 dumps or the loop130/131 results. Every prediction above is a prior, not a computed value, and the BUILD step needs the actual data.
+FALSIFIER: If the computed r falls below 0.40 for both PRED1 and PRED2 under the permutation null, the dose-response hypothesis is dead for this dataset. If the step-function fit matches or beats the linear fit, the binary account stands. If PRED3's sibling-escape margin does not exceed the non-sibling margin at p<0.05, the escape-margin claim fails.
