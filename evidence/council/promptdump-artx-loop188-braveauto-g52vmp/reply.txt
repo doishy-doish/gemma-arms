@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: NO + 0.55
+PRED2: YES + 0.62
+PRED3: YES + 0.60
+PRED4: NO + 0.58
+BUILD: No instrument available — no access to the underlying sibMean matrices or gate/up1w column data for loop190. Cannot derive a lever without the raw values.
+KILLED: early-Q3-dip localization (dip deepens to E5)
+KILL: All four predictions are ungrounded — no access to the actual row/column sibMean values, gate thresholds, or up1w distributions for this loop series. Probabilities are coin-flip priors, not evidence-based estimates.
+FALSIFIER: If loop190 data shows any of PRED1–PRED4 flipping relative to the coin-flip priors above, the seat has no signal and should be retired.
