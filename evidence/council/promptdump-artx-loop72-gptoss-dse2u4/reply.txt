@@ -1,0 +1,9 @@
+MODEL: rms‑renormalized predictor  
+PRED1: NO + 0.12  
+PRED2: NO + 0.08  
+PRED3: YES + 0.91  
+PRED4: YES + 0.84  
+BUILD: Construct a residual‑mapping audit that computes, for each of the 14 arms, the difference between the observed flip count and the linear‑model forecast, then normalizes these residuals by the row‑wise rms of the model’s contribution terms. Flag any arm‑row cell where the absolute residual exceeds 1.5 × rms as a “decisive deviation.” Summarize by arm: median residual, proportion of rows exceeding the threshold, and a composite score (median × proportion) to prioritize further investigation.  
+KILLED: NONE  
+KILL: The linear model’s margin definition (mWD) is too coarse, causing systematic under‑prediction for rows with mixed‑dose contributions, which drives the bulk of residual error.  
+FALSIFIER: If a full‑scale audit shows that ≥ 80 % of rows across the 14 arms have residuals within ± 2 flips of the predicted value, the rms‑renormalized predictor would be falsified as overly conservative.
