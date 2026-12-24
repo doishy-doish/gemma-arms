@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: **YES**, probability 0.75
+PRED2: **YES**, probability 0.60
+PRED3: **YES**, probability 0.60
+PRED4: **YES**, probability 0.50
+BUILD: Strong non-sibling pair audit. Compute same-iti cosine for every non-sibling pair in the 24-vec census, then recompute after removing head-shared rows, since head rows clone at .82-.91. Report max, 95th percentile, and count of pairs at or above 0.50. Decisive threshold: if any non-sibling pair reaches 0.50 after head-row removal, the sibling-vs-control separation claim fails. Cross-iti check: report cos(iti0_h11, iti2_e11) and all cross-iti sibling pairs. Escape is robust only if cross-iti sibling cosines stay below 0.30 and the sibling range does not collapse toward the controls.
+KILLED: loop130 PRED1 vec-clone part (conceded dead, as stated in the task).
+KILL: These are priors from the loop129-130 truths only. I have not seen the hybrid38 dumps or the loop131 census, so the numbers are not measured. PRED2 and PRED3 assume the ~0 control cosines extend to all non-sibling pairs, including head-sharing ones.
+FALSIFIER: PRED1 fails if mean sibling same-iti cosine is at or below mean non-sibling in the census. PRED2 fails if any non-sibling same-iti pair reaches 0.50, especially head-sharing pairs. PRED3 fails if cos(iti0_h11, iti2_e11) is at or above 0.30. PRED4 fails if any sibling same-iti pair is at or below 0.10. Any single failure kills its matching prediction.
