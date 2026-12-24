@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.35 probability of YES (no loop data or dumps are available to me, so this is a low-confidence prior)
+PRED2: NO, 0.20 probability of YES (I cannot see the centered sibMin pairs, so this is a guess that the pair does not repeat)
+PRED3: NO, 0.40 probability of YES (no access to gate1 rows 127-147, so this is a prior, not a measurement)
+PRED4: YES, 0.55 probability (a weak prior that centering raises the sibMean, not derived from any computed value)
+BUILD: Recompute per-row-norm centering on the banked o9 dumps, using the same row ranges for each gate and up block. For each range, compute the sibling and nonsibling pair distances, then report the mean difference with a bootstrap 95% CI. Also report the sibMin pair identity and the sibMean versus raw sibMean. Fix all thresholds (0.10 and the pair match) before running. Output the raw counts so each claim can be rechecked.
+KILLED: NONE. I cannot confirm or deny the loop204 or loop205 results because I do not have those dumps or outputs. Treat all modal centered-minimum pair claims as unverified until someone reruns them.
+KILL: I have no access to the banked o9 dumps, the loop204/205 outputs, or the code that produced them. These predictions are unsupported priors, not computed results, and the format assumes measurements I cannot make.
+FALSIFIER: If the recomputed values from the same dumps and centering procedure land on the opposite side of any stated threshold (diff >= 0.10 or the sibMin pair match or the sibMean comparison), the matching PRED is falsified. Also, if the loop205 figures (gate1 rows 64-84 diff 0.2446; up0w rows 22-42 centered sib 0.0006 versus raw 0.9242) cannot be reproduced from the dumps, the whole loop205 basis is falsified and these predictions should be discarded.
