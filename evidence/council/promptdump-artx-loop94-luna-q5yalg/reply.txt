@@ -1,0 +1,9 @@
+MODEL: hybrid38
+PRED1: YES + 0.82
+PRED2: NO + 0.76
+PRED3: NO + 0.64
+PRED4: NO + 0.58
+BUILD: Reconstruct block1 residual stages on the same 8 bins: pre-attn, attn output, post-attn norm, MLP output, post-MLP norm. Measure each Δ’s norm and cosine to D_xn2, D_x1r, and g_f14. Attribute rotation to the first stage where cosine shifts by >0.3; verify across bins.
+KILLED: PRED2=YES and PRED3=YES
+KILL: Attn output may not explain the block1 alignment; the intervening norm could create most of the observed rotation.
+FALSIFIER: Kill PRED1 if median cos(D_attn,D_xn2) ≤ 0.5; kill PRED2 if median norm > 3.0; kill PRED3 if median cos(D_attn,D_x1r) < 0.3; kill PRED4 if median cos(D_attn,g_f14) > 0.3.
