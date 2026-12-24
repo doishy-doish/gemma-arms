@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop39-braveauto-kfqary.md
+prompt_bytes=1479
+reply_bytes=1448
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop39 HALT-R, offline round). Loop38 result: nearest-centroid carry-out decodability from FA actdump rows failed everywhere at last-column trace-row-start positions (W6 block1-out: e14 4/60, h14 0/60, plateau f14/h13 31/24, collapse 22-31; majority 33). Early columns decoded fine (46-47/60). Rows at row-start encode carry-IN weakly (35/60). Next: same rows, LOO logistic linear probe (300 epochs GD, L2 0.01) — strictly more expressive than centroid. Reply ONLY in the format at the end. === TASK === PRED1: linear probe block1-out W6 last-col accuracy: plateau {e14,f14,h13} all >=45/60? YES/NO (+ probability). PRED2: linear probe","is_navigational":false},"web":{"type":"search","results":[{"title":"queue: deputy check-in 33 by lamontaes · Pull Request #11466 · lamontaes/Political-Game-Git · GitHub","url":"https://github.com/lamontaes/Political-Game-Git/pull/11466","description":"","snippet

@@ -1,0 +1,9 @@
+MODEL: HALT-R
+PRED1: NO + 0.25
+PRED2: NO + 0.20
+PRED3: NO + 0.10
+PRED4: NO + 0.65
+BUILD: loop40 instrument: next-row-position actdump — emit block1-out rows at carryIn slot (one position before trace-row-start) and at digit slot, same W6 last-col, same LOO logistic probe (300ep, L2 0.01). Decisive metric: per-bin probe accuracy at carryIn-slot position for e14/f14/h13. If carryIn-slot recovers >=45/60 on plateau while trace-row-start stays <40, the signal is positionally displaced, not absent; if both fail, the layer genuinely lacks last-col carry-out.
+KILLED: nearest-centroid at trace-row-start positions for last-column carry-out (all W6/W7 plateau and collapse bins); centroid at row-start for carry-IN (35/60 ceiling confirmed).
+KILL: PRED3 at 0.10 is the weakest — a 41-pt jump from 4/60 to 45/60 is implausible for a linear probe on the same rows, but if the centroid was fitting to within-class variance artifacts (e.g., one class dominates the centroid), a properly regularized logistic probe could in principle recover a weak linear signal the centroid missed.
+FALSIFIER: If linear probe W6 last-col block1-out e14 >= 45/60, the centroid failure was a method artifact (variance-induced centroid bias), the "signal absent at last column" narrative is wrong, and the entire positional-displacement hypothesis (carryIn vs trace-row-start) becomes the primary explanation. Kill the "signal absent" model; pivot to position-only account.
