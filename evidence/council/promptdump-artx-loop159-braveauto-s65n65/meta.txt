@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop159-braveauto-s65n65.md
+prompt_bytes=1145
+reply_bytes=56
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop159 HALT-R, flip round). Loop158 truth: no interference cancellation (pooled +.0702, ratio 1.77). Loop159 truth: hid0 sibling mean .1516 (emb .7584 -> pa0 .4088 -> hid0 .1516 -> mlp0out .0980); h11-e11 sibMin at hid0 (.0315). Loop160 (hybrid44 dumps): yn0 (ln2 output, block0) sibling cosines. Reply ONLY in the format at the end. === TASK === PRED1: sibling mean cos(yn0) > sibling mean cos(hid0)=.1516? YES/NO (+ probability). PRED2: sibling mean cos(yn0) < sibling mean cos(pa0)=.4088? YES/NO (+ probability). PRED3: h11-e11 is minimum sibling pair for yn0 cos? YES/NO (+ probability). PRED4:","is_navigational":false},"web":{"type":"search","results":[{"title":"Data-Sample/p0033.mps at master · coin-or-tools/Data-Sample · GitHub","url":"https://github.com/coin-or-tools/Data-Sample/blob/master/p0033.mps","description":"","snippet":"NAME: p0033 ROWS: 16 COLUMNS: 33 INTEGER: 33 NONZERO: 98 
