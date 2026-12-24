@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: ABSTAIN, no probability. I have no access to the hybrid38 dumps or the loop103/104 results, so I can't compute this argmax.
+PRED2: ABSTAIN, no probability. The iti1vec_h12 and h13head margin isn't available to me.
+PRED3: ABSTAIN, no probability. The iti1vec_h13 and h12head argmax isn't available to me.
+PRED4: ABSTAIN, no probability. I can't compute the eight-head margin maximum from data I don't have.
+BUILD: Run the full 16-vector by 8-head donor cross matrix on the hybrid38 dumps. For each cell, record the argmax token and the tok2-minus-best-competitor margin, with the same donor-row and bin definitions used in loop104. Report which cells have argmax tok2 or tok3, and the margin with a bootstrap 95% CI across bins. Decisive metrics: the h12-only versus all-head margin contrast for iti1mlpout_h12, and whether the iti1 margin stays positive across at least 7/8 bins. Thresholds: a margin with a CI excluding zero counts as real; otherwise treat it as noise.
+KILLED: NONE. I can't confirm any loop104 part from here, so none is conceded or killed on my side.
+KILL: The premise rests on loop103/104 "truth" values I cannot verify. Any prediction I gave would be invented, so I'm abstaining rather than assigning probabilities.
+FALSIFIER: If the hybrid38 cross matrix shows that the iti1 donor vector's tok2 argmax appears under more than one head, or the h12 margin is not separated from other heads by a CI excluding zero, then the h12-specific claim is dead. If the matrix instead reproduces loop104's single-cell pattern in at least 7 of 8 bins with a positive CI, the claim survives this test.
