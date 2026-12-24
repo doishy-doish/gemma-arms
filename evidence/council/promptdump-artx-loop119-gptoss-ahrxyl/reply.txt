@@ -1,0 +1,9 @@
+MODEL: gpt-oss 120B
+PRED1: NO 0.00
+PRED2: NO 0.00
+PRED3: NO 0.00
+PRED4: NO 0.00
+BUILD: Deploy a diagnostic lever at loop121 that computes the cross-head cosine versus logit agreement rate across all donor vectors and compares it to a threshold of 85 %. Simultaneously audit the gain‑weighted row‑norm profile for each of the 13 rows in head‑12, flagging any row whose norm exceeds 1.5× the minimum observed norm. If either the agreement rate falls below the threshold or the row‑norm ratio exceeds the limit, trigger a flip of the anatomy parameter to reset the head configuration; otherwise maintain the current state. This instrument stays within a 600‑character description and enables rapid decision‑making for the next loop. 
+KILLED: NONE
+KILL: The weakest point is the potential mismatch between cosine and logit selections when donor vectors are highly correlated, which could cause silent misalignment.
+FALSIFIER: If the cross‑head agreement drops below 85 % while the row‑norm ratio remains under 1.5, the lever’s flip action must be aborted; the system should then log a falsifier condition indicating that agreement loss alone does not justify a structural change.
