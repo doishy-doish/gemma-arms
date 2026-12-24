@@ -1,0 +1,11 @@
+I don't have the hybrid38 dumps or any loop151–153 measurements, so I can't check the raw-head margins, runner-up, argmax, or cosines. The probabilities below are uninformed priors, not results.
+
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.50 (uninformed prior; no raw-head margin data)
+PRED2: NO, 0.50 (uninformed prior; no runner-up data)
+PRED3: NO, 0.50 (uninformed prior; no argmax data)
+PRED4: NO, 0.50 (uninformed prior; no cosine data)
+BUILD: Pull the hybrid38 dumps for iti0_h14 under h11. Recompute the margin and runner-up from raw head outputs, not the gained-margin pipeline. Report the margin against 1.582, check whether the runner-up is tok3, and check whether the argmax is tok2. Compute cos(vec_h14iti0, raw tok2_h11) and cos(vec_h14iti0, raw tok2_h12) and compare them. Pre-register the decision rule: a PRED is confirmed only if the raw value clears the threshold by more than the run-to-run variance across at least two seeds.
+KILLED: NONE (I have no loop152 kill record to verify; the chair count is taken as stated.)
+KILL: The predictions are guesses with no measured inputs. The 0.50 priors add no information, and the "truth" statements for loops 151 and 152 can't be verified from this chat.
+FALSIFIER: If the recomputed raw-head margin matches the gained 1.582 within seed noise, and the runner-up and argmax match tok3 and tok2, the gain audit is not a lone-cell artifact and the lever is confirmed. If the raw margin falls below 1.582 by more than the seed spread, or the runner-up is not tok3, the gained-margin result is a pipeline artifact and the lone-cell claim is dead.
