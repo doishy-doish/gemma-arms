@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: NO + 50%
+PRED2: NO + 50%
+PRED3: NO + 50%
+PRED4: NO + 50%
+BUILD: Loop221: retrieve the banked o9 dumps; preregister row ranges, normalization and centering; compute each statistic independently; compare against the stated thresholds and pairs; report raw values, uncertainty, and a held-out replication. No inferred answers without the dumps.
+KILLED: Centering-help thread; all modal centered-minimum pair claims
+KILL: No underlying row values or dump results are provided, so directional predictions have no evidential basis.
+FALSIFIER: Recompute from the banked dumps under the specified per-row normalization and centering; any preregistered prediction that fails its stated criterion is falsified.
