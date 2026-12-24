@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: NO + 0.58
+PRED2: NO + 0.55
+PRED3: YES + 0.52
+PRED4: NO + 0.56
+BUILD: Loop114: audit singleton families and boundary-side assignments. For each vector, record cosine to tok2row/tok3row and to normalized tok2g±tok3g axes; report maxTok and axis ranking. Pre-register thresholds: PRED1/PRED4 at 0, PRED3 at 0.280, maxTok by raw cosine.
+KILLED: PRED1 YES; PRED2 YES; PRED4 YES
+KILL: No raw vectors, axis definitions, or iti2 profile are supplied; probabilities are weak priors, not evidence-based estimates.
+FALSIFIER: Any observed label opposite a prediction falsifies that prediction: PRED1/PRED4 positive cosine; PRED2 maxTok tok3; or PRED3 cosine ≤ 0.280.
