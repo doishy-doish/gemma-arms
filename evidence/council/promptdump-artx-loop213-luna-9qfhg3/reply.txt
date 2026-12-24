@@ -1,0 +1,11 @@
+MODEL: DEAD
+PRED1: NO + 55%
+PRED2: NO + 60%
+PRED3: NO + 60%
+PRED4: NO + 60%
+BUILD: Loop215: independently compute per-row norms, centered sib/non-sib differences, sibMin identities, and centered-vs-raw sibMean on the specified row ranges. Preserve raw values, report ties and missing rows, and avoid inferring pair identities across ranges.
+KILLED: centering-help thread; all modal centered-minimum pair claims
+KILL: No row-level measurements or validated cross-range pattern support these forecasts.
+FALSIFIER: Any stated prediction is falsified by the corresponding loop215 calculation yielding the opposite result, including a different sibMin pair or centered sibMean not exceeding raw.
+739. COUNT739
+PASSBAR
