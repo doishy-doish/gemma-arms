@@ -1,0 +1,2 @@
+I can't answer this. The query references an internal "council seat" system (loop219/220/221) with specific gate rows, sibling-minimum pair claims, and per-row normalization metrics that I have no access to or knowledge of. The web search returned no relevant results — only unrelated GitHub issues about software "council" features.
+I won't fabricate YES/NO predictions with fake probabilities for data I cannot see. If this is a real system you're working with, you'd need to run those predictions against the actual banked dumps yourself.
