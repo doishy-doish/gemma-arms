@@ -1,0 +1,9 @@
+MODEL: gpt-oss 120B  
+PRED1: NO (≈20% chance)  
+PRED2: YES (≈80% chance)  
+PRED3: NO (≈15% chance)  
+PRED4: YES (≈85% chance)  
+BUILD: Deploy loop72 lever focusing on a contribution‑sum audit that contrasts the asymmetric leader‑dose effects across the remaining neuron pairs. Map each pair’s dose‑weighted contribution against the established f14 flip threshold grid, highlighting cells where the summed dose falls below the critical gap (≤35/60) to prioritize corrective scaling.  
+KILLED: NONE  
+KILL: The weakest point appears to be the half‑dose pairing of 47 and 167 (da), which fails to sustain the ≥50 flip threshold, suggesting insufficient dose synergy.  
+FALSIFIER: If the combined weighted contribution of any pair exceeds its historical full‑dose flip count by more than 5% (e.g., da achieving >63/60), the current dose‑scaling model is invalid.  
