@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop142-braveauto-gtwltl.md
+prompt_bytes=1190
+reply_bytes=68
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop142 HALT-R, flip round). Loop141 truth: hidD sibling .260. Loop142 truth: xin (=x1r-attn1) sibling mean .261 > x1r .194; attn1 weakest station (.102). Gradient: attn1 .10 -> x1r .19 -> xin .26 -> hidD .26 -> vec .48 -> head .90. Loop143 (offline, hybrid38 dumps): per-item xin cosine distributions across sibling pairs. Reply ONLY in the format at the end. === TASK === PRED1: min per-item sibling xin cos (300 cells) < 0? YES/NO (+ probability). PRED2: pooled sibling median xin cos < mean 0.2605? YES/NO (+ probability). PRED3: h11-e11","is_navigational":false},"web":{"type":"search","results":[{"title":"1RB1RF_0LC1RC_1RD1LC_1RZ0RE_1RA1LF_1RA0LE - BusyBeaverWiki","url":"https://wiki.bbchallenge.org/wiki/1RB1RF_0LC1RC_1RD1LC_1RZ0RE_1RA1LF_1RA0LE","description":"","snippet":"1RB1RF_0LC1RC_1RD1LC_1RZ0RE_1RA1LF_1RA0LE (bbch) is a halting BB(6) TM. It halts after 1,027,527,643,445,852,271,406
