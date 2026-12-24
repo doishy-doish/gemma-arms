@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: **NO**, probability 0.40 (the modal-only alignment is 0.215 and the all-60 alignment is 0.427, so a dlab0-only value above 0.3 is plausible but not favored without the dumps)
+PRED2: **YES**, probability 0.80 (the donor pool is iti1 x26 with one iti2 per bin, so iti1 should dominate any dlab0 subset)
+PRED3: **NO**, probability 0.50 (no basis in the stated facts to separate the norms; this is close to a coin flip)
+PRED4: **NO**, probability 0.75 (modal-across-all should track the 0.215 modal-only value rather than the 0.427 all-60 value)
+BUILD: Run a cross-subset renorm audit on hybrid38. For dlab0, dlab1, and modal-across-all, report the raw ||D||, the post-renorm ||D||, and cos(D, g_f14) before and after renormalization. Add a per-label donor census giving counts of iti1 and iti2 per bin within each dlab subset. Decisive metric: whether the modal-only cosine halving (0.427 to 0.215) is explained by norm dilution from renormalization or by a real directional change. Threshold: a subset cosine difference greater than 0.1 between raw and renormalized values flags renorm as the cause.
+KILLED: Chair PRED1 YES and chair PRED4 YES are dead.
+KILL: I have no access to the hybrid38 dumps or loop97–99 results, so every number here is a prior, not a measurement. The weakest point is PRED3, which is essentially uninformed, and PRED2 rests on the donor-census description alone.
+FALSIFIER: If the hybrid38 dumps show dlab0 donor cosine with g_f14 above 0.3, or modal-across-all cosine above 0.35, then PRED1 or PRED4 is wrong and the NO calls fail. If the dlab0 modal donor is not iti1 in the census, PRED2 fails. A renorm audit showing that the modal-only drop is fully explained by norm dilution, with directional cosine unchanged, would confirm the BUILD lever and retire the directional-change reading.
