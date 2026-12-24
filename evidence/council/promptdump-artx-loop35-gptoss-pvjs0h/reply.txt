@@ -1,0 +1,9 @@
+MODEL: gpt‑oss‑120B
+PRED1: band 0‑4 (≈ 70 %)
+PRED2: count 1 — exact on 999999+1
+PRED3: YES (≈ 85 %)
+PRED4: NO (≈ 90 %)
+BUILD: If the custom cases cause unexpected bin behavior—e.g., collapse‑at‑W8 bins that should respect trained‑width edges instead collapse prematurely, or plateau bins that normally preserve a max‑carry fail to do so—the next discriminator should be a “width‑edge integrity probe.” This instrument measures the exact overflow handling at bin boundaries for both plateau and collapse categories, detecting whether the carry‑over limit (e.g., R8 0.65‑0.99) is respected when the input exceeds the trained width. It logs the precise carry count and compares it to the expected max‑carry profile, flagging any deviation for further model refinement.
+KILLED: P2‑specificity claim, all‑mid hedging, and any untrained‑width edge cases (W7 customs) are conceded dead.
+KILL: The weakest point is the model’s reliance on exact max‑carry behavior in plateau bins; any deviation at the trained‑width edge breaks downstream predictions.
+FALSIFIER: If a single custom case in a plateau bin (e.g., e14 with 9999+1) yields an exact count outside the predicted band (e.g., > 5 or < 0), the current prediction set is falsified.
