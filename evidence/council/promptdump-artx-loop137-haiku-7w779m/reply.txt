@@ -1,0 +1,11 @@
+I can't see the loop136–138 results or the hybrid38 dumps, so I can't check the "truth" figures or the per-head argmax outcomes. The probabilities below are uninformed priors, not predictions from data, and should not be used as evidence.
+
+MODEL: Claude Haiku 5.5
+PRED1: NO + 0.50 (uninformed prior; no head-level data available)
+PRED2: NO + 0.50 (uninformed prior; no head-level data available)
+PRED3: NO + 0.50 (uninformed prior; no head-level data available)
+PRED4: NO + 0.50 (uninformed prior; no head-level data available)
+BUILD: Re-run the raw-head replica on the hybrid38 dumps without any gain terms, using the same rms-norm-only path. For each of the 20 sibling escape cells, record the argmax of the raw head and whether it matches the own label. Report the match count and per-cell logit margins. Decisive metric: count of own-label escapes out of 20. Threshold: at least 18/20 supports PRED4. Also log whether the h11, h14, and h13 cells match their stated tokens, so the replica can be checked against the loop136 truth figures (raw shared min .694, digit max .70, non-sibling max .28) before any gain-free claim is accepted.
+KILLED: NONE (I have no verified loop137 results to concede; the chair's "YES dead x3" note is not something I can confirm)
+KILL: The predictions are coin flips because I have no access to the dumps, weights, or replica code. The loop136 and loop137 "truth" figures are also unverifiable from my side, so any answer I give here would be unsupported.
+FALSIFIER: The replica is wrong if its loop136 reproduction misses the stated raw shared min (.694), digit max (.70), or non-sibling max (.28) by more than rounding. It is also wrong if the ungained-head sibling escape count differs from the gained-head count by a margin that the mean shared diff (-.014) and digit diff (-.033) cannot explain.
