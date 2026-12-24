@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.20. I have no access to the loop199 dumps or the h11/e11 sibMin data, so this is a low-confidence prior, not a measured result.
+PRED2: NO, 0.30. This is an unverified prior. I can't see the gate1 norm centering values.
+PRED3: NO, 0.20. This is an unverified prior about whether f14-e14 is the sibMin pair.
+PRED4: NO, 0.50. I have no basis for direction here, so this is close to a coin flip.
+BUILD: Log, for every segment and gate, the raw and per-row-norm sibMin pair IDs, the sibMean values before and after centering, and the sib-nonsib difference, written to a CSV alongside the o9 dump hash. Also save the exact centering formula and the offline script version so the run can be reproduced and checked against the predictions above.
+KILLED: NONE. I have not verified any of the loop197 or loop198 results, so I cannot concede any centering-help segment as dead on my own authority.
+KILL: The predictions rest on loop197/198 "truth" values and on o9 dumps that I cannot access, so I cannot confirm any of them. My probabilities are priors, not evidence, and should not be used to decide anything until the offline results are actually computed.
+FALSIFIER: Any PRED is falsified if the offline loop199 output on the banked o9 dumps gives the opposite YES/NO outcome. The whole set is falsified if the dumps don't reproduce the loop198 values (gate1 E5 centered .0436 vs raw .0451, and gate0 E3 centered .0571 vs raw .0568), which would mean the dumps or the centering method differ from what this prompt describes.
