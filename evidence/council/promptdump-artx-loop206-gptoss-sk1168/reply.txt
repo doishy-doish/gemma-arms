@@ -1,0 +1,9 @@
+MODEL: gpt-oss 120B
+PRED1: NO (0.68)
+PRED2: YES (0.72)
+PRED3: NO (0.65)
+PRED4: YES (0.71)
+BUILD: Deploy loop208 lever employing adaptive centering with dynamic row-weight normalization, targeting a per‑row norm adjustment factor of ≤0.03 across rows 0‑200. Integrate a feedback loop that monitors sib‑nonsib differentials in real time, throttling any segment where the diff exceeds 0.08 to maintain stability. Include a safeguard that re‑centers any segment drifting beyond ±0.05 from its target mean, ensuring consistent performance under varying load conditions.
+KILLED: NONE
+KILL: The most vulnerable point appears to be the up1w segment’s reliance on the h11‑e11 minimum pair; any deviation here propagates errors across downstream centering calculations.
+FALSIFIER: If the sib‑nonsib differential for gate0 rows149‑169 ever reaches ≥0.10, the predicted “NO” for PRED1 becomes invalid, falsifying the current model’s output.
