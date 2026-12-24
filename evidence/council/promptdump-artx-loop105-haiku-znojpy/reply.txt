@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.35. I have no banked matrix or per-head argmax data in this conversation, so this is a prior, not a tally.
+PRED2: NO, 0.50. Without the margins for h11head and e14head, this is a coin flip.
+PRED3: NO, 0.40. Without the f14head margin, I can't confirm it falls below -5.0.
+PRED4: YES, 0.50. Loop104 says tok2 wins only under h12, which would make a count of 1 plausible, but that claim is unverified here.
+BUILD: Per-head winning-token map for iti1vec_h12 across all 8 heads (e11, h14, e14, f14, h11, h13, and the others), recording argmax token, tok2 margin, and tok5 margin for each. Decision rules: PRED1 is YES if tok5 is argmax on 4 or more of the 7 non-h12 heads. PRED2 and PRED3 compare the tok2 margins at h11head, e14head, and f14head against the stated thresholds. PRED4 is YES if tok2 is argmax on exactly one of the 8 heads. Report counts and raw margins, not summaries.
+KILLED: NONE. I can't confirm any loop105 part from this chat, so I'm not marking any part dead on my own authority.
+KILL: The weakest point is that no matrix, margins, or loop104/105 results are present in this chat. Every probability above is an uninformed prior, and PRED4 rests on an unverified loop104 claim.
+FALSIFIER: Any banked tally showing tok5 argmax on fewer than 4 of the 7 non-h12 heads falsifies PRED1 YES. A tok2 margin at h11head at or below the e14head value falsifies PRED2 YES. An f14head tok2 margin at or above -5.0 falsifies PRED3 YES. Tok2 argmax on 2 or more of the 8 heads falsifies PRED4 YES. Missing or unreadable matrix data makes all four predictions unresolvable.
