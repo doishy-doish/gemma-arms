@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.35 (prior only; no run data for loop48 exists to me, so this is a guess about an unrun experiment)
+PRED2: NO, 0.3 (prior only; f14 was weakest at post-block1 and the threshold is above that baseline)
+PRED3: NO, 0.25 (prior only; f14's post-block1 median of +1.03 makes "all plateau above +2" unlikely)
+PRED4: YES, 0.6 (prior only; random-direction controls were 4-8/60 at post-block1 x1, so staying under 15/60 at x4 is plausible but untested)
+BUILD: Run the st1 injection with a matched-norm random-direction control and a donor-vs-recipient swap control, at x1, x2, and x4, on the same 60 prompts. Decisive cell: f14 flip rate at x4 minus random-direction flip rate at x4. Metrics: argmax flip counts with 95% CIs, median dlogitD with bootstrap CIs, and the x1-to-x4 dose-response slope. Thresholds: a real effect requires f14 flip minus control at least 20/60 with a CI excluding zero; otherwise call the injection non-specific.
+KILLED: NONE (I cannot verify the loop47 concessions you listed, so I am not marking them dead on my own authority)
+KILL: The predictions rest on no measured data from this experiment, and my probabilities are generic priors, not evidence from the model's internals.
+FALSIFIER: The loop48 result is falsified if the f14 flip rate at x4 is within 10/60 of the random-direction control at x4, or if the donor-swap control flips as often as the donor injection. Either outcome would mean the effect is not specific to the donor-token direction.
