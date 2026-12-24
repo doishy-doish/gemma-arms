@@ -1,0 +1,9 @@
+MODEL: ungrounded (no data access; inference from stated context only)
+PRED1: YES + 0.65
+PRED2: YES + 0.60
+PRED3: YES + 0.90
+PRED4: NO + 0.70
+BUILD: loop133: binary-vs-dose split. Compute per-cell tok2cos and margin; bin cells into sibling (cos≥.30) vs non-sibling (cos<.30). If within-sibling r(margin, cos) > 0.30 AND between-group Δmargin > 2σ_pooled, the signal is dose (continuous). If within-sibling r < 0.15 but between-group Δ remains, the signal is binary threshold. Decisive metric: within-sibling Pearson r at n≥30 cells. Threshold: r_within > 0.30 → dose; r_within < 0.15 → binary; 0.15–0.30 → ambiguous, need n↑.
+KILLED: NONE
+KILL: PRED4 at 100% is the weakest — a single counterexample cell kills it, and with 56 cells per label the prior on 100% is low absent perfect determinism.
+FALSIFIER: If loop132 reports r < 0.40 on either PRED1 or PRED2, the dose hypothesis is dead and the entire BUILD collapses to a binary-threshold model, invalidating the within-sibling r test.

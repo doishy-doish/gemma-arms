@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop131-braveauto-dkzerv.md
+prompt_bytes=1234
+reply_bytes=988
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop131 HALT-R, flip round). Loop130 truth: sibling vec cos .14-.68 vs controls ~0. Loop131 truth: global census clean — sibling same-iti mean .484, non-sibling max .160 (69 cells), cross-iti sibling ~0. Loop132 (offline, hybrid38 dumps): dose test, Pearson r between pair tok2-row cos and own-label foreign margins (56 cells per label). Reply ONLY in the format at the end. === TASK === PRED1: r(tok2cos, iti0 tok2-margin, 56 cells) >= 0.40? YES/NO (+ probability). PRED2: r(tok2cos, iti2 tok3-margin, 56 cells) >= 0.40? YES/NO (+ probability). PRED3: mean sibling-escape margin > mean","is_navigational":false},"web":{"type":"search","results":[{"title":"Fixture census false positives still stall PRs (recurrence of #1995): ...","url":"https://github.com/wwind123/coding-review-agent-loop/issues/2229","description":"Context This is a recurrence of #1995 (closed 2026-11-10), found in an audit of 
