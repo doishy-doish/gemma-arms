@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: NO + 0.55
+PRED2: YES + 0.52
+PRED3: NO + 0.60
+PRED4: YES + 0.51
+BUILD: Offline only: compute each requested statistic from the banked dumps with fixed row/column masks; report sample counts, missingness, and uncertainty. Compare centered vs raw values and per-row-normalized profiles, then verify pair identities independently. No tuning or deployment.
+KILLED: NONE
+KILL: Predictions are weak: the supplied loop summaries don’t establish these specific comparisons.
+FALSIFIER: Any verified loop195 dump showing a predicted comparison has the opposite sign or identity falsifies that prediction.
