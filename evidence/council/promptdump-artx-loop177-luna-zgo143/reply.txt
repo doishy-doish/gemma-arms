@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: YES + 0.58
+PRED2: NO + 0.56
+PRED3: YES + 0.61
+PRED4: NO + 0.72
+BUILD: Loop179: Measure matched sibling and nonsibling pairs through attn0.qkv and attn0.out; compare aligned cosine means and the .0793 threshold against Wdown1. Stratify by succab gate, hold normalization and centering fixed, and bootstrap pair-level confidence intervals. For h11-e11 at attn1.qkv, test sibMin status directly against all candidate pairs.
+KILLED: Loop177 PRED4: h11-e11 emb sibMin
+KILL: No loop178 measurements are supplied; all four calls are weak extrapolations, especially transferring pair geometry across layers or projections.
+FALSIFIER: Reverse any prediction if matched, gate-stratified loop178 estimates place its relevant mean or pair ranking on the opposite side with a confidence interval excluding the predicted outcome.
