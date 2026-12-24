@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: YES + 0.58
+PRED2: YES + 0.55
+PRED3: NO + 0.68
+PRED4: YES + 0.72
+BUILD: On the same 8×170 dump, compute each unit’s gate saturation rate (|gate|≥3), sibling-pair gate sign-disagreement, and Wdown0 column-norm share. Report paired-bin Spearman correlation, per-pair disagreement rates, and saturated/unsaturated sibling cosine means with bootstrap intervals. Compare replica hid0 sibling mean directly against 0.1516.
+KILLED: Loop161 PRED2 (sibMean up0 > .1516) conceded dead.
+KILL: Small sample, unspecified pooling/threshold handling, and replica mismatch could shift these estimates.
+FALSIFIER: Reverse PRED1 if saturated-unit sibling mean cosine is not lower; reverse PRED2 if another pair’s disagreement rate is higher; reverse PRED3 if pooled rho ≥0.5; reverse PRED4 if replica mean differs from .1516 by more than .01.
