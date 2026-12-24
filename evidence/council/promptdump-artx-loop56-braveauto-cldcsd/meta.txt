@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop56-braveauto-cldcsd.md
+prompt_bytes=1722
+reply_bytes=49
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop56 HALT-R, donor-x1 cross transplant round on banked bins). Loop55 truth: under the mlpout transplant, f14's 33 non-flips ALL have recipient carryOut6=1, donor carryOut5=0, winner=token 4 (digit '2') — a constant third-token attractor — with donor token rank 2 in all 33 and median margin +1.97 logits. Competition is head geometry, not recipient defense (h12 contrast: recipient token wins all 26 non-flips). Recipient x1 scaling does nothing (loop54). Loop56 transplants donor x1 row (col5) together with donor mlpout row, so col6 reads donor's full col5 residual row xn2. If f14","is_navigational":false},"web":{"type":"search","results":[{"title":"The Dynamics of Channel Dominance in Looped Transformers","url":"https://arxiv.org/html/2612.21667v1","description":"Content selection saved. Describe the issue below: · Which hidden channel holds the largest absolute activation in a sequence, 
