@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 35% probability of YES. I have no access to the hybrid38 dump, so this is a prior from your note that gain-scaled cloning is sharper than raw.
+PRED2: NO, 35% probability of YES. Same basis as PRED1, with no measured value.
+PRED3: YES, 60% probability of <0.30. Non-sibling raw rows are usually less aligned, but a shared component could push the cosine up.
+PRED4: YES, 50% probability of >=0.05. Gain scaling sharpens the rows, so the difference could be positive, but the sign and size are unknown to me.
+BUILD: Compute raw ungained tok2 row cosines from the hybrid38 dump headers for the sibling pairs (h11-e11, h14-f14) and a null of random non-sibling pairs. Decisive metric: sibling-minus-null margin. Threshold: margin >=0.15 supports sibling-specific raw structure; margin <0.05 means the gain carries the similarity. Report mean, min, and max for each set, and check the gained-minus-raw difference per pair against PRED4.
+KILLED: NONE. I can't verify the chair's kill of the PRED3 gain-dissimilarity part, so I'm not conceding it.
+KILL: All four predictions are priors, not measurements. I have not seen the loop133/134 data or the dump, so the probabilities could be wrong in either direction.
+FALSIFIER: If the raw h11-e11 and h14-f14 cosines are both below 0.80 and the sibling-minus-null margin is under 0.05, PRED1 and PRED2 hold and the gain carries the sibling similarity. If the gained-minus-raw difference for h11-e11 is below 0.05, PRED4 is falsified. If raw h11-h13 is above 0.30, PRED3 is falsified.
