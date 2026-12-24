@@ -1,0 +1,11 @@
+MODEL: gpt-6-luna
+PRED1: YES + 0.58
+PRED2: NO + 0.70
+PRED3: NO + 0.65
+PRED4: NO + 0.75
+BUILD: On the same f14 non-flip rows, split neurons by hid sign and measure token4 signed-gap drop when each sign group is ablated. Report paired per-row drops and median negative/positive drop ratio; decisive if negative-hid ablation accounts for >50% of total drop, with bootstrap CI excluding 50%. Also report row counts and preserve the loop60/63 contribution definition.
+KILLED: PRED2/PRED3/PRED4 YES
+KILL: Loop63’s sign-flip neuron may dominate f14, so its behavior may not predict the non-flip population.
+FALSIFIER: PRED1 is falsified if negative-hid neurons account for ≤50% of the median per-row signed gap sum; causal-lever claim is falsified if negative-hid ablation does not exceed half the total drop.
+739. COUNT739
+PASSBAR
