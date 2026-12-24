@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: NO + 0.70
+PRED2: NO + 0.58
+PRED3: NO + 0.67
+PRED4: YES + 0.62
+BUILD: Loop108: decompose tok2 logit by head into baseline + winner-side contribution, then compare against the max-logit competitor. Report per-head tok2-minus-winner margins and headBin gain; call a spike if one head contributes >50% of total positive tok2 margin. Cross-check with spike head-row geometry.
+KILLED: PRED1/PRED3 YES
+KILL: Sparse winner identities do not constrain tok2 logit scale, mean, or which head is lowest.
+FALSIFIER: Kill these calls if Loop107 shows std >2, mean <0, or range ≤6; kill PRED2 if f14head is the minimum.
