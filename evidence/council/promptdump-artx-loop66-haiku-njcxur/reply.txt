@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.40. No banked dumps were included, so this is a prior, not a computed result. The 33-row denominator also conflicts with loop65's counts, which imply at most 1 negsign non-flip row and 9 possign non-flip rows.
+PRED2: NO, 0.45. Prior only. Pos-arm and overall top-2 sets may overlap more than half the time if one donor neuron dominates each row.
+PRED3: NO, 0.35. Prior only. Neg-arm divergence from overall top-2 in more than 10 of 60 rows is plausible but not supported by any data here.
+PRED4: NO, 0.40. Prior only. Without per-neuron donor values, I can't say whether the modal possign top-1 neuron has median donor hid above +20.
+BUILD: Per-arm causal audit on the f14 rows. For each row, rank donor neurons by contribution under three conditions: overall, neg-hid-only, and pos-hid-only. Ablate the top-2 set from each condition and measure the flip rate and the median logit shift against the unfiltered k2=60/60 baseline. Decisive cell: whether neg-top2 equals overall-top2 in at least 25 of the non-flip rows. Thresholds: a set match at or above 80% supports shared dropping; a Jaccard median below 0.5 supports separate arm mechanisms.
+KILLED: Chair PRED2 NO-call and PRED3 YES are conceded dead. Strong sign-causality is conceded dead.
+KILL: The 33-row denominator for PRED1 can't be reconciled with loop65's flip counts (59/60 negsign, 51/60 possign). No dumps were provided, so none of the probabilities above are measured.
+FALSIFIER: Loop67 is falsified if the per-arm ablation shows neg-top2 matching overall-top2 in at least 25 of the non-flip rows, with a pos-arm Jaccard median below 0.5 and no row-level flip change. That pattern would mean the arms drop different neurons yet still produce the same flip outcome, which would undercut the shared-mechanism reading.
