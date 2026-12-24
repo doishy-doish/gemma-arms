@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop193-braveauto-nqkl0s.md
+prompt_bytes=1053
+reply_bytes=47
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop193 HALT-R, flip round). Loop192 truth: YES/YES/NO/YES. Loop193 truth: YESx4 (up1w E7 .0420>E5 .0085; gate1 E3 .0699>E6 .0226; up1w cols16-31 .0527>cols32-47 .0373; up0w E2 .0285>E4 .0102). Loop194: up0w E6/E7 + gate1 E2/E3 + up0w mid-cols offline on banked o9 dumps. Reply ONLY in the format at the end. === TASK === PRED1: up0w sibMean(rows128-148) > sibMean(rows107-127)? YES/NO (+ probability). PRED2: gate1 sibMean(rows22-42) > sibMean(rows43-63)? YES/NO (+ probability). PRED3: up0w sibMean(cols32-47) > sibMean(cols16-31)? YES/NO (+ probability). PRED4: up1w sibMean(rows148-169) > sibMean(rows107-127)? YES/NO (+ probability). BUILD: loop195 lever (max 600 chars). KILLED:","is_navigational":false},"web":{"type":"search","results":[{"title":"feat(models): council seats, ask box and saved runs in the Models tab (#225 option A) by ricardopujol · Pull Request #279 · ricardopujol/jiandu ·
