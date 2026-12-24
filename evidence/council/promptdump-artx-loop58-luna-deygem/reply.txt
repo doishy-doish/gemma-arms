@@ -1,0 +1,9 @@
+MODEL: direction-dominant
+PRED1: YES + 0.64
+PRED2: YES + 0.92
+PRED3: YES + 0.57
+PRED4: NO + 0.76
+BUILD: Run the f14/e14 alpha dose-response at 1, 2, and 4 with matched seeds. Dump xn2 rows and per-head signed donor-direction contributions; report flip counts, non-flip winner fractions, median dlogitD, and gate/up norms. Direction account predicts f14 non-flips remain token-4-led while e14 gains lag; a rising norm without aligned signed contribution weakens it.
+KILLED: chair PRED3 YES dead; pure-magnitude account of f14 deficit dead
+KILL: Extrapolation from alpha 2 may fail under stronger off-manifold costs; f14’s flip trend could saturate or reverse.
+FALSIFIER: At alpha 4, f14 token 4 wins in fewer than 60% of at least 10 non-flips, or f14 flips fall to 35 or fewer; either undermines the directional extrapolation.
