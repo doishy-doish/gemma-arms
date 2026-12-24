@@ -1,0 +1,9 @@
+MODEL: gpt-oss 120B
+PRED1: NO 0.45
+PRED2: NO 0.40
+PRED3: NO 0.35
+PRED4: NO 0.30
+BUILD: Deploy loop113 lever as an iti2vec cone audit. The instrument will compute a full cosine similarity matrix across all token rows, then isolate the highest‐scoring cone (max token) and its immediate neighbours. Thresholds: max cone cosine ≥ 0.38 to flag a strong profile, secondary cone ≥ 0.28, and any negative‑dominant rows ≤ ‑0.25 to confirm suppression. Results feed back into the profile‑family census for downstream loop validation.
+KILLED: NONE
+KILL: The weakest point is the reliance on a single‑token cosine threshold without cross‑validation, which may misclassify noisy rows.
+FALSIFIER: If the iti2vec audit produces a max‑cone cosine below 0.30 while the second‑best cone exceeds 0.35, the model’s assumption of monotonic token ordering is violated, invalidating the current loop predictions.
