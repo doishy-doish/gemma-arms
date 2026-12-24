@@ -1,0 +1,11 @@
+I can't access the loop dumps, row ranges, or "truth" lines you describe, so these predictions are priors, not analysis. Share the banked o9 data and I'll compute each one.
+
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.50 (no data; coin-flip prior)
+PRED2: NO, 0.50 (no data; coin-flip prior)
+PRED3: NO, 0.50 (no data; coin-flip prior)
+PRED4: NO, 0.50 (no data; coin-flip prior)
+BUILD: Paste the raw o9 dumps for the four row ranges, with the per-row norm, centering, and sibMin/sibMean/nonsib definitions written out. I'll recompute each prediction from those values and report the margins, not just YES/NO. Also include a held-out split: derive the centering offset on half the rows and test the sibMin pair on the other half.
+KILLED: NONE. I can't verify any loop result, so I'm not conceding or endorsing any prior claim.
+KILL: The predictions rest on data I have not seen. Loop215 "truth" values, row ranges, and centered-minimum pair claims are unverifiable from this chat, so any YES/NO here is unsupported.
+FALSIFIER: If the recomputed values from the pasted dumps disagree with the stated loop215 truths (for example, the gate0 rows162-169 centered sibling value is not -.0266 or the up1w diff is not .2152), the loop215 records are unreliable and the loop216 offset ranges should not be trusted.
