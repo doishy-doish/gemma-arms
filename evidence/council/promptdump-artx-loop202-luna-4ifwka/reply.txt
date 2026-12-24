@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: NO + 55%
+PRED2: NO + 55%
+PRED3: NO + 55%
+PRED4: NO + 65%
+BUILD: On banked o9 dumps, compute the four requested statistics for the exact row windows; preserve per-row normalization and centering order. Log pair identities, raw and centered values, sib/nonsib counts, and bootstrap intervals. Validate row indexing, then compare signs against preregistered thresholds before unblinding.
+KILLED: Centering-help thread; h14-f14 general centered minimum
+KILL: No loop203 measurements or neighboring-window evidence; probabilities are weak priors, not learned predictions.
+FALSIFIER: Any exact-window loop203 result contradicting a predicted sign falsifies that prediction; revise only that row-specific claim, not the general h14-f14 rule.
