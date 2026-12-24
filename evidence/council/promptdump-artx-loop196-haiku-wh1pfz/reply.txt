@@ -1,0 +1,13 @@
+I can't make these predictions. I don't have access to loop 196 or 197, the banked o9 dumps, or the centered and raw sibling statistics, so any YES/NO or probability I gave would be a guess presented as a measurement. The "loop196 truth" values are also not something I can check.
+
+MODEL: none (I can't identify or evaluate a model from this prompt)
+PRED1: NO DATA, no probability assigned
+PRED2: NO DATA, no probability assigned
+PRED3: NO DATA, no probability assigned
+PRED4: NO DATA, no probability assigned
+BUILD: none proposed without the loop 196 dumps, the centering and normalization code, and the raw E1, E5 and E8 sibling values.
+KILLED: NONE (I have no basis to concede or kill any part)
+KILL: Every prediction depends on numbers I haven't seen, so I can't identify a weakest point yet.
+FALSIFIER: Not stated, because I can't tell what result would contradict a claim I can't inspect.
+
+If you paste the raw dumps, the centering and normalization definitions, and the exact sibMean and sib-nonsib computations, I can check whether the four predictions are well-defined and suggest a falsifiable test for each. I can also help you write the prediction thresholds in a form you could score once loop 197 runs.
