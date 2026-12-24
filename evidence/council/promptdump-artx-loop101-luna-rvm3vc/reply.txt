@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: NO + 0.78
+PRED2: NO + 0.54
+PRED3: NO + 0.58
+PRED4: NO + 0.72
+BUILD: Compute all 128 gains with the same h12 ruler and matched baselines; bootstrap across examples. Audit recipient position by swapping only the recipient token position. Call a cell the argmax only if its 95% bootstrap interval exceeds every competitor’s; otherwise report a tie/unstable maximum.
+KILLED: PRED1 YES; PRED4 YES
+KILL: Loop101 constrains alignment and donor-vector similarity, not loop102 head-specific gains; these probabilities are weak priors.
+FALSIFIER: Any replicated loop102 result showing PRED1 or PRED4’s YES inequality, or a stable 95%-CI-separated argmax at (iti1_h12,h12head), overturns the corresponding prediction.
