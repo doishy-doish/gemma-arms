@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, P(YES)=0.35. Loop42 gave 60/39/37 at nidx16, so the W7 plateau is unlikely to clear 50/60 in all three bins under a W6-trained decoder.
+PRED2: NO, P(YES)=0.45. Two of the three bins were already at or below 40/60 within W7, so an all-bins floor of 40 is close to a coin flip.
+PRED3: NO, P(YES)=0.35. The reverse direction should be no stronger than the forward one, and W6 block0 was only 39/35/33 as a control.
+PRED4: NO, P(YES)=0.30. The collapse bins e11 and e13 would both need to clear 50/60 under a transferred decoder, which the loop42 attenuation makes unlikely.
+BUILD: Within-W7 st2 nidx16 donor patch. Take activations from a W7 digit-slot donor whose carryOut[5] label is 1 and splice them into the final-position slot of a W7 recipient whose label is 0, for bins e14, f14, h13 and control W6 block0. Decisive metric: the fraction of patched recipients whose carryOut[5] readout flips to the donor label, over 60 trials per bin. Pass requires at least 50/60 flips in all three plateau bins and at most 40/60 in the W6 control. Fail on any bin under 50 or a control above 40.
+KILLED: Loop42 chair claims that PRED1 and PRED2 would resolve YES are dead. The linear-probe rescue claim for W7 digit-slot carry-out is dead.
+KILL: The priors are not grounded in data. I have not seen the banked actdump payloads, so all probabilities come from the loop42 numbers you quoted, not from a run of the decoder.
+FALSIFIER: Loop44 is killed if the W6-to-W7 forward decoder at nidx16 gives at least 50/60 on all three plateau bins. It is also killed if the reverse decoder matches the forward result within 5 trials on every bin. In either case the W7 signal is not rotated or position-bound, and the directional hypothesis must be reopened.
