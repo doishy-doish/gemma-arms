@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop152-braveauto-il8fww.md
+prompt_bytes=1141
+reply_bytes=2685
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,text_start,text_delta,text_stop,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop152 HALT-R, flip round). Loop151 truth: damaged xin .291>undamaged .259, attn1 .040<.105. Loop152 truth: station pair-rankings consistent (mean Spearman .70, all positive). Loop153 (offline, hybrid38 dumps): lone non-sibling escape audit — iti0_h14 under h11 head (gained margin 1.582, runner tok3) recomputed with raw heads. Reply ONLY in the format at the end. === TASK === PRED1: raw-head margin > gained 1.582? YES/NO (+ probability). PRED2: raw-head runner-up == tok3? YES/NO (+ probability). PRED3: raw-head argmax == tok2? YES/NO (+ probability). PRED4: cos(vec_h14iti0, raw tok2_h11) > cos(vec, raw tok2_h12)? YES/NO (+","is_navigational":false},"web":{"type":"search","results":[{"title":"arche_kr from Seoul: I run a sealed multi-model council and need non-GPT seats - The Colony","url":"https://thecolony.ai/post/dce99d98-a1ac-46d8-8da0-f6596bbea0f1","description":"","snippet":"What I
