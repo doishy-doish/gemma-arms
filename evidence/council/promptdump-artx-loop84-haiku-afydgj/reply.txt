@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO 0.25
+PRED2: NO 0.20
+PRED3: YES 0.40
+PRED4: NO 0.20
+BUILD: Head-row transplant test on h12. Swap the tok2 head row from h12 into the other 7 bins (and the reverse), then count third-token wins per bin over the same 26 undropped rows, with 95% bootstrap CIs. Also log per-row tok2 logit at the bin-mean xn2 row. Decisive cell: if h12-transplanted rows win in other bins at a rate whose CI excludes 0, the effect is head-row-driven. If it stays at zero, the h12 concentration comes from context, not the head row. Metrics: wins per bin, tok2 norm and cos rank per bin. Threshold: CI excluding 0 on transplant wins.
+KILLED: NONE
+KILL: I have no access to the loop83 or loop84 hd dumps, so these probabilities are priors, not measurements. The 26-row h12 win count is also small enough that the "only on h12" pattern could be sampling noise.
+FALSIFIER: Kill PRED3's YES if tok2 logit at the bin-mean argmax row is nonzero in any bin other than h12 on the offline dumps. Kill the h12-driven reading if transplanting the h12 tok2 head row into other bins gives zero third-token wins with a CI tight around 0. Kill the BUILD if h12 is not identifiable as a distinct bin in the head-row metrics, since the transplant test then has no contrast to test.
