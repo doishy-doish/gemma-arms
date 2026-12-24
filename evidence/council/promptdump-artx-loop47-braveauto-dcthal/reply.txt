@@ -1,0 +1,9 @@
+MODEL: HALT-R
+PRED1: YES + 0.72
+PRED2: YES + 0.61
+PRED3: YES + 0.91
+PRED4: YES + 0.78
+BUILD: loop48: st1-stage cross-slot injection (pre-block1) of donor col5-row projection into recipient col6-row on u16, x1/x4, plateau {e14,f14,h13}. Metric: flip rate + median dlogitD. Threshold: if st1-injection flip >=30/60 at x1 in ALL cells while loop47's post-block1 injection also passes, the direction survives block1 processing → col5→col6 transfer is stage-independent. Decisive cell: h13 (weakest col5 build 41/60 at st0); if h13 st1-injection <30/60 while e14/f14 pass, block1 is position-selective. Add x4 control: if x4 st1 flip >=50/60 in ALL cells, scale compensates for stage loss.
+KILLED: NONE (loop46 concessions stand: luna+gptoss PRED2 NO dead; block1-destroys-col6 dead)
+KILL: If PRED1 is NO in h13 specifically (col5 weakest there), the cross-slot mechanism is position-dependent and the "col5 direction is slot-agnostic" hypothesis is wrong; loop47 would need per-cell donor re-selection.
+FALSIFIER: loop47 cross-slot x4 flip <40/60 in ANY plateau cell, OR random-direction control x4 flip >=15/60 in ANY cell (would mean the col6 slot is hypersensitive to any injection, not specifically the col5 direction).
