@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop129-braveauto-boshp2.md
+prompt_bytes=1179
+reply_bytes=54
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop129 HALT-R, flip round). Loop128 truth: sibling iti0 escapes robust (4.0-7.4), iti1 pure tok3. Loop129 truth: iti2 sibling escapes too (4.9-6.9 both directions); h12 isolated (tok2-row cos <=0 vs all bins). Sharing graph = seed families {h11,e11} {h13,e13} {h14,f14,e14}. Loop130 (offline, hybrid38 dumps): donor-vec cosines, sibling vs non-sibling pairs. Reply ONLY in the format at the end. === TASK === PRED1: cos(iti0vec_h11, iti0vec_e11) >= 0.80? YES/NO (+ probability). PRED2: cos(iti2vec_h13, iti2vec_e13) >= 0.50? YES/NO (+ probability). PRED3: cos(iti0vec_h11, iti0vec_h13) < 0.30? YES/NO (+ probability). PRED4: cos(iti1vec_h11, iti1vec_e11) >= 0.50? YES/NO","is_navigational":false},"web":{"type":"search","results":[{"title":"Move the loop's cap onto the binomial-tail premises by kavigupta · Pull Request #494 · kavigupta/orthogonal-dfa · GitHub","url":"https://github.com/kavigupta/
