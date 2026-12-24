@@ -1,0 +1,9 @@
+MODEL: DEAD (no loop123 hybrid38 dumps or escape-cell logits are available to me, so these are priors, not audit results)
+PRED1: NO, 0.40
+PRED2: YES, 0.50
+PRED3: NO, 0.40
+PRED4: YES, 0.50
+BUILD: Head-pair similarity audit. For each of the 11 tok2 cells, compute cos(h14, foreign head) and the escape-cell logit margin (tok2 minus runner-up), then check cos-argmax agreement on all 3 escape cells. Decisive metric: Spearman rho between head-pair cosine and margin across the 11 cells. Threshold: rho > 0.5 with p < 0.05 supports the escape family being similarity-driven. Robustness dose: add Gaussian noise to h14 at 1%, 3%, and 5% of its norm and track whether tok2 stays argmax on the 3 escape cells.
+KILLED: loop122 PRED1 and PRED2 purity-transfer parts, as conceded dead.
+KILL: I cannot see the hybrid38 dumps or the loop122 cell data, so every number above is a prior, not an audit result.
+FALSIFIER: Any escape cell where cos-argmax differs from tok2 kills PRED1. A median margin of 1.0 or more across the 3 cells kills PRED2. Fewer than 2 of 3 runner-ups equal tok3 kills PRED3. A median margin of 1.0 or more on the 4 f14/e14 mutual cells kills PRED4. Rho at or below 0.5 kills the BUILD hypothesis.
