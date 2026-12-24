@@ -1,0 +1,11 @@
+I can't score these predictions because the chat has no loop 172–174 data, so the probabilities below are uninformed guesses. Send the Wdown0 aligned values and centered norm-profile outputs and I'll check each comparison against its threshold.
+
+MODEL: Claude Haiku 5.5 (no council-seat experiment is running in this chat)
+PRED1: **NO**, about 50%. The sibMean of .0212 is given without the nonsib values, so there is no basis for a direction.
+PRED2: **NO**, about 50%. The required gap of 0.01 has no reference data behind it.
+PRED3: **NO**, about 50%. The cosine threshold of .8948 - 0.30 is outside the range of any values I have seen.
+PRED4: **NO**, about 50%. A centered-profile gap of 0.05 cannot be judged without the measured means.
+BUILD: Run a nonsib control with norm-matched pairs, using the same Wdown0 aligned procedure as the sib set. Report per-pair values, not only means, with sample sizes, then compare sib and nonsib distributions after centering. Log the centering method and the norm-profile cosine for each pair so the PRED3 threshold can be checked against the raw cosines.
+KILLED: NONE. I have not seen the loop 173 results, so I cannot confirm that PRED1 was killed.
+KILL: The predictions have no stated baseline or data, so they cannot be scored and the 50% figures reflect no evidence.
+FALSIFIER: If the recomputed sib-minus-nonsib Wdown0 gap or centered norm-profile gap falls on the opposite side of its stated threshold from the prediction, that prediction is falsified. If the nonsib control shows the same tilt as the sib set after norm matching, the sib-specific claim is falsified.
