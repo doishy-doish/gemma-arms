@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.5. I have no per-unit cosine data or loop results, so this is an uninformed prior.
+PRED2: NO, 0.5. Uninformed prior; I can't see the gate0 or hid0 lift values.
+PRED3: NO, 0.5. Uninformed prior; I can't see the item-half sets.
+PRED4: NO, 0.5. Uninformed prior; I can't see unit-level |gate| values.
+BUILD: Rerun the worst-unit audit with the 170-unit ranking fixed on item half A and scored only on half B, with all thresholds (bottom quartile, top-10 sets, median |gate|) written down before the run. Report per-unit cos, gate-vs-lift correlation, and Jaccard as raw tables, plus the three-way split: hid0, gate0, and h11-e11 separately, so each prediction can be scored against its stated threshold.
+KILLED: NONE. I haven't seen the holdout numbers, so I can't confirm the selection-inflation worry is dead.
+KILL: The predictions are blind guesses at 0.5, so they carry no information. Without the loop163–165 data, I can't check the 98% holdout claim, the 5/5 stability claim, or the 0.0728 threshold's origin.
+FALSIFIER: If the loop167 audit, scored on held-out items with thresholds fixed in advance, shows the worst units are not in the bottom quartile for at least 4 of 5 pairs, or the h11-e11 Jaccard is below 0.5 across both item halves, then the damage-is-real framing and these predictions are wrong. If the holdout lift falls below 80% of the in-sample lift, the selection-inflation kill is also invalid.
