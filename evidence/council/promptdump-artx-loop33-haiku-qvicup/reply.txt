@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: h11 N, h12 N, h13 Y, h14 Y, f14 Y, e11 N, e13 N, e14 Y
+PRED2: Rule: W8 alive if W7 col0 is at least 50/60, dead if at most 12/60, middle band unresolved. Under this rule h13, h14, f14, and e14 are alive, and h12, e11, and e13 are dead. I set h11 to N because the candidate text reports its W8 value (2/60), so it is not a true held-out prediction.
+PRED3: 16-30, about 40% (low confidence). The table has no FR col1 data, so this is a prior, not a fit.
+PRED4: above 4.0, about 50% (low confidence). The e13 col0 accuracy is 6/60, which suggests high gold-token surprisal, but the tfBitsW4 values (around 0.002 to 0.013) are on a scale I can't reconcile with bits-per-token, so this band is weakly grounded.
+BUILD: Noise-invariance probe. For each bin at W8, perturb the prefix tokens with about 20 random or seed-swapped variants that keep the same gold col0 and measure how often the col0 argmax stays unchanged. Plateau-type bins (alive) should keep col0 stable under perturbation, and collapse-type bins (dead) should flip often. Score each bin by the fraction of unchanged argmaxes, then set the alive/dead cutoff from the labeled bins alone, without using any withheld W8 values.
+KILLED: NONE. I concede only that the W7 threshold rule is a post-hoc fit to seven points, not a validated predictor.
+KILL: The candidate's 6/7 separation is fit on the same seven bins with thresholds chosen after the fact, so it has no held-out test. Its h11 exception also reports W8 directly, which contradicts the stated withholding. Without that, the rule can't be shown to beat chance on new bins. The tfBits scale also looks inconsistent with bits-per-token.
+FALSIFIER: The rule is dead if any bin with W7 at least 50 has W8 col0 below 30 in a held-out seed or width, or if the noise-invariance score fails to separate alive from dead bins in the labeled set. It's also dead if e14 FR col1 at W9 falls outside 16-30 when measured.
