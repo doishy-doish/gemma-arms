@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop189-braveauto-vmudv2.md
+prompt_bytes=1069
+reply_bytes=52
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop189 HALT-R, flip round). Loop188 truth: NO/YES/YES/YES. Loop189 truth: NO/YES/YES/NO (gate0 E6 .0202<E3 .0568 NO; gate1 E1 .0799>E8 .0374 YES; up0w E1 .0220>E8 .0125 YES; up1w colQ1 .0266<colQ4 .0545 NO). Loop190: E2/E7 + gate1 E4/E5 dip + mid-cols offline on banked o9 dumps. Reply ONLY in the format at the end. === TASK === PRED1: gate0 sibMean(rows22-42) > sibMean(rows128-147)? YES/NO (+ probability). PRED2: gate1 sibMean(rows107-127) > sibMean(rows85-106)? YES/NO (+ probability). PRED3: up1w sibMean(rows0-21) > sibMean(rows148-169)? YES/NO (+ probability). PRED4: gate0 sibMean(cols16-31) > sibMean(cols32-47)? YES/NO (+ probability). BUILD: loop191 lever (max","is_navigational":false},"web":{"type":"search","results":[{"title":"GitHub - calasdan-sketch/passgate: Statistical pass^N gate for ...","url":"https://github.com/calasdan-sketch/passgate","description":"Statistical pass^N ga
