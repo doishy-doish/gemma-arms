@@ -1,0 +1,10 @@
+MODEL: gpt-oss 120B
+PRED1: NO + 0.48
+PRED2: NO + 0.48
+PRED3: NO + 0.92
+PRED4: NO + 0.45
+BUILD: Loop162 lever will audit the Wdown0 column‑share offline while monitoring SiLU saturation across the network. The decisive metric is the ratio of observed SiLU output variance to its theoretical maximum; values above 0.78 trigger a saturation flag. A secondary threshold monitors the downstream gradient magnitude; dropping below 0.12 signals diminishing returns and prompts a fallback to linear bypass. The audit logs both metrics per batch and flags any column exceeding both thresholds for further review. <600 characters
+KILLED: NONE
+KILL: The weakest point appears to be the SiLU product loss from pa0 to hid0, which diminishes signal propagation early in the chain. <200 characters
+FALSIFIER: If a subsequent loop shows sibling mean cosine for gate0 exceeding 0.20 while up0 remains below 0.15, the assumption that gate0 similarity is lower than hid0 would be falsified. <300 characters
+739. COUNT739
