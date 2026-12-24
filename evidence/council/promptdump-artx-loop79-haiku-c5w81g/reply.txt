@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.50. Uninformed prior. I have no access to the tok2 margin dumps, so I cannot compute the median over the 26 rows.
+PRED2: NO, 0.35. Flip-inducing rows often sit near the decision boundary, so the yielding row is somewhat more likely than chance (1/26) to have the smallest margin. This is a prior, not a measurement.
+PRED3: NO, 0.40. No margin or mWD data is available to me, so this is a prior on rank agreement between two margin measures.
+PRED4: YES, 0.60. The stated result that every pair, single, and half-triple arm flips the same 34 rows suggests the T2 set matches s2. I cannot verify the s2 set's identity from here.
+BUILD: Dump per-row tok2-minus-donor-token logit margins (nats) for the 26 undropped rows, sorted ascending, with the row ID, donor label, and mWD. Mark the single row that yields under the full triple. Report the median margin, that row's rank, and Spearman(margin2, mWD) with a bootstrap CI. Decisive cells: the yielding row's rank (PRED2) and CI lower bound on Spearman (PRED3). Thresholds: median <2.0 nats; Spearman >0.5; rank 1 of 26 for PRED2. Also diff the T2 and s2 flip-ID lists directly (PRED4).
+KILLED: NONE
+KILL: All four predictions are priors, not results. I have no access to the replica, the dumps, or the loop78 records, so I cannot confirm any loop78 numbers or the 26-row margins.
+FALSIFIER: Any dumped margin list where the median is ≥2.0 nats, the T1-yielding row is not the minimum, Spearman ≤0.5, or the T2 and s2 flip-ID sets differ by even one row would falsify the corresponding prediction.
