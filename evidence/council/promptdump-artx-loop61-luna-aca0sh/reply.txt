@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: YES + 0.62
+PRED2: YES + 0.57
+PRED3: NO + 0.76
+PRED4: NO + 0.68
+BUILD: Loop62: run paired k-dose response at f14 (k=0,1,3,10), with sign-split top-neuron removal and matched random-neuron controls. Track donor-token flip rate and median dlogitD; call causal dose response if flips rise monotonically and k=10 beats control by ≥10/60, with bootstrap 95% CI above zero. Check e14 as a specificity control.
+KILLED: PRED1 NO-call and PRED4 YES-call dead
+KILL: Offline attribution concentration may not predict the effect of subtracting activations in-trainer; sign cancellation or nonlinear downstream interactions could dominate.
+FALSIFIER: Kill the causal-dose prediction if k=1 is below 35/60 or k=10 below 45/60; kill specificity if e14 reaches 40/60; kill PRED3 if median dlogitD exceeds +6.0.
