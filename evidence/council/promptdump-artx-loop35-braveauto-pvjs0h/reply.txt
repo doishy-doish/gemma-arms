@@ -1,0 +1,9 @@
+MODEL: HALT-R
+PRED1: 5-9, ~65% (plateau R8 .91 supports high trained-width exact, but all-9s max-carry is the specific failure mode; 14 cases span W4-W6 where e14's per-width exact is 60/57/56 on random items, and customs concentrate on the hardest sub-population)
+PRED2: 1, likely 999999+999999 (h11's W6 exact 53/60 and "exception" status—W7 col0 alive/W8 dead—point to carry-chain fragility; 999999+1 is the pure max-carry (all-9s→10⁶) and most likely to break h11's W6 trace; 999999+999999=1999998 has a non-uniform carry pattern that may still trace correctly)
+PRED3: NO, ~95% (every bin's random-item exact at W7 = 0/60 banked; 9999999+1 is W7 and untrained width; no mechanism to recover)
+PRED4: YES, ~72% (f14 R8 .99 is the highest plateau; W5 exact 56/60 on random; 99999+99999=199998 is max-carry W5 but f14's high R8 and plateau status suggest carry-chain integrity holds at trained width)
+BUILD: If plateau bins (e14, f14) lose ≥3 customs to max-carry while collapse-at-W8 bins (e11, e13, h12) hold ≥10/14, the discriminator is not "plateau vs. collapse" but carry-chain depth × width interaction. Next instrument: per-digit carry-trace agreement (count positions where generated carry bit diverges from gold) on the 14 customs, split by bin class. This separates "can compute the sum" from "traces the same carry path." If instead plateau bins hold ≥10 and collapse bins drop ≤5, the R8 separation already captured the relevant axis and customs add no new class.
+KILLED: NONE
+KILL: PRED1 band is under-constrained—e14's R8 .91 is high but its W6 exact (56/60) is the lowest of the four plateau bins; if customs skew toward W6 (8 of 14 cases), the 5-9 band could miss and land at 10-14.
+FALSIFIER: e14 exact ≥10/14 on customs AND f14 exact on 99999+999999+1 (W6 all-9s) both hold → plateau class is carry-robust at trained width, and the R8 axis is the sole discriminator; PRED1 and PRED4 both shift to upper bound / YES.

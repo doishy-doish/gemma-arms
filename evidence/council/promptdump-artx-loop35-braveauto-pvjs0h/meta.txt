@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop35-braveauto-pvjs0h.md
+prompt_bytes=1960
+reply_bytes=1933
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop35 HALT-R). Loop34 result: R-probe separation HELD (plateau bins R8 0.65-0.99, collapse+h11 0.08-0.16; parity exact). Haiku P2-specificity claim rejected (swap tracks pertA/pertB). Next: all-9s edge cases (rawans customs) on hybrid bins — never measured on these bins. Reply ONLY in the format at the end. === CUSTOM CASES (16; exact = full generated trace+answer == gold) === W4: 9999+1 W5: 99999+1, 99999+99999, 12345+54321, 9999+1, 89999+1 W6: 99999+1, 999999+1, 555555+555555, 100000+1, 123456+654321, 999999+999999, 899999+1, 100000+999999 W7: 9999999+1, 999999+1 (zero-padded 0999999+0000001) W4-W6 customs = 14 cases (trained widths for all bins below).","is_navigational":false},"web":{"type":"search","results":[{"title":"Data-Sample/p0033.mps at master · coin-or-tools/Data-Sample · GitHub","url":"https://github.com/coin-or-tools/Data-Sample/blob/master/p0033.mps","description":"","sn
