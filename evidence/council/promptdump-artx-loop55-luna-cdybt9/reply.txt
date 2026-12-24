@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: YES + 0.78
+PRED2: NO + 0.66
+PRED3: NO + 0.61
+PRED4: YES + 0.82
+BUILD: Loop56: run a head-direction audit on f14’s 33 non-flips under the mlpout transplant. Measure each head’s causal contribution to recipient- versus donor-token logits; rank heads by that signed difference. Decisive metric: top head’s median recipient-minus-donor contribution. Treat ≥+2.0 logits as recipient-defense evidence; ≤0 as evidence against it.
+KILLED: Chair’s PRED2 YES and PRED3 YES; residual-x1-context competition account.
+KILL: Aggregate flip counts and donor-logit shifts do not identify non-flip token ranks or winner–donor margins.
+FALSIFIER: PRED1/4 fail if recipient wins fewer than 25/33 or third tokens win more than 5/33; PRED2/3 fail if donor ranks second in ≥20/33 or median winner–donor margin is <+2.0.
