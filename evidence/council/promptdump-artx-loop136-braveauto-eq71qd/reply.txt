@@ -1,0 +1,9 @@
+MODEL: HALT-R-136
+PRED1: YES + 0.72
+PRED2: YES + 0.68
+PRED3: YES + 0.78
+PRED4: NO + 0.74
+BUILD: loop138: per-pair diff map (5 sibling x 5 token rows). Decisive metric: per-token min diff across pairs. Threshold: tok0/tok12 min diff > 0.02 confirms "lifted by gain" is uniform; tok1-3 mean diff sign settles PRED4. If tok0 min diff <= 0.02 on any pair, PRED2 flips.
+KILLED: loop136 PRED1 raw-clean part (chair YES dead)
+KILL: tok1-3 gain behavior unconstrained by stated truth; PRED4 rests on assumption they are not net-lowered.
+FALSIFIER: if any tok1-3 row shows gained-minus-raw < -0.03 on >=2 pairs, PRED4 flips to YES and PRED1 mean may go negative if tok0/tok12 gains are < 0.05.
