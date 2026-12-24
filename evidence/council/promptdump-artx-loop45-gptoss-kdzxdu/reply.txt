@@ -1,0 +1,9 @@
+**MODEL:** PASSBAR  
+**PRED1:** NO (0.12)  
+**PRED2:** NO (0.08)  
+**PRED3:** YES (0.84)  
+**PRED4:** YES (0.59)  
+**BUILD:** Deploy loop46 lever as a final‑position injection in the earlier column of W7, applying a magnitude‑scaled analog (x2) to the donor‑recipient projection. The decisive metric is the flip count at the f14 plateau for W7 col4 nidx13; target ≥45/60. This lever also reinforces the random‑direction control at W7 col6 nidx19 to stay below 20/60 across all plateaus.   
+**KILLED:** chair, brave, luna  
+**KILL:** The weakest point is W7 col6 nidx19, whose low baseline flips (4‑7/60) limit any scaled amplification, making it the bottleneck for achieving higher flip thresholds.   
+**FALSIFIER:** Observation of W7 col6 nidx19 achieving ≥30/60 flips after x4 scaling, or W7 col4 nidx13 falling below 45/60 flips at the f14 plateau despite x2 scaling, would falsify the predicted outcomes.
