@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop210-braveauto-gsz3g1.md
+prompt_bytes=1190
+reply_bytes=62
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop210 HALT-R, flip round). Loop209 truth: NO/YES/NO/YES. Loop210 truth: NO/NO/NO/YES (gate1 rows95-115 diff -.0095; up1w rows31-51 sibMin h13-e13 diff .5172; gate0 rows159-169 diff -.0797; up0w rows10-30 centered sib -.0765 < raw .9173). Loop211: offset centered ranges offline on banked o9 dumps. Reply ONLY in the format at the end. === TASK === PRED1: gate1 rows5-25 per-row-norm centered sib-nonsib diff >= 0.10? YES/NO (+ probability). PRED2: up1w rows52-72 per-row-norm centered sibMin pair = h13-e13? YES/NO (+ probability). PRED3: up0w rows118-138 per-row-norm centered sib-nonsib diff >= 0.10? YES/NO (+ probability). PRED4: up0w","is_navigational":false},"web":{"type":"search","results":[{"title":"fix(council): name a working seat a long turn, and keep the stall alarm unsuppressible (#188) by dimonb · Pull Request #229 · dimonb/skills · GitHub","url":"https://github.com/dimonb/skills
