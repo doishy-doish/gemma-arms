@@ -1,0 +1,9 @@
+MODEL: DEAD (no loop40 actdump data, probe results, or model artifacts were provided, so no model can be assessed)
+PRED1: NO, 0.50 (uninformative prior; no centroid-accuracy data available)
+PRED2: NO, 0.50 (uninformative prior; no centroid-accuracy data available)
+PRED3: NO, 0.50 (uninformative prior; no centroid-accuracy data available)
+PRED4: NO, 0.50 (uninformative prior; no centroid-accuracy data available)
+BUILD: Without the loop40 payloads, the decisive instrument is a per-column W7 sweep on block1-out rows. For each column c in {3,4,5} and each bin in {e14,f14,h13}, fit a nearest-centroid decoder on W6 digit-slot states for carry-out(k), then apply it unchanged to W7 digit-slot states at the same column. Report accuracy out of 60 per bin, plus a shuffled-label control and the W7 last-column-only ablation. The boundary is located at the first column where accuracy drops below 50/60 on all three bins, with the control at chance.
+KILLED: NONE (no loop40 parts were supplied to concede)
+KILL: The predictions are priors, not measurements, because no loop40 results or actdump payloads were provided. The 0.50 values express no information. Any YES/NO here could be wrong in either direction.
+FALSIFIER: The loop40 per-bin, per-column centroid accuracies are the test. If the W7 col5 plateau {e14,f14,h13} is at or above 50/60 on all three bins, PRED1 is falsified. If W7 col3 and col4 are below 50/60 on any plateau bin while W6 stays above 50/60, the boundary is inside W7 and PRED2 and PRED3 are falsified. A shuffled-label control reaching 50/60 or more invalidates all readings.
