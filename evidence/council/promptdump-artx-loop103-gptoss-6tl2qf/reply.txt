@@ -1,0 +1,9 @@
+MODEL: gpt-oss 120B
+PRED1: YES 0.71
+PRED2: NO 0.38
+PRED3: NO 0.32
+PRED4: YES 0.86
+BUILD: Deploy a **donor‑margin ranking audit** for loop105: compute each donor row’s margin (tok2‑other logits) across all eight h12 bins, rank them, and flag any row where the margin falls below +0.5 or where tok2 is not the argmax. This metric directly isolates the decisive donor influence while controlling for head‑specific noise, fitting within the 600‑character limit.
+KILLED: PRED2,PRED3,PRED4
+KILL: The inference rests on sparse win‑row counts (e.g., only 2 x1r‑alone wins), making the argmax frequency estimates brittle.
+FALSIFIER: If any iti1_h12 donor row shows a tok2 margin ≤ +1.0 **or** tok2 is not the argmax in that row, then PRED3 (and consequently the ranking audit) is falsified.
