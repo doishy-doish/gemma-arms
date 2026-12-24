@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.35 (prior only; no hybrid38 dumps or logits were provided, so I cannot check this)
+PRED2: NO, 0.40 (prior only; no f14head gap data was provided)
+PRED3: NO, 0.35 (prior only; no row or vector cosines were provided)
+PRED4: YES, 0.50 (prior only; no iti0vec or iti1vec gap values were provided)
+BUILD: Next instrument: take the tok2-minus-tok3 logit difference at h12head and project the iti0vec and iti1vec residuals onto its top singular directions. Report the share of the spike along each direction. Decisive metrics: per-direction share of the gap, plus the gap for each vec at h12head. Thresholds: a direction is a spike component if it carries at least 60% of the gap; PRED4 holds only if the iti0vec gap exceeds the iti1vec gap by more than 0.1 under the same projection.
+KILLED: NONE
+KILL: No dump data, logits, cosines, or head-row alignments were included in this message, so I cannot verify any loop107, loop108, or loop109 result. The probabilities are uninformed priors, not measurements, and should not be used as evidence for or against the chair's claims.
+FALSIFIER: The lever is falsified if, on the hybrid38 dumps, the top projected direction explains under 40% of the tok2-tok3 gap at h12head, or if the iti0vec and iti1vec gaps differ by less than 0.1 under the same projection. Either result means the spike is not concentrated in one dimension, so the decomposition gives no decisive signal and PRED4 should be treated as untested.
