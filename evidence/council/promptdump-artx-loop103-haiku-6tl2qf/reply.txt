@@ -1,0 +1,11 @@
+I can't verify the loop103 or loop104 results, since I have no access to the hybrid38 dumps or the donor-matrix data. The probabilities below are uninformed priors, not predictions from data.
+
+MODEL: Claude Haiku 5.5
+PRED1: NO (0.50). No donor-row argmax data is available to me, so this is an uninformed prior.
+PRED2: NO (0.50). Same limitation; the 4/8 threshold cannot be assessed from what I have.
+PRED3: NO (0.50). I cannot check the tok2 margin of the iti1_h12 donor row.
+PRED4: NO (0.50). I cannot check the x1r-alone argmax counts on the 27 h12 dlab1 rows.
+BUILD: Log the full logit vector for every donor row under its own head. Report the tok2 argmax count per iti0 and iti1 bin, the tok2 margin distribution for iti1_h12, and the x1r-alone tok2 argmax count on h12 dlab1. Decisive metrics: PRED2 passes only if tok2 is argmax on at least 4 of 8 iti0 bins. PRED3 passes only if the median iti1_h12 tok2 margin exceeds +1.0. Also compare share-margin rankings against the logit-profile audit.
+KILLED: NONE. I cannot verify that any loop103 part was conceded, so I have not treated any part as dead.
+KILL: My predictions rest on no data. I have not seen the loop103 or loop104 outputs, so all four PRED values are guesses, and I can't tell whether the loop103 truths you list are accurate.
+FALSIFIER: Any one of these would settle the predictions: (a) the logged donor logits show tok2 as argmax on fewer than 4 of 8 iti0 bins, which contradicts PRED2 if it is YES; (b) the iti1_h12 tok2 margin is at or below +1.0, which contradicts PRED3 if it is YES; (c) the x1r-alone tok2 argmax count on h12 dlab1 is above 5, which contradicts PRED4 if it is YES; (d) the iti1 donor argmax equals tok2 on more than one h12 bin, which contradicts PRED1 if it is NO.
