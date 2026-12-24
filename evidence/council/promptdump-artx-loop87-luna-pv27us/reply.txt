@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: NO + 0.62
+PRED2: YES + 0.56
+PRED3: NO + 0.99
+PRED4: YES + 0.68
+BUILD: Loop89: across all bin pairs, measure head-difference vectors and full-spectrum alignment. Compare matched-pair gain to head-diff cosine and ownMargin; report pairwise medians, Spearman ρ, and bootstrap CIs. Flag a cross-pair mechanism if ρ ≥ 0.5 and the alignment–gain slope is positive with a 95% CI excluding zero.
+KILLED: Chair’s PRED1 YES conceded dead.
+KILL: PRED2 is weakest: signed gain can be broadly distributed or cancel across dimensions, so top-five concentration is not implied by h12’s row-level advantage.
+FALSIFIER: Any off-diagonal cell with ≥10 third-wins falsifies PRED1 NO; top-five signed gain share ≤50% falsifies PRED2 YES; PRED3 is falsified by a median difference >1 nat; PRED4 by Spearman ρ ≤0.5.
