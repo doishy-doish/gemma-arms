@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop151-braveauto-yu50gv.md
+prompt_bytes=1179
+reply_bytes=52
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop151 HALT-R, flip round). Loop150 truth: damaged-unit sets disjoint across pairs. Loop151 truth: damaged items xin .291 > undamaged .259 but attn1 .040 < .105; repair hidD .422. Loop152 (offline, hybrid38 dumps): cross-station Spearman consistency of the 5 sibling-pair means across 6 stations (attn1/xin/x1r/hidD/vec/head-tok2); small-n declared. Reply ONLY in the format at the end. === TASK === PRED1: Spearman(xin, hidD pairmeans) > 0? YES/NO (+ probability). PRED2: Spearman(attn1, xin pairmeans) > 0? YES/NO (+ probability). PRED3: Spearman(vec, head-tok2 pairmeans) > 0.50? YES/NO (+ probability). PRED4: mean pairwise Spearman across 6","is_navigational":false},"web":{"type":"search","results":[{"title":"council repair leg can return conformance:clean with ~0 real content ...","url":"https://github.com/BourbonDog/amicus/issues/242","description":"Summary <strong>A</strong> <strong>cou
