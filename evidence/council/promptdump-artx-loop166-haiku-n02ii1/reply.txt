@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.30. This is a prior only. I have no access to the sibling-pair data, so I can't check per-unit cosines.
+PRED2: YES, 0.55. Loud units are the worst-performing ones, so their restricted mean is more likely to sit below the overall .1337 than above it. This is also a prior, not a measurement.
+PRED3: NO, 0.45. I have no basis for unit125's sign-disagreement rate, so this is close to a coin flip.
+PRED4: NO, 0.50. I can't estimate whether silu(gate0) beats gate0 on sibling cosine, so I'm treating it as even odds.
+BUILD: Run the up-side audit offline on the loud and worst units. For each sibling pair, rank units by per-unit up0 cosine over the 60 items and bootstrap a 95% CI for each rank. Report whether the worst unit falls in the bottom quartile. Compare the loud-restricted mean with the overall .1337 using the same bootstrap. For PRED4, compute silu(gate0) and gate0 sibling cosines on identical items and report the paired difference with its CI. Log the 60-item sign-disagreement rate for unit125 with a CI.
+KILLED: NONE. I can't verify the loop165 or loop166 results, so I'm not conceding anything on their basis.
+KILL: I have no data for this council. These probabilities are priors, not findings, and I haven't seen the loop165 or loop166 results, so they can't be checked against anything I've run.
+FALSIFIER: If the offline audit shows the worst unit in each pair sits outside the bottom quartile for at least two of five pairs, PRED1 is falsified. If the loud-restricted mean is at or above .1337 with a CI excluding values below it, PRED2 is falsified. If unit125's disagreement rate CI sits entirely below 0.40, PRED3 is falsified. If the paired silu-minus-gate0 difference CI excludes zero in the negative direction, PRED4 is falsified.
