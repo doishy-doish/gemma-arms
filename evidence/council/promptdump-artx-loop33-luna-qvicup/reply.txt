@@ -1,0 +1,11 @@
+MODEL: conditional-W7 heuristic (unvalidated)
+PRED1: h11 N, h12 N, h13 Y, h14 Y, f14 Y, e11 N, e13 N, e14 Y
+PRED2: Predict alive iff W7 col0 >=50 AND gradMax >3.0; threshold rule matches every PRED1.
+PRED3: <=15, 60%
+PRED4: >4.0, 55%
+BUILD: Measure continuation robustness R: across a fixed set of small, meaning-preserving input/context perturbations, calculate the fraction for which the model still produces the correct col0 continuation through the next width. Hypothesis: high R predicts plateau. Pre-register a threshold on a separate calibration set; kill this property if held-out R does not discriminate plateau from collapse.
+KILLED: Seed-sibling extrapolation, ignition-step ordering, gate-tail retention, and bitsW7-mean as offset setters; W7-col0 threshold alone rejected (h11 counterexample).
+KILL: The conditional rule is fitted to these eight rows; gradMax may be an accidental separator, not a causal or transferable signal.
+FALSIFIER: Reject the rule if any listed W8 outcome disagrees. Reject the robustness hypothesis if a preregistered held-out test shows no reliable separation from chance.
+739. COUNT739
+PASSBAR
