@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: YES + 0.65
+PRED2: YES + 0.82
+PRED3: NO + 0.72
+PRED4: YES + 0.57
+BUILD: Audit Wdown0 columns per sibling pair; split contributions by ln2/gate station. Measure hid0 cosine before and after each station’s column-weighted contribution, plus active-column overlap. Report pooled and pairwise means; compare hid0 mean against .0980, .4088, and .20. Treat a station as decisive only if removing it shifts the mean by ≥.05 and reverses at least one threshold call.
+KILLED: chair 1/4
+KILL: hid0 cosines need not track output cosines; gating and Wdown0 can rotate or cancel shared hidden directions.
+FALSIFIER: Kill PRED1 if mean ≤.0980; PRED2 if mean ≥.4088; PRED3 if h11-e11 is the minimum sibling pair; PRED4 if mean ≤.20.
