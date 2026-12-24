@@ -1,0 +1,11 @@
+I can't make these predictions. I don't have the loop201–203 truth tables, the banked o9 dumps, or any tool that runs centered-segment analysis, so any YES/NO with a probability would be invented. Here is the format filled in honestly:
+
+MODEL: Claude Haiku 5.5
+PRED1: UNKNOWN, no data to evaluate (uninformative prior 0.50)
+PRED2: UNKNOWN, no data to evaluate (uninformative prior 0.50)
+PRED3: UNKNOWN, no data to evaluate (uninformative prior 0.50)
+PRED4: UNKNOWN, no data to evaluate (uninformative prior 0.50)
+BUILD: Not produced. Without the raw o9 dumps, a lever for loop204 would be guesswork.
+KILLED: NONE
+KILL: I can't confirm the loop202 results or the "killed" claims, so I'm not conceding anything.
+FALSIFIER: If you paste the row-level o9 data for the relevant ranges (gate0, gate1, up0w, up1w), I can compute the per-row-normalized centered sibMin, sibMean, and sib-nonsib differences by hand and check each prediction against the numbers.
