@@ -1,0 +1,11 @@
+I can't see the hybrid38 dumps or any loop124 results, so every number below is a prior, not a measurement.
+
+MODEL: Claude Haiku 5.5 (no dump access; predictions are priors only)
+PRED1: NO, about 0.6 that cos(tok2row_h14, tok2row_f14) < 0.80
+PRED2: NO, about 0.6 that cos(tok2row_h14, tok2row_e14) < 0.80
+PRED3: YES, about 0.6 that the {h14,f14,e14} mean exceeds the h14-vs-other-5 mean
+PRED4: YES, about 0.7 that the max tok3 pairwise cos among {h14,f14,e14} is < 0.80
+BUILD: Run a gain-scaled tok2 and tok3 head-row cosine matrix on the hybrid38 dumps for h14, f14, e14 and the other bins. Decisive metric: the within-family mean minus the h14-vs-other mean, with a 1000-draw permutation null that shuffles bin labels. Thresholds: 0.80 for the pairwise tests, and the family gap must exceed the null's 95th percentile. Report the 7 escape-family vecs separately to check that the head-locked purity from loop122 holds in the row space.
+KILLED: NONE (the loop123 PRED2/PRED4 flat-noise parts are conceded dead per the brief, and I have not re-argued them).
+KILL: The 0.80 threshold is arbitrary and I have no data on typical tok2 row cosines for these heads. A high cosine could reflect a shared gain or norm artifact rather than a shared direction, so gain-scaling may not remove it.
+FALSIFIER: If, after gain-scaling, the within-family mean cosine for tok2 rows is not above the 95th percentile of the label-shuffle null, or if the h14-vs-f14 and h14-vs-e14 cosines fall in the same range as h14-vs-other-bin cosines, the family-similarity hypothesis is dead and PRED1 through PRED3 should be scored as NO.
