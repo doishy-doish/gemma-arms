@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO-DATA. I have no access to the hybrid38 dumps, so I cannot count donors among h12 dlab==1 rows. Uninformed prior 0.5.
+PRED2: NO-DATA. Modal-donor coverage cannot be checked from here. Uninformed prior 0.5.
+PRED3: NO-DATA. The modal donor's row norm is not in anything I can see. Uninformed prior 0.5.
+PRED4: NO-DATA. The 8-bin displacement norms are not available to me. Uninformed prior 0.5.
+BUILD: Per-donor gain ranking plus recipient-donor pair matrix on hybrid38. For h12 dlab==1 rows, apply the first-match donor rule and tabulate row count per donor ID, top-donor share, and mean ||D|| per donor. Report the donor-row cos with g_f14, stratified by donor. Decisive thresholds: distinct donors <=3 (PRED1), modal share >=50% (PRED2), modal ||D|| >5.0 (PRED3), and h12 as the largest of 8 bins (PRED4).
+KILLED: NONE. I cannot verify the loop96 or loop97 results, so I am not conceding any part.
+KILL: The predictions are uninformed priors, not findings. The loop96 and loop97 figures are unverifiable from here, and donor concentration under first-match depends on dump row order, which I have not seen.
+FALSIFIER: If the h12 dlab==1 count shows more than 3 distinct donors with modal share below 50%, PRED1 and PRED2 fail together. If the modal donor's mean ||D|| is 5.0 or less, PRED3 fails. If any bin other than h12 has the largest donor displacement norm, PRED4 fails.
