@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: B (DreamCoder/BPL/LILO wake-sleep library learning, MDL compression of solved problems into short reusable programs), 0.5
+PRED2: NO, 0.95
+PRED3: Learned, reusable short-program library found by MDL compression
+PRED4: P, 0.6
+BUILD: Train a ≤100,032-param model by forward-pass imitation on task families, withholding one entire task class from training, including near-duplicates. Metric: exact-match on the held-out class, n≥5 seeds. Pass: median ≥36/60 and each seed reported. Control: a memorization-only model with matched params and data must score near chance on the held-out class. Efficiency: match the accuracy at the control dose, using fewer training examples than the memorizer. Separation: compare against a lookup baseline. Leakage: audit for shared templates. Also compute a description-length score for the learned rule and require it to be shorter than the memorizer's table.
+KILLED: C (its reward-shaping and closed-loop training are excluded by the trainer constraints)
+KILL: B's core needs program search over a DSL, and a forward-pass imitation trainer has no mechanism to emit or reuse a library. The MDL and library claims come from systems far above 100k params, so the mechanism may not transfer. PRED4 also rests on a video summary rather than verified training details.
+FALSIFIER: The kill condition is met if, on the held-out class, the median stays below 36/60 across n≥5 seeds, or if the memorization control scores within a few points of the trained model. It is also met if the description-length check fails, or if leakage audit finds shared templates that account for the held-out gains.
