@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: NO + 0.80
+PRED2: YES + 0.90
+PRED3: YES + 0.55
+PRED4: NO + 0.90
+BUILD: Loop101: compute D_donor separately for recipient dlab0/dlab1, then compare each raw norm and cosine to g_f14. Audit normalization by also reporting cosine after matched-norm renormalization. Census donor iti1/iti2 per label; report counts and modal identity. Pre-register thresholds: cosine 0.30 for dlab0, 0.35 for modal-all; bootstrap rows for 95% CIs.
+KILLED: PRED1 YES; PRED4 YES
+KILL: dlab0 may contain a different donor mixture or direction than the supplied all-donor/modal summaries; PRED3 is near a coin flip.
+FALSIFIER: Reverse PRED1 or PRED4 if the corresponding measured cosine exceeds its threshold with a bootstrap 95% CI wholly above it; reverse PRED2 if dlab0's modal donor is iti2.
