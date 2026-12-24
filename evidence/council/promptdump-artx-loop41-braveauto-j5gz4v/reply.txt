@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: NO + 0.99
+PRED2: YES + 0.65
+PRED3: YES + 0.75
+PRED4: YES + 0.60
+BUILD: loop42 instrument: activation-patch W7 block1-out digit-slot col3 (mid-column, not last) into the final token position; measure Δlogit on carry-out char. Decisive cell: W7/b1out/row-k/col3/digit-state centroid. If patch flips output (Δlogit > 1.0 on >40/60 trials), the W7 signal survives at non-last columns and the boundary is col5-specific (positional carry-propagation lag). If inert, boundary is W6→W7 layer-wide and the W7 absence is a layer effect, not a column effect. Control: same patch at W6 col5 (known-positive, expect flip). Secondary: repeat at col4 to bracket the gradient. Report per-bin (e14/f14/h13) to match plateau structure.
+KILLED: NONE
+KILL: PRED2/PRED3 rest on the assumption that "ABSENT at last column" implies a positional gradient rather than a uniform W7 layer effect; if W7 simply drops carry-out at ALL digit slots (not just col5), PRED2 and PRED3 flip to NO and the boundary is purely inter-layer (W6→W7), not intra-W7.
+FALSIFIER: If loop42 patch at W7 col3 digit-slot produces Δlogit < 0.5 on <20/60 trials (inert), the intra-W7 positional-gradient hypothesis is dead; the boundary is W6→W7 and PRED2/PRED3 are wrong. If patch at W6 col5 control also fails to flip, the instrument itself is broken and no prediction is salvageable.
