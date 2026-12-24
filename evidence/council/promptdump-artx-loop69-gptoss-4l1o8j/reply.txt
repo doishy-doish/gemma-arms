@@ -1,0 +1,9 @@
+MODEL: gpt-oss 120B
+PRED1: YES 0.68
+PRED2: NO 0.72
+PRED3: YES 0.61
+PRED4: YES 0.65
+BUILD: Deploy loop70 with a pair‑decomposition lever that isolates each arm’s rank‑2 neuron and measures its isolated flip‑rate on f14. Use a rank‑sufficiency map to set a threshold of 10 flips difference between overall and arm‑specific drops; if the overall rank‑2 drop exceeds the arm‑specific by >10, the lever confirms rank‑2 sufficiency. Monitor the decisive cell at NF‑row 167 (overall) and its counterparts (166,130) for cross‑bin consistency. Capture the flip‑metric after 60 trials per arm, then compute the delta to validate predictions.
+KILLED: NONE
+KILL: The weakest point is the reliance on a single NF‑row (167) as the decisive metric; any noise there can mislead the rank‑2 assessment.
+FALSIFIER: If the overall rank‑2 drop flips fewer than 55 / 60 f14 cases, or any arm’s rank‑2 drop exceeds the overall by more than 10 flips, the hypothesis is falsified.
