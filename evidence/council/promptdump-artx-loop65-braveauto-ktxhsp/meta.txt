@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop65-braveauto-ktxhsp.md
+prompt_bytes=1389
+reply_bytes=61
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop65 HALT-R, sign-split causal drop round on banked bins). Loop64 truth (offline): f14 non-flip gap signed share from negative-hid neurons = 1.25 median (positive-hid net -0.54 donor-favoring); top-1 neuron hid<0 in 33/33 rows; e14 donor rows neg-hid |contrib| share 0.14 vs f14 0.44. Loop61/62 banked: unfiltered top-k drop rescues f14 at k>=2 (60/60). Loop65 splits causally: drop top-2 donor contributions restricted to negative-hid neurons only (arm n2) vs positive-hid only (arm p2), alpha=1 transplant otherwise. Flip = patched argmax equals donor token. Reply ONLY in the format at the end.","is_navigational":false},"web":{"type":"search","results":[{"title":"neurons_n1_n6_n7_n8_circuit.py · GitHub","url":"https://gist.github.com/NixGD/2651be79bfd22bcb13d1f609f23439a4","description":"GitHub Gist: instantly <strong>share</strong> code, notes, and snippets.","snippet":"\\# # Understandin
