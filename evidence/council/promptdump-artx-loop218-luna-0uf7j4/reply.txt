@@ -1,0 +1,11 @@
+MODEL: DEAD
+PRED1: NO + 50%
+PRED2: NO + 50%
+PRED3: NO + 50%
+PRED4: NO + 50%
+BUILD: Blind audit for rows 81–151: load the banked dumps, compute each row’s normalized centered and raw measurements with fixed definitions, and report the requested comparisons with uncertainty. Keep pair identity checks separate from aggregate metrics; make no modal-pair inference.
+KILLED: Centering-help thread; all modal centered-minimum pair claims
+KILL: No row-level values or measurement definitions for the requested ranges.
+FALSIFIER: Recompute from the specified banked dumps using fixed, documented metrics; any result that crosses a threshold or identifies the pair falsifies the corresponding prediction.
+739. COUNT739
+PASSBAR
