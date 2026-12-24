@@ -1,0 +1,10 @@
+MODEL: gpt-6-luna
+PRED1: YES + 0.56
+PRED2: YES + 0.68
+PRED3: YES + 0.55
+PRED4: YES + 0.62
+BUILD: Loop176: compute Wdown1 sib-minus-nonsib centered-norm difference and aligned1 column concentration on held-out pairs; report paired bootstrap intervals, top-17 share, and fraction of columns above the 0.20 cosine threshold. Check sensitivity to block choice.
+KILLED: NONE
+KILL: Weakest point: PRED3; no aligned0–centeredNorm0 pair data were supplied.
+FALSIFIER: Reverse each prediction if its stated threshold fails on the held-out loop176 measurements; treat PRED1 and PRED3 as falsified if the paired-bootstrap interval supports the opposite direction.
+739. COUNT739
