@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: NO + 0.55
+PRED2: NO + 0.55
+PRED3: NO + 0.70
+PRED4: YES + 0.60
+BUILD: Loop148: synthesize matched per-item trajectories across attn1/x1r/xin/hidD for all 16 damaged items and clean controls. Report paired cosine changes and bootstrap 95% CIs per station; flag a lever only if its median shift is <−0.10 and the CI excludes 0. Audit hid-unit attribution against those trajectories.
+KILLED: h14-f14>=5 part
+KILL: Predictions lack loop147 trajectories; sparse damage and the h13-e13 subset do not establish the other items’ station-level cosines.
+FALSIFIER: Reverse each prediction if loop147 shows the opposite majority or threshold result; especially falsify PRED4 if pooled damaged-item xin mean is <=0.25.
