@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: NO + 50%
+PRED2: NO + 50%
+PRED3: NO + 50%
+PRED4: NO + 50%
+BUILD: Offline audit only: load the specified row ranges from the banked dumps; compute per-row-normalized centered sibling and nonsibling metrics using the established definitions; compare minima, differences, and means to the stated thresholds. Record inputs, formulas, and outputs; report unavailable data rather than infer values.
+KILLED: centering-help thread; all modal centered-minimum pair claims
+KILL: No underlying row data or metric definitions are provided, so these predictions have no evidentiary basis.
+FALSIFIER: Recompute all four claims from the relevant banked dumps with fixed, documented metric definitions; any result inconsistent with a prediction falsifies it.
