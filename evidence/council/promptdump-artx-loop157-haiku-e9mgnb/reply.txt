@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.70 (I can't see the loop158 per-item cosines, so this is inferred from the loop157 sibling-vs-non-sibling pattern, not computed.)
+PRED2: YES, 0.60 (h11-e11 is the anti-aligned pair in loop157, so it is the likeliest minimum, but that result was for h11-e11 mlp0out, not cos with pa0.)
+PRED3: YES, 0.55 (Weak prior only: a sibling mlp0out mean of .0980 suggests a modest MLP contribution relative to pa0, but no norms were given.)
+PRED4: YES, 0.60 (The anti-aligned sibMin of -.1231 makes a negative majority plausible, but the per-item distribution is unknown.)
+BUILD: Run a per-item interference repair audit before building hid0 hybrid43. For every sibling and h11-e11 item, compute cos(pa0, mlp0out), ||mlp0out||/||pa0||, and the sign of h11-e11 alignment. Report the sibling-mean and h11-e11 fraction-negative. Decisive thresholds: sibling mean cos < 0 with p<0.05 by bootstrap, or h11-e11 negative fraction >50%. Only if the audit fails to separate the groups should hid0 build hybrid43 proceed, and it should be judged on the same per-item metrics.
+KILLED: NONE
+KILL: The predictions rest on loop157 aggregates, not on per-item cosines, so PRED1 through PRED4 may not hold at the item level. The sibling and h11-e11 patterns could also come from a few outlier items.
+FALSIFIER: Loop158 shows the sibling mean of cos(pa0, mlp0out) is at or above 0 with a bootstrap 95% CI excluding negative values, or the h11-e11 negative fraction is at or below 50%. Either result falsifies PRED1 or PRED4. If the h11-e11 cos mean is not the sibling minimum, PRED2 is falsified.
