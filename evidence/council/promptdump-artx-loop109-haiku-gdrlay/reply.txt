@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.35 (prior only; I have no hybrid38 dumps, so I cannot measure the top-5 share of |diff| mass)
+PRED2: NO, 0.45 (prior only; the span energy fraction depends on the unseen vector and row geometry)
+PRED3: NO, 0.60 (prior only; a cosine below 0.1 is not established without the tok0row and gain values)
+PRED4: NO, 0.90 (prior only; dimension 24 is one of many candidates and nothing here singles it out)
+BUILD: Compute |diff| = |vec_h12 − vec_h11| per dimension, sort descending, and report the cumulative share at k=5 against 50%. Orthonormalize tok2row and tok3row with QR, then report energy = ||P·vec||² / ||vec||² against 30%. Report cos(vec, tok0row·gain) against 0.1, and print argmax |diff| with its index. Set a control with 1,000 random row-pair subspaces of the same norms and take the 95th percentile of their energy as the baseline. Treat a spike as real only if the tok2/tok3 energy exceeds that baseline.
+KILLED: The chair's PRED2 and PRED3 YES readings, as stated in the brief.
+KILL: I have no loop108–110 data, so every probability above is a prior rather than a measurement. The brief's figures (3.320, 0.834, +1.347, 0.095) cannot be checked here, and the NO lean on PRED4 rests only on the number of candidate dimensions.
+FALSIFIER: If the hybrid38 dumps give a top-5 |diff| share above 50%, PRED1 flips to YES. If the QR-projected tok2/tok3 energy exceeds 30% and also exceeds the random-pair 95th percentile, PRED2 flips to YES. If argmax |diff| is index 24, PRED4 flips to YES. If cos(vec, tok0row·gain) is below 0.1, PRED3 flips to YES.
