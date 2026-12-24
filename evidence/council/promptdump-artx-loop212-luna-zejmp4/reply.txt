@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: YES + 0.55
+PRED2: NO + 0.75
+PRED3: NO + 0.75
+PRED4: NO + 0.70
+BUILD: Loop214: blind row-window scorer. Freeze the per-row normalization and centering definitions, then compute all four targets from banked dumps without tuning. Record predictions before unsealing labels; report pair identity, sib–nonsib difference, centered/raw sibMean, and uncertainty. No modal pair inference.
+KILLED: centering-help thread; all modal centered-minimum pair claims
+KILL: PRED1 is an unsupported extrapolation from a different gate1 window.
+FALSIFIER: Any verified target label contrary to its prediction falsifies that prediction; especially PRED1 if rows47–67 diff is below 0.10.
