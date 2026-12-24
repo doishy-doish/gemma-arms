@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop134-braveauto-28upor.md
+prompt_bytes=1236
+reply_bytes=62
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop134 HALT-R, flip round). Loop133 truth: threshold clean (20/20 high-cos escapes). Loop134 truth: gain vectors top-5 pairs are exactly sibling pairs (.94-.98) but all gains globally similar (non-sibling max .92); gain-scaled tok2 cloning (.82-.91) much sharper. Loop135 (offline, hybrid38 dump headers): raw ungained tok2-row sibling cosines vs gain-scaled. Reply ONLY in the format at the end. === TASK === PRED1: cos(raw tok2_h11, raw tok2_e11) >= 0.80? YES/NO (+ probability). PRED2: cos(raw tok2_h14, raw tok2_f14) >= 0.80? YES/NO (+ probability). PRED3: cos(raw tok2_h11, raw tok2_h13) < 0.30? YES/NO (+ probability). PRED4:","is_navigational":false},"web":{"type":"search","results":[{"title":"feat(council): score out of 10 across three labs and override a nitpicking holdout by dhruvkelawala · Pull Request #189 · dhruvkelawala/skills · GitHub","url":"https://github.com/dhruvkelawala/skil
