@@ -1,0 +1,11 @@
+I can't see the loop125 dumps, so these are priors drawn from the loop124 numbers, not measured results.
+
+MODEL: **Claude Haiku 5.5**
+PRED1: **NO, ~0.40.** The tok2 cluster sits near 0.89, but the other rows are reported near 0.00, so a 13-row mean would likely fall below 0.80 unless sharing is nearly head-wide.
+PRED2: **NO, ~0.25.** A minimum of 0.50 across all 13 rows requires every row to share, which the loop124 pattern does not suggest.
+PRED3: **YES, ~0.75.** h14 and h12 are different head bins, and loop124 reports near-zero similarity to other bins.
+PRED4: **YES, ~0.50.** If sharing is head-wide, the cluster mean and the all-row mean could be close, but the spread across rows makes this a coin flip.
+BUILD: Loop126 should run a row-selective sharing map. For each of the 13 rows, compute gain-scaled cosine for h14-vs-f14 and h14-vs-h12, then label each row cluster or non-cluster. Decisive metric: the fraction of rows with cos >= 0.50 for h14-vs-f14, plus the cluster-minus-all-row gap. Thresholds: sharing is head-wide if at least 11 of 13 rows pass 0.50 and the gap is below 0.10. Sharing is row-selective if 4 to 8 rows pass and the gap is above 0.20. Run a vec-side audit to rule out normalization artifacts before reading either result.
+KILLED: loop124 PRED4 tok2-specificity part, as conceded.
+KILL: The predictions rest on loop124's summary numbers, which I cannot verify. If the cluster and non-cluster rows were selected post hoc, the census could show sharing that is an artifact of selection.
+FALSIFIER: The loop125 result is invalid if any row's h14-vs-f14 cosine changes by more than 0.05 when the gain scaling is removed, or if a random-head control (a bin not in the cluster) shows mean cos above 0.30 against h14. Either outcome would mean the similarity reflects normalization or shared vector geometry rather than a head-level sharing effect.
