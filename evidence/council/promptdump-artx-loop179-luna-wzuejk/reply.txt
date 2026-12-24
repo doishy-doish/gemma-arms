@@ -1,0 +1,11 @@
+MODEL: DEAD
+PRED1: NO + 0.50
+PRED2: NO + 0.50
+PRED3: NO + 0.50
+PRED4: NO + 0.50
+BUILD: Loop181: offline, compute the requested row-half sibling-mean cosine scores directly for q0, k0, v0, and out0. Use identical sibling pairing and normalization for both halves; report each pair of means, difference, and sample count. Make no directional call without the measurements.
+KILLED: PRED1, PRED4
+KILL: No Loop180 measurements or validated mapping from earlier loop outcomes to row-half splits; directional guesses are unsupported.
+FALSIFIER: Any prediction is falsified if the measured difference has the opposite sign under the specified pairing and normalization.
+739. COUNT739
+PASSBAR
