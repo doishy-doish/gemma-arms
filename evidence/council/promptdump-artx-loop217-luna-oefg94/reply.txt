@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: NO + 50%
+PRED2: NO + 50%
+PRED3: NO + 50%
+PRED4: NO + 50%
+BUILD: Loop219: validate row indices and metric definitions; calculate per-row norms, centered and raw sib statistics on the specified blocks; report each comparison with reproducible inputs and uncertainty. No inference without the underlying data.
+KILLED: centering-help thread; all modal centered-minimum pair claims
+KILL: No data or operational definitions were supplied, so these are uninformed guesses, not evidence-based predictions.
+FALSIFIER: Reproducible calculations from the specified rows and metric definitions that establish the outcomes would falsify these guesses.
