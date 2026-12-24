@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.35
+PRED2: YES, 0.50
+PRED3: NO, 0.60
+PRED4: YES, 0.60
+BUILD: Per-pair row-map diff. For each of the 3 cluster pairs (h14-f14, f14-e14, and the third) and the 5 non-cluster h14 pairs, compute the 16-row cosine vector and label each row clone (cos>=0.80), separate (cos<0.50), or mid. Report the clone-row set per pair, its Jaccard overlap with {0,1,2,3,12}, and the minimum-cos row. Decisive thresholds: PRED1 holds only if every cluster pair has a clone set containing {0,1,2,3,12} with no digit-row clones. Build a null by shuffling row labels within each token pair 1000 times and take the 95th-percentile cos per row. A row counts as shared only if its observed cos exceeds that null, so a 0.80 cutoff is not applied blindly.
+KILLED: Whole-head (all-row) sharing claims, conceded dead by the chair in loop125. I have not verified this concession against any data.
+KILL: I cannot see the hybrid38 dumps or the loop124/125 outputs. Every "truth" value and the row-selective result are taken from the prompt, not from data I checked. The probabilities are uninformed priors, not evidence-based forecasts, so the predictions should not be treated as findings.
+FALSIFIER: Any of the following would kill the row-selective hypothesis. The cluster pairs show clone rows that differ from {0,1,2,3,12} by more than one row. Any digit row (4 to 11) reaches cos>=0.50 on any cluster pair in the rerun. The null shuffle's 95th-percentile cos is at or above 0.80 for rows 0 to 3 or 12. Or tok11 is not the minimum row in f14-e14.
