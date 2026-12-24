@@ -1,0 +1,9 @@
+MODEL: DEAD  
+PRED1: h11 N, h12 N, h13 Y, h14 Y, f14 Y, e11 N, e13 N, e14 Y  
+PRED2: **gateL0aMaxDev ≤ 0.30 → alive; > 0.30 → dead** (applies to all bins)  
+PRED3: **band 16‑30 (~62 % probability)** for FR col1 at W9 in e14  
+PRED4: **band > 4.0 (~78 % probability)** for e13 TF col0 bits at W10  
+BUILD: The **gate‑tail deviation** (gateL0aMaxDev) measures how far the ignition‑step pulse deviates from the expected tail shape. When the deviation stays below a tight bound (≈0.30), the downstream width can preserve enough teacher‑forced signal to remain alive; any larger deviation indicates an early collapse of the tail, causing the block to die. This property directly probes the dynamics of the ignition‑step ordering rather than static weight‑tail statistics, making it a functional indicator of plateau versus collapse.  
+KILLED: loop32‑setter claims, W7‑candidate (seed‑sibling extrapolation)  
+KILL: The seed‑sibling extrapolation assumes linear scaling of width‑wise survival, which fails when gate‑tail deviation spikes.  
+FALSIFIER: If a bin with gateL0aMaxDev ≤ 0.30 nonetheless collapses (W8‑alive = N), the rule is falsified; the kill condition is any observed dead bin where gateL0aMaxDev ≤ 0.30.  
