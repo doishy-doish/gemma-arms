@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: NO + 0.00
+PRED2: NO + 0.00
+PRED3: NO + 0.00
+PRED4: NO + 0.00
+BUILD: NONE
+KILLED: NONE
+KILL: Insufficient data to evaluate any of the specified predictions.
+FALSIFIER: Without the underlying data for loops 211‑213 and the referenced rows, no falsification condition can be defined.
