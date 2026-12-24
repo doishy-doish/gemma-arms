@@ -1,0 +1,9 @@
+MODEL: gpt-oss 120B
+PRED1: YES 0.72
+PRED2: NO 0.65
+PRED3: YES 0.81
+PRED4: YES 0.78
+BUILD: Deploy loop132 lever to conduct a strong non‑sibling pair audit. Compute pairwise cosine similarity for all non‑sibling same‑iti vectors; flag any pair exceeding 0.45 as potential cross‑iti escape. Simultaneously, threshold sibling same‑iti cosines at >0.10 to confirm robust sibling sharing. Use the 0.14‑0.68 sibling donor‑vec window as a lower bound for further validation. This dual‑threshold check isolates anomalous non‑sibling pairings while confirming sibling coherence.
+KILLED: loop130 PRED1 vec‑clone part conceded dead (chair YES dead)
+KILL: The weakest point is the limited sample size of sibling donor‑vecs, which may inflate observed cosine ranges and obscure true escape signals.
+FALSIFIER: If subsequent analysis shows sibling same‑iti mean ≤ non‑sibling same‑iti mean, or any non‑sibling same‑iti cosine exceeds 0.50, the current predictions are falsified.
