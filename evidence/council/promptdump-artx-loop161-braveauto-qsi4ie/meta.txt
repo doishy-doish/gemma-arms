@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop161-braveauto-qsi4ie.md
+prompt_bytes=1278
+reply_bytes=2582
+stream_urls=
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/run_tool,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,tool_use,augment_with_web_serp,usage
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop161 HALT-R, flip round). Loop160 truth: yn0 sibling .4012. Loop161 truth: gate0 sibling .2491 > hid0 .1516 > up0 .1337; h11-e11 healthy in gate (.2093), killed at SiLU product (.0315). Loop162: factor-interaction audit (offline on gate0/up0 dumps + replica), hybrid46 will emit wdown0. Reply ONLY in the format at the end. === TASK === PRED1: sibling mean cos(gate0) over saturated units (|gate|>=3 in either sibling) < sibling mean over unsaturated units? YES/NO (+ probability). PRED2: h11-e11 has highest gate sign-disagreement rate among the 5 sibling pairs? YES/NO (+ probability). PRED3:","is_navigational":false},"web":{"type":"search","results":[{"title":"test: #269's council, flow and gate items (1 of 2) by dimonb · Pull Request #339 · dimonb/skills · GitHub","url":"https://github.com/dimonb/skills/pull/339","description":"","snippet":"relaunch's keeper_await_reap ceiling was hardco
