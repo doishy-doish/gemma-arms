@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop175-braveauto-xs27r2.md
+prompt_bytes=1024
+reply_bytes=51
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop175 HALT-R, flip round). Loop174 truth: YESx4. Loop175 truth: YES/NO/YES/NO (centered Wdown1 tilt diff .2868 ~2x block0; alignment diffuse, top17 share 40%; aligned-vs-norm measures independent rho .066). Loop176: gain-vector geometry offline (hdr gain[64], never censused). Reply ONLY in the format at the end. === TASK === PRED1: sibMean cos(gain) - nonsibMean cos(gain) >= 0.20? YES/NO (+ probability). PRED2: sibMean cos(gain) > .2867? YES/NO (+ probability). PRED3: h11-e11 cos(gain) is sibMin pair? YES/NO (+ probability). PRED4: negative gain entries across all 8 bins == 0? YES/NO (+ probability). BUILD: loop177 lever","is_navigational":false},"web":{"type":"search","results":[{"title":"Derive the sweep pass bar per example from a measured control arm (#1315) by bedaHovorka · Pull Request #1428 · bedaHovorka/interlockSim · GitHub","url":"https://github.com/bedaHovorka/interlockSim/p
