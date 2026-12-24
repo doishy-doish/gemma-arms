@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.30
+PRED2: NO, 0.35
+PRED3: NO, 0.30
+PRED4: NO, 0.30
+BUILD: Head-site dump audit with full-argmax replica. For each of the 14 arms x 60 rows, dump pre-head logits for tok4 and its top competitor, rowNew rms, and gap, using the trainer's own renormalization of patched xn2. Predict flip iff gap < 0, then score against actual flip labels per arm. Decisive metrics: overall agreement (threshold 85%), per-arm predicted flip counts vs actual (da 59, db 47, dc 51), and the sign of the residual median (threshold ±3). Also report how many rows change sign between the renormalized and unrenormalized gap, to isolate the effect of renormalization.
+KILLED: Loop72 PRED1, PRED2, and PRED3 YES claims (conceded dead by chair).
+KILL: The renorm replica is unverified, and I cannot check the loop data, so these probabilities are judgment calls. The constant 60-flip output across all arms may be a pipeline bug rather than a model property, which would make the baseline itself suspect.
+FALSIFIER: The renorm model is dead if agreement stays below 85% across the 840 rows, or if predicted counts fail to preserve the actual dose ordering (da > dc > db) in the 14 arms. It is also dead if the gap sign disagrees with actual flips on more than 15% of rows in any single arm, or if renormalization changes no gap signs at all.
