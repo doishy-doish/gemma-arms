@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: NO + 0.97
+PRED2: NO + 0.62
+PRED3: NO + 0.94
+PRED4: YES + 0.78
+BUILD: Capture next-row activations at carryIn and digit slots, then donor-patch block rows between matched examples. Decisive cell: W6 block1-out, last-column carryIn slot; metric: held-out carry-out accuracy and donor-patch effect on the predicted carry-out. Compare against sham patches and the row-start baseline.
+KILLED: Nearest-centroid carry-out decoding at last-column trace-row-start positions; early-column centroid success does not rescue it.
+KILL: Linear probing may recover signal that centroids miss, but the small sample and weak row-start carry-IN make high accuracy uncertain.
+FALSIFIER: Any LOO probe reaching ≥45/60 on W6 e14 last-column block1-out falsifies PRED3; for PRED1/PRED2, all three named bins must reach ≥45/60 on the respective word.
