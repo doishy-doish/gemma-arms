@@ -1,0 +1,9 @@
+MODEL: gpt-oss 120B
+PRED1: NO (0 %)
+PRED2: NO (0 %)
+PRED3: NO (0 %)
+PRED4: NO (0 %)
+BUILD: No further instrumentation can be reliably designed without concrete per‑row data; any loop68 lever would require exact‑RMS trainer rankings, source‑audit traces, or a causal‑set intersection metric—none of which are available from the provided summary. Consequently, a deterministic build cannot be specified within the 600‑character limit.
+KILLED: NONE
+KILL: Insufficient row‑level evidence to confirm any of the asserted set equalities or neuron inclusion thresholds.
+FALSIFIER: Any future observation where ≥ 25 of the 33 f14 non‑flip rows show trainer neg‑top2 matching the offline neg‑top2 set would falsify PRED1’s “NO” claim; similarly, ≥ 30 rows including neuron 47 in trainer overall‑top2 would falsify PRED2, ≥ 25 rows with possign modal 167 would falsify PRED3, and ≤ 5 rows where trainer neg‑arm dropped set equals overall‑arm dropped set would falsify PRED4.
