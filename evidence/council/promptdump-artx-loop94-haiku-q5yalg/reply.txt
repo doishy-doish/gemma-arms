@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: YES, 0.55 (unmeasured prior; the loop94 finding that the mlp sub-block is exonerated leaves attention as the likely carrier of the rotation)
+PRED2: NO, 0.50 (no norm data for attention displacement; the mlp displacement was 1.90, so 3.0 is an arbitrary threshold)
+PRED3: YES, 0.55 (unmeasured prior; if attention aligns with D_xn2, its cosine with the near-orthogonal D_x1r should be low)
+PRED4: NO, 0.50 (no information about g_f14; this is close to a coin flip)
+BUILD: Pull the hybrid38 attn1 rows for the 8 bins. For each bin, compute delta_attn = attn1(post-block0 state + D) minus attn1(pre-block0 state), then report cos and norm of delta_attn against D_xn2, D_x1r, and g_f14. Next, check whether the x1r displacement decomposes as delta_attn plus an intervening-norm term. Report the residual norm of that decomposition and the fraction of x1r displacement norm it explains. Decisive thresholds: attention explains the rotation if cos(delta_attn, D_xn2) > 0.8 in at least 6 of 8 bins and the residual is under 20% of the x1r displacement norm.
+KILLED: Chair PRED2 YES and chair PRED3 YES, as stated in the brief. I have not verified them.
+KILL: I have no access to the loop93/94 measurements, the hybrid38 dumps, or the 8-bin attention data, so these predictions rest only on the premises you gave me. The weakest point is that the cosine and norm claims are unmeasured, and PRED4 has no supporting premise at all.
+FALSIFIER: PRED1 is falsified if cos(delta_attn, D_xn2) is at or below 0.5 in a majority of the 8 bins. PRED2 is falsified if median ||delta_attn|| is at or below 3.0. PRED3 is falsified if median cos(delta_attn, D_x1r) is at or above 0.3. PRED4 is falsified if median cos(delta_attn, g_f14) is at or below 0.3. If the residual from the attention-plus-norm decomposition exceeds 30% of the x1r displacement norm, the attention-sub-block explanation fails for every bin.
