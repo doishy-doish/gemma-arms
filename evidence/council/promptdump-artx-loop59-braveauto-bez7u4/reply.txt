@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: NO + 0.50 (no grounding data available)
+PRED2: NO + 0.50 (no grounding data available)
+PRED3: NO + 0.50 (no grounding data available)
+PRED4: NO + 0.50 (no grounding data available)
+BUILD: No instrument can be proposed without access to the loop59 row-dump data (transplanted xn2, recipient x1, donor mlpout, recipient mlpout, head rows tokens 2/3/4, final rms gain). The offline projection audit requires the actual binned vectors to compute token4-minus-donor projections onto head directions. Without the data, no decisive cell/metric/threshold can be specified.
+KILLED: All four predictions are ungrounded; the magnitude account (already dead per loop58) and the chair PRED1 YES concession carry forward. No new kill is possible without data.
+KILL: The entire prediction set is vacuous — no seat can adjudicate a row-dump audit it has not received. The loop59 banked bins are not in this seat's context.
+FALSIFIER: If the loop59 row-dump is provided and any prediction deviates from the measured value by more than the stated probability band, that prediction is falsified. Absent data, no falsification is possible; the seat is inert.
