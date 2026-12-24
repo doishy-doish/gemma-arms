@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: NO + 55%
+PRED2: NO + 55%
+PRED3: YES + 55%
+PRED4: YES + 65%
+BUILD: Per item, record unit-level signed products for each damaged unit and xin cosine for u135-negative/positive items. Compare within-item drivers across pairs; report prevalence and bootstrap intervals. Treat a majority claim as supported only if the lower 95% interval exceeds 0.5; test cosine ordering with a permutation test.
+KILLED: Cross-pair prevalence extrapolation; u135-neg prevalence as a general predictor.
+KILL: No loop150 dump measurements are provided, so these are weak priors, not data-grounded predictions.
+FALSIFIER: Any prediction is falsified if its corresponding measured condition falls on the opposite side of the stated majority, mean-ordering, or Jaccard threshold.
