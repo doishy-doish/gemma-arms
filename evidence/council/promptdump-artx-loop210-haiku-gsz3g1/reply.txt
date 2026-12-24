@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.65 (prior only; I have no access to the gate1 dumps, and the loop210 gate1 diff of -0.0095 suggests small effects)
+PRED2: NO, 0.70 (prior only; the loop210 modal-pair claim is one I can't verify, so I'm not carrying it forward)
+PRED3: NO, 0.65 (prior only; no measured values for up0w rows118-138 were provided)
+PRED4: NO, 0.70 (prior only; the loop210 up0w centered value (-0.0765) sitting below raw (0.9173) points toward centering lowering the mean, but I haven't checked this)
+BUILD: Compute each per-row-norm centered and raw statistic on the banked o9 dumps, for the exact row ranges in PRED1-4, with no reuse of earlier pair selections. Report each sibling-minus-nonsibling diff, sibMin pair, and sibMean with its row count and seed. Then run the same calculation on a random shuffle of sibling labels within each row. Any range whose observed diff does not exceed its shuffled-null 95th percentile gets marked as not established.
+KILLED: NONE (I can't verify any loop209 or loop210 claim from here, so I'm not conceding anything on the basis of this thread alone.)
+KILL: All four predictions are priors, not measurements. I haven't seen the o9 dumps, and I haven't run any computation, so the probabilities reflect only the sign of the loop210 numbers you provided.
+FALSIFIER: If the offline centered computation on the banked o9 dumps shows PRED1 or PRED3 diffs at or above 0.10 with a shuffle-null p below 0.05, or PRED4 centered sibMean at or above raw sibMean over rows140-150, then the NO calls are wrong and this reply should be discarded. A PRED2 result of h13-e13 as the centered sibMin pair on rows52-72 would also falsify the NO call.
