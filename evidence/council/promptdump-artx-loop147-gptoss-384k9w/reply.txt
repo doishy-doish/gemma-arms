@@ -1,0 +1,9 @@
+MODEL: gpt-oss 120B
+PRED1: NO + 0.15
+PRED2: NO + 0.10
+PRED3: NO + 0.12
+PRED4: NO + 0.20
+BUILD: Design a loop149 audit that probes each hidden unit’s contribution to damaged versus repaired item classifications. For each unit, compute the differential activation (damage‑minus‑repair) across a balanced sample, then rank units by absolute negative contribution. Select the top‑k units whose aggregate negative mass exceeds 40% of total negative mass as the decisive metric; if none reach this threshold, flag the loop as diffuse‑damage dominant. Limit the audit to 600 characters total.
+KILLED: NONE
+KILL: The weakest point is the reliance on sparse negative mass estimates without cross‑validation, which may overlook distributed damage patterns.
+FALSIFIER: If a subsequent loop demonstrates that any single unit accounts for ≥20% of negative mass on item iti56, the current audit’s aggregate‑mass threshold is falsified.
