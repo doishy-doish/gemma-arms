@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.25. I haven't seen the loop48 or loop49 data, so this rests on the post-block1 numbers you gave (17/25/17), not on any measurement of the new x1-stage patch.
+PRED2: NO, 0.30. A median dlogitD above +2 in all three plateaus would need a stronger effect than the post-block1 medians (+4.31/+1.03/+3.95) already show for one of them.
+PRED3: NO, 0.35. The bar is strictly above 30/60, and the post-block1 x4 f14 value is exactly 30, so this needs a small gain at a single cell.
+PRED4: YES, 0.70. Random-direction controls usually stay low, though the 15/60 ceiling is tight enough to fail if the random direction happens to align with the carry axis.
+BUILD: Patch block1's col6 attention output (pre-MLP, not the residual) with donor col6 attention output in e14, f14, and h13, using the donor col5 x1-row direction. Decisive metric: donor carryOut5 token flip rate per plateau, with a pass at 30/60 or higher in all three, plus median dlogitD above +2. Controls: a norm-matched random direction at the same site, and an x4 variant. Report the same cells for the MLP-stage patch so the two sites can be compared directly.
+KILLED: NONE. The loop48 concessions are your call to record; I haven't verified them.
+KILL: The weakest point is that every number here is from your summary, and PRED1-3 are priors I set without the data. If loop49's x1 result is already in, these probabilities should be replaced by it.
+FALSIFIER: Any plateau where the donor-direction x1 flip rate is within 5 of the random-direction control, or where the donor carryOut5 token flips at a rate that doesn't rise with patch scale, means the x1 effect isn't carry-specific and PRED1-3 fail regardless of the plateau-level numbers.
