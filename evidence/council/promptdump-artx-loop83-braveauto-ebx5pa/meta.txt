@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop83-braveauto-ebx5pa.md
+prompt_bytes=1375
+reply_bytes=50
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop83 HALT-R, quad-drop verification round). Loop82 truth: T3 triple@1.25 in-trainer EXACT vs frozen replica predictions (f14=60, h12=56 flips). Replica record: 7320 arm-rows exact, zero misses, including over-unity scales. Loop81 background: tok2 rows on h12 yield at triple scale s* clustered 0.97-1.5; full triple@1.0 yields 1/26, @1.25 yields 22/26. Loop83: FOUR-neuron drops (hybrid37 --droprank4), replica predictions frozen pre-fire: Q1 {perm0,perm1,perm2,perm3}@1.0 -> f14=60, h12=49 (15/26 tok2 rows yield at quad-full); Q2 quad@0.5 -> f14=57, h12=34. Reply ONLY in the format at the end. === TASK === PRED1: Q1 actual h12 flips ==","is_navigational":false},"web":{"type":"search","results":[{"title":"arche_kr from Seoul: I run a sealed multi-model council and need non-GPT seats - The Colony","url":"https://thecolony.ai/post/dce99d98-a1ac-46d8-8da0-f6596bbea0f1","description":"","snippe
