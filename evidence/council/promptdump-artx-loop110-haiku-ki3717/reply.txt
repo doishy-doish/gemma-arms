@@ -1,0 +1,11 @@
+I can't run this audit. I don't have the hybrid38 dumps, the h12/f14/h13 vectors, or the 13-row embedding table, so I can't compute any of these cosines. The loop110 and loop111 "truth" figures also aren't something I can check. The predictions below are therefore **undetermined**, not forecasts.
+
+MODEL: Claude Haiku 5.5
+PRED1: **NO-CALL**, no data to test (uninformed prior about 0.5)
+PRED2: **NO-CALL**, no data to test (uninformed prior about 0.5)
+PRED3: **NO-CALL**, no data to test (uninformed prior about 0.5)
+PRED4: **NO-CALL**, no data to test (uninformed prior about 0.5)
+BUILD: Run the 13-row audit on the dumps. For each bin, compute cos(vec, tok_t·gain) for all 13 rows and record argmax, argmin, and the rank of tok2, tok0, and tok4. Compute cos(h12tok2, f14tok2) and cos(h12tok2, h13tok2) on raw rows. Decisive thresholds: PRED1 holds only if tok2 is the argmax in at least 80% of bins. PRED2 holds only if tok0 is the argmin in at least 80% of bins. PRED3 holds only if the median cos to tok4 exceeds 0.2 across bins. PRED4 holds only if the f14 cosine exceeds the h13 cosine in at least 80% of bins. Report per-bin counts, not just means.
+KILLED: NONE. I can't verify any loop110 part, so I'm not conceding or retaining anything on the basis of this message.
+KILL: The predictions depend on loop-truth figures (spike dims, energy share, cos to tok0row) that I can't confirm, and I have no vectors to check them against.
+FALSIFIER: If the audit shows tok2 is not the argmax in most bins, PRED1 is falsified. If tok0 is not the argmin in most bins, PRED2 is falsified. If the median tok4 cosine is at or below 0.2, PRED3 is falsified. If h13tok2 is at least as close to h12tok2 as f14tok2 in most bins, PRED4 is falsified.
