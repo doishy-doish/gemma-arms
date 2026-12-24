@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop137-braveauto-7w779m.md
+prompt_bytes=1204
+reply_bytes=421
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop137 HALT-R, flip round). Loop136 truth: raw shared min .694, digit max .70, non-sibling max .28. Loop137 truth: gain net-dilutes sharing (mean shared diff -.014, digit -.033); tok0 lift only on h14 pairs. Loop138 (offline, hybrid38 dumps): raw-head replica — sibling escapes recomputed with ungained head rows (rms norm only). Reply ONLY in the format at the end. === TASK === PRED1: iti0_h11 under e11 raw head argmax==tok2? YES/NO (+ probability). PRED2: iti0_h14 under f14 raw head argmax==tok2? YES/NO (+ probability). PRED3: iti2_h13 under e13 raw head argmax==tok3? YES/NO (+","is_navigational":false},"web":{"type":"search","results":[{"title":"perf(council): host-side seat assembly — orchestrator passes refs, harness attaches responses by Jiajun0413 · Pull Request #1517 · alvinunreal/oh-my-opencode-slim · GitHub","url":"https://github.com/alvinunreal/oh-my-opencode-slim/pull/1517","d

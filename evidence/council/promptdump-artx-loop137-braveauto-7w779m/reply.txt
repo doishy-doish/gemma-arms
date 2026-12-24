@@ -1,0 +1,2 @@
+I can't answer this. The query references internal research-loop data (loop136–138, hybrid38 dumps, specific head/iteration/token indices like iti0_h11, e11, f14, e13) that I have no access to and no web source confirms. I won't fabricate probabilities or predictions for model-head argmax behavior I can't verify.
+If you can share the actual measurement data or point me to a public source, I'm happy to help analyze it.
