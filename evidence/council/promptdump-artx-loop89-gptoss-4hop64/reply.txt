@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: NO 0.12
+PRED2: NO 0.08
+PRED3: NO 0.05
+PRED4: NO 0.10
+BUILD: No further instrument can be built without additional empirical data on the h12 projection distributions and their relationship to margins and h13. A viable next step would be to collect the full 60‑row projection vectors for h12, compute exact means and Spearman correlations, and then design a “displacement‑origin audit” that flags rows whose projection exceeds the median by > 1.0 SD. This audit would define a geometric boundary (e.g., convex hull) around the 26‑row “winner” subset and test whether new rows fall inside, providing a quantitative decision rule for loop‑91 lever activation. (≈560 chars)
+KILLED: NONE
+KILL: Insufficient projection data prevents reliable prediction of mean gains and correlation thresholds. (≈120 chars)
+FALSIFIER: If the calculated h12 mean projection across all 60 rows is ≤ +1.5, or if any of the four stated conditions fall below their respective thresholds, the loop‑91 lever should be disabled. (≈190 chars)
