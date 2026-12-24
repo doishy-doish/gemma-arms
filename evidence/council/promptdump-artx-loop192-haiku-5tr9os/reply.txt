@@ -1,0 +1,13 @@
+**I can't produce these predictions because I have no access to the "banked o9 dumps" or the loop192 results.** Nothing in this conversation or my tools contains those row or column means, so any YES/NO call with a probability would be invented. I won't present guesses as measured outcomes.
+
+Filled in honestly, the format reads:
+
+MODEL: DEAD (no dump data available to evaluate)
+PRED1: UNDETERMINED, no probability assigned (sibMean rows128-147 vs rows107-127 requires the up1w dump)
+PRED2: UNDETERMINED, no probability assigned (sibMean rows43-63 vs rows128-148 requires the gate1 dump)
+PRED3: UNDETERMINED, no probability assigned (sibMean cols16-31 vs cols32-47 requires the up1w mid-column dump)
+PRED4: UNDETERMINED, no probability assigned (sibMean rows22-42 vs rows85-106 requires the up0w dump)
+BUILD: Paste the raw o9 dump files or their per-row and per-column means for up1w, gate1, and up0w. With those, each of the four comparisons is a direct calculation, and I can check the loop192 results (such as the E6 .0403 vs E5 .0085 comparison) against the same data before building on them.
+KILLED: NONE (loop192 chair 3/4 cannot be verified from here)
+KILL: The loop192 "truth" values and the loop193 predictions both rest on dumps I cannot see, so the chain of conclusions has no checkable base.
+FALSIFIER: If the pasted dumps show that any of the four sibMean comparisons reverses the direction stated in the prompt, or if the loop192 values (E6 .0403, E2 .0616, E4 .0102, colQ1 diff .0501) do not match the dump-derived figures, the loop192 record should be treated as unreliable and the loop194 build paused until it is recomputed.
