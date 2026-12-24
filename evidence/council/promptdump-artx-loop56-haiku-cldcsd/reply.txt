@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.35
+PRED2: NO, 0.30
+PRED3: YES, 0.55
+PRED4: NO, 0.30
+BUILD: Per-component decomposition of the patched col6 residual for the 33 f14 non-flips (and matched flips). Dump the donor x1 row (col5) and donor mlpout row, project each onto unembed(token4) minus unembed(donor token), and split the total into per-head and per-MLP-neuron contributions. Decisive metric: the share of the token4-vs-donor logit gap carried by the donor mlpout term. If that share is at least 0.7 and the winner stays token 4 in at least 60% of non-flips, the attractor lives in the mlpout direction. If it falls below 0.4, x1 is absorbing the attractor.
+KILLED: NONE
+KILL: I have no access to loop54–56 raw data, so the 33/27 split, the +1.97 median margin, and the +4.51 full-hid median are taken from the chair's brief, not checked. The probabilities are priors, not computed results. Sixty samples is a small base, and adding a full x1 row can shift the residual norm nonlinearly, so a linear read of the decomposition may not hold.
+FALSIFIER: PRED3 is void if fewer than 10 f14 non-flips remain after the transplant, since the condition then cannot be evaluated. If f14 flips reach 35 or more while token 4 still wins at least 60% of the remaining non-flips, the donor-x1 "out of the token-4 region" account is wrong and the attractor is in the mlpout direction. If the donor mlpout share of the gap is below 0.4 in the BUILD decomposition, the mlpout-direction account is dead and the attractor is carried by x1.
