@@ -1,0 +1,9 @@
+MODEL: gpt-oss 120B
+PRED1: NO 0.78
+PRED2: NO 0.71
+PRED3: NO 0.84
+PRED4: YES 0.66
+BUILD: Deploy a synchronized loop204 lever that monitors real‑time per‑row normalization across gate and up‑segment intervals, dynamically adjusting the centered sib‑pair thresholds to maintain alignment with h14‑f14 minima while preserving upstream/downstream balance. The lever will log deviations, trigger auto‑recalibration when drift exceeds 0.08, and report status to the central control console. (589 chars)
+KILLED: NONE
+KILL: The weakest point is the reliance on a single normalization model for all segments, which can be thrown off by outlier rows causing cascade errors in centering. (173 chars)
+FALSIFIER: If any segment’s per‑row‑norm deviates from its expected centered sib‑Min/Mean by more than 0.12 across three consecutive intervals, the lever’s corrective logic fails, breaking the alignment chain and invalidating predictions. (211 chars)
