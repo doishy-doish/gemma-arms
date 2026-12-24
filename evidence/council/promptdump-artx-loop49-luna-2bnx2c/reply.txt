@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: NO + 0.82
+PRED2: NO + 0.76
+PRED3: NO + 0.64
+PRED4: YES + 0.80
+BUILD: Loop50: matched donor patches at block1 x1 and post-MLP, with x1/x4 scales and random-u x4 control. Per plateau cell, record donor-token flip count (/60) and median dlogitD. Decisive: post-MLP median falls ≥2 logits and flips fall ≥10/60 versus x1; otherwise the MLP-erasure account is weakened.
+KILLED: Loop48 pre-block1 carry injection as an effective lever; block1-amplifies; chair PRED1–3 YES claims.
+KILL: The x1-stage effect may depend on direction quality and donor alignment, not simply where the injection enters block1.
+FALSIFIER: Reverse PRED1 if x1 flips reach ≥30/60 in every plateau cell; reverse PRED2 if median dlogitD exceeds +2 in every cell; reverse PRED3 if f14 x4 exceeds 30/60; reverse PRED4 if any random-u cell reaches 15/60.
