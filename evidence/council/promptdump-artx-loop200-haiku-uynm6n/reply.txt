@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.50 (uninformed prior; I have no access to the o9 dumps or the loop200 sibMin values)
+PRED2: NO, 0.50 (uninformed prior; no dump data available to me)
+PRED3: NO, 0.50 (uninformed prior; no sib-nonsib diff values available to me)
+PRED4: NO, 0.50 (uninformed prior; no dump data available to me)
+BUILD: Recompute per-row L2-normalized embeddings, center each row, then for every E-index pair compute the minimum sibling distance and the sibling-minus-nonsibling mean difference. Run each layer and gate separately, with raw and per-row-norm variants side by side, and report the sibMin ranking and the diff for E5 and E6 with a fixed seed. Check that the raw baseline reproduces loop200's reported values before reading any new result.
+KILLED: NONE
+KILL: The predictions are not grounded in data. I cannot see the banked dumps, so every probability above is a placeholder at 0.50, not a forecast.
+FALSIFIER: If the offline recomputation of the BUILD instrument on the banked o9 dumps gives a different YES/NO for any of PRED1 to PRED4 than the stated answer, the stated answer is wrong. If the raw baseline fails to reproduce loop200's reported values (h14-e14/h14-f14 rotation, 0.1385 vs 0.9315), the pipeline is broken and no prediction from it should be trusted.
