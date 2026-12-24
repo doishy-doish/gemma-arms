@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: **YES, 0.60** (perm0=47 alone flips 33/60, so adding perm2 more likely clears 50 than not)
+PRED2: **NO, 0.35** (perm1 alone flips only 27/60, and perm2's NF-row identity is unmeasured)
+PRED3: **YES, 0.55** (perm2 alone is untested, and perm1 alone reached only 27/60)
+PRED4: **YES, 0.55** (qa contains the strongest single drop, perm0, so it should beat qb by more than 5)
+BUILD: Measure perm[2] first. Run perm2-alone and perm2-removed-from-pair (qa minus perm2, qb minus perm2) on the NF rows and report the NF-row identity count for each arm. Decisive metric: f14 flip count, with a 5-flip margin required for a difference. Thresholds: qa ≥50/60 and qb ≤35/60 would support the perm0 dominance reading; if qc ≥36/60, perm2 is a standalone driver and pair-necessity is not the right lever.
+KILLED: Loop69 PRED1 and PRED4 YES (chair), as conceded in the brief.
+KILL: These are guesses, not measurements. I have no data on perm[2] or on how f14 flips are counted, and the probabilities rest only on the single-drop numbers you gave. Treat them as priors.
+FALSIFIER: Any of these would falsify the predictions: qa flips below 50/60 while perm0 alone flips 33/60; qc flips above 35/60, which would mean perm2 alone drives f14; or qa minus qb of 5 or less. Any perm2 NF-row identity result that contradicts the perm0-dominance reading also counts against PRED1 and PRED4.
