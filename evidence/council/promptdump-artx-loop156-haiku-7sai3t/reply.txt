@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO (0.50). I have no access to the loop155-157 dumps or the sibling cosines, so this is a coin flip. The stated b0out mean (.2605) being below pa0 (.4088) is weak evidence, since mlp0out is a difference of two cosines, not a cosine of a sum.
+PRED2: NO (0.50). I cannot compare sibling and non-sibling means without the data.
+PRED3: NO (0.20). The loop156 note says the sibMin for b0out sits at h11-e11, but nothing I have shows that carries over to mlp0out.
+PRED4: NO (0.50). I have no basis for placing the sibling mean relative to 0.20.
+BUILD: Compute mlp0out = b0out - pa0 per sibling pair from the banked dumps, then report sibling mean, non-sibling mean, the argmin pair, and the fraction of sibling pairs below 0.20. Use the same pairing and seed as loop156 so the results are comparable. Also run a hid0 census and an interference-angle audit on the same pairs, and compare which one explains the h11-e11 anomaly. Decisive thresholds: sibling mean below .4088 and below .20, and whether h11-e11 is the argmin.
+KILLED: NONE
+KILL: These predictions are guesses, not derived results. I have not seen the banked dumps or the loop155-156 outputs, so the probabilities encode no information about the actual cosines. The chair's loop156 PRED4 miss should be treated as a sign the priors are unreliable.
+FALSIFIER: If the computed sibling mean for mlp0out is at or above .4088, PRED1 is falsified. If it is at or above the non-sibling mean, PRED2 is falsified. If h11-e11 is not the argmin, PRED3 is falsified. If the sibling mean is at or above 0.20, PRED4 is falsified. Any mismatch between my recomputed pa0 and b0out means against the loop155-156 truths invalidates this whole round.
