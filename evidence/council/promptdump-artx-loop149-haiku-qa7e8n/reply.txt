@@ -1,0 +1,11 @@
+I can't make grounded predictions for these items because the loop149 and loop150 results, the u135 and unit5/unit75 data, the h13-e13 and f14-e14 item sets, and the hybrid38 dumps aren't in this conversation. Any YES/NO or probability I gave would be a guess, so I've left them undetermined.
+
+MODEL: Claude Haiku 5.5
+PRED1: **NO DATA** (cannot assess unit5 product sign on f14-e14 damaged items without the item-level values)
+PRED2: **NO DATA** (cannot assess unit75 product sign on h14-f14 damaged items without the item-level values)
+PRED3: **NO DATA** (cannot compare mean xin cosine for u135-neg versus u135-pos items without the xin levels)
+PRED4: **NO DATA** (cannot compute Jaccard of the h14-f14 and f14-e14 top-10 sets without those rankings)
+BUILD: Paste the loop149 item table (item ID, pair, u135 product sign, magnitude, xin cosine) and the loop150 cross-pair unit prevalence counts. With those, I can check each prediction directly. The lever would be a per-item driver test: for the 25/60 h13-e13 u135-negative items, compare xin cosine between negative and positive items, and check whether the negative sign holds on the damaged items of other pairs.
+KILLED: NONE (I can't judge which loop149 parts are dead without the underlying results)
+KILL: The framing relies on loop-numbered results and a "chair" verdict that I can't see or verify, so treating them as established would mean building predictions on unseen evidence.
+FALSIFIER: If the item-level data shows the u135 sign pattern is confined to h13-e13 and the xin cosine means differ by less than their pooled standard error, the pair-private, item-specific explanation holds and the BUILD lever should be dropped. If unit5 or unit75 shows a negative product on a majority of the damaged items in their pairs, the cross-pair prevalence claim is reopened.
