@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: NO + 0.58
+PRED2: NO + 0.70
+PRED3: YES + 0.55
+PRED4: NO + 0.60
+BUILD: Loop118: build a per-head straddle map. For each head, record tok2/tok4 cosine scores and argmax for iti0vec_f14; report the tok4 head-count and margin (top score minus runner-up). Call it broad if tok4 wins ≥6/8 heads with positive margins; otherwise vector-side but head-variable. Add e11-iti2 second-positive rank and {tok2,tok4} subspace-energy share as separate metrics.
+KILLED: PRED2 YES
+KILL: The cross-head census and h13-specific result have no dump evidence here; loop116’s two-head observation may not generalize.
+FALSIFIER: Reverse PRED1 if fewer than 6/8 heads select tok4; reverse PRED3 if h13 selects another token; reverse PRED4 if measured {tok2,tok4} subspace energy exceeds 0.25.
