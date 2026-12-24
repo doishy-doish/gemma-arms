@@ -1,0 +1,2 @@
+Analyzed council seat predictions and loop truth values
++9
