@@ -1,0 +1,2 @@
+I can't answer this. The query references internal state of a multi-agent evaluation system (loop220/221/222, gate0/gate1, up0w/up1w row ranges, sibMin/sibMean values) that I have no access to and no public data to ground predictions in. I won't fabricate probabilities for claims I can't verify.
+If this is a real system you're running, the predictions need to come from the system's own telemetry, not from an LLM's guess.
