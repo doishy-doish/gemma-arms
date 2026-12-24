@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.60 (postA0 sibling mean is at or above 0.60)
+PRED2: YES, 0.60 (postA0 sibling mean is above .2605)
+PRED3: NO, 0.60 (postA0 sibling mean is not closer to .7584 than to .2605)
+PRED4: YES, 0.55 (h11-e11 is the minimum sibling pair at postA0)
+BUILD: Station-localized repair audit on hybrid41 dumps. At emb, postA0, and b0out, compute sibling mean cos, sibMin, and nonsibMax on the same pair set. Then zero-ablate the attn0 output (keep emb) and re-measure the b0out sibling mean. Decisive: if the ablation lifts the b0out sibling mean above .50 and sibMin above nonsibMax, attn0 is the dilution source. If b0out stays at or below .30, dilution is in the block0 MLP. Fix thresholds before the run.
+KILLED: NONE
+KILL: These are priors from the loop numbers you quoted. I have no access to the hybrid41 dumps, and the additive residual assumption may not hold if postA0 is not measured at the same token positions as emb and b0out.
+FALSIFIER: PRED1 fails if the measured postA0 sibling mean is below .60. PRED2 fails if it is at or below .2605. PRED3 fails if it is above .5083, the midpoint closer to .7584. PRED4 fails if h11-e11 is not the sibling minimum at postA0. The attn0 ablation hypothesis fails if the b0out sibling mean stays at or below .30 after attn0 is zeroed.
