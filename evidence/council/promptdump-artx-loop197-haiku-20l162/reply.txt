@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.50. I have no access to the loop197 or loop198 dumps, so this is a coin flip, not an estimate.
+PRED2: NO, 0.50. I cannot verify the raw or centered up0w norm values, so I can't say whether the raw diff exceeds 0.0260.
+PRED3: NO, 0.50. The gate0 E3 sibMean values are not in anything I can see.
+PRED4: NO, 0.50. The up1w E8 values are not in anything I can see.
+BUILD: Pull the banked o9 dumps and recompute, for each of the 8 segments, the raw and centered sibMean and the up0w per-row-norm sib-nonsib diff in both forms. Report each value with its row count and seed. Do not write predictions until the table exists.
+KILLED: NONE. I cannot confirm the "8/8 segments raw>=centered" result from the material provided, so I am not conceding the centering-help hypothesis dead on this basis.
+KILL: The predictions rest on no data I can inspect. The loop196 and loop197 figures are supplied only in your message, and I cannot check them against any dump, so the 0.50 probabilities carry no information.
+FALSIFIER: If the loop198 offline recompute of the banked o9 dumps gives centered sibMeans that match or exceed the raw values for the E5, E3, and E8 segments, and the up0w raw diff is at or below 0.0260, then the NO calls above are wrong. Any mismatch between the recomputed values and the figures quoted in this message also invalidates the loop197 numbers themselves.
