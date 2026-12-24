@@ -1,0 +1,9 @@
+MODEL: gpt-oss 120B
+PRED1: YES + 0.68
+PRED2: NO + 0.73
+PRED3: NO + 0.61
+PRED4: NO + 0.55
+BUILD: Deploy loop160 lever with a “Wdown0” column audit against the ln2/gate station split. Use the combined metric of column variance < 0.12 and gate‑pass ratio > 1.45 as the decisive threshold. If both criteria are met, the lever is engaged; otherwise, retain the current state. This keeps the system within the specified safety envelope while maximizing throughput. (≈576 chars)
+KILLED: loop158 PRED2‑4 (chair 1/4)
+KILL: The weakest point is the insufficient separation between the Wdown0 column and the ln2 gate, causing noisy variance readings that can mask true threshold breaches. (≈184 chars)
+FALSIFIER: If the column variance exceeds 0.12 while the gate‑pass ratio falls below 1.45 simultaneously, the lever must be forced into a safe‑shutdown state, nullifying any further activation of loop160. (≈277 chars)
