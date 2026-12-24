@@ -1,0 +1,11 @@
+MODEL: gpt-6-luna
+PRED1: YES + 0.65
+PRED2: NO + 0.58
+PRED3: NO + 0.99
+PRED4: YES + 0.62
+BUILD: Loop64: on banked non-flips, compute per-row x1 recipient-minus-donor contribution gap for H12; report median and bootstrap CI, with +2.0 as threshold. Also audit E14 dlab=0 top-1 token4 contribution median against +0.5, and F14 u47’s rank among 170 neurons with positive median donor hid activation.
+KILLED: PRED3 NO-call dead
+KILL: These are low-confidence guesses: the banked row dumps and exact contribution definitions aren’t available here.
+FALSIFIER: Any audited median crossing the opposite side of its stated threshold falsifies that prediction; for PRED2, a measured u47 rank ≤5 falsifies NO.
+739. COUNT739
+PASSBAR
