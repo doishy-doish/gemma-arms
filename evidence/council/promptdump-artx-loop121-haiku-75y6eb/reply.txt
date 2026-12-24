@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.5 (uninformed prior; no census data)
+PRED2: NO, 0.5 (uninformed prior; no census data)
+PRED3: NO, 0.5 (uninformed prior; no census data)
+PRED4: NO, 0.5 (uninformed prior; no census data)
+BUILD: Run the loop122 foreign-head census on iti0vec_h12 and iti2vec_h12 over all 7 foreign heads. For each head, record the logit argmax and whether it equals tok2 (iti0) or tok3 (iti2). Mark PRED1/PRED2 YES only if the match count is at least 6/7 (0.857). For PRED3, count foreign tok2 wins for every vec and mark YES at 3 or more. For PRED4, compute the head-wise argmax agreement between iti0vec_h12 and iti2vec_h12 and mark YES below 0.50. Validate on a held-out set of heads before using the result.
+KILLED: NONE (I have not verified the loop121 results, so I am not conceding any part on evidence)
+KILL: I have no access to the loop120/121 results or the hybrid38 dumps, so these answers are priors, not measurements. The NO calls and 0.5 probabilities carry no information about the actual census.
+FALSIFIER: The NO predictions fail if the census shows iti0vec_h12 or iti2vec_h12 matching its target token on at least 6 of 7 foreign heads, any vec winning tok2 on at least 3 foreign heads, or the iti0/iti2 foreign argmax agreement falling below 50%.
