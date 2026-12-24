@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: YES, 0.55. No loop159 hid0 sibling cosines were supplied, so this is a prior, not a measurement.
+PRED2: NO, 0.50. Same caveat: no hid0 values were supplied, so this is close to a coin flip.
+PRED3: NO, 0.15. Being the single minimum among all sibling pairs is a low prior for any specific pair.
+PRED4: YES, 0.40. This is a prior only, since no hid0 cosine distribution was supplied.
+BUILD: Column audit of block0 Wdown0. Compute per-column L2 norms and the sign-split mass of Wdown0 columns, then partition the hidden units into ln2-station and gate-station groups. For each group, compute the sibling mean cos of hid0 and of mlp0out on the same pairs. Decisive metric: the between-station difference in sibling mean cos. Thresholds: a gap above 0.05 with n≥20 pairs per station counts as a split; below 0.02 counts as no split.
+KILLED: loop158 PRED2-4 chair parts (conceded dead, per the chair 1/4 note).
+KILL: The predictions are priors with no loop159 dump data behind them, so they carry no evidence. The PRED1 and PRED2 probabilities are essentially uninformed, and PRED3 rests only on the base rate of a single minimum pair.
+FALSIFIER: If the loop159 hid0 sibling mean cos is reported, PRED1 fails when hid0 ≤ .0980 and PRED2 fails when hid0 ≥ .4088. PRED3 fails if any other pair is lower than h11-e11. PRED4 fails when the hid0 sibling mean is ≤ 0.20. Any station-split gap above 0.05 in the BUILD audit also falsifies the single-pool framing behind these predictions.
