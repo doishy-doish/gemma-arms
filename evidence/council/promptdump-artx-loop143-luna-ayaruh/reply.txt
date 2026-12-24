@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: YES + 68%
+PRED2: YES + 74%
+PRED3: YES + 58%
+PRED4: YES + 76%
+BUILD: Audit all 60 aligned h11-e11 item trajectories: compare hidD−xin on the 18 xin-negative items; report share hidD>x in and median paired delta. Separately report hidD minimum and attn1 negative count. Flag majority only if share >50%; positive floor only if min>0; attn1 threshold is ≤5/60. For non-sibling pooled xin, report the observed minimum and item count.
+KILLED: PRED2 median<mean part conceded dead (chair YES dead)
+KILL: Aggregate hidD strength may not transfer to the xin-negative subset; item-level correlations could reverse that comparison.
+FALSIFIER: Any aligned audit showing hidD>x in on at most half of xin-negative items, hidD minimum ≤0, attn1 has >5 negatives, or pooled non-sibling xin minimum ≥0 falsifies the corresponding prediction.
