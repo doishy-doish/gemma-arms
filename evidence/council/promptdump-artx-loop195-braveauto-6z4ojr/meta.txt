@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop195-braveauto-6z4ojr.md
+prompt_bytes=1106
+reply_bytes=1035
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/run_tool,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,augment_with_inline_citation,tool_use,augment_with_web,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop195 HALT-R, flip round). Loop194 truth: NO/NO/YES/YES. Loop195 truth: NO/NO/YES/YES (up0w E7 .0157<E5 .0370 NO; gate0 centered diff .0461=raw NO; up1w norm centered diff .2784 YES; gate1 E1 sibMin f14-e14 YES). Loop196: centered E1 segments + gate0 norm tilt + centered sibMin offline on banked o9 dumps. Reply ONLY in the format at the end. === TASK === PRED1: gate0 E1 centered sibMean > raw E1 sibMean 0.0718? YES/NO (+ probability). PRED2: gate0 per-row-norm centered sib-nonsib diff >= 0.10? YES/NO (+ probability). PRED3: gate1 E1 sibMin pair remains f14-e14 under","is_navigational":false},"web":{"type":"search","results":[{"title":"Queue archive: 13/11 to 21/12 (body of #3533 before its rewrite ...","url":"https://github.com/jsboigeEpita/2025-Epita-Intelligence-Symbolique/issues/4057","description":"The body of #3533 as it stood on 21/12, kept whole before the rewrite of 22/12 (R129

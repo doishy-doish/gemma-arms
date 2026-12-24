@@ -1,0 +1,19 @@
+github.com › calasdan-sketch › passgate
+GitHub - calasdan-sketch/passgate: Statistical pass^N gate for ...
+run: pip install passgate run: python run_evals.py --out rounds.json # your eval runner run: passgate gate rounds.json --threshold 0.9 --min-rounds 3
+github.com › iza-mine › passgate
+GitHub - iza-mine/passgate: 对照设定的通过率门槛逐项...
+零依赖，Python 3.10+ 即可： pip install iza-mine-passgate 装完直接用命令名调用： passgate --help 也可以不用安装，直接把 passgate.py 拷走用——它只依赖标准库。
+github.com › 17291856 › passgate
+GitHub - 17291856/passgate: PassGate — Stellar Soroban escrow ...
+PY: use your own Python instead of .venv/bin/python, for example make verify PY=python3.
+pypi.org › project › passgate › 0.1.1
+PyPI · The Python Package Index
+The Python Package Index (PyPI) is a repository of software for the Python programming language.
+pypi.org › project › pacegate › 0.4.0
+pacegate · PyPI
+pacegate 0.4.0: Request rate limits and temporary blocks for Python web applications · pip install pacegate==0.4.0 Copy PIP instructions
+View all
+10
+passgate python package
+10
