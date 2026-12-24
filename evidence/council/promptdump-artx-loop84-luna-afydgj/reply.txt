@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: NO + 50%
+PRED2: NO + 50%
+PRED3: NO + 50%
+PRED4: NO + 50%
+BUILD: Loop85: On frozen rows, transplant the tok2 head row between h12 and each of the seven control bins, keeping all other activations fixed. Measure Δ tok2 logit and top-1 token change per row; report paired bootstrap 95% CIs. Treat a consistent h12-specific effect as decisive only if its CI excludes zero and top-1 changes reproduce across splits.
+KILLED: NONE
+KILL: The stated win pattern does not determine any of the four head-geometry measurements; these are ungrounded 50% guesses.
+FALSIFIER: Any verified dump showing one predicted YES/NO is false kills that prediction; the supplied facts alone cannot validate them.
