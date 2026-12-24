@@ -1,0 +1,8 @@
+MODEL: Claude Haiku 5.5
+PRED1: plateau NO (p≈0.35 that all three of e14/f14/h13 reach ≥55/60) / collapse YES (p≈0.55 that all three of e11/e13/h12 stay ≤50/60). These are priors from the trace-fall pattern, since no W6 actdump numbers were provided.
+PRED2: plateau NO (p≈0.30 that e14/f14/h13 reach ≥50/60) / collapse YES (p≈0.70 that e11/e13 stay ≤45/60).
+PRED3: YES (p≈0.60 that the embed-row carry accuracy at W6 last column is ≤45/60 on all 8 bins).
+BUILD: Next instrument after the actdump port: at W7 last column, compare e14 (plateau) against e11 (collapse) using block1-out rows. Report leave-one-out nearest-centroid accuracy against the majority-rate baseline and a shuffled-label control, then run a linear probe on the same rows. Decisive stage is block1-out, since it is the stage the predictions turn on. Add a patching test: copy block1-out from a correctly carrying item into a failing item at the last column, and record whether the carry-out flips.
+KILLED: NONE (no loop37 parts were specified in the input).
+KILL: The predictions are priors, not measurements. The 55/50/45 thresholds are not tied to a known majority rate, and with 60 items per bin the standard error is about ±6 items, so single-bin calls are fragile. Nearest-centroid on 64d rows may underperform a probe even when information is present.
+FALSIFIER: If block1-out LOO accuracy at W6 last column is ≤50/60 for any plateau bin in {e14,f14,h13}, PRED1's plateau call fails. If any collapse bin in {e11,e13,h12} exceeds 50/60 at W6, or any embed bin exceeds 45/60 at W6 last column, PRED1 collapse or PRED3 fails. If the majority rate is itself above 45/60, the thresholds are uninformative and all calls should be voided.
