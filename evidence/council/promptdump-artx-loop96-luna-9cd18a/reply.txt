@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: YES + 0.58
+PRED2: NO + 0.64
+PRED3: YES + 0.68
+PRED4: YES + 0.62
+BUILD: Loop98: decompose donor-row displacement by donor vs recipient population, then compare raw and norm-matched vectors. Report cosine to g_f14 and displacement norm per population; flag donor-specific alignment if cos >0.3 and norm >5, with bootstrap CIs excluding thresholds.
+KILLED: PRED1 YES; PRED2 YES
+KILL: D_xin inherits much of x1r’s change only if the removed attn1 term is not dominant or oppositely directed; current loop96 facts don’t constrain that.
+FALSIFIER: Reject PRED1 if cos(D_xin,D_x1r) ≤0.7; reject PRED2 if ||D_xin|| ≤4. Reject PRED3/PRED4 if donor cosine ≤0.3 or norm ≤5, respectively.
