@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop81-braveauto-m6hspq.md
+prompt_bytes=1384
+reply_bytes=50
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop81 HALT-R, dose-to-yield screen round). Loop80 truth (offline tok2-path audit, 26 h12 rows): single-rank margin reductions — perm1 largest (median 0.643 nats), perm0 0.492, perm2 0.107; full triple T1 median reduction 1.216 nats; Spearman(margin undropped, margin under T1) = 0.991 (order preserved); yield row iti56 margin under T1 = -0.033. Undropped margins: median 1.399, min 1.175. Loop81 (offline replica): per-row triple scale s* where tok2 margin crosses 0 (all three perm ranks scaled by s); s=1 yields 1/26, s=0.5 yields 0/26. Reply ONLY in the format at the end. ===","is_navigational":false},"web":{"type":"search","results":[{"title":"LEDGER v4: council.db decision ledger, pure scorer boundary, ...","url":"https://github.com/cryptoreporthub/subnet-dashboard/issues/1743","description":"Model: grok-4.6 medium Start the Cursor agent in the Roadmap project in Cursor (never a plain c
