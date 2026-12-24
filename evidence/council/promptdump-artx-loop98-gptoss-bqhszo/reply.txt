@@ -1,0 +1,11 @@
+**MODEL:** loop100  
+**PRED1:** NO 0.68  
+**PRED2:** YES 0.84  
+**PRED3:** YES 0.72  
+**PRED4:** YES 0.61  
+**BUILD:** Deploy a per‑row donor‑recipient audit lever that isolates each bin’s donor contribution. Compute the vector sum of donor displacements, then separate the iti2‑only row to evaluate its win‑token (tok2) outcome. Use the modal donor (iti1) displacement projection on g_f14 as the decisive metric, applying a threshold of > 3.0 to trigger a corrective realignment of donor‑forward vectors in bins where h13 exceeds the norm. The audit will flag any row whose projection falls below the threshold for manual review, ensuring the loop‑wide alignment stays within the 7.08‑8.63 displacement band.  
+**KILLED:** PRED4 (modal displacement projection > +3.0) – dead  
+**KILL:** The weakest point is the reliance on a single iti2 donor row; its outlier status makes the overall alignment vulnerable if that row unexpectedly wins tok2.  
+**FALSIFIER:** If a subsequent measurement shows the modal donor’s projection on g_f14 dropping below +3.0 or the iti2 row wins tok2, the current build is falsified and the lever must be retuned.  
+
+739. COUNT739
