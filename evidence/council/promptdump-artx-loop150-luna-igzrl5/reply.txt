@@ -1,0 +1,11 @@
+MODEL: gpt-6-luna
+PRED1: NO + 0.58
+PRED2: YES + 0.55
+PRED3: YES + 0.62
+PRED4: YES + 0.57
+BUILD: Loop152: upstream discriminator. For each pair, compute station-mean damaged-minus-undamaged contrasts for xin, attn1, and hidD; report paired bootstrap 95% CIs and a within-pair sign test. Call a direction decisive only if CI excludes 0 and ≥60% of pairs agree; otherwise mark unresolved.
+KILLED: PRED1 u5-majority part
+KILL: Sparse hints do not establish pooled station-mean directions; pair-level majorities may not generalize to the full item set.
+FALSIFIER: Kill a prediction if its paired 95% CI lies wholly on the opposite side of zero; treat intervals spanning zero as unresolved.
+739. COUNT739
+PASSBAR
