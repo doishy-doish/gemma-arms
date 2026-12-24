@@ -1,0 +1,13 @@
+MODEL: A  
+PRED1: A 0.68  
+PRED2: NO 0.12  
+PRED3: emergent algorithmic circuit formation via loss‑driven phase transition  
+PRED4: P 0.73  
+
+BUILD: Train the 100 k‑parameter forward‑pass model on a set of 7 “grokking” tasks (e.g., parity, modular addition, copy‑task) with hidden test‑distribution lengths ≥ 5. After convergence, freeze weights and evaluate zero‑shot accuracy on unseen lengths (≥ 6) and on a novel task family (e.g., modular multiplication) without any stored examples. Metric: exact‑match accuracy ≥ 90 % on unseen lengths and ≥ 70 % on novel family. Thresholds: (1) median accuracy across 5 random seeds ≥ 90 % (≥ 36/60 median rule); (2) control tasks with shuffled labels stay ≤ 10 % (efficiency at control dose); (3) no leakage: inspect activation similarity to training examples (cosine similarity < 0.2).  
+
+KILLED: B, C, D, E, F  
+
+KILL: Lack of a learning signal that explicitly induces a discrete algorithmic circuit, i.e., no curriculum‑driven phase transition that isolates a compressed rule.  
+
+FALSIFIER: If the trainer, after the above test, fails to exceed 70 % accuracy on the novel task family while meeting all control and median‑accuracy thresholds, the core claim is falsified.
