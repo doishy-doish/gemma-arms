@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.35 (prior only; no row data in this chat)
+PRED2: NO, 0.10 (prior only; a specific pair match is unlikely without data)
+PRED3: NO, 0.35 (prior only; no row data in this chat)
+PRED4: NO, 0.50 (coin-flip prior; centering alone does not fix the direction of sibMean)
+BUILD: Run the offset-centered per-row-norm analysis on the banked o9 dumps. Pre-register each threshold (diff >= 0.10, pair identity, sibMean comparison) before running. Report each row range's observed value with a bootstrap 95% CI over rows, plus the raw-norm baseline for the same rows. Mark each PRED as pass/fail against its pre-registered threshold. Do not reuse loop208/209 labels as ground truth without re-deriving them from the dumps.
+KILLED: NONE
+KILL: All four predictions are unverified guesses. No o9 dumps or loop208/209 data are in this chat, so I cannot check the claimed truth values or the row ranges.
+FALSIFIER: Any PRED resolved on the banked o9 dumps against its stated side falsifies that prediction, e.g., PRED1 showing centered diff >= 0.10 when answered NO. PRED4 is falsified if the centered sibMean is not below or above raw sibMean in the direction stated across bootstrap resamples. The whole set is falsified if the loop209 values (for example, centered sib .0643 vs raw .9798) do not reproduce from the dumps.
