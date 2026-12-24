@@ -1,0 +1,11 @@
+MODEL: gpt-6-luna
+PRED1: YES + 0.88
+PRED2: YES + 0.78
+PRED3: YES + 0.84
+PRED4: YES + 0.68
+BUILD: Compute tok2 cosine for all 28 pairs across the 13 rows; report per-pair maxima and rank pairs by tok2. Mark cluster pairs at ≥0.80, non-cluster violations at ≥0.80, and test the <0.30 bound separately. Compare connected components against the known 3-pair clusters.
+KILLED: PRED2 digit-row-clean part
+KILL: Loop126’s <0.29 non-cluster result is limited to h14 pairs; it may not cover all 28 pairs or establish the tok2-only bound.
+FALSIFIER: Any non-cluster tok2 cosine ≥0.80 falsifies PRED2; any ≥0.30 falsifies PRED4; fewer or more than three pairs at ≥0.80 falsifies PRED1; a non-cluster pair outranking a cluster pair falsifies PRED3.
+PASSBAR
+739. COUNT739
