@@ -1,0 +1,8 @@
+MODEL: gpt-6-luna
+PRED1: YES 0.60 / NO 0.55
+PRED2: NO 0.60 / NO 0.65
+PRED3: YES 0.65
+BUILD: Carry-Causal Sweep: W6/W7, 60 items each for e11/e13/e14/f14/h12/h13; capture 64d block1-out rows at each column. Measure leave-one-out centroid carry accuracy at the last vs earlier columns, with bootstrap intervals and a matched-label permutation control.
+KILLED: NONE
+KILL: These are weak, conditional forecasts: trace-template success/failure does not establish carry-out separability in block1-out rows. h12 is also described as plateau in the context but grouped as collapse in PRED1.
+FALSIFIER: Reverse any group call if the measured per-bin threshold is missed; revise PRED3 if any bin’s embed-row accuracy exceeds 45/60. Use the same item set and metric specified in the task.
