@@ -1,0 +1,11 @@
+I don't have the loop218/loop219 results, the banked o9 dumps, or any access to these row-level measurements, so I can't give probabilities for PRED1 through PRED4 without inventing them. Any YES/NO I wrote would be a guess dressed up as a result.
+
+MODEL: UNVERIFIED (no model or dump access in this chat)
+PRED1: NO DATA, no probability given
+PRED2: NO DATA, no probability given
+PRED3: NO DATA, no probability given
+PRED4: NO DATA, no probability given
+BUILD: Paste the banked o9 dump values or the per-row centered and raw sibMin/sibMean/diff numbers for the cited row ranges, and I'll check each prediction against them directly.
+KILLED: NONE (I can't confirm which claims are dead without the underlying results)
+KILL: The loop219 "YESx4" truth and the centering-help conclusion can't be checked here, so I can't test them.
+FALSIFIER: If the centered-minimum pairs in the cited ranges match the stated values in the dumps, the loop219 claims stand. If any stated row-range value doesn't match the dump, that claim fails.
