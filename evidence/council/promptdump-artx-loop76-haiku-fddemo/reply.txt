@@ -1,0 +1,11 @@
+I can't check the loop75 data, trainer, or rowdump files from here, so these probabilities rest only on the replica fidelity you reported, not on anything I've verified.
+
+MODEL: Claude Haiku 5.5
+PRED1: YES (0.6), based on the reported replica fidelity, not independently checked
+PRED2: YES (0.6), same basis; Config B changes only the 167 dose
+PRED3: YES (0.6), same basis; h12 relies on the token-2 win pattern
+PRED4: YES (0.6), same basis
+BUILD: Before the in-trainer results are read, recompute the full 13-token argmax replica for Configs A and B on the stored rowdumps. Report, per config and per cell (f14, h12), the flip count and the count of rows where token 2 (digit 0) wins, and list the margin between the top two tokens for every flipped or near-tied row (margin under 0.05 nats). Decisive metric: exact integer match with the frozen predictions (57, 30, 34, 34). Threshold: a match on all four counts supports the replica; any mismatch sends the replica back for audit before it's used on new arms. Keep the audit to the 26 token-2 rows first. Under 600 chars.
+KILLED: NONE
+KILL: The YES probabilities depend on the replica fidelity you reported, which I can't verify. I also have no visibility into how the trainer handles ties or the 0.25 dose, so Config B is the weakest prediction.
+FALSIFIER: Any trainer flip count for Config A or B that differs from 57, 30, or 34 (f14 for A and B, h12 for both) falsifies the replica for these arms. Separately, if the recomputed token-2 win count on the donor-token-3 rows is not 26 under both new configs, the attenuation explanation is wrong and all four predictions should be discarded.
