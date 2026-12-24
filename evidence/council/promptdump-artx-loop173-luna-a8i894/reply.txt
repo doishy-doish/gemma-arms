@@ -1,0 +1,9 @@
+MODEL: baseline-prior
+PRED1: YES + 0.70
+PRED2: YES + 0.68
+PRED3: NO + 0.72
+PRED4: NO + 0.76
+BUILD: Loop175: compute Wdown0 sibling and nonsibling means on identical matched examples; report paired difference, bootstrap 95% CI, and per-example distributions. Center each norm profile using the same offline baseline, then report sibling cosine and the centered sibling-minus-nonsibling norm mean. Include sample counts and a shuffled-label control.
+KILLED: Loop173 PRED1 (norm gap >= .05)
+KILL: Wdown1 sibling-specific separation may not transfer to Wdown0; centering may materially change profile similarity and mean differences.
+FALSIFIER: Reverse any prediction if the matched Wdown0 estimate falls on the opposite side of its stated threshold; especially, PRED3 is falsified by centered sibling cosine below 0.5948.
