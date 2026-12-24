@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: YES + 0.78
+PRED2: YES + 0.58
+PRED3: YES + 0.63
+PRED4: NO + 0.72
+BUILD: Loop141: census hidD sibling pairs and matched non-sibling controls on the same ITIs. Report mean cosine, bootstrap 95% CI, and pairwise distribution. Decisive: sibling mean <0.1942 with CI upper bound <0.1942; otherwise the “weaker sibling signature” does not replicate at hidD.
+KILLED: Loop139 PRED1/PRED4 x1r-clean parts; chair YES dead x2.
+KILL: Main weakness is extrapolating x1r sibling structure to block1 attention outputs; layer and metric may shift the cosine distribution substantially.
+FALSIFIER: Kill the sibling-low forecast if the hidD sibling mean is ≥0.1942 or its 95% CI includes 0.1942; kill the all-non-sibling-below-0.30 forecast if that mean is ≥0.30.
