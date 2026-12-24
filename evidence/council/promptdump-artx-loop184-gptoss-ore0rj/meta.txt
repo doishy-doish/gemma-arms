@@ -1,0 +1,6 @@
+model=tinfoil/gpt-oss-120b
+reasoning=low
+tools=true
+prompt_file=scratch/duck-council-promptdump-artx-loop184-gptoss-ore0rj.md
+prompt_bytes=1151
+reply_bytes=49
