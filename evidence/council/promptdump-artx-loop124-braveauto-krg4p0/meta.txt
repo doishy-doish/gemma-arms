@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop124-braveauto-krg4p0.md
+prompt_bytes=1219
+reply_bytes=58
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop124 HALT-R, flip round). Loop123 truth: iti0 escapes robust (margins 1.6-7.7). Loop124 truth: tok2 head rows h14/f14/e14 cos ~.89 vs ~.00 to other bins; tok3 rows cluster too (.86-.87) — sharing head-wide, not tok2-specific. Loop125 (offline, hybrid38 dumps): full 13-row gain-scaled head-similarity census, cluster vs non-cluster pairs. Reply ONLY in the format at the end. === TASK === PRED1: mean cos all 13 rows h14-vs-f14 >= 0.80? YES/NO (+ probability). PRED2: min row cos h14-vs-f14 >= 0.50? YES/NO (+ probability). PRED3: mean cos all 13 rows h14-vs-h12 < 0.30? YES/NO","is_navigational":false},"web":{"type":"search","results":[{"title":"Task: the budget-power link gate: the seat-holder join, its median, balance, placebos and power at h = 0.135 (explore, idea 0014) · Issue #519 · gabrielsgaspar/research-terrain · GitHub","url":"https://github.com/gabrielsgaspar/research-terrain/issu
