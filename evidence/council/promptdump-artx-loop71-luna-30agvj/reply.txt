@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: YES + 0.78
+PRED2: NO + 0.75
+PRED3: NO + 0.57
+PRED4: YES + 0.72
+BUILD: Run a 4×4 dose grid for 47 and 167 (0, .25, .5, 1) with 130 fixed at 0; score the same 60 f14 rows. Report flip counts with binomial intervals and compare additive contribution-sum against gap-rescue predictions. Include 47-at-half/167-full and 47-full/167-quarter as decisive cells.
+KILLED: luna PRED1/PRED2/PRED4 NO dead; chair 4/4
+KILL: The dose-response may be strongly nonlinear; full-dose pair outcomes do not determine which half-dose combinations cross thresholds.
+FALSIFIER: Kill these forecasts if da <50, db >40, dc ≥55, or dd >35 flips; use the same f14 row set and scoring rule.
