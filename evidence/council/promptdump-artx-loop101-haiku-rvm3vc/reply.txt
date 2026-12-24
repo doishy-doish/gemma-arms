@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.30 (prior only; no gain values for the 16x8 matrix were supplied)
+PRED2: YES, 0.50 (prior only; h12 has the largest donor norm, but h13 has the higher alignment)
+PRED3: NO, 0.35 (prior only; the argmax cell cannot be verified from the given data)
+PRED4: YES, 0.55 (prior only; loop100 has iti1 winning the modal rows, but that is not a cell-level gain)
+BUILD: Recipient-position audit plus argmax mechanism. Step 1: Fill the 16x8 gain table from the hybrid38 dumps, with the 16 donor rows (iti0/iti1 per bin) and the 8 tok2 heads. Step 2: For each row, record gain at the h12 head minus gain at the f14 head, and mark the argmax cell with its margin over the runner-up. Step 3: Check whether the argmax lies at the iti1_h12 row and h12 head, and whether the margin exceeds 0.5 gain units. Decisive metric: argmax cell identity and its margin. Threshold: margin of at least 0.5 gain units; a margin below that counts as a tie.
+KILLED: Chair PRED1 and PRED4 YES answers (conceded dead)
+KILL: All four probabilities are priors. The 16x8 gain matrix and the h12/f14/h13 gain values are not in the prompt, so no prediction is measured. Loop101 facts also don't pin cell-level gains.
+FALSIFIER: Any of the following would kill these predictions. (a) The hybrid38 matrix shows the argmax is not at iti1_h12/h12head, or its margin over the runner-up is under 0.5 gain units. (b) gain(iti1_h12,h12head) minus gain(iti1_h12,f14head) is at or below +3.0. (c) gain(iti1_h13,h12head) is at or above gain(iti1_h12,h12head). (d) gain(iti0_h12,h12head) is at or above gain(iti1_h12,h12head). Any one of these falsifies the matching prediction.
