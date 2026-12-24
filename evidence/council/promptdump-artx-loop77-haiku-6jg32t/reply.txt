@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.60 (YES at about 0.40)
+PRED2: YES, 0.60
+PRED3: YES, 0.50
+PRED4: YES, 0.55
+BUILD: Run per-bin triple-drop predict-then-verify on h11 and h14 first. Freeze replica flip predictions for all 14 arms at dose configs not yet measured, then run undropped and triple-dropped transplants and compare. Decisive cell: argmax agreement per bin over 840 arm-rows, plus a third-token-winner census per bin. Pass if agreement is at least 98% and every third-token winner was predicted by the replica. Fail if any bin falls below 98% or any unpredicted third-token winner appears. Report predicted vs. actual flip counts per config, mirroring the A and B checks.
+KILLED: NONE
+KILL: I cannot verify the loop76 data or the 2760-row result, so these predictions rest only on the h12 precedent you provided. The probabilities are judgment, not measurement.
+FALSIFIER: Kill if h11 or h14 agreement falls below 98% on the 840 frozen arm-rows, or if any bin shows a third-token winner the replica did not predict. Kill PRED4 if no bin reaches 10 third-token rows under undropped transplant.
