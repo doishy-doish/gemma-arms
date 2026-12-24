@@ -1,0 +1,9 @@
+MODEL: PASSBAR-forecast
+PRED1: NO + 70%
+PRED2: NO + 75%
+PRED3: NO + 65%
+PRED4: YES + 80%
+BUILD: Loop51: at f14, paired yn-stage x4 donor-direction patch vs random-u control, 60 banked bins each. Record flip rate and median donor-token Δlogit; also log RMS-row projection before/after normalization. Decisive: donor ≥35/60 flips and median Δlogit >+2, while random <15/60; otherwise the MLP-path rescue is unsupported.
+KILLED: PRED3 YES; attention-as-loss-site
+KILL: yn intervention may not reproduce a causal MLP-state swap; normalization, direction choice, or donor projection could dominate the result.
+FALSIFIER: Any plateau with yn x1 ≥30/60 flips and median Δlogit >+2, or f14 yn x4 ≥35/60, overturns the corresponding NO; random-u ≥15/60 overturns PRED4.
