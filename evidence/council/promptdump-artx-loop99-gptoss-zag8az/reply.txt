@@ -1,0 +1,9 @@
+MODEL: DEAD  
+PRED1: NO 0.85  
+PRED2: YES 0.78  
+PRED3: YES 0.73  
+PRED4: NO 0.80  
+BUILD: Deploy loop101 as a cross‑subset renormalisation audit. For each donor label (dlab0, dlab1, modal‑across‑all) compute the full donor vector, normalise within the label, then re‑scale to the global donor budget. Record per‑label donor counts and the cosine similarity of each normalised donor set to g_f14. Flag any label whose cosine deviates > 0.05 from its historical mean; adjust that label’s donor weighting in the next iteration. This gives a decisive metric (cosine shift) while keeping the audit under 600 chars.  
+KILLED: PRED1, PRED4  
+KILL: The weakest point is the assumption that modal‑only alignment (0.215) can be directly compared to the all‑donor alignment (0.427) without accounting for label‑specific scaling, which underpins the incorrect “YES” for PRED1 and PRED4.  
+FALSIFIER: If a subsequent measurement shows cos(D_donorDlab0, g_f14) > 0.30 or cos(D_donorModalAll, g_f14) > 0.35, the current “NO” predictions are falsified, forcing a revision of the donor‑label renormalisation thresholds.
