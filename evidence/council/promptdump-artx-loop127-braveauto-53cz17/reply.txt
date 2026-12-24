@@ -1,0 +1,2 @@
+I cannot ground these predictions. The referenced data (hybrid38 dumps, tok2 cell margins, digit-row cosines, iti1 argmax positions) are internal to your system and not accessible to me. Web search returns nothing relevant to loop127/128/129 or the specific token-pair metrics you're citing.
+If you paste the actual dump values or the relevant rows, I can compute the margins and cosines and fill in the format with grounded numbers.

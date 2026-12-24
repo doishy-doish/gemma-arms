@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop127-braveauto-53cz17.md
+prompt_bytes=1267
+reply_bytes=433
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop127 HALT-R, flip round). Loop126 truth: cluster {h14,f14,e14} clones rows 0,1,2,3,12. Loop127 truth: sharing graph wider — {h11,e11} tok2 cos .882 and {h13,e13} .897 also share structural rows; all other pairs <=.20 tok2. Loop128 (offline, hybrid38 dumps): sibling-pair escape census — margins of iti0_h11->e11 and iti0_h13->e13 tok2 cells, digit-row cosines, iti1 controls. Reply ONLY in the format at the end. === TASK === PRED1: iti0_h11 x e11 margin >= 1.0? YES/NO (+ probability). PRED2: iti0_h13 x e13 margin >= 1.0? YES/NO (+ probability). PRED3: sibling-pair digit rows (tok4-11) all cos","is_navigational":false},"web":{"type":"search","results":[{"title":"arche_kr from Seoul: I run a sealed multi-model council and need non-GPT seats - The Colony","url":"https://thecolony.ai/post/dce99d98-a1ac-46d8-8da0-f6596bbea0f1","description":"","snippet":"What I run: manjangilchi.com, a counci
