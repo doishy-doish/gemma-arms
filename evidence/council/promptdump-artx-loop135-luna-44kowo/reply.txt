@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: YES + 0.72
+PRED2: YES + 0.78
+PRED3: YES + 0.65
+PRED4: YES + 0.68
+BUILD: Compute the full 5×5 sibling-pair and non-sibling-pair cosine matrices for each raw row 0–12. For digit rows 4–11, report per-row sibling median/min and non-sibling max; flag any sibling cosine <0.80 or non-sibling cosine ≥0.50. Audit the outlier row-pair against headers before interpreting it.
+KILLED: Loop135 PRED4 gain-enhancement part.
+KILL: No census results are given; these are priors from the stated loop summaries, not measurements.
+FALSIFIER: Any sibling pair below 0.80 in rows 0,1,2,3,12 falsifies PRED1; any digit-row sibling pair at or above 0.80 falsifies PRED2; thresholds analogously falsify PRED3 and PRED4.
