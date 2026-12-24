@@ -1,0 +1,11 @@
+MODEL: DEAD
+PRED1: NO + 0.00
+PRED2: NO + 0.00
+PRED3: NO + 0.00
+PRED4: NO + 0.00
+BUILD: No sufficient data to construct a reliable loop147 lever; further audit of pair trajectories and damage localization is required before defining decisive metrics or thresholds. 
+KILLED: loop145 PRED1 hidD‑all‑positive part conceded dead (chair YES dead)
+KILL: Insufficient evidence to identify a concrete weakest point without detailed item‑level data.
+FALSIFIER: A falsifier would be any scenario where the hidD‑negative item counts or xin cosine values deviate from the assumed thresholds, invalidating the predictions. 
+
+739. COUNT739
