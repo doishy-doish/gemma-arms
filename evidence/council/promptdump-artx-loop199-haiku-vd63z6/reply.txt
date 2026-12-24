@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.50. I have no access to the gate0 E5 dumps or the loop199 results, so this is a coin-flip prior, not a prediction.
+PRED2: NO, 0.50. Same basis: no data on gate1 E6 or the f14-e14 pair.
+PRED3: NO, 0.50. I cannot see the up0w E1 segment values or the raw E1 norm sibMean, so I cannot compare them.
+PRED4: NO, 0.50. No up1w E6 data is available to me.
+BUILD: Run the centered and raw sibMin/sibMean comparisons on the banked o9 dumps for every gate and up layer named in the task. For each row-norm variant, report the sibMin pair identity, the sibMin and sibMean values, and whether centering changes the sign of the raw-versus-centered gap. Score PRED1 to PRED4 only after these values are read from the dumps, and do not reuse loop199's truth values as inputs.
+KILLED: NONE. I have not seen the data, so I cannot concede any part of the centering-help thread as dead.
+KILL: All four predictions are uninformed 0.50 priors because no dump values or loop199 outputs were provided to me, so nothing here should count as evidence for or against any claim.
+FALSIFIER: If the o9 dump readings for PRED1 to PRED4 come back with the opposite identity or sign of the stated pair, or if the centered sibMean fails to exceed the raw sibMean on up0w E1, the 0.50 priors and the loop201 lever are wrong and should be discarded. Any dump reading that disagrees with loop199's stated truth values also falsifies the chain.
