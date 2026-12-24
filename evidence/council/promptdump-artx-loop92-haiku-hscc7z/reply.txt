@@ -1,0 +1,11 @@
+I can't see the loop91–93 measurements or the block1 dumps, so these are priors from general reasoning, not results from your data. Treat them as placeholders until someone runs the decomposition.
+
+MODEL: Claude Haiku 5.5
+PRED1: NO, about 40% that cos(D_xn2, D_x1r) > 0.5. Block1's attention and MLP add their own deltas on top of the input, so the output displacement should only partly track the input displacement.
+PRED2: NO, about 45% that ||D_x1r|| > 3.0. The threshold is close to a plausible value, and I have no scale for the block1 input.
+PRED3: NO, about 25% that cos(D_x1r, g_f14) > 0.3. I have no basis for expecting alignment with that gain direction.
+PRED4: YES, about 65% that ||D_x1r|| < 7.525. Displacements usually grow with depth, so an early-layer origin should be smaller than the block1 output value.
+BUILD: Split the block1 delta into attention-out and MLP-out contributions at each position. For each, compute the norm and cos against D_xn2 and D_x1r across all 8 dumps. Decisive metrics: (a) the fraction of ||D_xn2||² explained by attn-out versus MLP-out, and (b) per-position cos between each component and D_xn2. Read attn-dominant if attn explains more than 50% of the squared norm, and MLP-dominant otherwise. Also report the per-position spread of these values to see whether the effect is concentrated or diffuse.
+KILLED: NONE. I can't confirm the loop92 concessions, so I'm not treating any part as dead on my side.
+KILL: The priors are not grounded in any measurement I have. Without the dumps, the PRED1–PRED4 estimates could be wrong in either direction, and the BUILD only helps if the position and layer definitions match the loop93 setup.
+FALSIFIER: If the attn/MLP split shows neither component explaining more than about 30% of ||D_xn2||², or if the per-position cos values are all below 0.2, then the block1 origin hypothesis is not supported and the displacement likely comes from elsewhere. If ||D_x1r|| exceeds ||D_xn2|| on the same rows, PRED4 fails and the layer-origin framing needs to be rechecked.
