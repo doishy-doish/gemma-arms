@@ -1,0 +1,9 @@
+MODEL: gpt-oss 120B
+PRED1: NO + 0.27
+PRED2: YES + 0.62
+PRED3: NO + 0.34
+PRED4: NO + 0.21
+BUILD: Conduct a full 13‑row alignment audit on loop111, measuring the cosine similarity of each row vector to the combined tok2/tok3 subspace and recording the energy distribution across the spectrum. Flag rows where the subspace energy exceeds 30% of total vector energy and where the alignment gap (tok2‑tok3) is < 0.1. Use these metrics to decide whether to reinforce the alignment or to de‑emphasize the offending dimensions. (​≈560 chars)
+KILLED: NONE
+KILL: The weakest point is the marginal cos‑difference between tok2‑row and tok3‑row (+0.095), which leaves the subspace alignment vulnerable to noise. (​≈180 chars)
+FALSIFIER: If a subsequent loop shows the tok3 spike falling below the tok2 baseline (i.e., tok3 ≤ 0.834) while the cosine gap widens beyond 0.15, the current alignment hypothesis is falsified. (​≈250 chars)
