@@ -1,0 +1,3 @@
+I can't make these predictions. I don't have the o9 dumps, the loop185 results, or any data for gate0, up0w, or gate1, so any YES/NO call and probability I gave would be invented.
+
+If you share the actual matrices or the computed values, I can help with the comparisons. For PRED1 to PRED4, you'd compute the mean of each row or column range (for example, rows 43 to 84 versus rows 85 to 127 of the gate0 matrix), then check which mean is larger. Those are simple to compute in NumPy with `W[43:85].mean()` and `W[85:128].mean()`. I can also help you design a follow-up test, or explain what a comparison like this would tell you about a weight matrix, if that's what you're working on.
