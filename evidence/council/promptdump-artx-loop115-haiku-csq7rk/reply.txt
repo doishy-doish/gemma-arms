@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: **NO**, probability 0.45 (sum-axis cosine is near the 0.45 threshold, and the result depends on the tok4/tok2 cross-term I can't check)
+PRED2: **NO**, probability 0.65
+PRED3: **YES**, probability 0.5 (no reliable basis for a lean)
+PRED4: **NO**, probability 0.7 (the conceded loop115 flip makes the YES answer dead)
+BUILD: Norm-weighted profile audit on hybrid38 dumps. For f14 and h12, compute each token's contribution to the iti0vec and iti1vec projections as cos × norm, then rank tokens by share of the sum-axis projection. Run a cross-head argmax census over all heads for iti0vec and iti1vec, and count flips where argmax is tok4 or tok2. Also compute cos(iti0vec, tok4row) minus cos(iti1vec, tok4row) per head. Decisive metrics: sum-axis cosine versus 0.45, the tok4-minus-tok2 share, and whether any head other than f14 flips to tok4. Thresholds: a share above 0.6 means straddle is dominated by one token.
+KILLED: loop115 argmax-flip for f14 (PRED4 YES): conceded dead.
+KILL: I have no access to the loop114–116 dumps or the hybrid38 data, so every number here is unverified. PRED1–3 are guesses without a computed basis.
+FALSIFIER: The loop116 audit shows the sum-axis cosine for tok4g+tok2g above 0.45 (confirming PRED1 NO is wrong), or an argmax census across heads finds h12 iti0vec argmax at tok2 (contradicting PRED2 NO), or cos(iti0vec, tok4row) is below cos(iti1vec, tok4row) (contradicting PRED3 YES lean).
