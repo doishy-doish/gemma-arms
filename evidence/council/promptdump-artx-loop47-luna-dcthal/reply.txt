@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: NO + 65%
+PRED2: NO + 80%
+PRED3: YES + 75%
+PRED4: NO + 60%
+BUILD: Loop48: inject at st1 into the recipient W7 col6 row, replacing only its u16 projection; compare x1/x4 with matched random-direction x4 across e14/f14/h13. Log patched argmax donor-token flip rate and median dlogitD per plateau, plus the same metrics at post-block1 pre-head. Decisive: st1 injection yields ≥30/60 x1 flips and positive median dlogitD across all plateaus, while random x4 stays <15/60.
+KILLED: PRED2 YES; block1-destroys-col6
+KILL: Cross-slot transfer is the weak link: u16 may be effective only in the donor’s col5 slot, even when its projection is transplanted into col6.
+FALSIFIER: Falsified if all plateaus show ≥30/60 x1 flips and median dlogitD > +2; random-control concern if any plateau reaches ≥15/60 flips.
