@@ -1,0 +1,19 @@
+github.com › cybasoft › passbar
+GitHub - cybasoft/passbar · GitHub
+A macOS menu-bar client for Passbolt API. A small native app (SwiftUI, macOS 14+, Apple Silicon + Intel) to search your existing Passbolt (v5, RSA…
+community.passbolt.com › community feedback › passbar: a macos menu-bar client for passbolt api (open source, beta)
+PassBar: a macOS menu-bar client for Passbolt API (open source, ...
+October 9, 2026 - I built PassBar, a small native macOS menu-bar app for searching your Passbolt vault and copying credentials without opening the browser.
+github.com › ssarthaks › passbar-dmg › releases › tag › v1.0.1
+Release PassBar v1.0.1 · ssarthaks/passbar-dmg
+PassBar v1.0.1 Universal macOS Release: Edit menu ⌘C/⌘V copy/paste fix, RevealablePasswordField toggles, live RFC 6238 TOTP 2FA codes, password…
+github.com › ssarthaks › passbar-dmg › releases › tag › v1.0.2
+Release PassBar v1.0.2 · ssarthaks/passbar-dmg
+Install via Homebrew: brew install --cask ssarthaks/tap/passbar DMG SHA-256: 768ebab635993bb0752f294370cdc85664928f83fd821976fe624a4f02dc9c46 Assets 4…
+vuink.com › home › github - cybasoft/passbar · github
+GitHub - cybasoft/passbar · GitHub | Vuink.com
+October 8, 2026 - A macOS menu-bar client for Passbolt API. No telemetry, no third-party servers.
+View all
+10
+PassBar, macOS app
+10

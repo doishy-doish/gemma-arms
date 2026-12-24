@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop147-braveauto-384k9w.md
+prompt_bytes=1305
+reply_bytes=1304
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/run_tool,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,rag,thinking_summary,inline_entity,augment_with_inline_citation,augment_with_infobox,tool_use,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop147 HALT-R, flip round). Loop146 truth: hidD damage sparse (16/300), h13-e13 items all xin~.32. Loop147 truth: damaged items xin-strong (mean .291), x1r<xin 16/16, attn1 negative only 6/16 — mlp-local active decorrelation. Loop148 (offline, hybrid38 dumps): per-unit decomposition of hidD negative cosines on damaged items (concentration across 170 hidden units). Reply ONLY in the format at the end. === TASK === PRED1: top-5 negative units share >=50% of negative mass (h13-e13 damaged)? YES/NO (+ probability). PRED2: max single-unit negative share on iti56 >= 20%? YES/NO (+ probability). PRED3: top-10 negative-unit Jaccard","is_navigational":false},"web":{"type":"search","results":[{"title":"Subject 13 walkthrough - AdventureDoor.net","url":"https://adventuredoor.net/walkthroughs/subject-13-walkthrough/","description":"Sivusto ei tue käyttämääsi selainta. Suosittelemme selaimen päivitt
