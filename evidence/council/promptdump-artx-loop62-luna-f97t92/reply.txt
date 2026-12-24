@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: NO + 0.62
+PRED2: YES + 0.58
+PRED3: NO + 0.55
+PRED4: NO + 0.78
+BUILD: Loop63: cross-bin Wdown audit on banked dumps. For f14, compute per-bin causal dose response at k=1/2/3/5/10 and compare observed Δdonor-logit with summed offline row attribution. Decisive metric: observed/predicted effect ratio by bin; flag if any bin differs by >2× or reverses sign. Include matched non-flipping controls; no rebuild.
+KILLED: Chair’s PRED1/PRED3 YES calls; single-neuron causal dominance
+KILL: Sparse dose points plus head RMS renormalization make intermediate-k flips and logit gains hard to extrapolate.
+FALSIFIER: Revisit if banked results show PRED1 or PRED3 thresholds met, PRED4 exceeds +5.5, or the cross-bin audit shows stable, near-linear attribution-to-effect agreement.
