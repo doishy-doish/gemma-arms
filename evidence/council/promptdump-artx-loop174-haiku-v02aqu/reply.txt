@@ -1,0 +1,11 @@
+MODEL: UNKNOWN (no loop data in this chat)
+PRED1: **UNDETERMINED, 0.50 (no data)**
+PRED2: **UNDETERMINED, 0.50 (no data)**
+PRED3: **UNDETERMINED, 0.50 (no data)**
+PRED4: **UNDETERMINED, 0.50 (no data)**
+BUILD: Dump the raw arrays first: per-pair block0/block1 centered Wdown1 norms (sib and nonsib), aligned0 and aligned1 per-column values, and centeredNorm0 for the 28 pairs. Then compute four numbers: (a) the sib-nonsib centered Wdown1 norm difference for block1, compared with .1473; (b) the share of total aligned1 sum from the top 17 columns by magnitude; (c) Spearman(aligned0, centeredNorm0) over the 28 pairs; (d) the fraction of columns whose sibMean aligned1 cosine exceeds .20. Report each with its exact value and n.
+KILLED: NONE. I can't confirm the loop174 chair result (4/4) or the .1473, .0212, .0016, .1358, or -.0115 figures, so I haven't conceded anything.
+KILL: The predictions can't be scored from this chat. The loop174 values and block0 diff are asserted in the prompt, not shown, so any YES/NO I gave would be a guess dressed as analysis.
+FALSIFIER: If the raw per-pair arrays for block0 and block1 (centered norms, aligned0, aligned1, sibling labels) are pasted here, these predictions can be checked directly. If the block1 sib-nonsib centered Wdown1 difference is at or below .1473, PRED1 is NO. If the top-17 aligned1 columns hold 50% or less of the aligned1 sum, PRED2 is NO. If the Spearman over the 28 pairs is at or below 0.30, PRED3 is NO. If 15% or more of columns have sibMean aligned1 cosine above .20, PRED4 is NO.
+739. COUNT739
+PASSBAR
