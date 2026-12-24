@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.35 (prior only; I have no access to hybrid39 dumps or hdr.emb values)
+PRED2: YES, 0.60 (prior only; sibling pairs usually share more structure than random pairs)
+PRED3: NO, 0.40 (prior only; a single-token cosine is noisier than a 13-token mean)
+PRED4: NO, 0.25 (prior only; a clean separation between the min sibling mean and the max non-sibling mean is a strong claim)
+BUILD: Extract the 13 token rows from hdr.emb (13x64) for h11 and e11. Compute per-token cosine for each sibling pair, then the 13-token mean. Build a null from non-sibling pairs over the same tokens, using at least 1,000 random pairings. Report the sibling mean, the non-sibling mean, the gap, and a bootstrap 95% CI. Decisive thresholds: PRED1 at 0.30 on the mean; PRED2 needs a positive gap whose CI excludes 0; PRED4 needs min sibling-pair mean above max non-sibling-pair mean.
+KILLED: NONE. I have no measurements from loop153 or hybrid39 to concede or confirm anything.
+KILL: These probabilities are uninformed priors, not results. I cannot see the dumps, so the numbers reflect general expectations about embedding cosines, not this model's data.
+FALSIFIER: Any run on the actual hdr.emb dumps where the 13-token sibling mean is below 0.30 would falsify PRED1. A sibling mean at or below the non-sibling mean would falsify PRED2. A single-token cosine below 0.30 for tok2 would falsify PRED3. Overlap between the sibling-pair and non-sibling-pair ranges would falsify PRED4.
