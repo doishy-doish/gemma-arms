@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: NO, centroid-based lean only (60/45/45 has two cells below 50); no probe was run, so no calibrated probability
+PRED2: NO, centroid-based lean only (43/43/56 fails the 55 threshold on two cells); no probe was run, so no calibrated probability
+PRED3: NO, centroid-based lean only (40/39/37 is below 50 on all three cells); no probe was run, so no calibrated probability
+PRED4: NO, centroid-based lean only (the reported 25-36/60 range sits below 40 at its low end); no probe was run, so no calibrated probability
+BUILD: Run a leave-one-out logistic probe (300 epochs) on the banked all-position actdump payloads, one held-out example per fold, for W7 block1 digit-slot nidx16/nidx10/nidx19 and W6 block0 nidx16. Label each cell with carryOut[5], carryOut[3], or carryOut[6]. Report per-fold held-out probabilities for e14, f14, and h13, plus the plateau-minimum probability. Decisive metric: whether the plateau-minimum held-out probability clears each threshold (50/60, 55/60, 50/60, 40/60). Compare against centroid predictions and state any cell where the probe and centroid disagree.
+KILLED: NONE
+KILL: I have no access to the actdump payloads, doc636, or any probe tooling, so every PRED above rests only on the centroid numbers you quoted, not on a trained model. The probabilities are missing for that reason.
+FALSIFIER: The probe is valid only if its held-out probabilities for the plateau cells are measured on the banked payloads and beat a majority-class baseline. If a leave-one-out run gives plateau-minimum probabilities that cross a threshold where the centroid does not (or the reverse) on two or more of the four predictions, the centroid-based leans are falsified for those cells. If the probe cannot reproduce the reported centroids within a few points, the probe setup is wrong and its outputs should be discarded.
