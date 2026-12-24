@@ -1,0 +1,11 @@
+I can't check the loop67 to loop69 payloads or run these drops, so the probabilities below are rough priors from the figures you gave, not measurements. Since the only hard data is that dropping the top two neurons together flips 60/60 and dropping the top one alone flips 33/60, the rank-2-alone predictions are the least constrained.
+
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.40
+PRED2: NO, 0.45
+PRED3: YES, 0.55
+PRED4: NO, 0.35
+BUILD: Run a single-rank sufficiency sweep on the same 60 f14 rows: drop rank1 only, rank2 only, and rank1+2, per arm (overall, neg, pos), reporting flip counts with per-row agreement. Decisive cell: f14 overall rank2-only. Thresholds: flip ≥55/60 supports rank2 sufficiency; ≤35/60 supports rank1-dependence. Add a pair-decomposition check: whether the rank1+2 flip count equals rank1-only plus rank2-only effects, or whether they interact.
+KILLED: chair PRED3 YES (conceded in loop68)
+KILL: The predictions assume loop68's row-group constants hold and that single-rank drops behave predictably relative to the top-two result. Nothing I was given shows rank-2-alone flip counts, so PRED1, PRED2, and PRED4 are essentially guesses.
+FALSIFIER: Loop69 reports overall rank2-only flipping f14 below 55/60 (falsifies PRED1 YES), pos rank2-only at or below 35/60 (falsifies PRED2 NO), overall rank1-only outside 30–36/60 (falsifies PRED3 at 33±3), or neg rank2-only within 10 of overall rank2-only (falsifies PRED4 NO). Any row-group constant changing between arms also invalidates the set-based reasoning.
