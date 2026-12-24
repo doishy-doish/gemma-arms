@@ -1,0 +1,9 @@
+MODEL: loop208-HALT-R
+PRED1: NO + 0.88
+PRED2: NO + 0.82
+PRED3: NO + 0.74
+PRED4: NO + 0.84
+BUILD: loop210 lever: abandon pair-identity; measure per-row-norm centered sib-nonsib diff distribution across ALL gate0+gate1 row blocks simultaneously (rows 0-179), record the 90th-percentile diff and whether it crosses 0.10. If the 90th-pct diff < 0.10 across the full range, the 0.10 threshold is structurally unreachable under per-row-norm centering, collapsing PRED2-class questions to a priori NO without per-block re-measurement. Bank the full histogram for loop211.
+KILLED: centering-help thread; all modal centered-minimum pair claims
+KILL: Row-range invariance assumption — extrapolating gate0 sibMin=h14-f14 from rows53-73 to rows117-137 without re-measurement is the load-bearing leap; if the pair shifts across the 44-row gap, PRED3 flips.
+FALSIFIER: If loop210 full-range histogram shows 90th-pct centered sib-nonsib diff >= 0.10 in any gate block, or if any per-row-norm centered sibMin pair matches a previously-killed pair (h14-f14 or h13-e13), the structural-NO thesis collapses and the seat is DEAD.
