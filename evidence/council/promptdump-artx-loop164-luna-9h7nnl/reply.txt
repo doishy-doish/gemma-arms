@@ -1,0 +1,9 @@
+MODEL: split-half selection-bias prior
+PRED1: YES + 0.68
+PRED2: YES + 0.72
+PRED3: YES + 0.53
+PRED4: NO + 0.90
+BUILD: Loop166: freeze the split-half protocol before scoring. Rank units on items 0–29 and evaluate 30–59, then reverse; report lift@1 and @10, pooled and per sibling, plus worst-unit identity agreement. Include uncertainty intervals and compare holdout/in-sample lift without retuning.
+KILLED: NONE
+KILL: Holdout estimates may be noisy with only 30 items per half; pooled results can conceal sibling-level reversals.
+FALSIFIER: Reconsider the selection-inflation prior if both split directions show stable positive holdout lifts near in-sample levels and the same worst unit.
