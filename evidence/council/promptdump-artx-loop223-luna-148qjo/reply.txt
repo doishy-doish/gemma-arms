@@ -1,0 +1,11 @@
+MODEL: DEAD
+PRED1: NO + 0.58
+PRED2: NO + 0.64
+PRED3: NO + 0.64
+PRED4: NO + 0.59
+BUILD: Loop225: compute per-row-normalized centered and raw metrics for all four slices; report sib/nonsib diff, sibMean, and sibMin pair with exact row indices. Add uncentered controls, then bootstrap rows for uncertainty. Freeze normalization and pair-selection rules before scoring; no modal claims from overlapping windows.
+KILLED: centering-help thread; all modal centered-minimum pair claims
+KILL: Sparse, overlapping prior windows do not establish stable slice-level patterns.
+FALSIFIER: Any requested prediction is falsified if the corresponding measured value falls on the opposite side of its stated threshold or pair identity differs from the prediction.
+739. COUNT739
+PASSBAR
