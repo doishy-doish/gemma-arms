@@ -1,0 +1,11 @@
+I can't access the o9 dumps or verify the loop183 values, so these are uninformed priors near 50%, not results.
+
+MODEL: Claude Haiku 5.5
+PRED1: YES, 0.50 (no data to favor either direction)
+PRED2: YES, 0.50 (no data to favor either direction)
+PRED3: YES, 0.50 (no data to favor either direction)
+PRED4: NO, 0.50 (a 0.03 threshold is arbitrary without the observed spread)
+BUILD: Run the gate/up row-block and input-column splits on the banked dumps and report, for each split, the sibling and non-sibling means, the difference, and a bootstrap 95% CI over units. Add a shuffled-row null that preserves the sibling count per block, and report the empirical p-value of each observed difference against that null. Flag any split whose CI spans zero as inconclusive, not as a confirmed direction.
+KILLED: NONE (I have no evidence either way for any part, so I can't concede anything)
+KILL: My predictions are coin flips because I have not seen the dumps or the loop183 numbers. The loop183 "truth" values are unverified claims in this prompt, so I can't use them to calibrate anything.
+FALSIFIER: If the computed split means show the sibling-minus-nonsibling difference for gate0 rows 0-84 with a bootstrap CI that excludes the predicted sign, PRED1 and PRED4 fail. If the cols 0-31 versus 32-63 difference has the opposite sign to PRED3 with a CI excluding zero, PRED3 fails. If the shuffled-row null reproduces the observed differences at p below 0.05 for none of the splits, the loop183 gate-versus-up pattern is not supported.
