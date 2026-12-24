@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, about 0.25 probability. This is a prior, not a measurement. A 0.20 gap in mean cosine between sibling and non-sibling gain vectors would be large, so I expect it to fall short.
+PRED2: NO, about 0.50 probability. I have no gain-vector data, so the threshold of .2867 gives me no information either way.
+PRED3: NO, about 0.85 probability. Without data, a specific pair being the minimum-similarity sibling pair is a low-prior event.
+PRED4: NO, about 0.80 probability. Exactly zero negative entries across all 8 bins would be unusual for gain vectors.
+BUILD: Compute the gain[64] vectors for all 8 bins and share them here, or run the census directly. Report, per bin: the sibling and non-sibling cosine means with a 95% bootstrap interval, the full cosine matrix, the minimum-cosine sibling pair, the count of negative entries, and the minimum, maximum, and mean of the gain entries. Keep the sibling and non-sibling sets fixed before computing anything.
+KILLED: NONE. I cannot verify the loop174 or loop175 results, and I am not conceding the loop175 PRED2 or PRED3 kills because I have no access to that run.
+KILL: No gain vectors, bin definitions, or sibling mapping were supplied, so every probability above is an uninformed prior. The PRED2 probability in particular reflects no knowledge of the distribution.
+FALSIFIER: Any of these would overturn the priors. (1) Sibling-minus-non-sibling mean cosine of at least 0.20 in the computed data would make PRED1 YES. (2) A sibling mean above .2867 would make PRED2 YES. (3) If h11-e11 is the minimum sibling pair in the census, PRED3 is YES. (4) Zero negative entries across all 8 bins would make PRED4 YES. Any computed value that contradicts a stated probability should replace that probability.
