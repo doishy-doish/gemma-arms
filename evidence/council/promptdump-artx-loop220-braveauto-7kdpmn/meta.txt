@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop220-braveauto-7kdpmn.md
+prompt_bytes=1180
+reply_bytes=48
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop220 HALT-R, flip round). Loop219 truth: YESx4. Loop220 truth: YES/YES/NO/YES (gate1 rows97-112 sibMin h14-f14; gate0 rows152-162 diff .2438; up1w rows48-63 sibMin h14-f14; gate1 rows106-116 centered sib -.0303 < raw .9755). Loop221: offset centered ranges offline on banked o9 dumps. Reply ONLY in the format at the end. === TASK === PRED1: gate0 rows113-123 per-row-norm centered sibMin pair = h13-e13? YES/NO (+ probability). PRED2: up0w rows64-79 per-row-norm centered sib-nonsib diff >= 0.10? YES/NO (+ probability). PRED3: gate1 rows143-153 per-row-norm centered sibMin pair = h14-f14? YES/NO (+ probability). PRED4: up0w rows163-169 per-row-norm","is_navigational":false},"web":{"type":"search","results":[{"title":"Council: a seat paused by its plan window is named once, with wait, the available answers or stop (IMP306) by aleksandr-bogdanov · Pull Request #143 · aleksandr-bogdanov/impr
