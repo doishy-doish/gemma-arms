@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: NO + 65%
+PRED2: YES + 55%
+PRED3: YES + 60%
+PRED4: YES + 55%
+BUILD: Loop154: close out the synthesis unless the raw-head audit reverses the lone-cell result. Record raw margin, runner-up, argmax, and cosines to tok2_h11/h12; compare margin with 1.582 and cosine difference with 0. Use a preregistered sign test across the audit’s available cells; call the lever decisive only if direction is consistent and the margin threshold is crossed.
+KILLED: NONE
+KILL: The priors are weak: a gained-margin result does not determine raw-head rankings or cosine ordering.
+FALSIFIER: Any observed raw-head result contradicting the predicted direction kills that prediction; especially, raw margin >1.582 or raw argmax ≠ tok2.
