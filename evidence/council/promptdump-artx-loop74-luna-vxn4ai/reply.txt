@@ -1,0 +1,9 @@
+MODEL: rms-renormalized trainer-drop semantics
+PRED1: YES + 55%
+PRED2: YES + 65%
+PRED3: YES + 55%
+PRED4: YES + 60%
+BUILD: Loop75: per-bin audit before firing. For each arm and dose, log post-subtraction RMS-renormalized tok4-vs-donor gap, predicted flip, and observed flip; report agreement and exact flip counts by bin/arm. Screen out arms below 98% held-out agreement; treat any per-arm count mismatch as a failed audit, not a pooled pass.
+KILLED: NONE
+KILL: No per-bin dumps or row-level outputs are provided here, so these are transfer estimates—not computed results.
+FALSIFIER: Reject the predictor if e14+h12 agreement is below 98%, e14 s2 or db misses 60, or any h12 arm misses 34.
