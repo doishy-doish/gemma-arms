@@ -1,0 +1,11 @@
+I have no access to the loop193 results, the o9 dumps, or any sibMean values, so these predictions are uninformed priors, not findings.
+
+MODEL: **Claude Haiku 5.5** (no dump access; predictions are not grounded in data)
+PRED1: **NO + 0.50** (no data; prior only)
+PRED2: **NO + 0.50** (no data; prior only)
+PRED3: **NO + 0.50** (no data; prior only)
+PRED4: **NO + 0.50** (no data; prior only)
+BUILD: Pre-register the four comparisons before reading any dump. For each, record the two row or column ranges, the sibMean definition, and the direction. Compute sibMean on the banked o9 dumps, then check whether the reported loop193 values reproduce from the same definitions. Report reproduction failures separately from directional results.
+KILLED: **NONE**. I cannot verify loop193 chair 4/4, so I am not conceding anything from it.
+KILL: The chain rests on dumps and loop193 "truth" values I cannot see, so nothing here tests the mechanism. The 0.50 priors carry no information.
+FALSIFIER: If the reproduced sibMean values for the loop193 comparisons do not match the reported figures under the pre-registered definitions, the loop193 truth is unreliable and all four predictions should be treated as DEAD. If the dumps are unavailable or the definitions are ambiguous, the predictions stay unscored.
