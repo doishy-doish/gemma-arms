@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: YES + 0.56
+PRED2: YES + 0.58
+PRED3: YES + 0.64
+PRED4: NO + 0.99
+BUILD: Loop117: audit each token’s cosine after both unit-normalizing vectors and norm-weighting the profile; report raw and weighted scores. Then census h12/f14 argmax flips. Call a straddle when heads disagree and the top-two cosine margin is ≥0.05; compare tok4 against tok2 and iti1vec on the same f14 rows.
+KILLED: PRED4 YES
+KILL: No f14 vectors or head outputs were supplied; these are weakly grounded estimates, except the stated PRED4 concession.
+FALSIFIER: Recompute on the loop116 dumps: PRED1–3 are falsified by their opposite measured outcomes; PRED4 is falsified if f14head’s argmax is tok4.
