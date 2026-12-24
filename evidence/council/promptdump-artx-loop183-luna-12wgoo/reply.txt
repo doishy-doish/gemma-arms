@@ -1,0 +1,9 @@
+MODEL: DEAD (no validated predictor)
+PRED1: YES + 0.50
+PRED2: NO + 0.50
+PRED3: YES + 0.50
+PRED4: YES + 0.55
+BUILD: For loop185, compute the four requested means and differences directly from the banked dumps. Verify row/column indexing and tensor shapes, report sample counts, and bootstrap confidence intervals; avoid treating loop183 outcomes as evidence for these unmeasured splits.
+KILLED: NONE
+KILL: The loop183 aggregate outcomes do not determine row-block or input-column comparisons; these are low-information guesses.
+FALSIFIER: Any measured loop185 result that reverses a prediction falsifies that prediction; confidence intervals spanning zero leave the corresponding direction unresolved.
