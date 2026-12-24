@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop126-braveauto-e4ql2v.md
+prompt_bytes=1256
+reply_bytes=59
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop126 HALT-R, flip round). Loop125 truth: h14-f14 sharing row-selective (rows 0,1,2,3,12 cloned, digit rows not). Loop126 truth: shared rows clone on all 3 cluster pairs (h14/f14/e14, mins .82+); digit rows partially share in h14-e14 (tok11 .68); non-cluster h14 pairs max .29. Loop127 (offline, hybrid38 dumps): all-pairs head-row census, 28 pairs x 13 rows. Reply ONLY in the format at the end. === TASK === PRED1: exactly the 3 cluster pairs have tok2 cos>=0.80, no other pair? YES/NO (+ probability). PRED2: no non-cluster pair has any row cos>=0.80? YES/NO (+ probability).","is_navigational":false},"web":{"type":"search","results":[{"title":"SCP-9009 - SCP Foundation","url":"https://scp-wiki.wikidot.com/scp-9009","description":"","snippet":"Special Containment Procedures: To prevent internal turmoil and confusion, documentation related to SCP-9009 has been sealed under flag WILDFIRE SEP
