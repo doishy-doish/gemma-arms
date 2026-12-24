@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: NO + 0.70
+PRED2: YES + 0.86
+PRED3: YES + 0.82
+PRED4: YES + 0.60
+BUILD: Loop82: measure per-row tok2 margins at scales 0, 0.5, 0.75, 1, 1.25, 1.5, 2, 2.5; estimate crossing intervals without assuming linearity. Report counts at ≤1.5 and ≤2, median crossing, iti56 rank, and rank correlation. Decisive metrics: ≥5/26 at ≤1.5; ≥15/26 at ≤2; median in [1,2].
+KILLED: Loop80 PRED1 YES.
+KILL: Sparse dose points and one crossing at s=1 leave curve shape and row-to-row slope variation underdetermined.
+FALSIFIER: Replicated loop82 crossing estimates show ≥5/26 rows with s*≤1.5; that falsifies PRED1 NO.
