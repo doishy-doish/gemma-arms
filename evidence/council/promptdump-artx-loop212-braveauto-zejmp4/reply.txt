@@ -1,0 +1,2 @@
+Analyzed loop patterns and killed claims
++7
