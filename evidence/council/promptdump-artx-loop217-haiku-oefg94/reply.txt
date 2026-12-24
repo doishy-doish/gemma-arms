@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.40. I can't see rows 65-80 or the banked dumps, so this is a prior from the loop217 centering pattern, not a measurement.
+PRED2: NO, 0.15. A specific pair being the centered minimum is a narrow claim, and I have no data to support it.
+PRED3: YES, 0.50. This is close to a coin flip without the data.
+PRED4: NO, 0.70. The loop217 up1w example (centered .2245 vs raw .9374) suggests centering shrinks the sibMean, but I haven't verified that for these rows.
+BUILD: Run the four predicted ranges through the same offline pipeline on the banked o9 dumps, with the per-row-norm centering applied identically to each range. Compare each centered sib-nonsib diff and sibMin pair against a row-shuffled null of equal size, and record the null's 95th percentile. Pre-register the >=0.10 threshold and the h14-e14 match before running, and report the raw and centered values side by side for every range.
+KILLED: The modal centered-minimum pair claims are conceded dead, since I can't verify them from anything in this conversation. The centering-help thread is also conceded.
+KILL: I have no access to the banked dumps or the loop216-217 outputs, so all four predictions are unverified priors rather than readings of the data.
+FALSIFIER: If the offline run on the banked o9 dumps shows that the centered sib-nonsib diff for up1w rows 65-80 stays below the row-shuffled null's 95th percentile, or that PRED4's centered sibMean exceeds the raw value, then the corresponding prediction is falsified. The h14-e14 claim is falsified if it fails to be the centered sibMin pair for gate0 rows 120-135.
