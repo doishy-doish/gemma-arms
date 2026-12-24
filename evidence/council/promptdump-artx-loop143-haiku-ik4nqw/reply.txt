@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: YES, 0.65 (prior only; I have no hybrid38 dumps, so this assumes hidD stays positive on items where xin is negative; majority of 18 means at least 10 items)
+PRED2: NO, 0.55 (prior only; a strict minimum over 60 items is fragile even when the mean is high)
+PRED3: YES, 0.50 (no basis in the supplied text; treat as a coin flip)
+PRED4: NO, 0.55 (prior only; the supplied text reports all-positive sibling pairs but says nothing about non-sibling pairs)
+BUILD: Item-trajectory audit on h11-e11. For each of the 60 items, record per-station cosine for xin, hidD, and attn1, then flag the 18 xin-negative items. Decisive metrics: (a) count of xin-negative items where hidD > xin (pass if at least 10/18); (b) count of hidD per-item values at or below 0 across all 60 (pass if 0); (c) count of attn1 negatives (pass if at most 5/60); (d) non-sibling pooled xin minimum (pass if below 0). Report each pass or fail with the item IDs that fail.
+KILLED: loop143 PRED2 median<mean part (already conceded dead).
+KILL: I cannot see loop142–144 or the hybrid38 dumps. These predictions rest on the summary you supplied, which I have not verified. Probabilities are priors, not findings.
+FALSIFIER: PRED1 dies if hidD > xin on fewer than 10 of the 18 xin-negative items. PRED2 dies if any h11-e11 hidD item is at or below 0. PRED3 dies if attn1 has more than 5 negatives out of 60. PRED4 dies if the non-sibling pooled xin minimum is 0 or higher. Any single failed audit metric kills its matching prediction.
