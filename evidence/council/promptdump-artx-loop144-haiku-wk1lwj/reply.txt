@@ -1,0 +1,11 @@
+I can't verify the loop143, loop144, or loop145 results or the hybrid38 dumps. None of that data is in this conversation, so I can't assess the four predictions, and any YES/NO with a probability would be a guess presented as analysis. If you paste the per-item minima for attn1, xin, x1r, and hidD across the five sibling pairs, I can check each prediction against them.
+
+MODEL: Claude Haiku 5.5
+PRED1: UNDETERMINED (no hybrid38 per-item minima provided; no probability assigned)
+PRED2: UNDETERMINED (no attn1 per-item minima provided; no probability assigned)
+PRED3: UNDETERMINED (no x1r per-item minima provided; no probability assigned)
+PRED4: UNDETERMINED (no xin->hidD gain figures provided; no probability assigned)
+BUILD: Paste the loop145 station-minima table (attn1, xin, x1r, hidD per item, all five sibling pairs) and the loop144 h11-e11 item list. Then compute, per pair, the count of items with hidD min ≤ 0 and attn1 min < 0, and the mean xin->hidD gain per pair. Decisive threshold: a pair passes PRED1 only if every item has hidD min > 0.
+KILLED: NONE
+KILL: The predictions depend entirely on unverified claims (loop143/144 truths and loop145 dumps) that I cannot see, so any probability I gave would not be grounded in evidence.
+FALSIFIER: If the pasted station minima show hidD min ≤ 0 for any item in a sibling pair, PRED1 is NO for that pair and the overall answer is NO. If attn1 min < 0 appears in fewer than three pairs, PRED2 is NO. If x1r min for h11-e11 is ≥ 0 in the table, PRED3 is NO. If h11-e11 does not have the largest mean xin->hidD gain, PRED4 is NO.
