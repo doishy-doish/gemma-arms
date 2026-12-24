@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: UNABLE TO ASSESS, no probability. I have no access to the loop200/201 results or the o9 dumps, so I can't evaluate the centered sibMin pair.
+PRED2: UNABLE TO ASSESS, no probability. The up1w E7 values aren't available to me.
+PRED3: UNABLE TO ASSESS, no probability. I can't compute the sib-nonsib diff without the segment data.
+PRED4: UNABLE TO ASSESS, no probability. I don't have the gate1 E7 norm values to compare.
+BUILD: None. I can't design the loop203 instrument without the metric definitions and dump format, so paste the per-row outputs and I'll draft a lever under 600 characters.
+KILLED: NONE
+KILL: I can't identify the weakest point of a result I can't see.
+FALSIFIER: Not set. A falsifier needs the actual centered segment values from the banked dumps.
