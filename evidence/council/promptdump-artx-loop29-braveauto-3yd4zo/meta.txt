@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop29-braveauto-3yd4zo.md
+prompt_bytes=2760
+reply_bytes=50
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop29 HALT-R). Reply ONLY in the format below. No preamble, no prose outside the format. CONTEXT (receipts, cap 100,032 params): Hybrid3 R0 PASS medians W4 60/W5 56/W6 52.5; honest zero-shot W7 median 0 everywhere (docs605-607). PC2 FAIL: cursor-vs-target MAE 8.795 (not a pointer). PC4b PASS: cursor slope width-invariant W6 0.410 vs W7 0.420. PC4c FAIL: cursor error-blind, 0/60 diverge >2.0 within 3 tokens of first error. Colbits h11: W7 col0 bits 0.3129 exact 55/60, col1 bits 3.552 exact 12/60; W6 col0 0.0025 col1 0.0947; W8 col0 exact 2/60 bits 4.72.","is_navigational":false},"web":{"type":"search","results":[{"title":"The council's read: each sealed line as a BAR, face to face with council work by wendell-britt · Pull Request #313 · wendell-britt/Six-faces-council · GitHub","url":"https://github.com/wendell-britt/Six-faces-council/pull/313","description":"","snippet":"It holds the re
