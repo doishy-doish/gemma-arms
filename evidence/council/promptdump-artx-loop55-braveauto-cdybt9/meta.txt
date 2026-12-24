@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop55-braveauto-cdybt9.md
+prompt_bytes=1745
+reply_bytes=41
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop55 HALT-R, winner-token audit round on banked bins). Loop54 truth: beta sweep null — scaling recipient x1 row in xn2=beta*x1+mlpout_donor (beta 0.5 and 0.0) changed NO flip in any of 16 cells (f14 stays 27/60) and moved median donor-token logits by <=0.1. Recipient x1 context is NOT the f14 competitor. Established gradient: carry signal formed by gate/up+SiLU; full-row transplants flip e14/h13 60/60 but f14 only 27/60 despite median donor-token logit +4.4. Loop55 audits the losers: under the mlpout transplant (beta=1), for f14's 33 non-flips, which token wins the argmax, what","is_navigational":false},"web":{"type":"search","results":[{"title":"Unesco","url":"https://unesdoc.unesco.org/ark:/48223/pf0000262194","description":"","snippet":"We use cookies on this site to enhance your user experience.","family_friendly":true,"meta_url":{"scheme":"https","netloc":"unesdoc.unesco.org","hos
