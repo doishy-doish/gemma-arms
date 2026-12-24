@@ -1,0 +1,9 @@
+MODEL: PASSBAR-LOOP89
+PRED1: YES + 75%
+PRED2: NO + 68%
+PRED3: NO + 85%
+PRED4: YES + 72%
+BUILD: Compute each donor difference ΔB=h12head−Bhead on h12 rows; report median cosine/projection by donor alongside G[h12][B]. Call broad co-alignment only if ≥6/7 donor projections are positive; test whether projection predicts gain across donors (Spearman ρ>0.5). This separates alignment from one-head outliers.
+KILLED: PRED3=YES
+KILL: Loop88 win counts do not determine loop89 median logit gains; these are forecasts without the eight dumps.
+FALSIFIER: Reject PRED4 if fewer than 6 donor projections are positive; reject the alignment account if gains do not track projection across donors (Spearman ρ≤0).
