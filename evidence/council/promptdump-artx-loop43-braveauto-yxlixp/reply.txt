@@ -1,0 +1,11 @@
+I can't ground this. The referenced experiment — W6/W7 carry-out centroid decoders, the loop42/43 "HALT-R" council, and the "banked all-position actdump payloads" — is not publicly documented and I have no access to those payloads, so I won't fabricate probabilities for PRED1–PRED4.
+MODEL: DEAD
+PRED1: UNGROUNDABLE (no access to W6->W7 nidx16 decoder outputs)
+PRED2: UNGROUNDABLE
+PRED3: UNGROUNDABLE
+PRED4: UNGROUNDABLE
+BUILD: cannot design loop44 donor patch without the actdump payloads; supply the binned W6/W7 centroid vectors at st2 nidx16 with carryOut[5] labels to run the cross-width decoder.
+KILLED: NONE (no loop42 parts conceded by me; chair concessions are out of my scope)
+KILL: I have no ground truth for the cross-width centroid decoder; any YES/NO is a guess.
+FALSIFIER: if the binned payloads are provided and the FWD W6->W7 nidx16 plateau is not all >=40/60, the directional hypothesis is dead.
+If you can share the actual binned centroid vectors (or the decoder code + label set), I'll compute the cross-width transfer and give real numbers.

@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop43-braveauto-yxlixp.md
+prompt_bytes=1674
+reply_bytes=1061
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop43 HALT-R, offline round on banked all-position actdump payloads). Loop42 truth: leave-one-out logistic probe does not rescue W7 digit-slot carry-out — plateau {e14,f14,h13} at nidx16 (col5) = 60/39/37 (maj31), at nidx10 (col3) = 38/43/57 (maj35), at nidx19 (col6) = 32/30/32 (maj33); W6 block0 control = 39/35/33. Within-bin centroid at W6 block1 nidx16 = 59-60/60 all bins; within-W7 centroid nidx16 plateau = 60/45/45. All four loop42 thresholds failed. Loop43 asks a directional question with a cross-width centroid decoder (train on one width, test on the other, same bin, cell st2 nidx16","is_navigational":false},"web":{"type":"search","results":[{"title":"Council: provisional E2B answers, final winner code diff, parallel ...","url":"https://github.com/4cyberlord/code-auditor/pull/35","description":"Contribute to 4cyberlord/code-auditor development by creating an account on GitHub.","
