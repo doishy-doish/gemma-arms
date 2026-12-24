@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: UNDETERMINED, 0.50. I have no access to the loop215/216 dumps or the row-level data, so I cannot check gate1 rows104-119 and this is an uninformed guess.
+PRED2: UNDETERMINED, 0.50. The up0w rows49-64 centered sib-nonsib difference is not in anything I can see, so this is an uninformed guess.
+PRED3: UNDETERMINED, 0.50. The gate0 rows157-167 centered sibMin pair is not in anything I can see, so this is an uninformed guess.
+PRED4: UNDETERMINED, 0.50. The up1w rows5-15 comparison is not in anything I can see, so this is an uninformed guess.
+BUILD: Export the banked o9 dumps for the four target ranges (gate1 rows104-119, up0w rows49-64, gate0 rows157-167, up1w rows5-15) as raw per-row values, with the raw and per-row-normalized versions side by side. For each range, compute the centered value as the row's value minus the range mean, then report sibMin pair identity, sibMean, and sib-nonsib difference. Also report the centering offset used, and whether the offset was computed on the target range or on the full table, so the centered-minimum claims can be checked against the same arithmetic.
+KILLED: NONE. I have not seen the loop216 evidence, so I cannot concede or defend any part of the centering-help thread or the modal centered-minimum claims.
+KILL: The predictions rest on loop216 truth values that I cannot verify, and the format asks for confident probabilities without any data behind them. Without the dumps, every PRED here is a coin flip.
+FALSIFIER: If the offline recomputation of the four target ranges, using the raw banked o9 dumps and the stated centering method, gives sibMin pairs, sibMean comparisons, or sib-nonsib differences that disagree with the loop216 truth values for the same ranges, then the loop216 claims are wrong and the centered-minimum pattern should be treated as unsupported. Any PRED whose recomputed answer differs from the one given here should be scored as a miss.
