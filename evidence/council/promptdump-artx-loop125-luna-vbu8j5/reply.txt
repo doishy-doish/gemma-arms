@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: YES + 0.78
+PRED2: YES + 0.63
+PRED3: NO + 0.74
+PRED4: YES + 0.58
+BUILD: Run an all-pairs census across the three cluster pairs and listed non-cluster h14 pairs. Compute cosine per row; classify ≥0.80 as cloned and <0.50 as non-cloned. Report each pair’s row map and its symmetric difference from the other pair maps.
+KILLED: Loop125 whole-head PRED1/PRED2 parts
+KILL: Sparse evidence: only h14-f14 is described row by row; other pair maps and f14-e14’s tok11 minimum are unobserved.
+FALSIFIER: Revoke any prediction contradicted by the loop126 dumps: a cluster pair missing a PRED1 row, any digit row ≥0.50 on any cluster pair, a non-cluster row ≥0.80, or a f14-e14 minimum other than tok11.
