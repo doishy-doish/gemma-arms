@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.50. No row data or dump was provided, so this is an uninformed prior, not a prediction.
+PRED2: NO, 0.50. No row data or dump was provided, so this is an uninformed prior, not a prediction.
+PRED3: NO, 0.50. No row data or dump was provided, so this is an uninformed prior, not a prediction.
+PRED4: NO, 0.50. No row data or dump was provided, so this is an uninformed prior, not a prediction.
+BUILD: Paste the per-row norm values for gate0, gate1, and up0w/up1w (rows 47-169), with sibling and non-sibling labels and the raw and centered values. Also paste the o9 dump header with the centering method. Then compute, for each PRED, the exact centered sib-nonsib difference, the centered sibMin pair, and the sibMean comparison, and report the numbers before any YES/NO call.
+KILLED: NONE
+KILL: The predictions are not grounded in any data in this conversation. I have no access to the banked o9 dumps or the loop211/212 results, and the probabilities above are placeholders at 0.50, not estimates.
+FALSIFIER: If the offline centered-range computation on the banked dumps, run on rows 47-169 as specified, gives a centered sib-nonsib difference, sibMin pair, and sibMean comparison that match these four answers, the claim that the prior predictions are uninformed would be wrong. Any mismatch on a row-level recount would falsify the answers as given.
