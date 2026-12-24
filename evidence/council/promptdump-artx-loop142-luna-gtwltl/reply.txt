@@ -1,0 +1,9 @@
+MODEL: prior-only
+PRED1: YES + 0.78
+PRED2: YES + 0.55
+PRED3: NO + 0.58
+PRED4: YES + 0.58
+BUILD: Compute xin cosine for all 300 sibling-item cells; publish per-pair negative count, minimum, median, and bootstrap CI for the pooled median. Separately tabulate h11-e11 negatives out of 60 and f14-e14 median. Decisive cutoffs: min < 0; pooled median < 0.2605; h11-e11 negatives >=10; f14-e14 median >0.20.
+KILLED: loop142 PRED2 xin<x1r part
+KILL: Aggregate means do not reveal tail behavior or pair-specific distributions; these are weak priors without the dumps.
+FALSIFIER: Any observed threshold outcome opposite its prediction falsifies that prediction; use exact cell-level counts and medians, with no imputation.
