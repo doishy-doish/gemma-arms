@@ -1,0 +1,10 @@
+MODEL: gpt-6-luna
+PRED1: NO + 0.62
+PRED2: NO + 0.58
+PRED3: NO + 0.70
+PRED4: YES + 0.68
+BUILD: Run a paired gain-transplant test on sibling and non-sibling tok2 rows: compare raw, native-gained, and sibling-swapped-gain cosine deltas. Decisive: sibling median gain-minus-raw ≥0.05, with bootstrap 95% CI above 0; non-sibling median delta <0.02. Report pairwise distributions, not only top pairs.
+KILLED: PRED3 gain-dissimilarity rationale; chair’s YES is dead.
+KILL: Raw-row cosine values cannot be inferred reliably from gain-scaled results; no loop135 dump values are available here.
+FALSIFIER: Any measured raw cosine crossing a PRED1–PRED3 threshold overturns that prediction; PRED4 is falsified if h11–e11 gained-minus-raw cosine is <0.05.
+739. COUNT739
