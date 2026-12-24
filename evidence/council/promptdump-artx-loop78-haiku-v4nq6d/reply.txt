@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.15. I have no access to the hybrid36 run, the loop77 or loop78 results, or the frozen replica outputs, so this is a generic prior for an exact count match, not a prediction from data.
+PRED2: NO, 0.15. Same basis: no data, so only a generic prior for an exact match.
+PRED3: NO, 0.15. Same basis; I can't verify the f14 value of 42.
+PRED4: NO, 0.15. Same basis; I can't verify the h12 value of 34, and I can't confirm the loop77 "3/4" concession either.
+BUILD: Before loop79 relies on the replica, rerun the loop78 triple-drop arms on a fresh seed and log every flip count, not just the headline totals. Log the per-arm tok2 margin at the moment of each flip, and check whether the h12 extra row is a tok2 attractor case. Decisive cell: T1 @1.0 h12 flips versus the 34 baseline, with a threshold of ±0 rows to call the replica exact. Metric: row-level match between the replica and the live run, not aggregate counts. If any row mismatches, the replica is not exact and the triple-drop prediction is void.
+KILLED: NONE. I cannot confirm any loop77 concessions from this message, so I'm not declaring any part dead.
+KILL: The weakest point is that I have no access to the experiment, so my probabilities are unanchored priors and the format cannot be filled with real results. The 0.15 values should not be read as evidence about f14 or h12 flips.
+FALSIFIER: The loop78 run shows exact matches for all four predictions (T1 f14=60, T1 h12=35, T2 f14=42, T2 h12=34), which would show my NO calls were wrong. Or the replica misses any row on the fresh-seed rerun, which would void the frozen predictions regardless of the headline counts.
