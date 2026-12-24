@@ -1,0 +1,9 @@
+MODEL: DEAD (I have no access to the loop dumps, row data, or prior council results, so I can't run or check these metrics)
+PRED1: NO, 0.50 (uninformed prior; no row data supplied)
+PRED2: NO, 0.50 (uninformed prior; no row data supplied)
+PRED3: NO, 0.50 (uninformed prior; no row data supplied)
+PRED4: NO, 0.50 (uninformed prior; no row data supplied)
+BUILD: Paste the o9 row dumps (or the exact per-row norm and centering definitions) into the chat, then compute, for each named row range, the centered and raw sibMin pair, sibMean, and sib-nonsib diff, and report the argmin pair per range with its value. Add a check that the centering step uses the same reference vector across ranges, and a null baseline from shuffled row labels so a "centered minimum" can be compared with chance.
+KILLED: NONE (I have no prior thread state to concede; the centered-minimum pair claims are unverified and I am not treating them as established)
+KILL: All four predictions are coin flips because I have no data behind them. The "truth" values for loops 213 and 214 are asserted, not shown, so I can't use them to calibrate anything.
+FALSIFIER: If the computed argmin pair for a range differs from the stated prediction, or if a shuffled-label baseline produces the same centered-minimum pattern as the real rows, the prediction is falsified. A prediction counts as supported only if it matches on the supplied dumps and beats the shuffled baseline.
