@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: YES + 62%
+PRED2: YES + 84%
+PRED3: YES + 80%
+PRED4: YES + 72%
+BUILD: Wdown census: compute same-iti recipient-row cosine for every sibling and non-sibling pair in hidD; report means, max non-sibling, and bootstrap 95% CIs. Decisive: sibling mean >0.1018 and <0.4837; h11/e11 mean ≥0.30; every non-sibling pair mean <0.30. Synthesize station gradient only if the ordered means hold.
+KILLED: Loop140 PRED2 attn1 ≥0.30 conceded dead.
+KILL: Extrapolating across unlike representations may fail: SiLU gating and Wdown can reshape or suppress sibling alignment.
+FALSIFIER: Any measured threshold crossing falsifies its corresponding prediction; especially h11/e11 mean <0.30 falsifies PRED1, or any non-sibling pair mean ≥0.30 falsifies PRED4.
