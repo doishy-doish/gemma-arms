@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: NO + 0.70
+PRED2: YES + 0.58
+PRED3: YES + 0.62
+PRED4: YES + 0.57
+BUILD: Component-interaction audit on f14 non-flips and E14 flips: project exact-RMS-normalized x1, xn2, and mlpout contributions plus their interaction onto token4-minus-donor head directions. Report medians and row counts where mlpout share exceeds x1, and where donor projection exceeds token4; compare with 50% and 50/60 thresholds.
+KILLED: chair PRED1 YES; magnitude account
+KILL: Directional priors are weak: the supplied loop58 summary does not determine isolated row projections or xn2 cosine structure.
+FALSIFIER: Reverse any predicted binary result at its stated threshold in the loop59 dump; especially PRED1 is falsified if donor mlpout projection is positive in at least 25/33 non-flips.
