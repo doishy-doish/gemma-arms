@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop144-braveauto-odvq5n.md
+prompt_bytes=1168
+reply_bytes=48
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop144 HALT-R, flip round). Loop143 truth: only h11-e11 has negative xin items (18/60). Loop144 truth: mlp repairs all 18 (hidD>xin 18/18, hidD min +.011); attn1 has 7 negative items. Loop145 (offline, hybrid38 dumps): per-item minima by station (attn1/xin/x1r/hidD) across all 5 sibling pairs. Reply ONLY in the format at the end. === TASK === PRED1: hidD per-item min > 0 for all 5 sibling pairs? YES/NO (+ probability). PRED2: attn1 per-item min < 0 for >=3/5 sibling pairs? YES/NO (+ probability). PRED3: x1r per-item min < 0 for h11-e11? YES/NO","is_navigational":false},"web":{"type":"search","results":[{"title":"Evolution phases 0.8–0.12 and 6–13: evidence, repair, failure memory, seat advice, benchmark, cockpit, history, tuning by GuyGIGU · Pull Request #1 · GuyGIGU/small-council · GitHub","url":"https://github.com/GuyGIGU/small-council/pull/1","description":"","snippet":"council ledge
