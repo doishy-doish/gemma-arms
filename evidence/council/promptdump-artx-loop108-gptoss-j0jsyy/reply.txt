@@ -1,0 +1,9 @@
+MODEL: DEAD  
+PRED1: NO – 0.23  
+PRED2: NO – 0.31  
+PRED3: NO – 0.27  
+PRED4: NO – 0.22  
+BUILD: Construct loop110 as a spike‑dimension decomposer that isolates the h12head contrast between tok2 and tok3. Compute the vector‑pair difference (tok2‑tok3) for both iti0vec_h12 and iti1vec_h12, then project onto the principal component of the h12head logit subspace. If the projected gap exceeds the empirical threshold of 1.0 (derived from loop108’s margin of +1.347), the lever fires, otherwise it remains idle. This ensures a decisive metric while staying within the 600‑character limit.  
+KILLED: NONE  
+KILL: The weakest point is the reliance on a fixed gap threshold without accounting for variance across heads, which may cause false negatives when the true signal is marginal.  
+FALSIFIER: If future observations show a tok3 logit at h12head that exceeds the tok2 logit by more than 0.5, or the (tok2‑tok3) gap under f14head drops below –2.0, the current build is falsified.   739. COUNT739   PASSBAR
