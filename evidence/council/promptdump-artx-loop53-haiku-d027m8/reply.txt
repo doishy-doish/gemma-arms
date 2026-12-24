@@ -1,0 +1,11 @@
+MODEL: **Claude Haiku 5.5**
+PRED1: **NO**, probability **0.25**. Loop52 gave f14 only 27/60 with the full hid transplant, so an mlpout transplant clearing 40/60 in all three cells would need a large gain in f14.
+PRED2: **YES**, probability **0.6**. The loop52 median moves were all well above +2, and the mlpout row carries the hid signal plus other down-projection content, so it should move the donor logit at least as much in most cells.
+PRED3: **NO**, probability **0.35**. Dilution or head-side competition would keep f14 near its previous level, but the mlpout row could also carry enough extra signal to push it past 35.
+PRED4: **NO**, probability **0.45**. This is close to a coin flip. A larger median move in f14 would need the down-projection output to carry more donor-specific signal than the hid row alone did.
+BUILD: Decompose the donor col5 mlpout row into its W_down contributions and split it into the hid-aligned component and the residual-stream remainder. Then patch each part separately into recipient col6 before the xn2 = x1 + mlpout add. Score each cell (e14, f14, h13) on flip count out of 60 and median dlogitD. Add a gate/up norm audit at col6 to check whether SiLU-gated activations are the source of the signal. If the hid-aligned component alone reproduces the full-row effect in f14, the competition is inside the MLP and not at the head.
+KILLED: Loop52 chair PRED1 and PRED3 YES (dead) and the 1-dimensional u16_hid carrier (dead).
+KILL: I can't access the loop52 or loop53 data, so the 60/27/60 flip counts and logit medians are unverified. The predictions also assume that the mlpout transplant is comparable to the hid transplant, which the setup doesn't establish.
+FALSIFIER: If the hid-aligned component alone reproduces the full mlpout effect in all three cells (flip ≥40/60 and median dlogitD > +2), then the down-projection is not diluting the signal and PRED1 and PRED2 hold. If f14 stays at or below 27/60 with the full mlpout row, the competition is at head or residual context, and PRED3 and PRED4 both fail.
+
+This is not a clinical or financial matter, so no disclaimer is needed.
