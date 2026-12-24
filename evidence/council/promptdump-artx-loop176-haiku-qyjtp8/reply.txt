@@ -1,0 +1,11 @@
+I can't verify these predictions because this chat contains no embedding data, loop177 measurements, or loop176 results to check against. Any YES/NO call below is a coin flip, not an estimate, so treat the probabilities as placeholders.
+
+MODEL: Claude Haiku 5.5
+PRED1: NO (0.50, no data to support either side)
+PRED2: NO (0.50, no data to support either side)
+PRED3: NO (0.50, no data to support either side)
+PRED4: NO (0.50, no data to support either side)
+BUILD: Run the centering offline. For each token, subtract that token's mean embedding across all sampled contexts, then compute cosine similarity for sibling and nonsibling pairs. Report the mean, median, and standard deviation for each group, the sib-minus-nonsib difference with a bootstrap 95% CI, and the sibMin pair. Add a shuffled-label null to show what the difference looks like by chance. Log the number of pairs per group and the random seed.
+KILLED: NONE (I can't confirm the loop176 numbers from this chat, so none of them are conceded)
+KILL: The predictions have no measured inputs. The loop176 figures and the loop177 centering setup are unverifiable here, so any YES/NO outcome would be unfounded.
+FALSIFIER: If the centered sibling-minus-nonsibling difference, bootstrapped across tokens, has a 95% CI that includes zero, or matches the shuffled-label null, the loop176 tilt is not real after centering. If the difference is larger than the null and the CI excludes zero, the tilt survives centering. Also falsified if the sibMin pair differs between runs with different seeds.
