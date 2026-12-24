@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop164-braveauto-9h7nnl.md
+prompt_bytes=1074
+reply_bytes=56
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop164 HALT-R, flip round). Loop163 truth: NO/YES/YES/NO (h11-e11 diffuse). Loop164 truth: NO/NO/YES/NO (cumulative worst-k lifts rise smoothly to k40 .14-.34; in-sample ranking likely selection-inflated). Loop165: split-half holdout removal (rank on items 0-29, evaluate 30-59, both ways). Reply ONLY in the format at the end. === TASK === PRED1: h11-e11 holdout lift10 < 25% of in-sample lift10 (.0728)? YES/NO (+ probability). PRED2: pooled sibling holdout lift10 < 50% of in-sample pooled lift10? YES/NO (+ probability). PRED3: h13-e13 holdout lift1 > 0? YES/NO (+ probability). PRED4: h11-e11 argmin (worst) unit identical from","is_navigational":false},"web":{"type":"search","results":[{"title":"feat(council): score out of 10 across three labs and override a ...","url":"https://github.com/dhruvkelawala/skills/pull/189","description":"<strong>Council</strong> reviews <strong>seated</strong
