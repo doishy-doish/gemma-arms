@@ -1,0 +1,11 @@
+MODEL: DEAD
+PRED1: YES + 0.58
+PRED2: NO + 0.70
+PRED3: NO + 0.78
+PRED4: NO + 0.82
+BUILD: Loop208: run a blinded, deterministic slice audit on banked o9 dumps. For each requested row window and lever, record per-row norms, centered sib/nonsib difference, sibMin pair identity, centered sibMean, and raw sibMean. Preserve row-level outputs and exact definitions; compare against the thresholds only after extraction. No modal-pair inference.
+KILLED: centering-help thread; all modal centered-minimum pair claims
+KILL: Weakest point is extrapolating across different row windows; loop206 results may not predict these slices.
+FALSIFIER: Reverse any prediction if exact, reproducible loop208 measurements on the specified rows disagree with it; rerun the same instrument on an independent banked dump to check stability.
+739. COUNT739
+PASSBAR
