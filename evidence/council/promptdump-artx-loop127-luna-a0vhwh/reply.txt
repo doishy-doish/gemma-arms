@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: YES + 0.60
+PRED2: YES + 0.62
+PRED3: YES + 0.72
+PRED4: YES + 0.55
+BUILD: Loop129: vec-side census. For h11/e11 and h13/e13, report tok2 cell margins, tok4–11 rowwise cosine maxima, and iti1 argmaxes; compare against matched non-sibling controls. Flag sharing if tok2 margin ≥1.0 and cos ≥0.80; call digit rows separated only if every cosine <0.80.
+KILLED: loop127 cluster-exclusivity parts
+KILL: Forecasts are weak priors; the dumps and margin distributions are unavailable here.
+FALSIFIER: Kill PRED1/PRED2 if either tok2 margin is <1.0; PRED3 if any sibling digit-row cosine is ≥0.80; PRED4 if either iti1 argmax is tok2.
