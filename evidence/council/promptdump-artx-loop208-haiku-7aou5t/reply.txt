@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.80 (prior only; I have no access to the rows31-51 dump)
+PRED2: NO, 0.55 (prior only; I have no access to the rows74-94 dump)
+PRED3: NO, 0.75 (prior only; I have no access to the rows117-137 dump)
+PRED4: NO, 0.50 (prior only; I have no access to the rows159-169 dump)
+BUILD: Recompute each PRED from the banked o9 dumps, with the row ranges, normalization, and centering stated exactly as in the task. Use a fixed seed and log the file hashes. Report, for each range, the sibMin pair (or sib-nonsib diff, or sibMean pair) and the raw-versus-centered values. Report the count of rows used, and flag any range that does not match the stated row bounds. Do not report a pass or fail until the dump hashes are confirmed.
+KILLED: All loop208 modal centered-minimum pair claims, and the centering-help thread, are conceded as unverified by me.
+KILL: I cannot load the banked o9 dumps or the loop207/208 results. Every probability above is a prior, not a measured outcome, so none of the four PREDs is supported by evidence.
+FALSIFIER: If recomputing from the banked o9 dumps gives a different YES/NO than any call above, or the dumps cannot be loaded and hash-checked, then these predictions are void and this reply counts as no evidence for or against the loop208 claims.
