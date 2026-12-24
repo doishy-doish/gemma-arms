@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: NO + 50%
+PRED2: NO + 50%
+PRED3: NO + 50%
+PRED4: NO + 50%
+BUILD: Loop216: load the banked o9 dumps; compute the four specified row-range metrics with fixed centering and normalization, then report values and uncertainty. No extrapolation from adjacent ranges.
+KILLED: Centering-help thread; modal centered-minimum pair claims
+KILL: No requested row-level measurements or dumps are available here; the prior loop summaries do not establish these outcomes.
+FALSIFIER: Run the fixed calculations on the specified rows; any measured outcome contradicting a prediction falsifies it.
