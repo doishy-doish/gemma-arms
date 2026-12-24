@@ -1,0 +1,9 @@
+MODEL: hybrid36 --droprank3
+PRED1: YES + 62%
+PRED2: YES + 48%
+PRED3: YES + 58%
+PRED4: NO + 65%
+BUILD: Loop79: run a triple-dose screen stratified by h12 and f14. Log each row’s pre-fire top-1/top-2 margin and post-fire flip; compare counts to frozen T1/T2 predictions. Decisive cell: h12 rows with tok2 as pre-fire winner. Flag if observed exact-count error exceeds 1 flip or any bin’s miss rate exceeds 1%.
+KILLED: chair PRED4 YES dead; 3/4
+KILL: Triple-drop behavior is unobserved; strong two-drop replica accuracy may not transfer, especially in h12 where tok2 is a unique attractor.
+FALSIFIER: Any exact flip count differing from its prediction falsifies that PRED; kill the triple-dose model if the decisive h12 cell misses the stated thresholds.
