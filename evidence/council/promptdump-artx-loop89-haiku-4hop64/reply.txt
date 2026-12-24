@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.55 (prior only; no Loop90 projections were provided, so I cannot compute the h12 all-60 mean)
+PRED2: NO, 0.50 (prior only; no per-bin means were provided to rank h12 against the other seven bins)
+PRED3: NO, 0.60 (prior only; the 26 win rows carry positive margins, so a rank correlation over all 60 rows could exceed 0.5 for that reason alone, and I cannot check it)
+PRED4: NO, 0.60 (prior only; a gap above 1.0 over h13 would need the h12 advantage to be large, and no h13 values were supplied)
+BUILD: Compute, for each of the 60 rows, the projection onto the unit (h12head − f14head) gain direction, using the same normalization for all bins. Report per-bin means with bootstrap 95% CIs. Run a null by projecting onto 1,000 random unit directions to see whether the h12 mean is larger than chance. Split the Spearman into two checks: the full 60 rows, and the 34 non-win rows alone, to see whether the win/margin link drives the correlation. Use these thresholds: an h12 mean is "above" a rival only if its CI excludes the rival's, and the margin coupling counts only if it survives the non-win-only check.
+KILLED: Chair PRED1 and PRED2 YES claims are dead, as conceded.
+KILL: No Loop90 dump data is in this conversation, so every probability above is a prior, not a measurement. Loop89 figures are taken as given and were not verified.
+FALSIFIER: Any of the following would overturn these priors: the h12 all-60 mean projection, computed with the null-direction check, exceeds +1.5 with a CI that excludes 1.5; h12 has the highest mean of the 8 bins with non-overlapping CIs; the Spearman over all 60 rows exceeds 0.5 and the non-win-only Spearman also exceeds 0.3; or h12 minus h13 exceeds 1.0 with a CI that excludes 1.0. If you paste the eight hd dumps, I can run this and replace the priors with measured results.
