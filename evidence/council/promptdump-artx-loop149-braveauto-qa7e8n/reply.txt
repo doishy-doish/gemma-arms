@@ -1,0 +1,9 @@
+MODEL: seat-loop149-HALT-R
+PRED1: YES + 0.65
+PRED2: NO + 0.70
+PRED3: YES + 0.80
+PRED4: YES + 0.75
+BUILD: loop151 synthesis — aggregate unit-product sign consistency across damaged items per pair; threshold: ≥60% negative products on ≥5 items = active driver, else item-specific noise. Measure cross-pair Jaccard ≤0.20 for top-10 overlap as sparsity confirmation.
+KILLED: NONE
+KILL: PRED2 assumes unit75 lacks f14-f14 damage concentration (only 4 items); insufficient sample to confirm majority-negative pattern.
+FALSIFIER: If loop150 shows unit5 product≥0 on >50% of f14-e14 damaged items OR unit75 product<0 on ≥3/4 h14-f14 damaged items, kill both prevalence claims.

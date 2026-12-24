@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop149-braveauto-qa7e8n.md
+prompt_bytes=1251
+reply_bytes=668
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,text_start,text_delta,text_stop,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop149 HALT-R, flip round). Loop148 truth: damage concentrated (top5 .875, u135 .739 on iti56). Loop149 truth: u135 negative only 25/60 h13-e13 items, absent elsewhere, magnitude 12.6x on damaged items — pair-private, item-specific. Loop150 (offline, hybrid38 dumps): cross-pair damaged-unit prevalence (units 5/75) + u135-neg item xin levels. Reply ONLY in the format at the end. === TASK === PRED1: unit5 product<0 on majority of f14-e14 damaged items (7)? YES/NO (+ probability). PRED2: unit75 product<0 on majority of h14-f14 damaged items (4)? YES/NO (+ probability). PRED3: mean xin cos u135-neg items <","is_navigational":false},"web":{"type":"search","results":[{"title":"r/tis100","url":"https://www.reddit.com/r/tis100/wiki/index/","description":"","snippet":"To add your solution to the bot, join the discord server at https://discord.gg/98QNzdJ and invoke the Leaderboard bot via /tis su
