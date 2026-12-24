@@ -1,0 +1,11 @@
+MODEL: DEAD
+PRED1: NO + 50%
+PRED2: NO + 55%
+PRED3: NO + 55%
+PRED4: NO + 50%
+BUILD: Offline audit only: load the banked o9 dumps; validate row/segment labels and sibMin pairing; compute gate1 per-row-norm centered sib–nonsib differences and gate0 E1 centered-vs-raw sibMean; report sample counts, paired uncertainty intervals, and sensitivity to exclusions. No extrapolation beyond the dumps.
+KILLED: centering-help thread
+KILL: No loop199 dump values, sample sizes, or metric definitions; these are low-confidence priors, not data-backed forecasts.
+FALSIFIER: Any prediction is falsified by the corresponding preregistered metric computed from the complete loop199 dump; revise only after checking labels and pairing.
+739. COUNT739
+PASSBAR
