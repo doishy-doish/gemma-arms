@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: 10-14, 0.60 (extrapolated from e14's W4-W6 exact counts of 60/57/56; no per-custom data was provided)
+PRED2: 1, 0.40, which one: 999999+1 (a guess; the counts don't separate the two cases)
+PRED3: NO, 0.90 (W7 is untrained, and every bin's random-item exact at W7 is 0/60)
+PRED4: YES, 0.60 (f14 was 57/56/54 at W4-W6 and W5 is trained; 99999+99999 is a max-carry case)
+BUILD: Run each custom separately per bin and log full-trace exactness, not just final-answer match. Split the 16 customs into max-carry (all 9s, 99999+1, 999999+999999) and non-max-carry (12345+54321, 555555+555555, 123456+654321, 100000+1). If the collapse-at-W8 bins (e11, e13, h12) fail trained-width edges while the plateau bins pass max-carry, the discriminator is carry-chain length at trained width. Next instrument: per-column carry logging on the all-9s cases.
+KILLED: NONE. This chat contains no loop34 record, so I have nothing to concede. The P2-specificity claim and all-mid hedging were not made here.
+KILL: The predictions are extrapolations from the summary counts you gave, not measurements of these custom cases. I have no per-case traces, so the probabilities are weak.
+FALSIFIER: If e14 scores 10 or more on the 14 trained-width customs, PRED1 holds. If e14 or f14 misses any all-9s trained-width case (W4-W6), the plateau-bin max-carry claim fails. If 9999999+1 is exact on e14 at W7, PRED3 is falsified and the untrained-width exactness claim needs revision. If h11 is exact on both W6 all-9s cases, PRED2 is falsified.
