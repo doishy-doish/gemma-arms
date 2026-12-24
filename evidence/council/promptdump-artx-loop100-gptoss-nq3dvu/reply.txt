@@ -1,0 +1,9 @@
+MODEL: gpt-oss 120B
+PRED1: YES 0.87
+PRED2: YES 0.92
+PRED3: YES 0.95
+PRED4: NO 0.68
+BUILD: Construct loop102 as a donor‑row × head cross‑matrix audit. For each donor‑row, compute the vector of its head‑wise cosine similarities across the 8 bins. Flag any row where the maximum self‑pair cosine exceeds the preset threshold (0.5) or where the donor‑row norm surpasses the highest norm observed in loop100 (8.923). Use these flagged rows to drive a shared‑vector consistency check: generate a consensus vector per bin and measure orthogonality between D0 and D1 across bins; if orthogonality falls below 0.3, trigger a remedial recombination. The audit should be automated, logging all exceedances, and terminate after evaluating all rows (≤600 chars description).
+KILLED: PRED2, PRED4
+KILL: The weakest point is the undefined cross‑bin similarity for D0 vs D1, leaving cos(D0_h12,D1_h12) unchecked and vulnerable to hidden correlation.
+FALSIFIER: If any donor‑row exhibits a self‑pair cosine > 0.5 *and* its norm exceeds 8.923, the “max‑over‑bins” claim fails, falsifying PRED1 and PRED3. 739. COUNT739
