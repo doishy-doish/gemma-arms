@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: YES + 0.60
+PRED2: YES + 0.65
+PRED3: YES + 0.55
+PRED4: YES + 0.98
+BUILD: Loop80 margin map: for all 26 rows, record tok2–donor logit margin before each arm and mWD; report median, minimum-row identity, and Spearman ρ. Decisive checks: median <2 nats; T1-yielding row is minimum; ρ>0.5. Compare T2 and s2 flip-row IDs directly.
+KILLED: NONE
+KILL: No dumps or row-level measurements are available here; these are low-confidence priors, not verified predictions.
+FALSIFIER: Any dump-derived result contradicting a prediction falsifies it; especially, a nonidentical T2/s2 flip-row set falsifies PRED4.
