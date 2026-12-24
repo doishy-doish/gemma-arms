@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: YES + 0.55
+PRED2: YES + 0.53
+PRED3: YES + 0.57
+PRED4: YES + 0.52
+BUILD: Loop187: offline on banked o9 dumps, compute the four requested sibling-mean contrasts per layer and dump; report sample counts, means, deltas, and bootstrap intervals. Keep the comparison definitions fixed; no online intervention.
+KILLED: NONE
+KILL: These are weak extrapolations from aggregate contrasts; none directly establishes the requested finer partitions.
+FALSIFIER: Any requested contrast has the opposite sign in the banked dumps; treat a confidence interval crossing zero as unresolved, not as confirmation.
