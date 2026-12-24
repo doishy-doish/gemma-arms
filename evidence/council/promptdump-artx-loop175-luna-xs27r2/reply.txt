@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: NO + 0.55
+PRED2: NO + 0.55
+PRED3: NO + 0.80
+PRED4: NO + 0.85
+BUILD: Loop177: export all 64 gain values with bin and pair IDs; compute sib/non-sib cosine means, their difference, sib mean, global sib minimum pair, and negative-entry count per bin. Include raw values and a checksum; no sampling or census.
+KILLED: Loop175 PRED2/PRED3
+KILL: No gain-vector observations; estimates are weak priors, not evidence-based forecasts.
+FALSIFIER: Replace estimates with observed outcomes when the complete Loop176 gain vector and pair/bin mapping are available.
