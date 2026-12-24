@@ -1,0 +1,8 @@
+P1: 0.30
+P2: 0.15
+P3: 0.55
+PHASE: DISAGREE 0.30
+BLOCKS: BIND:R DELTA:R PROMO:R
+KILL: D
+NEWBLOCK: Re-role pc_fake as an instability probe: compare next-token distributions under pc_fake offsets of ±1, and use their disagreement to flag prefixes for a local alternate-position decode.
+FALSIFIER: On held-out W7–W8 cases, the probe fails if it does not flag near-term errors more often than matched non-error cases, or if alternate-position decoding does not reduce those errors.
