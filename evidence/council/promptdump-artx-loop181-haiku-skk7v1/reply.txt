@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.50 (prior only; no ln10 weights or cosine values were provided, so I cannot evaluate the sib-nonsib difference)
+PRED2: NO, 0.50 (prior only; no ln20 or ln21 cosine data was provided)
+PRED3: YES, 0.60 (prior only; negative entries are common in layer-norm-style weight vectors, but I have not seen these weights)
+PRED4: NO, 0.50 (prior only; no h11-e11 cosine values or sibMin pair were provided)
+BUILD: Next instrument: a script that loads the ln1 and ln2 weights for both blocks, computes per-bin cosine similarities for sibling and non-sibling pairs, and reports sib-nonsib differences for ln10, sibMean for ln20 and ln21, the count of negative entries across 8 bins, and the argmin pair for h11-e11 in ln11. Fix the seed, print raw values, and include the input file hash so results can be checked.
+KILLED: NONE
+KILL: The loop180 and loop181 "truth" values and the hybrid48 outputs are not in this conversation, so I cannot verify them or the chair's 4/4 vote. Every probability above is a prior, not a measurement.
+FALSIFIER: Kill this if the script output, run on the actual ln1 and ln2 weights for both blocks, contradicts any prediction: ln10 sib-nonsib difference below 0.10 (PRED1), sibMean cos(ln21) at or below sibMean cos(ln20) (PRED2), zero negative entries across the 8 bins (PRED3), or a sibMin pair for h11-e11 in ln11 other than the h11-e11 pair (PRED4). Also kill it if the loop181 k0 quarter values do not reproduce from the same weights.
