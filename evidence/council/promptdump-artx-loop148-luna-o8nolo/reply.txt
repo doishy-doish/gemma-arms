@@ -1,0 +1,11 @@
+MODEL: gpt-6-luna
+PRED1: YES + 0.78
+PRED2: NO + 0.70
+PRED3: NO + 0.65
+PRED4: YES + 0.75
+BUILD: For each of 60 h13-e13 items, record whether unit135/11 has product<0; report prevalence with exact numerator/denominator. Across sibling pairs, rank negative units within each damaged set and test whether unit135 enters any top 10. Compare unit135 negative share in damaged vs non-damaged items; PRED4 passes only if ratio <0.10.
+KILLED: NONE
+KILL: Sparse loop148 aggregates do not establish unit-level prevalence across all 60 items or cross-pair recurrence.
+FALSIFIER: PRED1/2 fail if their stated thresholds are not met; PRED3 fails if unit135 is absent from every other pair’s damaged top-10; PRED4 fails if its non-damaged share is at least 10% of its damaged share.
+739. COUNT739
+PASSBAR
