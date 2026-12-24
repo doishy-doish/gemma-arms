@@ -1,0 +1,9 @@
+MODEL: HALT-R (tentative)
+PRED1: YES + 60%
+PRED2: NO + 50%
+PRED3: NO + 50%
+PRED4: NO + 50%
+BUILD: On banked o9 dumps, compute the four requested contrasts by block and quarter; report sample counts and bootstrap intervals. Keep row and column projections separate, and replicate block1 before interpreting any directional result.
+KILLED: Loop184 anti-localization
+KILL: The supplied aggregates don’t determine the finer row split, gate1, up0w column split, or the lower-row sib–nonsib difference.
+FALSIFIER: Revise HALT-R if held-out block1 replication reverses the predicted direction of PRED1; treat the remaining predictions as unresolved until measured.
