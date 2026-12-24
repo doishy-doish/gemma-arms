@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.40 (cos(D, gainDir(h12head-f14head)) > 0.7 is plausible but not established)
+PRED2: NO, 0.45 (the threshold is not comparable to the loop90 projection of +2.895)
+PRED3: NO, 0.50 (the norm depends on units I cannot see)
+PRED4: NO, 0.70 (top-5 dims above 50% of mass requires strong concentration, which is unlikely in a high-dimensional residual stream)
+BUILD: Covariance decomposition on the x1r rows. Compute D as the h12 mean minus the grand mean of the other bins. Project all 60 rows onto unit D, then split the between-bin variance into the component along D and the orthogonal residual. Take the top-k principal components of the residual and recompute Spearman(proj, margin) within h12 after regressing out D. Decisive metric: partial Spearman. If it stays above 0.8 after removing D, the displacement is a shared population mode that merely correlates with margin. Kill threshold: partial Spearman below 0.5 means the displacement is the mechanism. Report the top-5 dimension mass of D and of its orthogonal residual separately, using the same thresholds.
+KILLED: NONE
+KILL: I have not seen the loop89/90 outputs or the 8 hd dumps, so every probability above is a prior, not a computed result. The thresholds (0.7, +1.5, 1.0, 50%) are in units I cannot check against loop90's projection scale, so PRED2 and PRED3 may not be comparable to the reported numbers.
+FALSIFIER: If the computed D has cosine below 0.5 with every donor gain direction, or if the top-5 dimensions carry under 30% of |D*gainvec| mass, the displacement-as-gain-direction reading fails. If partial Spearman after removing D stays above 0.8, the population-mode explanation holds and the loop90 displacement claim is not evidence for the gain mechanism.
