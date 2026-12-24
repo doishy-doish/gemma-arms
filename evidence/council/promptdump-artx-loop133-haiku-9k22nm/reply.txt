@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.35. These are priors only; I have no hybrid38 dump, so nothing here is measured.
+PRED2: NO, 0.35. Same caveat: a guess, not a computed cosine.
+PRED3: YES, 0.75. Gain vectors are often positively correlated overall, so a cosine below 0.30 between two unrelated entries would be unusual, but this is still unverified.
+PRED4: NO, 0.30. Sibling pairs are not reliably more similar than non-sibling pairs in final-norm gains, and I have no data to support a separation.
+BUILD: Load the final RMSNorm gain tensor for each entity from the hybrid38 dump headers and compute the full pairwise cosine matrix on raw gains and on mean-centered gains. Label each pair as sibling or non-sibling, then report the min sibling cosine, the max non-sibling cosine, and their gap. Also report the count of pairs at or above 0.80 and the cosine distribution (min, median, max) per group. Decisive metric: whether min sibling exceeds max non-sibling on raw cosine. Pre-register the 0.80 and 0.30 thresholds before running.
+KILLED: NONE
+KILL: The predictions are not derived from any gain vectors, so they are guesses and should not count as evidence. I also cannot confirm the loop133/loop134 "truth" claims or the hybrid38 dump structure from this chat, so the framing itself is unverified.
+FALSIFIER: The loop134 run is falsified if the computed cosines contradict the stated priors in a way that changes the decision, specifically: PRED1 or PRED2 resolves opposite to its stated call, or PRED3 is above 0.30 on the pair, or PRED4 holds with a gap above 0.10. If the dump cannot be loaded or the sibling labels are not in its headers, the run is void and no prediction should be scored.
