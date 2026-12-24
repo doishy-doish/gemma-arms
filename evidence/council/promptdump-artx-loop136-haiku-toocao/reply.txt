@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.50. No hybrid38 dump or per-row cosine values are in this conversation, so this is a coin-flip prior, not a prediction from data.
+PRED2: NO, 0.75. Requiring a positive tok0 diff on all five pairs is a strict condition, so failure is more likely than not, but this is still unverified.
+PRED3: YES, 0.50. Without data, I can't tell whether tok12 clears 4 of 5 pairs.
+PRED4: YES, 0.50. Same situation as PRED1: no digit-row values to check the sign.
+BUILD: Export the hybrid38 headers as a table with one row per sibling pair (0-1, 0-2, 0-3, 0-12, and the fifth pair), listing raw cosine and gained cosine for tok0, tok12, and each digit row. Compute diff = gained minus raw for each row and pair. Decisive metrics: per-pair sign of the diff, the sibling mean, the digit-row mean, and the count of positive pairs for tok0 and tok12. Thresholds: a claim holds only if its sign is the same in at least 4 of 5 pairs, and a mean is reported only if its sign is stable across pairs. Also report raw vs. gained for the .694 shared-row minimum and .70 digit max from loop136 so those anchors can be checked against the dump.
+KILLED: The loop136 PRED1 raw-clean part (chair YES), as you stated.
+KILL: The weakest point is that no loop137 values are in this conversation. The loop135 and loop136 truths are also unverified here, so every probability above is a prior, not an inference from evidence.
+FALSIFIER: If the per-pair diffs show a sibling mean sign that contradicts the PRED1 call, or if tok0 has any non-positive pair, PRED2 is falsified. If the digit-row mean is non-negative, PRED4 is falsified. If tok12 is positive on 3 or fewer pairs, PRED3 is falsified.
