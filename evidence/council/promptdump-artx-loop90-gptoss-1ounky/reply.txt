@@ -1,0 +1,10 @@
+MODEL: gpt‑oss‑120B
+PRED1: YES + 0.78
+PRED2: YES + 0.71
+PRED3: NO + 0.34
+PRED4: YES + 0.62
+BUILD: Deploy a loop‑92 lever using a free‑direction audit on the x1r rows. Compute the covariance matrix of the x1r feature set, decompose it via eigen‑value analysis, and test each principal component for alignment with the gain vector. Any component with eigenvalue > 1.2 and cosine similarity > 0.65 to the gain direction is flagged as decisive; otherwise, it is rejected. This isolates the dominant, orthogonal displacement factors while preserving the overall variance budget. The audit reports the top‑ranked component as the operative lever for the next iteration, staying within the 600‑character limit.
+KILLED: NONE
+KILL: The weakest point lies in the low‑variance tail of the displacement distribution, where noise overwhelms signal, reducing confidence in marginal gains. (≈ 180 chars)
+FALSIFIER: If the computed cosine between D and the gain direction falls below 0.65, or the norm of D drops under 0.9, the lever’s hypothesis is falsified, indicating that displacement no longer drives the observed gain pattern. (≈ 240 chars)
+739. COUNT739
