@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop145-braveauto-e63xet.md
+prompt_bytes=1230
+reply_bytes=63
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop145 HALT-R, flip round). Loop144 truth: h11-e11 repaired at hidD (18/18). Loop145 truth: repair pair-specific — xin->hidD gain +.346 only h11-e11, others negative; h13-e13 hidD min -.394 despite all-positive xin; attn1/x1r minima negative on all pairs. Loop146 (offline, hybrid38 dumps): h13-e13 hidD-negative items audit (counts + xin values on those items). Reply ONLY in the format at the end. === TASK === PRED1: h13-e13 hidD-negative items <=10/60? YES/NO (+ probability). PRED2: majority of those items had xin cos >0.30? YES/NO (+ probability). PRED3: h14-f14 hidD-negative items >=5/60? YES/NO (+ probability).","is_navigational":false},"web":{"type":"search","results":[{"title":"feat(council): score out of 10 across three labs and override a ...","url":"https://github.com/dhruvkelawala/skills/pull/189","description":"<strong>Council</strong> reviews <strong>seated</strong> five mode
