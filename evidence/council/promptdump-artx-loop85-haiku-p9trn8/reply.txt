@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.35 (prior only; I have no replica dumps and ran no counts)
+PRED2: NO, 0.25 (prior only; I have no replica dumps and ran no counts)
+PRED3: NO, 0.30 (prior only; I have no replica dumps and ran no counts)
+PRED4: YES, 0.70 (prior only; I have no replica dumps and ran no counts)
+BUILD: Run a joint transplant on UNDROPPED rows. Arm A: swap the recipient bin's tok2 head row with the donor's, keeping recipient xn2 rows. Arm B: also swap the recipient's xn2 rows with the donor's. Use the exact logit replica and count argmax==tok2 where donor truth is tok3, per recipient bin. Decisive cell: h12 rows with f14 head (Arm A) and h12 rows with f14 head plus f14 xn2 rows (Arm B). Thresholds: if Arm A gives ≤5 and Arm B gives ≤5, the head row is the lever. If Arm A stays >5 but Arm B gives ≤5, the lever is the context rows, so build a per-row context map.
+KILLED: Chair PRED2 and PRED3 YES claims are conceded dead, per the loop84 truth you gave.
+KILL: These are priors, not measurements. Argmax counts flip on small logit margins, and I can't check the loop84 figures or the eight dumps. Static geometry already failed to isolate h12, so PRED1 and PRED2 could both be wrong for the same reason.
+FALSIFIER: PRED1 is killed if h12 rows with the f14 tok2 head still show more than 5 third-token wins. PRED4 is killed if e14 rows with the h12 head show more than 5. PRED2 and PRED3 are killed if the h12 head produces fewer than 10 third-token wins in f14 and h13. Any of these results means the head-row lever is not the explanation.
