@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop169-braveauto-pb5dr7.md
+prompt_bytes=1051
+reply_bytes=1304
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/run_tool,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,rag,thinking_summary,augment_with_inline_citation,augment_with_infobox,tool_use,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop169 HALT-R, flip round). Loop168 truth: YESx4. Loop169 truth: YES/YES/NO/NO (sign-agree rates sibMean: pa0/yn0 .6286 -> gate .5824 -> up .5357 -> hid .5135). Loop170: 2x2 sign-mask (gate-agree x up-agree) decomposition of hid0 cos offline. Reply ONLY in the format at the end. === TASK === PRED1: sibMean hid cos on both-agree (AA) mask > 0.50? YES/NO (+ probability). PRED2: h11-e11 AA-mask hid cos < mean of other 4 pairs' AA hid cos? YES/NO (+ probability). PRED3: sibMean hid cos on both-disagree (DD) mask > 0? YES/NO (+ probability). PRED4:","is_navigational":false},"web":{"type":"search","results":[{"title":"feat(council,plan): check claims, drop forced disagreement, anonymise positions, loop the plan review by moniav · Pull Request #28 · moniav/sk · GitHub","url":"https://github.com/moniav/sk/pull/28","description":"","snippet":"Plan-review loop (/sk:plan, plan-reviewer): when a re
