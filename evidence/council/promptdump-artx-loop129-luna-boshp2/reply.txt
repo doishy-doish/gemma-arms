@@ -1,0 +1,11 @@
+MODEL: gpt-6-luna
+PRED1: YES + 0.70
+PRED2: YES + 0.62
+PRED3: YES + 0.76
+PRED4: YES + 0.55
+BUILD: Loop131: on the offline dumps, L2-normalize donor vectors and compute cosine for all within-family and cross-family pairs, separately by iti index and direction. Report pair counts, medians, and bootstrap 95% CIs. Decisive checks: sibling P1 ≥0.80; sibling P2/P4 ≥0.50; cross-family P3 <0.30. Flag any threshold whose CI crosses its cutoff as unresolved.
+KILLED: NONE
+KILL: Behavioral escape patterns do not establish donor-vector cosine; these are weak priors without dump-level measurements.
+FALSIFIER: Reject each prediction if its measured cosine falls on the opposite side of the stated threshold; treat a confidence interval crossing the cutoff as inconclusive.
+739. COUNT739
+PASSBAR
