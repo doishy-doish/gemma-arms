@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO + 0.40 (prior only; I have no access to loop126–128 data or hybrid38 margins, so this is not measured)
+PRED2: NO + 0.40 (prior only; the same data gap applies)
+PRED3: NO + 0.25 (prior only; tok2 cosines of .882 and .897 make all-digit-row cosines below .80 less likely)
+PRED4: YES + 0.55 (prior only; iti1 controls would be expected to break the tok2 argmax if the sharing is iti0-specific)
+BUILD: Pull the raw iti0 and iti1 tok2 logits for the h11/e11 and h13/e13 pairs from the hybrid38 dumps. Compute margin = top1 minus top2 logit per pair. Run a per-row cosine matrix over tok4-11 for the same pairs, plus iti1 controls. Decisive metrics: margin >= 1.0 for both iti0 pairs, and max digit-row cosine < 0.80 across tok4-11. Pass if both margins clear 1.0 and the iti1 controls drop below both. Fail if any sibling-pair digit row is >= 0.80 or the iti1 control margins match the iti0 margins.
+KILLED: NONE
+KILL: I cannot read the loop126–128 results or the hybrid38 dumps, so every PRED value is an unmeasured prior, not a census result. The BUILD thresholds (1.0 margin, 0.80 cosine) are also my choices, not values taken from the loop history.
+FALSIFIER: If the hybrid38 dumps show iti0_h11->e11 and iti0_h13->e13 tok2 margins of at least 1.0 while the iti1 control margins stay at or above 1.0 too, the iti0-specific sharing story is dead. If any sibling-pair digit row among tok4-11 reaches cosine 0.80 or higher, PRED3 is falsified. If the iti0 margins fall below 1.0 for both pairs, PRED1 and PRED2 are falsified.
