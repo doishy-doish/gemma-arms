@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: NO + 0.60
+PRED2: NO + 0.65
+PRED3: YES + 0.75
+PRED4: NO + 0.65
+BUILD: Audit all 26 win rows by bin. Record pre-renorm x1r and donor tok2 logits, each source’s standalone argmax, blended tok2 margin, and renorm factor. Report median donor share, x1r-alone tok2 count, donor-alone non-tok2 count, and Spearman(donorShare, margin). Decompose blended margin into source effects and renorm; flag thresholds at 0.5 share, 13/26 rows, and rho 0.5.
+KILLED: chair YESx4
+KILL: The supplied facts establish blend dependence, not which component dominates across the 26 win rows.
+FALSIFIER: Any measured result crossing the requested cutoff reverses that prediction: median donor share >0.5; x1r-alone tok2 on ≥13 rows; donor-alone tok2 on any result that invalidates the predicted majority; or Spearman >0.5.
