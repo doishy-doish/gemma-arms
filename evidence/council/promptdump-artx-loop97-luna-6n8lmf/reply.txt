@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: YES + 0.76
+PRED2: YES + 0.68
+PRED3: YES + 0.61
+PRED4: YES + 0.55
+BUILD: Loop99: preserve first-match donor assignment; per donor, report row count, ||D||, cosine with g_f14, and gain under donor-only patch. Rank by gain; audit alignment separately from gain. Bootstrap rows for 95% CIs. Call a donor concentrated if it covers ≥50%; call alignment supported if cosine’s CI excludes 0. Compare h12 norm with each of the other 7 bins using the same aggregation.
+KILLED: NONE
+KILL: Estimates extrapolate from loop97’s aggregate donor displacement; they assume h12 rows retain similar donor concentration and aggregation behavior.
+FALSIFIER: Any observed result overturns its prediction; especially, PRED3 is falsified if modal-donor ||D|| ≤5.0, and PRED4 if any other bin’s displacement norm exceeds h12’s.
