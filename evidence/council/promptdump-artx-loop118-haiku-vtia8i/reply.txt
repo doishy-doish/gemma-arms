@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.55 (prior only; I have no loop119 census, so 22/24 is a guess)
+PRED2: NO, 0.6 (prior only; loop117 reported f14 as mixed, so I can't confirm tok4)
+PRED3: NO, 0.8 (prior only; this part is already conceded dead)
+PRED4: NO, 0.7 (prior only; large-margin flips are less likely, but I have no margin data)
+BUILD: Norm-weighted profile audit. For each of the 24 donor vectors, compute the cos-argmax and the norm-weighted logit-argmax over the same own-head set, then record the top-2 logit margin for each. Decisive metrics: (a) agreement count out of 24, (b) number of flips, (c) max flip margin in logits. Thresholds: pass if agreement is at least 22/24 and no flip exceeds 1.0 logit. Also rerun f14 and h12 separately, reporting the full logit vector rather than only the argmax, so a near-tie can be seen directly.
+KILLED: loop118 PRED3 (iti1vec_h12 argmax equals tok2) is conceded dead per the chair.
+KILL: All four predictions are priors, not findings. I don't have the hybrid38 dumps or the loop117/118 raw logits, so none of the probabilities reflect the data. The margin thresholds and the "norm-weighted" definition are also unverified against your pipeline.
+FALSIFIER: PRED1 is falsified if the census shows 22 or more of 24 agreeing with no flip above 1.0 logit. PRED2 is falsified if the logit-argmax for iti0vec_f14 is tok4 and matches cos-argmax. PRED4 is falsified if any vector's logit-argmax differs from its cos-argmax with a top-2 margin above 1.0 logit. If the norm-weighting changes the argmax for more than 2 of the 24 vectors, the whole agreement framing fails and the census should be redefined before any prediction is scored.
