@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO + 0.50 (no o9 dumps or sibMean values were provided, so this is a coin-flip prior, not an estimate)
+PRED2: NO + 0.50 (same basis; the loop184 claims are unverifiable here)
+PRED3: NO + 0.50 (same basis; I can't confirm the cols32-63 vs cols0-31 comparison)
+PRED4: NO + 0.50 (same basis; the 0.03 threshold can't be checked without the diff values)
+BUILD: Hold out one block (e.g., block2, not used for loop184 or loop186 design) and compute sibMean and sib-nonsib diffs for gate0 and up0w across rows0-42, rows85-169, rows128-169, and cols0-63, with a bootstrap CI over rows. Pre-register the four comparisons before reading values, report the signed effect and CI for each, and state that results only count if the sign and CI match the loop184 truth values on the untouched block.
+KILLED: NONE
+KILL: I have no access to the banked o9 dumps or any loop data in this message, so I can't verify loop183 or loop184 truths or compute any of these statistics. The probabilities are uninformed priors, and the "KILLED" anti-localization claim is also unverified.
+FALSIFIER: If the held-out block shows gate0 rows0-42 vs rows128-169 sibMean ordering, gate1 rows0-84 vs rows85-169 ordering, up0w cols32-63 vs cols0-31 ordering, or gate0 rows128-169 sib-nonsib diff at or above 0.03 contrary to these NO calls, with bootstrap CIs excluding zero, the corresponding PRED is falsified. If loop184's gate0 and up0w projections both fail to replicate on the held-out block, the anti-localization kill is confirmed rather than just asserted.
