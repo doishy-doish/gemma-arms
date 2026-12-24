@@ -1,0 +1,9 @@
+MODEL: gpt-oss 120B
+PRED1: NO 0.87
+PRED2: YES 0.81
+PRED3: NO 0.92
+PRED4: YES 0.78
+BUILD: Deploy loop106 as a head‑side locus audit: compute the per‑head margin landscape for iti1 across all heads, isolate the peak at h12, and trace the MLP‑forward origin vector. Use a decisive threshold of 1.0 margin to flag any head‑vector pair that exceeds the baseline; if the margin at h12 exceeds this, the audit confirms the anomaly and triggers a corrective cross‑matrix alignment. The audit logs each head’s contribution, flags the outlier (h12‑tok2), and automatically generates a corrective 16 × 8 cross‑matrix patch that re‑weights the donor‑vector to match the expected head distribution.
+KILLED: NONE
+KILL: The single‑head, single‑vector anomaly (iti1‑mlpout_h12 × h12‑tok2) is the weakest link, as it concentrates error without redundancy.
+FALSIFIER: If a subsequent loop shows the margin at h12 dropping below 0.5 or the argmax for iti1 switches to a token other than tok2 under h12, the current audit’s assumptions are falsified, indicating the anomaly has been resolved or mischaracterized.
