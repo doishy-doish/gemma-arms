@@ -1,0 +1,9 @@
+MODEL: HALT-R
+PRED1: YES + 0.78
+PRED2: YES + 0.82
+PRED3: YES + 0.91
+PRED4: NO + 0.58
+BUILD: Loop92 covariance decomposition on x1r rows: compute D, project it onto the span of the 7 donor gain directions, and compare squared projection energy with orthogonal energy using donor-bootstrap CIs. Call shared-direction displacement decisive if the lower 95% CI for explained energy exceeds 50%; otherwise favor broad or unrelated displacement.
+KILLED: NONE
+KILL: D is a difference of population means, not the loop90 h12 projection itself; its norm and concentration cannot be inferred from those projections alone.
+FALSIFIER: Reverse PRED1–3 if measured cos ≤0.7, any donor alignment ≤+1.5, or ||D||≤1.0, respectively; reverse PRED4 if the top five dimensions exceed 50% of |D*gainvec| mass.
