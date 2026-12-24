@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: NO + 50%
+PRED2: NO + 50%
+PRED3: NO + 50%
+PRED4: NO + 50%
+BUILD: Loop184: instrument gate0, gate1, and up0w on identical inputs; log per-bin sibling/non-sibling cosine values and signed entries. Compute PRED1–4 directly with fixed binning and thresholds; report counts, means, and bootstrap CIs. Preserve succab gating; compare against loop182 definitions.
+KILLED: NONE
+KILL: No evidence here supports transferring loop182 outcomes to loop183.
+FALSIFIER: Any measured loop184 result contradicting a prediction falsifies it; report the measured value and sample/bin counts.
