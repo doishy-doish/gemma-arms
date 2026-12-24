@@ -1,0 +1,17 @@
+MODEL: Claude Haiku 5.5 (I have no loop94 dumps, so these are predictions from the loop93 figures, not measurements)
+
+PRED1: YES, 0.65. Assuming D_delta = D_xn2 − D_x1r, the stated norms (6.32, 7.53) and cosine (0.109) give cos(D_delta, D_xn2) ≈ 0.74.
+
+PRED2: NO, 0.55. Nothing in the given data constrains cos(D_mR, D_xn2), so this is close to a coin flip with a slight lean toward NO.
+
+PRED3: YES, 0.60. The implied ||D_delta|| ≈ 9.3 is large, and the MLP output is a plausible main contributor to it, but the data don't show that.
+
+PRED4: YES, 0.80. Under the same linear assumption, D_delta·D_x1r ≈ −34.8, so cos(D_delta, D_x1r) ≈ −0.59, well below 0.3.
+
+BUILD: Loop95 should emit per-head attnOut displacement vectors for block1 and check the decomposition directly. Compute the residual r = D_xn2 − D_x1r − D_delta and report ||r|| / ||D_delta||. Then compute cos(D_mR, D_xn2), cos(D_attn, D_xn2), and ||D_mR|| / ||D_delta|| per head across all 8 dumps. Decisive thresholds: residual below 0.05 confirms the linear decomposition; if it does, the PRED1 and PRED4 arithmetic holds. If the residual exceeds 0.15, discard the algebraic predictions and treat the attention/MLP split as the primary question.
+
+KILLED: Loop93 chair PRED1 and PRED3 YES claims are conceded and dead. The PRED1 and PRED3 values above are my own arithmetic and are not a revival of those claims.
+
+KILL: The weakest point is the assumption that displacement is linear across block1, so that D_delta = D_xn2 − D_x1r. If the displacement is defined relative to a reference that is not additive, the PRED1, PRED3, and PRED4 numbers are invalid.
+
+FALSIFIER: The predictions fail if the residual ||D_xn2 − D_x1r − D_delta|| exceeds 15% of ||D_delta|| in the dumps. They also fail if the measured cos(D_delta, D_x1r) is above 0.3, or if cos(D_delta, D_xn2) is below 0.5. Any of these means the linear model is wrong and the probabilities should be dropped.
