@@ -1,0 +1,11 @@
+MODEL: post-subtraction RMS replica
+PRED1: NO + 78%
+PRED2: NO + 58%
+PRED3: NO + 62%
+PRED4: NO + 68%
+BUILD: Loop74: capture head-site logits and the post-subtraction row for all 14 arms × 60 rows; run a full-argmax replica. Decisive metric: per-arm flip-count MAE versus labels; report exact-match rate and median(actual−predicted). Pass if agreement ≥85%, db error ≤6, dc<da, and median residual within ±3.
+KILLED: PRED1 YES; PRED2 YES; PRED3 YES
+KILL: No loop73 measurements or calibration are supplied; these probabilities are priors, not evidence-based estimates.
+FALSIFIER: The loop74 labeled audit meets all four thresholds: ≥85% agreement, db within ±6, dc<da, and median residual within ±3.
+739. COUNT739
+PASSBAR
