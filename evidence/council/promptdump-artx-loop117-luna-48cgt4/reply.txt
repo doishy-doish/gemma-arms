@@ -1,0 +1,11 @@
+MODEL: gpt-6-luna
+PRED1: NO + 0.65
+PRED2: NO + 0.80
+PRED3: NO + 0.75
+PRED4: NO + 0.60
+BUILD: Loop119: audit norm-weighted profiles across all dumped heads; record per-head argmax, tok4 margin, and {tok2,tok4} energy. Flag tok4 margin > +0.5 and energy < 0.15; revise taxonomy only if the same category wins on ≥6/8 heads.
+KILLED: PRED1/PRED2/PRED3 YES
+KILL: Predictions are weakly grounded: loop118 metrics are not supplied, and loop117 evidence does not determine these head/vector pairs.
+FALSIFIER: Any loop118 result showing PRED1, PRED2, or PRED3 is YES falsifies the constrained predictions; PRED4 is falsified if e11/iti2 argmax is tok3.
+739. COUNT739
+PASSBAR
