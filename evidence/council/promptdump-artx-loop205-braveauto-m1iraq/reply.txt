@@ -1,0 +1,3 @@
+I cannot produce the requested predictions. I have no access to the underlying data (gate0/gate1/up0w/up1w row matrices, sib/nonsib pairings, per-row-norm centered values, o9 dumps, or any of the other artifacts referenced). The web search returns no relevant data for these specific numerical claims — they appear to be internal to a private evaluation pipeline I cannot observe.
+Fabricating probabilities for PRED1–PRED4 without the data would be dishonest. I won't roleplay a "council seat" that asserts confidence in numbers I haven't seen.
+If you can share the actual row data or a pointer to where it's banked, I'm happy to compute the diffs and answer.
