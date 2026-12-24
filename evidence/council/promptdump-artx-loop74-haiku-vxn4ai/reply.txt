@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.40 (probability of YES)
+PRED2: YES, 0.50 (probability of YES)
+PRED3: NO, 0.35 (probability of YES)
+PRED4: NO, 0.35 (probability of YES)
+BUILD: Offline arm screening before fires. Replay the rms-renormalized replica on e14 s2 and h12 using the per-bin doc673 dumps, then compare predicted and banked flip counts per arm-row in a per-bin audit. Decisive cell: h12 (attenuated bin), metric: exact flip count per arm (target 34/60) and signed row-level residual. Thresholds: PASS if agreement is at least 98% in both bins with no residual beyond ±2 flips. Otherwise, fit a dose map (flip rate at doses 0.25, 0.5, 1.0) and check whether mismatches concentrate in the db arm.
+KILLED: NONE
+KILL: I have no access to loop73/loop74 outputs, the doc673 dumps, or the trainer. These probabilities rest only on the premises as stated. A 840/840 in-sample fit does not guarantee transfer to new bins or to dose 0.25.
+FALSIFIER: Any e14 or h12 arm-row residual that is not zero in the replica, agreement below 98% across the 1680 rows, any h12 arm with flips other than 34, or db (dose 0.25) flips other than 60 would falsify the transfer claim.
