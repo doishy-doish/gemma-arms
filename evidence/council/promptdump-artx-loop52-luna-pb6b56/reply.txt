@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: NO + 0.88
+PRED2: YES + 0.58
+PRED3: NO + 0.67
+PRED4: YES + 0.62
+BUILD: Loop53: at col6, patch the donor-vs-recipient down-projection contribution while holding the loop52 full-row hid patch fixed. Compare paired dlogitD and donor-token flips against full-row-only across e14/f14/h13. Decisive: down-projection patch raises f14 median dlogitD by >1 and flips by ≥15/60; otherwise the bottleneck is upstream or distributed.
+KILLED: PRED3 YES; gate/up-attenuator-only
+KILL: Full-row replacement may add non-carry signal or disrupt the useful u16 direction, especially at f14.
+FALSIFIER: Any plateau cell with median dlogitD ≤ +2 falsifies PRED2; any cell with full-row median ≤ component-swap median falsifies PRED4.
