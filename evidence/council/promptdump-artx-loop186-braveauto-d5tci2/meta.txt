@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop186-braveauto-d5tci2.md
+prompt_bytes=1050
+reply_bytes=52
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop186 HALT-R, flip round). Loop185 truth: YESx4. Loop186 truth: YESx4 (gate0 Q2 .0469>Q3 .0248; up0w Q1 .0239>Q4 .0142; gate1 Q1 .0717>Q4 .0312; gate0 cols0-15 .0491>cols48-63 .0422). Loop187: eighths endpoints + up1w halves + up/gate1 col splits offline on banked o9 dumps. Reply ONLY in the format at the end. === TASK === PRED1: gate0 sibMean(rows0-21) > sibMean(rows148-169)? YES/NO (+ probability). PRED2: up1w sibMean(rows0-84) > sibMean(rows85-169)? YES/NO (+ probability). PRED3: up0w sibMean(cols0-15) > sibMean(cols48-63)? YES/NO (+ probability). PRED4: gate1 sibMean(cols32-63) > sibMean(cols0-31)? YES/NO (+ probability). BUILD: loop188 lever (max 600 chars).","is_navigational":false},"web":{"type":"search","results":[{"title":"opencode-swarm/docs/council/README.md at 223f81d6ef33165cd621de8823cdfc0d3f3e1d56 · ZaxbyHub/opencode-swarm · GitHub","url":"https://github.com/ZaxbyHub/ope
