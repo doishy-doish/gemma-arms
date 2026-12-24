@@ -1,0 +1,9 @@
+MODEL: gpt-oss 120B  
+PRED1: YES 0.92  
+PRED2: YES 0.87  
+PRED3: NO 0.95  
+PRED4: NO 0.68  
+BUILD: Deploy loop127 as a per‑pair row‑map difference instrument. For each of the three cluster‑pair configurations compute the cosine similarity per row, then calculate the absolute deviation of each row’s similarity from the cluster‑pair mean. Flag rows whose deviation exceeds 0.15 as “outliers.” Aggregate the outlier counts across all three pairs; if any row is an outlier in two or more pairs, it triggers a targeted “row‑selective share” update. This census‑style approach preserves the overall mean while isolating rows that break the cluster pattern, enabling precise lever actuation without over‑hauling the full sharing map.  
+KILLED: PRED1, PRED2 (whole‑head parts)  
+KILL: The weakest point is the reliance on a single cosine‑threshold (0.80) for all three cluster pairs, which can mask subtle cross‑pair variations and lead to false positives in outlier detection.  
+FALSIFIER: If any row in the set {0,1,2,3,12} falls below 0.78 cosine in any one of the three cluster pairs, the whole prediction suite collapses, rendering loop127’s lever ineffective.  
