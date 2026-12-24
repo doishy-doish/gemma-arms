@@ -1,0 +1,9 @@
+MODEL: loop167-conditioned heuristic
+PRED1: YES + 0.60
+PRED2: NO + 0.62
+PRED3: NO + 0.51
+PRED4: YES + 0.55
+BUILD: For each up-flip item and unit, log sign agreement, gate cosine, silu(gate) cosine, and u125×hid product sign. Compute agree/disagree means and paired bootstrap intervals for PRED1/2/4; report the negative-product fraction and item count for PRED3.
+KILLED: up-scrambles-loud; silu-helps (loop167 PRED2/PRED4)
+KILL: The loop167 aggregate cosines do not identify sign-mask behavior or u125×hid signs; most forecasts are weak extrapolations.
+FALSIFIER: Reject the corresponding prediction if the measured value lands on the opposite side of its stated threshold: .2491, .20, 70%, or .30, respectively.
