@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: NO + 0.64
+PRED2: YES + 0.56
+PRED3: YES + 0.72
+PRED4: NO + 0.61
+BUILD: Loop46: at W7n19, compare directional x1/x2/x4 injections against norm-matched random directions; score each plateau separately. Primary readout: median correct-token Δlogit; secondary: flips/60. Call the directional effect decisive only if x4 gives Δlogit <−2 and ≥30 flips/60 in every plateau, while random control stays below 20 flips/60.
+KILLED: PRED1 YES; PRED4 YES; PRED2 NO
+KILL: Scaling may amplify a real but subthreshold directional effect; x1’s near-zero movement does not establish that x4 stays inert.
+FALSIFIER: PRED1 is falsified by ≥30/60 flips in every plateau at x4; PRED2 by median Δlogit ≥−2 in any plateau; PRED3 by <45/60 f14 flips at x2; PRED4 by <20/60 random-control flips in every plateau.
