@@ -1,0 +1,13 @@
+MODEL: PLCR-bin (per-bin phase-offset readout, universal form DEAD)
+
+PRED1: A fresh bin's col0 TF colExact peaks at 30/60 or higher, at a width between W8 and W12.
+
+PRED2: Exact col1 at W13 on h11 stays at or below 3/60, since F6 only measured the presence-level clause (col1 at most 15).
+
+BUILD: Pair1 rotation is necessary: zeroing THETA[1] kills every width (F3). Col0 rebound at W8-W14 is real but bin-specific, with a per-bin offset setting the peak (h11 near W11-12 at 24-25/60; f14 near W8 at 60/60). Readout is per-bin, not a universal cos schedule. Col1 stays dead at rebound widths (F6). Offset is a single shift per bin, fit on one bin and applied to another.
+
+KILLED: Universal phase-locked readout (F1: h11 col0 peak 25/60, f14 peak 60/60 at W8, not the predicted 30/60; F2: rho 0.482 and -0.011 vs 0.80). Pair1-zeroing rescue of W7 col1 (F3: 6/60 vs 25). The rho≥0.80 threshold was unreachable given the banked analytic cap of 0.791, which was my error in setting it.
+
+KILL: The per-bin offset is post hoc. Both peak locations (W11-12 and W8) were seen before any prediction, so the model may just fit two data points.
+
+FALSIFIER: Run col0 TF colExact on one fresh bin, W4-W14, 60 seeds per width, with the h11-fitted single shift applied and no refit. Kill if the peak is below 30/60, falls outside W8-W12, or the shift-only prediction misses the observed peak width by more than one step.
