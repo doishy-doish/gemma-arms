@@ -1,0 +1,11 @@
+MODEL: DEAD
+PRED1: NO + 50%
+PRED2: NO + 50%
+PRED3: NO + 50%
+PRED4: NO + 50%
+BUILD: Obtain loop209 per-row values for the four specified windows; compute each requested metric directly, log inputs and outputs, and report only measurements supported by the dumps. Avoid centered-minimum pair claims.
+KILLED: centering-help thread; all modal centered-minimum pair claims
+KILL: No target-window measurements were provided; earlier loop summaries cannot substantiate these predictions.
+FALSIFIER: The loop209 dumps provide the specified rows and independently reproduce any prediction with the stated metric and comparison.
+739. COUNT739
+PASSBAR
