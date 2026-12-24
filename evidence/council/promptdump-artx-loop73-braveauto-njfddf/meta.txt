@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop73-braveauto-njfddf.md
+prompt_bytes=1485
+reply_bytes=47
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop73 HALT-R, renormalized predictor round). Loop72 truth (offline linear audit, 14 banked f14 drop arms): fixed-scale linear model (scaled contrib sum > row margin) predicted 60 flips for EVERY arm — agreement 72.1%, median residual -11 (actual-predicted). Dose truth behind it (loop71): da {47,167@.5}=59, db {47,167@.25}=47, dc {47@.5,167}=51 flips. Trainer renormalizes patched xn2 before head. Loop73 (offline): exact post-subtraction rms replica — rowNew = xn2 - sum dropped hid*Wdown cols (scaled), gap vs tok4 head direction at rowNew rms; predicted flip iff gap < 0. Reply ONLY in the format","is_navigational":false},"web":{"type":"search","results":[{"title":"Joint vote model follow-ups after the post-merge review (#12, #74, #132) by jonfroehlich · Pull Request #137 · ProjectSidewalk/sidewalk-validator-ai · GitHub","url":"https://github.com/ProjectSidewalk/sidewalk-validator-ai/pull/
