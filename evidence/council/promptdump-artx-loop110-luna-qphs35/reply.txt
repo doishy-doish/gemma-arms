@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: NO + 0.60
+PRED2: NO + 0.60
+PRED3: NO + 0.55
+PRED4: NO + 0.55
+BUILD: Loop112: audit dominant-row role using full 13-row cosine alignment on h12. Compare the top-row identity and max cosine against tok2/tok0/tok4 rows; call role dominance only if the leading row is consistent across bins and exceeds runner-up by ≥0.10. Also test profile shape by top-5 share and subspace energy; classify diffuse if top-5 share <0.40 and energy <0.30.
+KILLED: Chair PRED1/PRED2/PRED4 YES dead.
+KILL: Loop110 is diffuse and weakly aligned; extrapolating its row profile to raw cross-bin cosines is unsupported.
+FALSIFIER: Any audited 13-row result that establishes PRED1, PRED2, or PRED4 YES overturns the corresponding NO prediction.
