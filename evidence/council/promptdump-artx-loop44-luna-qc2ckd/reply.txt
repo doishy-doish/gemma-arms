@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: YES + 60%
+PRED2: NO + 65%
+PRED3: YES + 70%
+PRED4: YES + 90%
+BUILD: Loop45: magnitude-scale the centroid projection at W7 col5 nidx16, testing ±1 SD and ±2 SD in e14/f14/h13. Track donor-token flip rate and sham rate. Decisive support: ≥40/60 flips in every plateau bin at one scale, with wrong-slot sham <20/60; otherwise reject this readout as a useful lever.
+KILLED: chair+haiku PRED3 NO; REV<=FWD; rotation
+KILL: The cross-width decoder may track a correlated feature, not a causal carry signal; same-direction transfer alone doesn’t establish that patching it should flip outputs.
+FALSIFIER: Reject the causal-readout account if W6 positive control reaches ≥40/60 in every plateau bin, but W7 col5 stays below 40/60 in any bin at both scales, or wrong-slot sham reaches ≥20/60 in any bin.
