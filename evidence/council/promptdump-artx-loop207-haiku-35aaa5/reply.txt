@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: **NO**, 0.50 (guess; I have no access to the gate0 dump or its row values)
+PRED2: **NO**, 0.50 (guess; no dump access, so the 0.10 threshold is unverifiable)
+PRED3: **NO**, 0.50 (guess; the h14-f14 pair cannot be checked from here)
+PRED4: **NO**, 0.50 (guess; centered vs. raw sibMean cannot be compared without the matrices)
+BUILD: Paste the o9 dump rows for gate0, up0w, gate1, and up1w as CSV, with row index and per-column values. I will recompute per-row norms, centering, sibMin/sibMean, and sib-nonsib diffs for the requested ranges, then report the actual minimum pairs and values so each prediction can be scored against data instead of guessed.
+KILLED: NONE
+KILL: I cannot see any banked o9 dumps, loop207 results, or loop206 truth labels in this chat, so the stated "truth" values and the offline ranges are unverifiable. All four predictions are coin-flip guesses, not analysis.
+FALSIFIER: If the pasted dumps show that, for PRED1, the centered sibMin pair in gate0 rows 53-73 is not h14-e14; for PRED2, the up0w rows 96-116 sib-nonsib diff is below 0.10; for PRED3, the gate1 rows 138-158 pair is not h14-f14; or for PRED4, the up1w rows 10-30 centered sibMean is not above the raw norm sibMean, then the corresponding prediction is falsified.
