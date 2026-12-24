@@ -1,0 +1,11 @@
+I can't make grounded predictions here. No o9 dumps or row and column data came with this message, and I have no tool that can read them, so the probabilities below are uninformed priors rather than measurements.
+
+MODEL: Claude Haiku 5.5
+PRED1: NO + 50%
+PRED2: NO + 50%
+PRED3: NO + 50%
+PRED4: NO + 50%
+BUILD: Load the banked o9 dumps as raw matrices. For each comparison, compute sibMean over the stated row bands (22-42, 85-106, 107-127, 128-147, 128-148) and column bands (0-15, 16-31, 32-47), plus sib-nonsib diffs for cols 0-15. Log each YES/NO against its threshold, report the underlying counts, and check that loop190 and loop191 truths reproduce from the same dumps before scoring loop193.
+KILLED: NONE (no data was provided, so no part can be tested or conceded)
+KILL: The model has no evidence behind it. The 50% values are placeholders, and the loop190 and loop191 truths cannot be verified from this conversation.
+FALSIFIER: If the BUILD script, run on the same banked o9 dumps, does not reproduce the loop190 and loop191 truth values, or if its loop193 outputs disagree with the stated YES/NO calls at the stated thresholds, retire this model and discard its predictions.
