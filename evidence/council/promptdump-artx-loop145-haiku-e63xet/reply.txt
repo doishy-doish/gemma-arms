@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.55 (prior only; I have no access to the hybrid38 dumps or loop145 results)
+PRED2: YES, 0.40 (prior only; depends on where the 0.30 cutoff falls against the all-positive xin values)
+PRED3: YES, 0.50 (prior only; no h14-f14 data available to me)
+PRED4: NO, 0.60 (prior only; pooled count is unverified)
+BUILD: Pair-trajectory audit on hybrid38 dumps. For h13-e13, h14-f14, and pooled sibling pairs, list every item with hidD delta < 0. Report (a) count per pair out of 60 and pooled out of 300, (b) xin cos per negative item, (c) share of negatives in the top xin tercile versus the bottom tercile. Decisive metric: top-tercile share of hidD-negative items. Threshold: at least 0.70 means xin-driven damage; at most 0.50 means damage is not xin-driven, so localize it at attn1 or x1r instead. Also flag any pair whose hidD minimum sits below -0.30.
+KILLED: loop145 PRED1 hidD-all-positive part (chair YES dead).
+KILL: All four predictions are priors, not results. I cannot see the loop145 or hybrid38 data, so none of the probabilities reflect measured evidence.
+FALSIFIER: Kill this lever if the hybrid38 dumps show h13-e13 hidD-negative counts that differ from the PRED1 threshold of 10/60 by more than 10 items, or if xin cos values on negative items cluster below 0.10 in all pairs. Either result means the xin-based split cannot separate the damage cause.
