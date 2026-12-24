@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: NO + 0.50 (no grounding)
+PRED2: NO + 0.50 (no grounding)
+PRED3: NO + 0.50 (no grounding)
+PRED4: NO + 0.50 (no grounding)
+BUILD: Cannot construct a lever without access to the o9 dumps or segment sibMin pair data. Request the banked loop199 output (gate1 norm centered per-row values for all segments) and the raw sibMin pair assignments for gate0 E5, up1w E5, and gate0 E1 before loop200.
+KILLED: centering-help thread (11 segments inert)
+KILL: No seat can predict sibMin pair identity or centered-vs-raw ordering without the underlying per-row measurements; all four predictions are ungrounded coin flips.
+FALSIFIER: If loop199 banked data shows any PRED answer differing from the stated NO, this seat's 0.50 baseline is falsified and the model is confirmed DEAD for this loop series.
