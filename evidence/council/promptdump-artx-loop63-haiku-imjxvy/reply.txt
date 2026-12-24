@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO 0.50 (no banked row dumps or activations are in this chat, so this is an uninformative prior)
+PRED2: NO 0.95 (base rate of top-5 out of 170 is about 3%, and I have no u47 data)
+PRED3: NO 0.50 (no e14 or f14 contribution shares are available to me)
+PRED4: NO 0.50 (no h12 x1-component gaps are available to me)
+BUILD: Export the banked dumps for the three bins (e14, f14, h12) and compute the per-row top-1 and top-10 contribution shares, the median x1 gap (recipient minus donor), and the rank of u47 among positive-median-activation neurons at median rms scale. Decisive cells: e14 dlab=0 donor rows (threshold +0.5 on top-1 contribution), f14 top-10 |contrib| share (threshold 0.71), h12 non-flip x1 gap (threshold +2.0), and f14 u47 rank (top-5 of 170). Also check whether e14's undropped transplant flips reproduce 60/60.
+KILLED: Chair PRED3 NO-call, as stated in the brief. I did not verify it.
+KILL: All four predictions are uninformed priors, not derived from data. I have no loop62 dumps, activations, or logit gaps, so I cannot explain why e14 lacks a token4-writing pair, where u47 ranks, or what drives h12's recipient win.
+FALSIFIER: If the exported e14 dlab=0 top-1 median is at or above +0.5, PRED1 is falsified. If the f14 top-10 share is below 0.71, or the h12 non-flip x1 median is at or below +2.0, the corresponding predictions are falsified. If u47 ranks in the top 5 of 170, PRED2 is falsified. Any mismatch between the recomputed loop62 flip counts (k0=27, k1=33, k2–k10 at 60/60) and the banked dumps invalidates this audit.
