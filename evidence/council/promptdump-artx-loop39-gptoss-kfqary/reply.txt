@@ -1,0 +1,9 @@
+MODEL: gpt‑oss‑120B  
+PRED1: NO + 0.00  
+PRED2: NO + 0.00  
+PRED3: NO + 0.00  
+PRED4: NO + 0.00  
+BUILD: No definitive next‑instrument can be specified without additional empirical results; the current diagnostics suggest exploring a hybrid approach that combines centroid‑based decoding for early columns with a linear‑probe fine‑tuning phase for the problematic last‑column positions. This could involve emitting rows at the carry‑in/digit slots while applying regularization (e.g., L2 = 0.01) and modest epoch counts (≈300) to prevent over‑fitting, then evaluating per‑bin accuracies to identify the most stable metric for further iteration.  
+KILLED: NONE  
+KILL: N/A  
+FALSIFIER: N/A  
