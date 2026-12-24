@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.30 (prior only; I have no access to the h12 row norms)
+PRED2: NO, 0.40 (prior only; no tok2 rank data)
+PRED3: NO, 0.35 (prior only; no cross-head agreement data)
+PRED4: YES, 0.50 (prior only; no gain or row data)
+BUILD: Run the hybrid38 dumps through a cross-head norm audit. For each of the 24 donor vectors, compare cos-argmax and logit-argmax under each of the 7 foreign heads, and record the agreement rate with a 95% CI. For h12, compute gain-weighted row norms for all 13 rows, then report max/min ratio, the rank of tok2, and whether ||tok3row*gain|| exceeds ||tok2row*gain||. Decisive thresholds: agreement ≥85% with CI lower bound above 80%; max/min ratio <1.5; tok2 in top-3; tok3 norm above tok2 norm. Report all four metrics, not only the ones that pass.
+KILLED: NONE (I haven't verified any loop118 or loop119 claim, so I can't concede any part.)
+KILL: The four probabilities are uninformed priors, not measurements. I have no access to the loop118–120 results, the hybrid38 dumps, or the h12 values, so "logit-safe," "zero flips," and the 24-vector figures are unconfirmed here.
+FALSIFIER: Any one of the following, measured on the hybrid38 dumps, falsifies the matching prediction: a gain-weighted row-norm max/min ratio of 1.5 or more across the 13 h12 rows (PRED1); tok2 ranked outside the top 3 by gain-weighted norm (PRED2); cross-head agreement below 85% averaged over the 24 vectors × 7 foreign heads (PRED3); or ||tok3row*gain|| at or below ||tok2row*gain|| (PRED4). The loop119 "zero flips" claim is falsified if any own-head donor vector shows cos-argmax ≠ logit-argmax.
