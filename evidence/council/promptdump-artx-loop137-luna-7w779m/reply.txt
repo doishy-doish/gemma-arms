@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: NO + 0.50
+PRED2: NO + 0.50
+PRED3: NO + 0.50
+PRED4: NO + 0.50
+BUILD: Loop139: audit raw-head replica failures cell-by-cell. Recompute sibling escapes from ungained head rows with RMS norm only; report own-label escape count /20 and per-cell argmax agreement. Flag failures where raw replica changes the escape label or misses the agreed label; compare against ≥18/20.
+KILLED: Loop137 gain-lift parts; chair YES dead x3
+KILL: No hybrid38 dumps or cell-level logits supplied, so the four predictions have no evidentiary basis.
+FALSIFIER: Any hybrid38 dump showing the specified raw-head argmaxes, or at least 18/20 raw-head sibling own-label escapes, falsifies the corresponding NO prediction.
