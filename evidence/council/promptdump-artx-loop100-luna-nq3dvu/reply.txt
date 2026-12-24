@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: YES + 0.64
+PRED2: NO + 0.70
+PRED3: YES + 0.58
+PRED4: NO + 0.72
+BUILD: Build the donor-row × head × bin cosine matrix for iti0/iti1/iti2 rows, then compare each row’s within-bin and cross-bin alignments. Track whether the h12–f14 value is the 8-bin maximum; compute per-bin norms and D0·D1 cosine. Shared-vector audit: test whether the apparent D0 signal follows the iti0 donor row across heads. Thresholds: rank-1 for max; cosine <0.5 and <0.3 for PRED2/PRED4.
+KILLED: PRED2 YES; PRED4 YES
+KILL: Donor-pool label-singletons can make D0’s apparent alignment a row-composition effect, not a stable bin property.
+FALSIFIER: Reject these calls if the eight-bin matrix shows D0_h12–g_f14 is not maximal, D0_h12 is not the largest norm, or either queried cosine crosses its stated threshold.
