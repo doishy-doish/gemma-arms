@@ -1,0 +1,11 @@
+MODEL: DEAD
+PRED1: NO + 50%
+PRED2: NO + 50%
+PRED3: NO + 50%
+PRED4: NO + 50%
+BUILD: Analyze the banked o9 dumps offline: compute each requested metric on fresh centered segments, report sample counts and uncertainty intervals, and compare against the stated thresholds. Avoid inferring from prior loops.
+KILLED: centering-help thread (loops195–198 inert)
+KILL: No Loop202 measurements or sample counts are provided, so these predictions have no evidentiary basis.
+FALSIFIER: Fresh Loop202 results on banked o9 dumps that support any requested outcome with adequate sample size and uncertainty bounds.
+739. COUNT739
+PASSBAR
