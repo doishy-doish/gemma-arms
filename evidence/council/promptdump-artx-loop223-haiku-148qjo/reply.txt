@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: **NO**, probability 0.50. No dumps or row data are attached, so this is a prior only.
+PRED2: **NO**, probability 0.50. No dumps or row data are attached, so this is a prior only.
+PRED3: **NO**, probability 0.50. No dumps or row data are attached, so this is a prior only.
+PRED4: **NO**, probability 0.50. No dumps or row data are attached, so this is a prior only.
+BUILD: Verify the loop222 and loop223 truth labels against the raw banked o9 dumps before any new centered-range test. Recompute each cited statistic (up0w rows140-155 diff, gate0 rows96-111 and rows35-50 sibMin, gate1 rows84-99 centered vs raw sib) from the dumps with a fixed script, log hashes and row indices, and report which labels reproduce. Only then run the loop224 offline centered-range check.
+KILLED: NONE. I can't confirm any of the loop222 or loop223 claims, so none are conceded as established.
+KILL: The task depends on "truth" labels and statistics that I cannot see or check, and the four predictions are guesses at 0.50, not inferences from data.
+FALSIFIER: If recomputing the cited statistics from the banked o9 dumps does not reproduce the loop223 values (up0w diff -.0182; gate1 centered sib .3090 vs raw .9837), the loop223 truth labels and any predictions built on them are invalid. If the recomputed values match, rerun PRED1–PRED4 against the dumped rows before any probability is trusted.
