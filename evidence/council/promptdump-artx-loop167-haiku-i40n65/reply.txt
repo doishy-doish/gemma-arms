@@ -1,0 +1,13 @@
+I can't make grounded predictions here. This chat has no data from loop166–168, I can't run or inspect the sign-mask decomposition, and I can't verify the cosine values in the brief. Any YES/NO with a probability would be a guess dressed up as a measurement, so I'm abstaining on each prediction.
+
+MODEL: Claude Haiku 5.5 (no experiment access; predictions abstained)
+PRED1: ABSTAIN, probability 0.50 (no data to support a direction)
+PRED2: ABSTAIN, probability 0.50 (no data to support a direction)
+PRED3: ABSTAIN, probability 0.50 (no data to support a direction)
+PRED4: ABSTAIN, probability 0.50 (no data to support a direction)
+BUILD: Run the sign-mask split offline and log, for each unit, the sign-agree and sign-disagree membership, then compute gate cosine separately for the two groups and for u125 hidden-product sign on up-flip items. Pre-register the thresholds (.2491, .20, 70%, .30) before running, and report the raw per-group counts and n alongside each cosine so the split sizes are visible.
+KILLED: NONE (I can't confirm from here that the "up-scrambles-loud" or "silu-helps" results are dead, so I'm not conceding them)
+KILL: The sign-mask split may be driven by unequal group sizes or by a few high-magnitude units rather than a real sign effect. Without per-group n and a robustness check across random splits, a large difference proves nothing.
+FALSIFIER: The gate-cosine difference between sign-agree and sign-disagree groups is smaller than the spread from 1,000 random sign-independent splits of the same units, or it disappears when the top 5% of units by activation magnitude are removed. Either result means the sign-mask story should be dropped.
+
+If you paste the raw per-unit numbers or the loop167 output, I can check the arithmetic and the splits against them.
