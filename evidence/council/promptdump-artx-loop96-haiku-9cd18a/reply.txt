@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.35. Since x_in = x1r - attn1, D_xin tracks D_x1r only if the attention term is small, and loop96 already reports the clean x1r displacement as small and orthogonal to the blended D.
+PRED2: NO, 0.40. The clean reconstruction is small (1.844), but the blended displacement is 7.525, so the block-input displacement could land on either side of 4.0.
+PRED3: NO, 0.30. The donor-mlpout rows carry the head-aligned displacement, but nothing I have shows their alignment with g_f14 is above 0.3.
+PRED4: YES, 0.55. The blended displacement of 7.525 and the donor-row origin suggest the donor-only displacement is large, but the donor share is unmeasured.
+BUILD: Renorm interaction decomposition on hybrid38 rows. For each row, compute D_xin = D_x1r - D_attn1 and report cos(D_xin, D_x1r) and ||D_xin||, with the 0.7 and 4.0 cutoffs. Then run a donor-population audit: bin donor-mlpout rows by ||D_donor|| quantile, report cos(D_donor, g_f14) per bin against 0.3, and check whether the 5.0 cutoff splits the population. Add a block0 check comparing x_in with the embedding plus block-0 attention output. Report medians and bootstrap 95% CIs.
+KILLED: NONE
+KILL: I have no access to the loop95–97 dumps, the hybrid38 data, or g_f14, so every probability above is a prior, not a measurement, and I cannot confirm the loop96 figures or the conceded chair predictions. The "739 COUNT739 PASSBAR" line has no defined meaning and I have not used it.
+FALSIFIER: Loop97 shows cos(D_xin, D_x1r) > 0.7 across hybrid38 rows, or median ||D_xin|| > 4.0, or the donor rows give cos(D_donor, g_f14) > 0.3 with a bootstrap CI excluding 0.3, or median ||D_donor|| > 5.0 with a CI excluding 5.0. Any of these overturns the matching prior above. If the donor-row norms fall below 5.0 while the blended D stays near 7.5, the donor share is too small to explain the blend, and PRED4 is falsified.
