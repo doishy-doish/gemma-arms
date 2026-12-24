@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: NO + 52%
+PRED2: NO + 65%
+PRED3: YES + 62%
+PRED4: NO + 55%
+BUILD: loop213: Freeze the row sets and normalization definitions; compute each requested centered and raw statistic directly on the specified rows. Record the paired values, sib/nonsib counts, and uncertainty; compare against the stated thresholds without extrapolating from neighboring windows.
+KILLED: centering-help thread; modal centered-minimum pair claims
+KILL: No loop213 measurements or validated mapping from adjacent windows to these row ranges.
+FALSIFIER: Direct loop213 calculations on the specified rows contradict any prediction above.
