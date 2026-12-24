@@ -1,0 +1,9 @@
+MODEL: gpt-oss-120B  
+PRED1: NO + 0.78  
+PRED2: YES + 0.71  
+PRED3: NO + 0.84  
+PRED4: YES + 0.66  
+BUILD: Deploy loop146 lever to conduct a systematic audit of the failing sibling pairs, focusing on station‑by‑station minima. For each of the five pairs, record the per‑item minimum at attn1, x1r, xin, and hidD, then calculate the mean gain from xin to hidD. Flag any pair where hidD’s minimum ≤ 0 or attn1’s minimum ≥ 0 as a failure point for immediate remediation. The decisive metric is the proportion of pairs meeting the hidD > 0 threshold; if fewer than three of five satisfy it, the lever triggers a shutdown sequence. (≈560 chars)  
+KILLED: loop144 PRED3 attn1‑neg ≤ 5 part conceded dead (chair YES dead)  
+KILL: The weakest point is the attn1 station, where negative item counts remain high across multiple pairs, undermining overall stability.  
+FALSIFIER: If a subsequent audit reveals that hidD’s per‑item minimum exceeds 0 for all five sibling pairs, the current “NO” for PRED1 is falsified; likewise, finding fewer than three pairs with attn1 < 0 would invalidate PRED2.
