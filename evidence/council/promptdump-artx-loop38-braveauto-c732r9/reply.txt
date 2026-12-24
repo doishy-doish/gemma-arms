@@ -1,0 +1,9 @@
+No web data grounds this internal protocol; the following is inference from the stated context only.
+MODEL: HALT-R (loop38)
+PRED1: plateau YES p≈0.70 / collapse YES p≈0.85
+PRED2: plateau NO p≈0.75 / collapse YES p≈0.90
+PRED3: YES p≈0.65
+BUILD: Post-actdump: zero-ablate block1-out at e14 W7 last-col, recompute final-row carry accuracy. Decisive bin e14, width W7, stage block1-out, metric Δcarry-out acc (ablated vs intact). If Δ>10 pts, block1 is the bottleneck; if Δ<5, failure is in embed→block0 path or template mismatch.
+KILLED: NONE
+KILL: If plateau W6 last-col block1-out <50/60, the "trace correctly then fail last column" story is wrong — failure is upstream of block1, invalidating the width-attribution.
+FALSIFIER: e14 W7 last-col block1-out ≥50/60 kills the "untrained W7" explanation; failure then lies in trace-template or data, not width capacity.
