@@ -1,0 +1,9 @@
+MODEL: gpt-oss 120B
+PRED1: NO 0.32
+PRED2: NO 0.21
+PRED3: NO 0.38
+PRED4: YES 0.81
+BUILD: Deploy loop97 as a “clean‑capture driver” lever. Feed x_in = x1r − attn1‑decomposition, then recompute the interaction matrix with a norm‑interaction audit that isolates residuals. Use the resulting clean‑row vectors (xn2_clean = x1r + mR) to re‑estimate displacement magnitudes and cosine metrics, enforcing the thresholds: cos > 0.5 for xn2_clean vs x1r, cos > 0.3 for xn2_clean vs g_f14, and ||xn2_clean|| < 7.5253. Flag any row that violates these as a candidate for further MLP‑level pruning.
+KILLED: loop95 parts conceded (chair PRED1 & PRED4 YES dead)
+KILL: The residual‑attn1 decomposition may still mix donor‑mlpout signal into xn2_clean, blurring the cosine separation needed for PRED1 and PRED2.
+FALSIFIER: If the recomputed clean vector yields cos(D_xn2clean, D_x1r) ≥ 0.5 or cos(D_xn2clean, g_f14) ≥ 0.3, or ||D_xn2clean|| < 7.5253, the loop97 lever fails its falsification criterion.
