@@ -1,0 +1,9 @@
+MODEL: HALT-R
+PRED1: YES + 0.70
+PRED2: YES + 0.78
+PRED3: YES + 0.85
+PRED4: YES + 0.92
+BUILD: If PRED1+PRED2 both YES: magnitude-scaling sweep on W7 col6 nidx19 (×1, ×2, ×4) at plateau f14 (weakest cross-width cell, 40/60). Decisive metric: flip/60 per scale. Threshold: monotone increase ≥10 pts from ×1→×4 confirms sub-threshold attenuation; flat curve kills attenuation story, implies structural absence at col6. If PRED1 NO / PRED2 YES: earlier-column injection at col4 nidx13 same patch protocol; if col4 flips ≥40/60, signal is position-gated not width-gated.
+KILLED: chair+haiku PRED3 NO dead; REV≤FWD dead; rotation dead (loop43 concession).
+KILL: "Attenuated" is inferred from cross-width decoder scores (correlational); if component-swap at col6 is NO while cross-width decoder says 57/40/44, the decoder was reading correlated non-causal structure, not the carry signal itself.
+FALSIFIER: PRED1 = NO (any plateau bin <30/60) AND PRED4 = YES. This dissociates the W7 col6 position from the W6 positive control, proving the W7 signal at col6 nidx19 is not causally load-bearing despite linear decodability — kills the "same-direction attenuated" verdict and forces a position-specific absence model.
