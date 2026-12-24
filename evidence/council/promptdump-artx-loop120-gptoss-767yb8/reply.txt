@@ -1,0 +1,9 @@
+MODEL: gpt-oss 120B
+PRED1: NO – 0.82
+PRED2: YES – 0.76
+PRED3: YES – 0.71
+PRED4: YES – 0.68
+BUILD: Construct loop122 lever by mapping each head pair to its cross‑head agreement rate; rank pairs by flip‑rate (fraction of cells where cos‑argmax and logit disagree). Select the pair with the highest flip‑rate exceeding 0.45 as the decisive metric. Output a concise table: “Head‑pair → flip‑rate → decision (winner/loser)”. This map will guide future loop adjustments while staying within the 600‑character limit.
+KILLED: PRED2, PRED4
+KILL: The assumption that tok2’s row‑norm rank stays within the 6‑12 band despite observed variability across heads.
+FALSIFIER: If any subsequent loop shows tok2’s rank falling outside 6‑12 **or** cross‑head agreement dropping below 90 % for the identified winning pair, the lever’s threshold is invalidated.
