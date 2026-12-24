@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.45. Alpha=2 gave 33/60 and alpha=1 gave 27, so the trend is rising, but the sublinear median logit and the e14/h13 cost suggest diminishing returns. I put about 0.45 on reaching 35 or more.
+PRED2: YES, 0.70. Token 4 won all 27 non-flips at alpha=2, so a constant attractor is the likelier pattern, though a larger alpha could break it.
+PRED3: NO, 0.35. The median went from +4.41 to +5.21 between alpha=1 and alpha=2, a sublinear step. Crossing +6.0 at alpha=4 needs a steeper climb than that trend shows.
+PRED4: NO, 0.30. I have no loop57 e14 flip count in this brief, so this rests on priors and the reported e14 median decline. Reaching 40/60 looks unlikely.
+BUILD: Dump xn2 row vectors for the f14 flip and non-flip cells at alpha=1, 2, and 4, and project each onto the token-4 unembedding direction. Decisive metric: the share of the alpha=4 f14 logit change explained by that projection. Direction account holds if the share is at least 0.7 and the token-4 projection grows roughly linearly with alpha. Magnitude account holds if the projection plateaus after alpha=2 while the norm of the patch keeps rising. Also log gate and up norms per alpha to check for off-manifold drift.
+KILLED: NONE. I cannot verify loop57 results from this brief, so I am not conceding any part of it.
+KILL: My predictions are reasoned extrapolations from the three alpha points you gave, not measured results. I have no access to the loop57 or loop58 data, so I cannot confirm the 33/60 or +5.21 figures or check the gated trainer.
+FALSIFIER: The direction account is falsified if alpha=4 shows f14 at 35 or more with a token-4 winner in fewer than 60% of non-flips, or if the xn2 token-4 projection stops growing after alpha=2. The magnitude account is falsified if f14 flips keep rising past 35 while the xn2 projection onto token 4 grows at least linearly with alpha.
