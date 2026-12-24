@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: YES + 0.80
+PRED2: YES + 0.80
+PRED3: YES + 0.85
+PRED4: YES + 0.85
+BUILD: Loop77: run a blinded residual audit on new arms for both configs. Report per-arm predicted/actual flip counts, total absolute error, and tok2-vs-runner-up margin for every disagreement. Flag any systematic residual by arm or dose; treat ≥2 same-direction errors in an arm as a failure signal.
+KILLED: NONE
+KILL: Exact agreement on banked rows may not generalize to unseen dose combinations; correlated errors could make all four confidence estimates too high.
+FALSIFIER: Any one of the four actual counts differing from its frozen prediction falsifies that exact-count prediction; repeated same-direction residuals on new arms falsify the replica’s generalization claim.
