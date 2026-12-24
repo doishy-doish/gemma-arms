@@ -1,0 +1,9 @@
+MODEL: PASSBAR-heuristic
+PRED1: YES + 52%
+PRED2: YES + 58%
+PRED3: YES + 57%
+PRED4: NO + 52%
+BUILD: Loop189: offline, paired comparisons on banked o9 dumps only. Compute sibMean for the four requested row/column splits by gate and up1w; report sample counts, means, and uncertainty. Check E4/E5 dip localization separately. No live changes; flag insufficient samples rather than infer.
+KILLED: NONE
+KILL: Prior loop summaries don’t identify these exact splits, so directional predictions are weak.
+FALSIFIER: Any adequately sampled loop189 comparison reverses a predicted direction; especially PRED2 or PRED3, whose priors are only indirect.

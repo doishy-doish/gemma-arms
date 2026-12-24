@@ -1,0 +1,6 @@
+model=gpt-6-luna
+reasoning=low
+tools=true
+prompt_file=scratch/duck-council-promptdump-artx-loop187-luna-pztdn8.md
+prompt_bytes=1059
+reply_bytes=640
