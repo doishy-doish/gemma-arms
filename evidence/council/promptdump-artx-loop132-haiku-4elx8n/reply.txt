@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: YES 0.60 (low-cos cells should carry low margins given r≈.92, but no cell-level data was provided)
+PRED2: YES 0.55 (escape mean is 6.30, so the minimum of 20 could fall below 3.0, but the summary doesn't show the spread)
+PRED3: YES 0.60 (dropping the lone 1.58 cell should lower r somewhat, but the .923 to .85 gap leaves some margin; unverified)
+PRED4: NO 0.55 (the "high-cos miss audit" framing suggests misses exist above 0.80, but this is a guess)
+BUILD: Using the 112 own-label-margin cells from hybrid38, tabulate tok2cos in 0.05 bins against own-label margin (count, min, median, and fraction with margin>=3.0). Report the minimum margin across the 20 sibling escapes. Compute r(iti0) with and without the lone non-sibling escape, with a bootstrap 95% CI. List every cell with tok2cos>=0.80 whose argmax is not its own label, with its margin and cosine. Mark the threshold where cells switch from margin<3.0 to >=3.0.
+KILLED: NONE
+KILL: These predictions rest only on the summary statistics in the prompt (r values, escape mean, and lone-cell value). I did not have the loop131–133 dumps or the 112-cell table, so every probability is a prior, not a derived result. A single correlation coefficient also cannot fix where the threshold sits.
+FALSIFIER: Any cell with tok2cos<0.50 and own-label margin>=3.0 falsifies PRED1. A sibling escape with margin<3.0 falsifies PRED2. r(iti0) excluding the lone cell below 0.85 falsifies PRED3. A cell with tok2cos>=0.80 whose argmax is not its own label falsifies PRED4. Any of these, checked on the actual hybrid38 dumps, overturns the matching prediction.
