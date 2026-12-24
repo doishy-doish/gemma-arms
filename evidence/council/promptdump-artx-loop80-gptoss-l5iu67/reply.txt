@@ -1,0 +1,9 @@
+MODEL: gpt-oss 120B
+PRED1: NO + 0.78
+PRED2: YES + 0.84
+PRED3: NO + 0.71
+PRED4: YES + 0.63
+BUILD: Deploy loop81 as a Tok2 contribution heat‑map overlay that visualises per‑row margin trajectories from the baseline (undropped) through each single‑perm reduction to the full‑triple T1 state. Highlight cells where the margin reduction exceeds 0.3 nats (candidate “critical” rows) and flag any negative margin under T1 (e.g., iti56) as red‑alert zones. The map can be coupled with a dose‑to‑yield curve to set adaptive thresholds for future audits, letting the council spot outlier rows instantly without recomputing full permutations.
+KILLED: NONE
+KILL: The weakest inference is PRED1, relying on a single‑row median comparison that may be skewed by outliers in the 26‑row sample.
+FALSIFIER: If the median reduction for perm0‑only is observed to be lower than that of either perm1‑only or perm2‑only on the same 26 rows, the claim that perm0‑only has the largest median reduction is falsified.
