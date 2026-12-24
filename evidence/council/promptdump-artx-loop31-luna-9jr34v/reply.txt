@@ -1,0 +1,9 @@
+MODEL: Split-routing, pair1-load-bearing offset model
+PRED1: FR W13 col0 and col1 each ≤15/60 in both h11 and f14.
+PRED2: LOSO refit precision at 2000 logs ≥0.88.
+BUILD: Keep separate routing, clock, and readout functions: the readout is sensitive to a narrow PC coordinate, and pair1 rotation is load-bearing. Rebound is bin-specific, not universally phase-locked; col1 remains suppressed at rebound widths. Treat the gate as init-versus-saturated state, not a cursor-error ceiling. Step-3000 predictor appears source-general; its intermediate-data precision remains uncertain.
+KILLED: Universal phase-locked/cosine schedule; W4–W14 monotonic rank trend; pair1-zeroing rescue; adaptive cursor-error gate ceiling; predicted LOSO precision drop at 3000.
+KILL: FR colbits are unmeasured; TF results do not establish that the same suppression holds in FR.
+FALSIFIER: Cheapest: decode FR colbits from existing curdump at W13. Kill PRED1 if any seat/column exceeds 15/60.
+739. COUNT739
+PASSBAR
