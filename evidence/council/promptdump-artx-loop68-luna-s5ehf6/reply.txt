@@ -1,0 +1,11 @@
+MODEL: gpt-6-luna
+PRED1: YES + 0.82
+PRED2: YES + 0.66
+PRED3: YES + 0.78
+PRED4: YES + 0.69
+BUILD: Loop69: ablate neuron 47 and 167 separately on the iti-matched f14/e14 rows. Decisive metric: change in each arm’s target-logit margin versus sham; report paired median and sign-consistency. Call a neuron causal only if its ablation shifts the margin by ≥10% of baseline in ≥80% of rows in both bins.
+KILLED: luna PRED1–3 NO; chair 4/4
+KILL: Loop67 establishes within-row ranking agreement, not cross-row set constancy or f14/e14 identity; these probabilities are weak extrapolations.
+FALSIFIER: Reverse each YES if its stated threshold fails on the full matched rows: PRED1 intersection nonempty in >8/33; PRED2 modal count <28/33; PRED3 modal count >25/33; PRED4 differing sets in <45/60.
+739. COUNT739
+PASSBAR
