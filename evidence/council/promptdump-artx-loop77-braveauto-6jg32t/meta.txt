@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop77-braveauto-6jg32t.md
+prompt_bytes=1465
+reply_bytes=54
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop77 HALT-R, breadth validation round). Loop76 truth: replica predictions frozen pre-fire matched actual flips EXACTLY on unmeasured dose configs (A {47@.75,167@.75}: f14=57, h12=34; B {47@.75,167@.25}: f14=30, h12=34). Full-argmax renorm replica now exact on 2760 arm-rows across f14/e14/h12. Loop77: hd-fidelity dumps (all-13 head rows) for remaining bins h11/h13/h14/e11/e13, then replica validation over all 14 banked arms per bin (4200 arm-rows) + third-token-winner census per bin. h12 precedent: token2 wins 26 undropped rows. Reply ONLY in the format at the end. === TASK === PRED1: Agreement >=99% across 4200 arm-rows (5 bins","is_navigational":false},"web":{"type":"search","results":[{"title":"docs(vault): EV-77 — document the gate's .council.json surface, /council-gate, and the decide() basis vocabulary by tistaharahap · Pull Request #96 · jumpseat-inc/pi-council · GitHub","url":"h
