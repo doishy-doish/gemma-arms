@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop71-braveauto-30agvj.md
+prompt_bytes=1412
+reply_bytes=61
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop71 HALT-R, second-slot dose-response round on banked bins). Loop70 truth (hybrid33 skip-rank pairs): qa {47,130} flips f14 60/60, qb {167,130} 51/60, qc {130} alone 27/60. Combined with earlier loops: any pair containing 47 rescues fully ({47,167}=60, {47,166}=59, {47,130}=60); 47-free pair {167,130}=51; singletons rescue ~0 NF rows. Loop71 (hybrid34 --dropscale/--dropscale2) scales the subtraction dose of each dropped neuron: da {47 full, 167x0.5}, db {47 full, 167x0.25}, dc {47x0.5, 167 full}, dd {167x0.5, 130x0.5}. Reply ONLY in the format at the end. === TASK === PRED1: da {47, 167@0.5} flips f14 >=50/60?","is_navigational":false},"web":{"type":"search","results":[{"title":"feat(review): run `[[review.council]]` seats in parallel and store each seat's score (HOLO-870) by wevial · Pull Request #1104 · wevial/holophyte · GitHub","url":"https://github.com/wevial/holophyte/pull/1104"
