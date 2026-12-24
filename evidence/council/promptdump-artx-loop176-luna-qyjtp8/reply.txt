@@ -1,0 +1,9 @@
+MODEL: centered-cos-forecast
+PRED1: NO + 0.72
+PRED2: NO + 0.68
+PRED3: YES + 0.74
+PRED4: NO + 0.60
+BUILD: Center each token embedding by subtracting its feature-wise mean; compute cosine for all sibling and nonsibling pairs. Report group means, sib-minus-nonsib difference, and the minimum sibling pair. Bootstrap over tokens for uncertainty; verify h11-e11 against the full sibling-pair ranking.
+KILLED: Loop176 PRED1/PRED3
+KILL: Centering may preserve substantial sibling alignment, so the >0.30 cutoff could still hold.
+FALSIFIER: On the centered embeddings, any of PRED1–PRED4 is false under the stated strict threshold or h11-e11 is not the sibling minimum.
