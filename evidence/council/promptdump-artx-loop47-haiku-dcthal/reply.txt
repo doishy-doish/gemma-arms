@@ -1,0 +1,17 @@
+MODEL: UNVERIFIED. I have no loop46 logs or run metadata, so I can't confirm which model produced these results or check any measured values. I also can't run the patch experiment here.
+
+PRED1: NO, p≈0.35 (prior only, no data; the loop46 claim that the col5 direction is read at the head is unverified here)
+
+PRED2: NO, p≈0.35 (prior only; requires median dlogitD above +2 in every plateau)
+
+PRED3: YES, p≈0.6 (prior only; random-direction patches usually flip less than matched-direction patches)
+
+PRED4: NO, p≈0.4 (prior only; x4 may overshoot and push argmax off the donor token)
+
+BUILD: Inject the donor col5-row projection at the st1 stage (post-block0, pre-block1) at x1 and x4 in e14, f14, and h13, so block1 can route the direction. Keep the post-block1 pre-head injection as a comparison, and add a norm-matched random-direction control at x4. Metrics per plateau: flip count out of 60, median dlogitD, and the carryOut6 signal at st2. Decisive cell: x4 cross-slot at st1 with flip ≥40/60 and median dlogitD >+2 in all three plateaus, with the random control below 15/60. Fix all thresholds before the run.
+
+KILLED: NONE. I can't verify loop46's concessions, so I'm not marking any part dead.
+
+KILL: These probabilities are priors, not measurements. The chain assumes the col5 direction at the head is causal, but loop46 only shows that by correlation with a single readout. The plan also lacks a norm-matched donor control, so a magnitude effect could look like a direction effect.
+
+FALSIFIER: The cross-slot hypothesis is dead if the x4 cross-slot patch flips fewer than 40/60 in any plateau while the random control also stays low. The effect is not direction-specific if the random-direction x4 control flips 15/60 or more in any plateau. Block1 is not routing the injection if the st1 injection gives the same flip count and dlogitD as the post-block1 injection.
