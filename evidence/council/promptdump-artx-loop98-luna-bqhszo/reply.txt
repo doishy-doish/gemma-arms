@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: NO + 0.55
+PRED2: YES + 0.85
+PRED3: YES + 0.70
+PRED4: NO + 0.99
+BUILD: For loop100, log donor and recipient separately for every row; stratify by bin and win outcome. Report iti1/iti2 counts, donor–recipient displacement, cosine and signed projection onto g_f14. Flag donor degeneracy if iti1 supplies ≥90% of dlab==1 rows; test alignment with bootstrap CIs and a prespecified projection threshold of +3.0.
+KILLED: PRED4 YES
+KILL: Loop98’s stated concession rules out PRED4 YES; the remaining predictions extrapolate from sparse aggregate facts without row-level identities.
+FALSIFIER: Any loop100 audit showing modal displacement projection on g_f14 > +3.0 falsifies PRED4 NO.
