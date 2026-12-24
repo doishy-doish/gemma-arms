@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop49-braveauto-2bnx2c.md
+prompt_bytes=1589
+reply_bytes=666
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,rag,thinking_summary,augment_with_inline_citation,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop49 HALT-R, block1-internal injection round on banked bins). Loop48 truth: injecting the carry component at block0-out (st1, pre-block1) is much weaker than post-block1 injection — x1 flips plateau 24/10/8 with median donor-token delta-logit ~0 (through block1), vs post-block1 flips 17/25/17 with medians +4.31/+1.03/+3.95. Block1's col6 computation discards the incoming component. Loop49 splits block1: inject at x1 (post-attention residual, pre-MLP) inside block1, direction from block1-x1 rows at col5, donor projection from donor col5 x1-row; scales x1/x4 plus random x4 control. Flip = patched argmax equals donor carryOut5 token. Reply ONLY in","is_navigational":false},"web":{"type":"search","results":[{"title":"The Halt Vector: Internalizing a Causal Steering Intervention for Efficient Reasoning","url":"https://arxiv.org/pdf/2608.28859","description":"","snippet":"The mechanism is a 
