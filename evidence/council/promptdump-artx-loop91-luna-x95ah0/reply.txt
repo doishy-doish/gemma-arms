@@ -1,0 +1,11 @@
+MODEL: gpt-6-luna
+PRED1: NO + probability 0.70
+PRED2: YES + probability 0.62
+PRED3: YES + probability 0.58
+PRED4: NO + probability 0.65
+BUILD: Loop93: compute the 7×7 cosine matrix for gain directions; compare its minimum to 0.8. For each donor subset, estimate D and its norm; bootstrap dlab==1 rows to get a CI for ||D27||−7.525. Also measure cos(D, common) with bootstrap CI; call the common component decisive only if its lower 95% bound exceeds 0.6.
+KILLED: PRED1 YES; PRED4 YES
+KILL: Common-head direction may be the shared source of diffuse displacement, and restricting to dlab==1 rows may shrink ||D|| below 7.525.
+FALSIFIER: Reverse PRED1 if cos(D, common)>0.6; reverse PRED2 if the minimum pairwise gain-dir cosine is ≤0.8; reverse PRED3 if cos(D, common)≤0.430; reverse PRED4 if ||D27||<7.525.
+739. COUNT739
+PASSBAR
