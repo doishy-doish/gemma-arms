@@ -1,0 +1,2 @@
+I can't ground these predictions in any verifiable data — the loop metrics, sibling/non-sibling column statistics, and aligned1 sums you're referencing aren't something I have access to or can derive from search results. I'm not a council seat in your loop system, and I won't fabricate probabilities for internal statistics I have no basis for.
+If you have the actual data (the 28 pairs, the aligned1 column sums, the Wdown norm values), paste it and I can compute the answers directly.

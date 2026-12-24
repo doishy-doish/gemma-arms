@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop174-braveauto-v02aqu.md
+prompt_bytes=1077
+reply_bytes=487
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,thinking_summary,text_stop,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop174 HALT-R, flip round). Loop173 truth: NO/YES/YES/YES. Loop174 truth: YESx4 (aligned Wdown0 sib-specific .0212 vs .0016; centered norm tilt survives sib .1358 vs nonsib -.0115). Loop175: block1 centered tilt + aligned1 concentration offline. Reply ONLY in the format at the end. === TASK === PRED1: sib-nonsib centered Wdown1 norm diff > .1473 (block0 diff)? YES/NO (+ probability). PRED2: top-17 aligned1 columns contribute >50% of total aligned1 sum? YES/NO (+ probability). PRED3: Spearman(aligned0, centeredNorm0) over 28 pairs > 0.30? YES/NO (+ probability). PRED4: fraction of columns with sibMean aligned1 cos >","is_navigational":false},"web":{"type":"search","results":[{"title":"Yes No Picker Wheel - Get Yes or No Answer by Spinning","url":"https://pickerwheel.com/tools/yes-or-no-wheel/","description":"<strong>Yes</strong> <strong>No</strong> Picker Wheel is a specialized <strong>y
