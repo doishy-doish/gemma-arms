@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop139-braveauto-yhntxj.md
+prompt_bytes=1172
+reply_bytes=499
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop139 HALT-R, flip round). Loop138 truth: raw-head escapes 20/20. Loop139 truth: x1r sibling cos weak (mean .19, range .04-.41) vs vec .48 and head .90 — signature strengthens downstream. Loop140 (offline, hybrid38 dumps): attn1 (block1 attention output) sibling cosines, same-iti rows. Reply ONLY in the format at the end. === TASK === PRED1: mean cos(attn1_h11, attn1_e11) < 0.30? YES/NO (+ probability). PRED2: mean cos(attn1_h14, attn1_e14) >= 0.30? YES/NO (+ probability). PRED3: mean sibling attn1 cos < 0.1942 (x1r sibling mean)? YES/NO (+ probability). PRED4: all non-sibling pair mean attn1 cos","is_navigational":false},"web":{"type":"search","results":[{"title":"Final review pass: three false greens in the proof, and the build path, run state, config, hooks and prose findings by GuyGIGU · Pull Request #128 · GuyGIGU/small-council · GitHub","url":"https://github.com/GuyGIGU/small-cou

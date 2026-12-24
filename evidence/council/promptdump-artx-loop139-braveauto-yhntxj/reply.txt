@@ -1,0 +1,2 @@
+I can't fill in these predictions. The cosine values for attn1_h11, attn1_e11, attn1_h14, attn1_e14, and the sibling/non-sibling pair means are internal to a private experimental loop I have no access to, and web search returns nothing relevant to them. Fabricating probability estimates for specific experimental measurements would be irresponsible.
+If you can share the actual loop140 dump statistics (the hybrid38 attention-output cosine table), I can reason about the predictions from that data.
