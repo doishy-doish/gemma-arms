@@ -1,0 +1,9 @@
+MODEL: gpt-oss 120B
+PRED1: YES (0.95)
+PRED2: YES (0.90)
+PRED3: YES (0.90)
+PRED4: NO (0.70)
+BUILD: Deploy loop90 lever that computes pairwise head‑difference vector norms across all donors, correlates them with the joint margin‑gain map, and applies a co‑alignment origin test: if the weighted cosine similarity between the h12‑row donor vectors and the (h12‑head – B‑head) direction exceeds 0.6 for at least six donors, the lever flags a positive alignment; otherwise it suppresses the signal. The lever also flags any off‑diagonal gain >2 nats as a breach.
+KILLED: PRED3 (conceded dead)
+KILL: The weakest point is the reliance on a single diagonal gain (26) to dominate the spread metric, making the test vulnerable to any minor off‑diagonal noise.
+FALSIFIER: If any off‑diagonal cell in G exceeds 2 nats or the within‑row spread on a non‑h12 row matches or exceeds the h12 spread, the prediction that h12 has the largest spread (PRED3) is falsified.
