@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: YES + 0.72
+PRED2: NO + 0.68
+PRED3: YES + 0.61
+PRED4: NO + 0.81
+BUILD: Loop66 minimal causal-set test: compare f14/e14 flip rate and median donor-logit change after alpha=1 transplant, dropping the smallest negative-hid neuron set whose cumulative contribution reaches 50%. Include matched positive-hid and random-set controls. Decisive: f14 ≥50/60 flips with negative-hid set, while controls stay below 35/60; e14 ≥40/60 would overturn the sign-specificity account.
+KILLED: NONE
+KILL: Prior unfiltered top-2 rescue does not establish that negative-hid neurons alone cause the flips; the dlogitD sign and scale are also underspecified.
+FALSIFIER: Negative-hid-only f14 flips <50/60, or positive-hid-only flips ≥35/60; for PRED3, median dlogitD ≤+5.0; for PRED4, negative-hid-only e14 flips ≥40/60.
