@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: NO + 50%
+PRED2: YES + 50%
+PRED3: YES + 50%
+PRED4: NO + 50%
+BUILD: Loop191: instrument E2/E7 and gate1 E4/E5 dips alongside mid-column availability on banked o9 dumps. Record sibMean for each specified row/column range and compare directly; avoid inferring from single-element changes.
+KILLED: E6-rebound
+KILL: No measurements or validated mapping from loop189/190 signals to the requested range means; directional calls are coin flips.
+FALSIFIER: Any measured target comparison with a different sign falsifies its prediction; calibrated confidence is falsified if outcomes show reliable directional signal beyond chance.
