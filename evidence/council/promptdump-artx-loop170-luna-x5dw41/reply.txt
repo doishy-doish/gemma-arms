@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: YES + 0.55
+PRED2: YES + 0.52
+PRED3: YES + 0.53
+PRED4: NO + 0.52
+BUILD: Loop172: freeze bins, columns, alignment, and normalization; compute Wdown0 within-bin signed column cosines and cross-bin aligned cosines for all five pairs. For AA, compute log-ratio spread and unit rate with identical definitions across pairs. Report pairwise values, pooled mean, and bootstrap CIs; flag h11-e11 comparisons and preserve AD/DA separately.
+KILLED: Loop170 PRED4 symmetry dead (AD −0.47 vs DA −0.22).
+KILL: No raw measurements or operational definitions are provided, so these are near-prior guesses.
+FALSIFIER: Reject each prediction if its stated inequality or pair identity fails under the frozen definitions; treat a CI spanning the threshold as inconclusive.
