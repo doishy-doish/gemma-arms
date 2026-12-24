@@ -1,0 +1,9 @@
+MODEL: Residual-context competition
+PRED1: YES + 0.66
+PRED2: YES + 0.58
+PRED3: YES + 0.76
+PRED4: NO + 0.88
+BUILD: Loop55: at f14 col6, transplant donor x1 (col5) while holding donor mlpout fixed; compare against recipient x1 + donor mlpout. Record flip count and median donor-token dlogit over 60 cases. Donor-x1 context is causal if flips rise by ≥8/60 or median dlogit rises by ≥1.0.
+KILLED: Prior chair PRED1/PRED4 YES calls; down-projection-mixing account of f14 deficit.
+KILL: Beta0 may suppress useful recipient features as well as competing context, so removing x1 need not improve donor-token readout.
+FALSIFIER: Beta0 f14 has fewer than 35/60 flips, or its median donor-token dlogit is ≤+4.51.
