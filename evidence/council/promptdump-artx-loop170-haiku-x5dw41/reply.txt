@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO-CALL, probability not estimable. No Wdown0 column matrices, layer-9 headers, or bin assignments were supplied, and I can't run the offline computation.
+PRED2: NO-CALL, probability not estimable. I can't see the cross-bin cosine values, so I can't tell whether the sibMin pair is h11-e11.
+PRED3: NO-CALL, probability not estimable. The AA log-ratio spreads for the five pairs aren't in this conversation.
+PRED4: NO-CALL, probability not estimable. The AA unit rates for the five pairs aren't in this conversation.
+BUILD: Export the raw Wdown0 weight matrices for layer 9 with per-column header labels and the bin assignments. Compute the pooled mean signed within-bin column cosine with a bootstrap 95% CI, the cross-bin aligned cosine for every pair with sibMin identified, and the AA magnitude-ratio log spread and unit rate per pair. Report all values before any YES/NO call.
+KILLED: NONE. I can't verify the loop170 PRED4 symmetry kill (AD -0.47 vs DA -0.22) or the loop162 PRED3 closure from data here, so I'm not conceding either. I'm taking your reported figures as stated, not as confirmed.
+KILL: The whole task depends on loop labels and numbers that aren't in this conversation, so I can't check any of them. Any probability I gave would be invented.
+FALSIFIER: If the bootstrap 95% CI for the pooled mean signed within-bin Wdown0 column cosine includes 0.05, PRED1 is not supported. If the h11-e11 AA log-ratio spread is not above the mean of the other four pairs in the exported data, PRED3 is falsified. If the AA unit rate for h11-e11 is not below the other four pairs' mean, PRED4 is falsified.
