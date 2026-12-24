@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.65 (P(YES)=0.35)
+PRED2: NO, 0.75 (P(YES)=0.25)
+PRED3: YES, 0.55
+PRED4: NO, 0.60 (P(YES)=0.40)
+BUILD: Loop97 lever: x_in=x1r-attn1 decomposition with a norm-interaction audit. For each hybrid38 attn1 row, rebuild xn2clean=x1r+mR for baseline and perturbed runs, then take D_xn2clean as the perturbed-minus-baseline difference. Report cos(D_xn2clean,D_x1r), cos(D_xn2clean,g_f14), cos(D_mR,D_xn2clean), and ||D_xn2clean||. Decompose ||D_xn2clean||² = ||D_x1r||² + ||D_mR||² + 2<D_x1r,D_mR> and report the cross term. Decisive thresholds: cos>0.5 (PRED1), cos>0.3 (PRED2, PRED4), and norm vs 7.5253 (PRED3). Also check reconstruction error ||xn2clean-(x1r+mR)||.
+KILLED: Loop95 chair PRED1 YES and PRED4 YES are conceded dead. Loop95 attn-vs-blended-dump cosines (-0.266, -0.176, 0.070) are not evidence about clean rows.
+KILL: The weakest point is the assumption that xn2clean = x1r + mR holds exactly per row. If the donor blend is non-additive or the capture rows are misaligned, every prediction fails. The probabilities are judgment calls; I have not computed them from the hybrid38 dumps.
+FALSIFIER: If the offline reconstruction gives ||xn2clean-(x1r+mR)|| above about 1% of ||xn2clean|| on baseline rows, the decomposition is falsified. Also falsified if the directly computed cos(D_xn2clean,D_x1r) exceeds 0.5, which would contradict the PRED1 NO call and the concession that kills it.
