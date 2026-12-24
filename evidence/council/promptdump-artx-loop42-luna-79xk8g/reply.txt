@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: NO + 0.60
+PRED2: NO + 0.75
+PRED3: NO + 0.90
+PRED4: NO + 0.80
+BUILD: Run held-out leave-one-out logistic probes on the same plateau examples; report per-cell accuracy and balanced accuracy with bootstrap CIs. Decisive test: each plateau example ≥ threshold, not centroid accuracy. Compare digit-slot nidx16/10/19 against matched non-digit controls.
+KILLED: PRED1-3 YES; boundary-cliff claim
+KILL: No probe results or activation data were provided; these are low-confidence estimates, not measured outcomes.
+FALSIFIER: Any validated held-out probe showing every plateau example meets its stated threshold overturns that prediction.
