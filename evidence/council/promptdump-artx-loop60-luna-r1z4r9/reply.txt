@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: YES + 0.58
+PRED2: NO + 0.62
+PRED3: YES + 0.57
+PRED4: NO + 0.68
+BUILD: Loop61: for each f14 non-flip, patch only the top-10 |contribution| hid activations from donor to token4-side values, retaining the original Wdown and all other activations; measure Δ(token4−donor) at xn2. Decisive metric: median recovered-gap fraction; call sparse causality supported if ≥0.5 and sign is correct in ≥80% of bins. Audit same neurons’ Wdown norms across bins.
+KILLED: Luna’s loop59 PRED1=NO is dead.
+KILL: Loop59 shows mlpout dominance, not neuron-level sparsity; hidden activations and signed contributions could be diffuse or cancel.
+FALSIFIER: Top-10 neurons recover <0.5 of the median gap, or the patch has the wrong sign in >20% of f14 non-flips.
