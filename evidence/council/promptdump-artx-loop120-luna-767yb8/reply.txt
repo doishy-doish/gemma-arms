@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: YES + 0.60
+PRED2: NO + 0.60
+PRED3: YES + 0.65
+PRED4: NO + 0.60
+BUILD: For loop122, map cosine and logit winners for every head pair over the same vectors. Report flip rate per pair with counts and a bootstrap 95% CI; flag pairs whose lower CI exceeds 10%. Also tabulate flip-cell counts by vector to test concentration.
+KILLED: loop120 PRED2/PRED4 YES
+KILL: These are forecasts without access to the loop121 hybrid38 dumps; the supplied loop120 rank and agreement may not transfer to f14.
+FALSIFIER: Reverse PRED1 if iti1vec_h12 cosine argmax is not tok2; reverse PRED2/PRED3 if flip-cell counts show a majority involving iti0vecs or more than three distinct vectors; reverse PRED4 if f14 tok2 rank is 6–12.
