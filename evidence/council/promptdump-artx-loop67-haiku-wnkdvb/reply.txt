@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.35
+PRED2: NO, 0.30
+PRED3: YES, 0.60
+PRED4: YES, 0.60
+BUILD: Recompute all three trainer arm sets (overall k2, neg k2, pos k2) per f14 non-flip row using exact xn2 rms, keeping the same rows, seeds, and bins. Score each row against the approx-rms trainer sets and the offline sets. Primary metric: row-level set equality rate for neg-top2 vs offline. Thresholds: if exact-rms neg-top2 matches offline in >=30/33 rows, the approx ranking is the cause, so proceed to a donor-mlpout vs x1r source audit. If it matches in <=24/33, the gap is not in ranking precision, so run a minimal causal set intersection: drop only the intersection of neg and overall top-2 and check whether rescue rate changes.
+KILLED: NONE
+KILL: No loop67 outputs are in this conversation, so all probabilities are priors from the loop66 numbers you gave, not measurements. The offline statistics (0/33, 59/60, 33/33) are taken as stated and unverified.
+FALSIFIER: Loop67 trainer logs showing neg-top2 equal to offline neg-top2 in >=25/33 rows, or overall-top2 containing neuron 47 in >=30/33 rows, falsify my NO on PRED1 and PRED2. Trainer possign top-1 not equal to 167 in >=9 rows falsifies PRED3 YES. Neg and overall dropped sets equal in >=6/33 rows falsifies PRED4 YES.
