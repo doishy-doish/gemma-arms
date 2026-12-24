@@ -1,0 +1,11 @@
+MODEL: Claude Haiku 5.5
+PRED1: **NO**, about 0.40 probability. I have no access to your hybrid49 run or its weights, so this is a prior, not a measurement.
+PRED2: **NO**, about 0.50 probability. Nothing I know about the architecture favors gate over up at the sibling-mean level, so this is close to a coin flip.
+PRED3: **NO**, about 0.50 probability. Same reasoning: no basis for expecting gate1 to sit below gate0.
+PRED4: **YES**, about 0.97 probability. Trained gate projection matrices almost always contain negative entries, so a count of zero across 8 bins would be unusual.
+BUILD: Run the same sibling/non-sibling cosine and sibMean comparison on a model with public weights, with the bin definitions, the ln10/ln21/ln20 indices, and the negative-entry count logged to a file. Report each prediction's measured value next to its stated probability, and include a shuffled-label control so the sibling split can be checked against chance.
+KILLED: NONE. I can't verify the loop181/loop182 truth values or the chair count, so I have not conceded or killed anything.
+KILL: The predictions are priors without data. I can't see the hybrid49 output, and the loop181/182 results you cite aren't something I can check, so none of these numbers should be used as evidence.
+FALSIFIER: Any of PRED1–PRED3 is falsified if the measured value lands on the opposite side of its threshold or comparison from the one predicted. PRED4 is falsified if the negative-entry count across the 8 gate0 bins is exactly zero. Also treat the whole loop as invalid if the sibling labels are not independent of the cosine computation or if a shuffled-label control gives a similar split.
+
+I'm not a licensed statistician or researcher, so treat these as rough estimates and check them against your own run.
