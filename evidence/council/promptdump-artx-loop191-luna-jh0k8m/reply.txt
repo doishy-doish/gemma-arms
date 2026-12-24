@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: NO + 50% (uninformed)
+PRED2: NO + 50% (uninformed)
+PRED3: NO + 50% (uninformed)
+PRED4: NO + 50% (uninformed)
+BUILD: Loop193 paired-metric logger: replay the same banked o9 dumps; record sibMean for each requested row window and gate1 cols0–15 sib/nonsib means. Report raw means, signed differences, sample counts, and uncertainty; compare against thresholds without inferring unobserved values.
+KILLED: NONE
+KILL: No Loop192 measurements or mapping from loop trends to these specific windows were provided; 50% calls are uninformative.
+FALSIFIER: Any measured Loop193 comparison contradicting a call falsifies it; replace the uninformed estimates with logged results.
