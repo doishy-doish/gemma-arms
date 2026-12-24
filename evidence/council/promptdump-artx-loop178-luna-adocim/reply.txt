@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: YES + 0.54
+PRED2: NO + 0.57
+PRED3: YES + 0.90
+PRED4: NO + 0.68
+BUILD: For loop180, split qkv0 into q/k/v thirds offline. Compute cosine similarities for every sibling pair and nonsibling control, reporting per-third sibMean, sibMin pair, and nonsib mean. Compare q vs v and test whether k is the largest mean; keep seed-specific controls separate.
+KILLED: loop178 PRED4 (qkv1 sibMin h11-e11; actual f14-e14)
+KILL: Third-wise q/k/v similarities are unobserved; the qkv0 aggregate does not identify their ordering or the minimum pair.
+FALSIFIER: Any measured loop180 result contradicting PRED1–PRED4; especially q0-third sibMean ≤ v0-third, k0-third not the maximum, nonsib q0 mean ≥ 0.02, or h11-e11 not the k0-third sibMin pair.
