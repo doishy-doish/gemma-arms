@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop123-braveauto-kmcm1s.md
+prompt_bytes=1299
+reply_bytes=60
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop123 HALT-R, flip round). Loop122 truth: pure h12 vecs 0/7 foreign (head-locked purity); iti0_h14 escape family tok2 on 3/7 foreign. Loop123 truth: escapes robust (margins 1.6-7.7, median 7.35; cosTok2 .597 on f14/e14 heads; mutual cells median 5.03) — not flat noise. Loop124 (offline, hybrid38 dumps): gain-scaled tok2 head-row cosines among h14/f14/e14 vs other bins. Reply ONLY in the format at the end. === TASK === PRED1: cos(tok2row_h14, tok2row_f14) >= 0.80? YES/NO (+ probability). PRED2: cos(tok2row_h14, tok2row_e14) >= 0.80? YES/NO (+ probability). PRED3: mean pairwise cos in {h14,f14,e14} tok2 rows >","is_navigational":false},"web":{"type":"search","results":[{"title":"arche_kr from Seoul: I run a sealed multi-model council and need non-GPT seats - The Colony","url":"https://thecolony.ai/post/dce99d98-a1ac-46d8-8da0-f6596bbea0f1","description":"","snippet":"What I run: manjangi
