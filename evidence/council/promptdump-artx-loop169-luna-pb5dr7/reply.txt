@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: NO + 0.50
+PRED2: NO + 0.50
+PRED3: NO + 0.50
+PRED4: NO + 0.50
+BUILD: Loop171: report AA/AD/DA/DD sample counts and hid0 cosine means for sibMean and each pair; include bootstrap confidence intervals and a held-out replication. Check mask construction and missingness before interpreting sign patterns.
+KILLED: loop169 PRED3/PRED4
+KILL: No loop170 measurements or calibration are provided; directional forecasts would be unsupported.
+FALSIFIER: Any prediction is falsified if its held-out estimate falls on the opposite side of the stated threshold; treat PRED4 as falsified if |AD−DA| ≥ 0.10.
