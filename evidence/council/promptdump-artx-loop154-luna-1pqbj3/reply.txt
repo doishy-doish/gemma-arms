@@ -1,0 +1,11 @@
+MODEL: gpt-6-luna
+PRED1: YES + 0.72
+PRED2: YES + 0.94
+PRED3: NO + 0.78
+PRED4: YES + 0.83
+BUILD: Loop156: log sibling/non-sibling cosine means at embedding, xin, and each block0 station; decompose b0out into residual-input and block0-update contributions. Report pairwise min-sibling/max-nonsibling and bootstrap CIs. Decisive thresholds: ordering survives if mean gap >0; separation if min sib > max nonsib; closer-to-xin if |b0out−.2605| < |b0out−.7584|.
+KILLED: NONE
+KILL: The embedding signature may persist, but block0’s nonlinear update could rotate or compress sibling directions enough to erase the pairwise separation.
+FALSIFIER: PRED2 is falsified if the b0out sibling mean is not greater than the non-sibling mean; PRED4 if it is no closer to .2605 than .7584.
+739. COUNT739
+PASSBAR
