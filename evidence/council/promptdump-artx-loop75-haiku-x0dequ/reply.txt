@@ -1,0 +1,11 @@
+I can't access the loop74 or loop75 dumps, so these predictions rest only on the figures you gave: 60 predicted versus 34 actual flips per arm, and 26 rows where a third token wins.
+
+MODEL: Claude Haiku 5.5
+PRED1: YES, 0.55
+PRED2: YES, 0.45
+PRED3: YES, 0.75
+PRED4: YES, 0.85
+BUILD: Dump all 13 head-row logits per arm at the renormalized rowNew site for h12, f14, and e14. Run offline full-argmax over the 13 tokens. Metrics: argmax agreement with banked arm outcomes per cell (h12 target 840 arm-rows; f14+e14 target 1680), plus a winner-token census on the 26 binary-miss rows. Thresholds: agreement ≥98% per cell, and ≥20/26 rows sharing one winner token. Run first on h12 as a screen, then extend to f14/e14 only if it passes.
+KILLED: Loop74 binary-only replica claim on h12 (predicted 60 flips vs actual 34). The chair's PRED1 and PRED3 YES predictions are also dead, as you noted.
+KILL: The 13-row header and renormalized logits are assumed, not verified. Full-argmax could match the 34 flips by coincidence without the third token being the mechanism.
+FALSIFIER: Full-argmax disagrees with banked outcomes on more than 16 of 840 h12 arm-rows, or fewer than 20 of the 26 binary-miss rows share one winner token, or the binary-miss row set differs across the 14 arms.
