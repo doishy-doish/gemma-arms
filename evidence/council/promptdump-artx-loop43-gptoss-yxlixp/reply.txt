@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: NO (0.12)
+PRED2: NO (0.23)
+PRED3: NO (0.09)
+PRED4: NO (0.15)
+BUILD: Design a loop44 donor patch that injects a within‑W7 digit‑slot signal directly into the final position cell (nidx16) using a high‑gain, low‑latency cross‑width centroid decoder. The donor should be constrained to the same bin (col 5) as the W7 plateau, with a threshold ≥ 55/60 for the e‑group activity and a collapse metric requiring both e11 and e13 ≥ 52/60. Route the donor through a dedicated control line that bypasses the failed W6 block0 path, and enforce a temporal gating window synced to the W7 carry‑out phase to avoid interference from residual W6 activity. This ensures the decoder receives a clean, unrotated signal aligned with the original W6 direction.
+KILLED: PRED1/PRED2 YES dead, linprobe‑rescue claim dead
+KILL: The weakest point is the cross‑width centroid decoder’s reliance on a single plateau metric; any deviation below the 50/60 threshold collapses the forward mapping. 
+FALSIFIER: If the within‑W7 centroid at nidx16 drops below 48/60 for either e11 or e13, the forward decoder will misclassify the direction, falsifying the predicted alignment.
