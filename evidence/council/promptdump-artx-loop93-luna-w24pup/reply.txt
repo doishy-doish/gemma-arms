@@ -1,0 +1,9 @@
+MODEL: HALT-R
+PRED1: NO + 0.62
+PRED2: YES + 0.56
+PRED3: NO + 0.55
+PRED4: YES + 0.94
+BUILD: Emit block1 attnOut alongside x1r, xn2, and mR over the same 8 dumps. Compute rowwise displacement vectors, cosine and norm distributions, plus norm-interaction residuals. Treat median cosine >0.5 and median norm >3.0 as thresholds; report medians and bootstrap intervals.
+KILLED: PRED1 YES and PRED3 YES, per the stated concession.
+KILL: The cosine/norm clues are aggregate; rowwise distributions and block-internal interactions may not follow those aggregate directions.
+FALSIFIER: Reverse PRED1 or PRED3 if the 8-dump median clears its threshold with a bootstrap interval entirely on the YES side.
