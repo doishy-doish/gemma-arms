@@ -1,0 +1,18 @@
+MODEL: **Hybrid‑Causal‑Cursor (HCC‑v1)**  
+
+PRED1: W8 median ≈ 0.48 ± 0.02 (cursor‑slope continuation)  
+PRED2: W12 aux‑gate survival ≈ 12 % (linear decay from W7 ≈ 38 % → W14 ≈ 4 %)  
+PRED3: Banked‑bin ignite rate ≈ 91 % for own44 ≤ 4000 tokens (extrapolated from 93.7 % @ 3000)  
+
+BUILD: The HCC‑v1 model fuses the hybrid‑gated‑delta heads with a **causal cursor tracker** that learns a width‑invariant progression ≈ 0.41 tokens per step via a learned linear map pc_fake = 0.415 t + 0.6108 (maintained across widths).  A **dual‑phase gate‑scheduler** replaces the static clip at ±8 with an adaptive ceiling C = 8 + γ·log₁₀(width) (γ≈0.6), preventing premature saturation while preserving early‑width gating dynamics.  The scheduler is driven by the **cursor‑error signal** (|FR‑TF|) so that when the cursor deviates, gate‑biases are dynamically softened, rescuing the W7 col1 failures (A1).  An **aux‑cursor** module mirrors the main cursor but operates on the hybrid‑head residual stream, providing a secondary error pathway that explains the aux‑survivor pattern (A4).  The model also includes a **trace‑consistency regularizer** that aligns TF‑bits with FR‑bits on zero‑shot items, eliminating the trace‑perfect/answer‑wrong anomalies (A3) without extra parameters.  
+
+OWNER‑GAP: The owner’s v4‑min assumes a fixed softmax‑clip (±8) and treats the cursor as “invariant yet error‑blind”, missing the width‑dependent gate‑bias adaptation and the auxiliary cursor that rescues W7 col1 failures; it also overlooks the linear cursor‑error coupling that predicts the W6‑exact outlier (A5).  
+
+KILL: HCC‑v1’s weakest point is the reliance on a single linear cursor‑error map; non‑linear drift at extreme widths (W13‑W14) could break the extrapolation.  
+
+METRIC: Missing metric = early‑loss‑curve (first 64 steps) – required to validate the trace‑consistency regularizer.  
+
+FALSIFIER: Run a cheap evaluation on a banked‑bin subset (own44 ≤ 2500 tokens) with γ = 0 (clamp gate clip to ±8) and record ignite rate; a drop below 85 % → kill threshold, confirming the necessity of the adaptive gate ceiling.  
+
+739. COUNT739  
+PASSBAR
