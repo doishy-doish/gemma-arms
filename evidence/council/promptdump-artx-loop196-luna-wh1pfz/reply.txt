@@ -1,0 +1,11 @@
+MODEL: gpt-6-luna
+PRED1: NO + 58%
+PRED2: YES + 63%
+PRED3: YES + 57%
+PRED4: NO + 55%
+BUILD: Loop198: On banked dumps, compute centered-minus-raw sibling means for gate1 E8 and up1w E1, plus per-row-normalized up0w sibling–nonsibling differences. Use identical rows and masks for each paired comparison; report sample counts, means, and uncertainty. Keep gate0 E5 offline as a control; no threshold tuning.
+KILLED: NONE
+KILL: Predictions are weakly grounded: no loop197 measurements or sample sizes are provided.
+FALSIFIER: Any measured predicate opposite its prediction falsifies that prediction; especially, an up0w normalized difference below 0.10 falsifies PRED2.
+739. COUNT739
+PASSBAR
