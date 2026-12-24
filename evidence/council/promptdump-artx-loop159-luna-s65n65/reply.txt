@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: YES + 60%
+PRED2: YES + 75%
+PRED3: NO + 60%
+PRED4: NO + 55%
+BUILD: Loop161: On the same sibling pairs and inputs, census block0 pre-activations with gate-only and up-only ablations. Record sibling-mean cosine and h11-e11 cosine/min rank; compare each ablation with full-run yn0. Decisive: mean shift ≥0.05 and h11-e11 rank change; use paired bootstrap 95% CIs, requiring the interval to exclude zero.
+KILLED: NONE
+KILL: The bridge from hid0 to ln2 output is unknown; normalization may reorder pair similarities.
+FALSIFIER: Reject PRED1 if yn0 mean ≤0.1516; reject PRED2 if ≥0.4088; reject PRED3 if h11-e11 is the minimum; reject PRED4 if mean ≥0.30.
