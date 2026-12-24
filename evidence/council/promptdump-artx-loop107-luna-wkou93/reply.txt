@@ -1,0 +1,11 @@
+MODEL: DEAD
+PRED1: NO + 0.56
+PRED2: NO + 0.61
+PRED3: NO + 0.54
+PRED4: NO + 0.55
+BUILD: For loop109, log each head’s winning token, winner-minus-runner-up margin, and runner-up identity; separately compare tok2’s logit with the headwise winner. Measure the eight-head winner-margin range and h12’s rank. Treat tok2’s h12 spike as evidence about one token logit, not proof of a large winning margin.
+KILLED: NONE
+KILL: Supplied tok2-logit profile does not determine winner margins or runner-up identity; all predictions are weak.
+FALSIFIER: Kill this profile if loop108 shows any PRED1/PRED3/PRED4 is YES, or if h12 has the lowest winner margin across the eight heads.
+739. COUNT739
+PASSBAR
