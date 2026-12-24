@@ -1,0 +1,9 @@
+MODEL: DEAD (no run data was supplied, so I can't identify a model-level result from this message)
+PRED1: **NO, 0.35**. Nothing in the message gives the e14/f14/h13 centroid accuracies, so this is a prior on the plateau clearing 48/60 for all three cells, not a read of data.
+PRED2: **NO, 0.35**. Same basis: no measured accuracies for W6 block1-out at the first answer slot.
+PRED3: **NO, 0.40**. Same basis. I put it slightly higher because the serial-timing hypothesis implies a lower bar (40/60), but that is still a guess.
+PRED4: **NO, 0.20**. A linear probe beating centroid by 5 or more items on e14 requires a measured gap that I don't have.
+BUILD: Run the all-position FA actdump as specified, with rows at every trace slot (row-start, carryIn, digit per column) and the answer slots, across the same 8 bins and W4–W7 items. Report centroid and linear-probe accuracy per cell against the majority baseline (33/60), and mark cells where carry-out(k) rises at row k+1's carryIn slot. For the last column, check whether it first rises at the first answer slot. Use the per-cell gap to the majority baseline as the decisive metric, with a shuffled-label control.
+KILLED: NONE (loop39's concessions were not included in the message, so I can't confirm which parts are dead)
+KILL: The predictions rest on priors, not on the loop38/39 numbers or any W6/W7 measurements, so they carry no evidence. Any sign that the actdump was filtered to a subset of positions would invalidate the serial-timing test.
+FALSIFIER: The serial-timing hypothesis is falsified if, in the all-position actdump, carry-out(k) is not above majority at row k+1's carryIn slot (or, for the last column, at the first answer slot) in both centroid and linear-probe readouts, across W4–W7 and all 8 bins, after a shuffled-label control. It is also falsified if the same readout is equally above majority at non-target positions.
