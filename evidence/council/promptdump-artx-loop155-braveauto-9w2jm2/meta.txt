@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop155-braveauto-9w2jm2.md
+prompt_bytes=1226
+reply_bytes=57
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop155 HALT-R, flip round). Loop154 truth: embeddings sibling .758 vs non-sibling -.055. Loop155 truth: b0out (=block1 input=xin) sibling mean .2605 vs non-sibling .0652; sibMin h11-e11 .0629 < nonsibMax .2982; dilution complete by block0 out. Loop156 (hybrid41 dumps): block0-internal stations emb -> emb+attn0 (postA0) -> b0out. Reply ONLY in the format at the end. === TASK === PRED1: sibling mean postA0 (emb+attn0) cos < 0.60? YES/NO (+ probability). PRED2: sibling mean postA0 cos > sibling mean b0out (.2605)? YES/NO (+ probability). PRED3: sibling mean postA0 closer to emb .7584 than to","is_navigational":false},"web":{"type":"search","results":[{"title":"Unsupervised Semantic Variation Prediction using the Distribution ...","url":"https://aclanthology.org/2023.findings-acl.429/","description":"Taichi Aida, Danushka Bollegala. Findings of the Association for Computational Linguistics:
