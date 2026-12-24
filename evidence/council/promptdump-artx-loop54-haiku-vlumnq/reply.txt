@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: YES 0.55. Beta=0 removes the recipient x1 competitor, and loop53's full-hid and mlpout-only results both sit at 27/60 for f14, so removing the competitor should raise the flip count, but the gain is uncertain.
+PRED2: YES 0.40. Beta=0.5 should land between the beta=1 baseline (27/60) and beta=0, so reaching 35/60 is close to a coin flip, leaning NO.
+PRED3: YES 0.60. If the competitor is what suppresses the donor-token logit, beta=0 should push the median dlogitD above the full-hid +4.51, though the direction is not guaranteed.
+PRED4: YES 0.20. Requiring at least 40/60 in all of e14, f14, and h13 at beta=0.5 is a strict cross-plateau bar that intermediate scaling is unlikely to meet.
+BUILD: Donor-x1 cross transplant at col6 (xn2 = beta*x1_recip + mlpout_donor) for beta in {0, 0.5, 1.0}, with a norm-matched random-vector control at each beta. Decisive metrics: f14 flip count (threshold 35/60 at beta=0), median dlogitD for f14 (threshold +4.51), and whether flips are monotone in beta across e14, f14, h13. Next, audit the gate/up norm at col6 to check whether any beta effect is a scale artifact.
+KILLED: Chair PRED1 and PRED4 YES from loop53 (dead). The down-projection-mixing account of the f14 deficit (dead).
+KILL: Beta=0 is off-distribution, since xn2 no longer matches any real residual state, so a flip gain could come from changed norm or scale rather than from removing the competitor. The norm-matched control is needed to separate these, and I have no loop data to verify either way.
+FALSIFIER: Loop55 is killed if beta=0 gives f14 flips at or below 27/60 or a median dlogitD at or below +4.51, which would mean removing the recipient x1 row is not sufficient. It is also killed if the norm-matched random control reproduces the beta=0 flip gain, which would make the effect a scale artifact. A non-monotone flip curve across beta=0, 0.5, and 1.0 would also undercut the competitor account.
