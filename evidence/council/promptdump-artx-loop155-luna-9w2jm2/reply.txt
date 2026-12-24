@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: YES + 0.85
+PRED2: YES + 0.78
+PRED3: NO + 0.62
+PRED4: YES + 0.55
+BUILD: Loop157: use hybrid41 dumps to compute cosine matrices at emb, postA0, and b0out with identical pooling/normalization and matched sibling/non-sibling pairs. Report sibling mean, h11-e11, and minimum pair at each station. Ablate attn0 only; call repair localized if postA0 sibling mean rises ≥0.10 while non-sibling mean shifts ≤0.03; otherwise reject. Verify against unablated b0out.
+KILLED: NONE
+KILL: postA0 is an unmeasured intermediate; endpoint dilution does not establish its pairwise ordering or minimum.
+FALSIFIER: Any dump showing postA0 sibling mean ≥0.60, ≤0.2605, or at least as close to 0.7584 as to 0.2605 falsifies PRED1, PRED2, or PRED3 respectively; a different minimum pair falsifies PRED4.
