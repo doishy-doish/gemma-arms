@@ -1,0 +1,9 @@
+MODEL: BLOCK0-CONCENTRATION
+PRED1: NO + 0.62
+PRED2: NO + 0.58
+PRED3: YES + 0.66
+PRED4: NO + 0.61
+BUILD: Loop164: for each of five sibling pairs, rank units by mean hid0 product; ablate each pair’s top unit and recompute mean hid0 cosine against the unablated counterpart. Log signed lift, baseline cosine, rank identity, and paired-bootstrap 95% intervals over examples. Report all five lifts and whether h11-e11 clears +0.05 or leads the set.
+KILLED: loop162 PRED1 saturation-scrambler; PRED2 sign-special
+KILL: Loop162 gives no loop163 removal-lift measurements; worst-unit leverage may not track cosine change.
+FALSIFIER: Recompute on the same examples with consistent ablation and cosine definitions. Reverse a prediction if its stated threshold or ranking fails; reject PRED3 if any pair’s lift is zero or below.
