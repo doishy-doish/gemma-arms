@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: NO (insufficient data) + 0%
+PRED2: NO (insufficient data) + 0%
+PRED3: NO (insufficient data) + 0%
+PRED4: NO (insufficient data) + 0%
+BUILD: Not enough quantitative information is available from the provided description to design a reliable loop‑49 lever or to specify decisive cells, metrics, or thresholds. Additional experimental data (e.g., full flip counts per plateau, median dlogitD values across all conditions, and random‑direction control statistics) would be required before a concrete proposal can be formulated. 
+KILLED: NONE
+KILL: N/A
+FALSIFIER: N/A
