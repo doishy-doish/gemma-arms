@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: NO + 0.51
+PRED2: NO + 0.60
+PRED3: NO + 0.51
+PRED4: NO + 0.60
+BUILD: Loop218: freeze the banked o9 dumps and define each row’s norm, centering baseline, sibling/non-sibling sets, and tie rule before inspecting results. Compute the four requested metrics with one shared implementation; report pair identities, differences, raw-vs-centered means, and uncertainty. Keep row ranges disjoint for validation.
+KILLED: All modal centered-minimum pair claims
+KILL: No o9 dumps or metric definitions are available here; loop215/216 clues do not identify these row ranges’ outcomes.
+FALSIFIER: On the frozen dumps, an independently reproduced calculation using the declared normalization, centering baseline, and sibling labels contradicts any prediction above; a matching result does not validate the killed modal-pair claims.
