@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: NO + 0.70
+PRED2: YES + 0.55
+PRED3: NO + 0.60
+PRED4: NO + 0.60
+BUILD: Do the all-position actdump before donor patching. Decisive metric: held-out centroid accuracy by bin for carry-out(k) at the next carryIn slot (and last-column carry-out at the first answer slot), compared with row-start accuracy.
+KILLED: Carry-out at block-row starts: centroid and linear probe near majority (about 33/60); carry-in there only weakly present (35/60).
+KILL: Predictions are poorly anchored: no all-position results yet, and the reported row-start scores may not predict the dedicated carryIn or answer slots.
+FALSIFIER: Revise the serial-timing account if carry-out stays near chance at its proposed first-appearance slot across bins, or is already reliably decodable earlier.
