@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: 0 exact (band 0), probability 0.55. Alternatives: 1-4 at 0.35, 5-8 at 0.10.
+PRED2: <=4 exact, probability 0.60. Alternative: >=5 at 0.40.
+PRED3: 0 exact on {8,99999999,1} at 0.70 / 0 exact on {8,12345678,87654321} at 0.75.
+PRED4: late-group call: YES (all of e14, f14, h13, h12 fePos >=20) at 0.55 / early-group call: NO (not all of e11, e13, h14 fePos <=5) at 0.50.
+BUILD: Run forwardAll actdump port against the other implementation on the cust2 cases where both bins fail exact. Decisive bin pair: e14 vs h12, since loop36 split them on leading-zero fePos (h12=22, e14=25). Decisive case: {7,9999999,9999999}, which has the longest carry chain. Decisive metric: fePos on that case for both bins, with a clean separation at 20. Also log the per-token diff between the two traces to confirm the first divergence is the same position. Run the same probe on h14 and f14 as controls.
+KILLED: NONE
+KILL: My estimates rest only on the numbers you supplied, not on any run. The random W7/W8 0/60 result is the strongest signal, but it may not transfer to structured custom cases. h14 has only 1/14 trained-width exact, so its PRED4 early-group call is the least supported.
+FALSIFIER: Any of e11, e13, or h14 showing exact on {7,9999999,9999999} with fePos >5 would falsify the PRED4 early-group call. Two or more exact passes across the 8 bins on {7,9999999,9999999} would falsify PRED1's 0 band. If {8,99999999,1} or {8,12345678,87654321} gets any exact pass, PRED3 is falsified for that case.
