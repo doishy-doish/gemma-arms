@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop104-braveauto-0cktzf.md
+prompt_bytes=1263
+reply_bytes=57
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop104 HALT-R, census round). Loop103 truth: donor share .982 on win rows; donor-alone argmax tok2 (h12). Loop104 truth: iti1 donor row tok2-argmax ONLY under h12 head (margin +1.347; tok3 elsewhere); iti0 tok2 on 7/8 bins (natural label). Anomaly = single vector (iti1 mlpout_h12) x single head (h12 tok2). Loop105 (offline, hybrid38 dumps): correct donor-vector x head cross matrix (16 vecs x 8 heads). Reply ONLY in the format at the end. === TASK === PRED1: argmax(iti1vec_h12, f14head) == tok3? YES/NO (+ probability). PRED2: tok2margin(iti1vec_h12, h13head) < 0? YES/NO (+ probability).","is_navigational":false},"web":{"type":"search","results":[{"title":"microgpt · GitHub","url":"https://gist.github.com/karpathy/8627fe009c40f57531cb18360106ce95","description":"microgpt. GitHub Gist: instantly <strong>share</strong> code, notes, and snippets.","snippet":"Thanks Andrej for sharing microgp
