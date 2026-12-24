@@ -1,0 +1,2 @@
+I can't fill in that format honestly. The predictions reference specific row ranges in datasets (up1w, gate0, gate1, up0w) with per-row-norm centered sibling statistics that I have no access to and no way to compute. Fabricating YES/NO answers with probabilities for data I haven't seen would be making things up.
+If you can share the underlying data or the tooling that produces these statistics, I can help reason about the predictions from actual numbers.
