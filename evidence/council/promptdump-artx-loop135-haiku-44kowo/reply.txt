@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.25. I have no raw cosine values for rows 0-3 and 12 on the five sibling pairs, so this is a prior, not a measurement.
+PRED2: NO, 0.30. Sibling digit rows 4-11 may also stay above 0.80 on some pairs, so I'd expect at least one pair to fail the stated threshold.
+PRED3: YES, 0.35. Tok2 sibling cosines of 0.90-0.94 don't tell me what tok11 does, so this is weakly supported.
+PRED4: YES, 0.60. Loop135 reported non-sibling tok2 cosines near 0, which supports this only for tok2, not all rows.
+BUILD: Compute the full raw cosine matrix for rows 0-12 over all five sibling pairs and all non-sibling pairs. Report, per row, the minimum sibling cosine, the maximum non-sibling cosine, and their gap. Flag any sibling pair below 0.80 on rows {0,1,2,3,12} or below 0.50 on row 11. Pass if every row has a positive gap of at least 0.30 and PRED1-PRED4 can be checked against the table. Fail if any non-sibling cosine exceeds 0.50 on a row where the sibling minimum is below 0.80.
+KILLED: Loop135 PRED4 gain-enhancement part, as you conceded. I could not verify this from the material here.
+KILL: No loop134-136 data, hybrid38 dump, or pair cosines were provided, so every probability above is a prior and none is evidence-based. The sibling/non-sibling split is also unverified.
+FALSIFIER: If the raw cosine matrix for rows 0-12 shows any sibling pair below 0.80 on rows 0-3 or 12, PRED1 is falsified. If any non-sibling pair exceeds 0.50 on any row where the sibling minimum is below 0.80, PRED4 is falsified. If row 11 is below 0.50 on all five sibling pairs, PRED3 is confirmed.
