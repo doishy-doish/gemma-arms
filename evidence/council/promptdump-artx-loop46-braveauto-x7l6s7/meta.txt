@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop46-braveauto-x7l6s7.md
+prompt_bytes=1686
+reply_bytes=57
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop46 HALT-R, offline stage-profile round on banked all-position actdump payloads). Loop45 truth: scaling the W7 col6 nidx19 direction-component x4 does nothing (plateau flips e14=1 f14=0 h13=3; median delta-logit -0.34/+2.39/+1.23) and a random direction at x4 is equally null (4/8/8) — col6 absence is structural, not sub-threshold attenuation. By contrast W7 col4 nidx13 f14 flips 30 (x1) -> 45 (x2) -> 48 (x4), magnitude-rescuable; W7 col5 head reads at x1 (60/60). Banked controls: W7 block1(st2) nidx19 centroid plateau 25-36/60 (maj33); W6 block0(st1) nidx16 = 40/39/37. Loop46 asks where col6 signal dies","is_navigational":false},"web":{"type":"search","results":[{"title":"GitHub - TheOfficialFloW/PPPwn: PPPwn - PlayStation 4 PPPoE RCE ...","url":"https://github.com/TheOfficialFloW/PPPwn","description":"PPPwn - PlayStation <strong>4</strong> PPPoE RCE. Contribute to TheOfficialFloW/PPP
