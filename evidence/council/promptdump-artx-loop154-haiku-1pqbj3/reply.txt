@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: YES, 0.70
+PRED2: YES, 0.85
+PRED3: YES, 0.60
+PRED4: YES, 0.65
+BUILD: Split block0 into stations: (a) emb input, (b) post-attention residual, (c) post-MLP residual (b0out). At each station, compute mean sibling cosine, mean non-sibling cosine, gap, and min-sib vs max-nonsib, using the same 40 hybrid prompts. Then run the emb-add decomposition: add the emb vector back at (b) and (c) in turn, and measure how much of the sibling gap returns. Decisive metrics: retained gap = (sib mean − nonsib mean) at each station divided by the emb-input gap. Threshold: a station keeps the signature if retained gap ≥0.5. Report whether the drop from emb to xin happens in attention or MLP.
+KILLED: NONE (I have not verified the loop154 numbers or the loop155 dumps, so nothing is conceded).
+KILL: The predictions assume dilution is roughly monotone from emb (.76) toward xin (.26). If attention mixes in other tokens nonlinearly, the sibling mean could sit anywhere, and PRED1 and PRED4 would fail with little warning.
+FALSIFIER: Loop155 shows mean sibling b0out cos ≥0.60, or min sibling-pair mean ≤ max non-sibling-pair mean, or the post-attention station already has sibling-vs-nonsibling gap <0.1. Any of these kills the embedding-signature carryover claim through block0.
