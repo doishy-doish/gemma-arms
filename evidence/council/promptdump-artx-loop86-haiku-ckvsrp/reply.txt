@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.40. Loop86 measured the gain only on h12 rows, so f14 rows are an extrapolation from a uniform-gain assumption, not a measurement.
+PRED2: YES, 0.50. No own-head margins are given in the thread, so this is close to a coin flip, leaning on h12 being the bin where the head is necessary.
+PRED3: YES, 0.45. The 0-win result on other bins suggests negative own-head margins there, but whether the minimum median reaches -6.0 is unknown.
+PRED4: YES, 0.55. If h12 is the bin where the head-diff direction matters, its mean xn2 projection should be highest, but this is weakly supported.
+BUILD: Loop88: for each of the 8 bins, report (a) the median and IQR of the tok2 gain (h12head minus f14head) on that bin's rows, and (b) the median own-head tok2 margin. Decisive metrics: (1) the largest non-h12 bin median gain versus h12's +4.5 to +4.9; (2) whether h12's median own-margin is separated from the next-closest bin by more than 2 nats. Thresholds: if non-h12 gains are at least +2.5 nats, the shift is bin-uniform; if they are below +1.0 and h12 is separated by more than 2 nats, the gain is h12-row-specific.
+KILLED: loop86 part conceded (chair PRED1 YES dead). The uniform gain claim now applies only to h12 rows.
+KILL: My PRED1 and PRED3 are guesses. No offline hd dumps or per-bin margins are in this thread, so none of the four predictions is measured, and PRED1 extrapolates from h12-only data.
+FALSIFIER: Loop87 shows the non-h12 bins' median tok2 gain at or above +3.0 nats, meaning the shift is bin-uniform and PRED1 is YES. Or h12's median own-head margin is not the closest of the 8 bins, which would falsify PRED2. Or the minimum median own-margin across the other 7 bins is above -6.0, which would falsify PRED3.
