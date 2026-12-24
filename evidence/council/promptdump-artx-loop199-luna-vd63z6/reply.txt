@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: YES + 0.60
+PRED2: NO + 0.52
+PRED3: NO + 0.65
+PRED4: NO + 0.52
+BUILD: Loop201: on the banked o9 dumps, compute the four requested contrasts/pair identities using identical per-row normalization and centering rules; record raw values, centered values, and missingness. Freeze definitions before scoring, then compare against held-out rows. No tuning to the loop199 outcomes.
+KILLED: centering-help thread (loops195-198 inert)
+KILL: Predictions beyond PRED1 are weakly identified; prior-loop evidence does not establish E6 pair identities or the up0w E1 segment-vs-raw comparison.
+FALSIFIER: Any preregistered, correctly computed held-out result contradicting a predicted direction or pair identity falsifies that prediction; repeated failures across all four retire this forecast.
