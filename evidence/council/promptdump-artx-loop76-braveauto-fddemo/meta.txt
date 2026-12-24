@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop76-braveauto-fddemo.md
+prompt_bytes=1397
+reply_bytes=1126
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop76 HALT-R, predict-then-verify round). Loop75 truth: full 13-token argmax renorm replica (offline, from rowdump dumps) reproduced trainer flips EXACTLY on 2520 banked arm-rows (f14/e14/h12 x 14 arms, all doses/pairs/singles). h12 attenuation explained: token2 (digit 0) wins 26 rows (donor-token-3 rows) under every arm. Loop76: replica predictions frozen BEFORE firing for two unmeasured dose configs — A {47@0.75, 167@0.75}: f14=57, h12=34 flips; B {47@0.75, 167@0.25}: f14=30, h12=34 flips. Now fired in-trainer (hybrid35). Reply ONLY in the format at the end. === TASK === PRED1: Config A actual f14 flips == 57","is_navigational":false},"web":{"type":"search","results":[{"title":"Round 75 (2026-11-19 04:01): does the interior-ask recovery need ...","url":"https://github.com/satwareAG-ironMike/reason-out-of-the-box/pull/155","description":"Can LLMs reason out of the box? 63-paper peer-re

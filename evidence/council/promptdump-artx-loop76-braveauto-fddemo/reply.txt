@@ -1,0 +1,9 @@
+MODEL: HALT-R
+PRED1: YES + 0.92
+PRED2: YES + 0.90
+PRED3: YES + 0.95
+PRED4: YES + 0.95
+BUILD: loop77: residual audit on the 2 new dose configs (28 arm-rows). Per-row flip match in-trainer vs offline replica; target 28/28. Build tok2-margin map (digit-0 win margin per donor-token-3 row) to confirm h12=34 dose-invariance; threshold margin>0 on all 26. Wider offline dose screen: sweep 167 dose 0.125-0.875 step 0.125, log f14 flips; decisive cell = f14 monotonicity in 167 dose (expect A>B). Any in-trainer/offline argmax mismatch on a new row = replica drift, halt.
+KILLED: NONE
+KILL: 2520-row exact track record is on banked (pre-measured) arms; the 2 new dose configs are extrapolations in dose space, so the offline replica's dose-response can be off at unmeasured doses even when per-arm argmax is exact.
+FALSIFIER: Kill if any of the 4 in-trainer actuals deviate from the frozen offline prediction (57/30/34/34), OR if h12 differs between A and B (breaks token2 dose-invariance), OR if f14 is not monotonic in 167 dose (A>B expected). One row-level argmax mismatch on a new arm-row also falsifies the exact-replica claim.
