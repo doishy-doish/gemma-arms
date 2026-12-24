@@ -1,0 +1,9 @@
+MODEL: NONE (no o9 dumps, loop data, or model outputs were provided, so I can't identify a model here)
+PRED1: UNDETERMINED, probability n/a (I can't compute sibMean(rows0-21) vs sibMean(rows148-169) without the gate0 values)
+PRED2: UNDETERMINED, probability n/a (no up1w row values were supplied)
+PRED3: UNDETERMINED, probability n/a (no up0w column values were supplied)
+PRED4: UNDETERMINED, probability n/a (no gate1 column values were supplied)
+BUILD: Paste the banked o9 dump values for gate0, up0w, up1w, and gate1 (row or column arrays, or per-slice means). I'll compute each sibMean and comparison directly and report the margins, so the YES/NO calls rest on your numbers rather than on my guesses.
+KILLED: NONE (I have no basis to concede or kill any part, and I can't verify the loop185 or loop186 results you cite)
+KILL: The chair's prior results can't be checked from here, and the four predictions have no data behind them, so any probability I gave would be invented.
+FALSIFIER: If the dumps show the compared slice means within noise of each other, or if the recomputed sibMean ordering doesn't match the stated loop186 truth values (gate0 Q2 .0469 vs Q3 .0248, up0w Q1 .0239 vs Q4 .0142, gate1 Q1 .0717 vs Q4 .0312, gate0 cols0-15 .0491 vs cols48-63 .0422), then the loop186 claims don't hold and these predictions should be treated as unsupported.
