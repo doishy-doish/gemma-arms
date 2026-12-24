@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.35. I don't have the hybrid38 dumps or the loop112 to loop114 results, so this is a prior, not a measured census. Pure tok3 in 6 of 8 bins is a strict bar for a vector that straddles two rows.
+PRED2: NO, 0.40. Same limitation. The brief itself describes a narrow tok2 edge, which makes a clean 6 of 8 majority less likely.
+PRED3: YES, 0.55. The brief reports a positive-only tok3 result for iti2vec, so this is the most plausible of the four, but it is still unverified.
+PRED4: NO, 0.30. "Only bin with positive cosine" is a uniqueness claim that a single bin rarely satisfies by default.
+BUILD: Per bin (8 total), for iti0, iti1, and iti2 vectors, compute cosine to the tok2 and tok3 label rows. Mark a bin pure-tokN if the tokN cosine is the row maximum and is the only positive cosine. Report the count out of 8 for each vector. For iti1, also log the sum-axis minus diff-axis cosine gap per bin. Decisive threshold: pure in at least 6 of 8 bins. Freeze bin edges before scoring.
+KILLED: NONE. I can't check the loop113 or loop114 claims against any data, so I am neither conceding nor confirming them.
+KILL: The predictions rest on brief-supplied "truth" statements I cannot verify, and the 6-of-8 threshold is sensitive to how the bins are cut.
+FALSIFIER: Kill PRED1 through PRED4 if, in the loop114 census, the label row is not the maximum or another row has positive cosine in more than 2 of 8 bins for the vector under test. Also kill them if bin edges were chosen after the cosines were seen, or if the sum-axis versus diff-axis gap for iti1 is under 0.2 in most bins.
