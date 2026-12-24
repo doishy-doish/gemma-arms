@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, probability 0.15 that all three W6 plateau cells reach 45/60 or more.
+PRED2: NO, probability 0.15 that all three W7 plateau cells reach 45/60 or more.
+PRED3: NO, probability 0.2 that the W6 e14 linear probe reaches 45/60 or more.
+PRED4: YES, probability 0.6 that the embed-row W6 last-column probe is at or below 40/60 on all 8 bins.
+BUILD: loop40: next-row-position actdump (emit rows at carryIn and digit slots, not only trace-row-start) for W6/W7 block1-out. Decisive cell: last-column carry-OUT probe accuracy at e14/f14/h13 versus a permutation null (1000 label shuffles, same LOO probe). Add a carry-IN cross-tab to test whether the 35/60 carry-IN signal is the bottleneck. Donor patching deferred.
+KILLED: Loop38 centroid decodability at W6 block1-out row-start last-column positions (e14, h14, plateau f14/h13, collapse 22-31) is dead. Early-column decoding stands.
+KILL: With n=59 and high-dimensional activations, LOO probes can overfit toward chance. The 4/60 centroid score, below the 33/60 majority, points to label or geometry misalignment, which a probe may only fix by memorizing.
+FALSIFIER: Kill loop40's carry-out direction if the probe's permutation null on e14/f14/h13 lands within 5 points of observed accuracy, or if the probe stays at or below the 33/60 majority on all three cells. Either result means row-start carry-out is not linearly present at these positions.
