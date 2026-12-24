@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: NO + 0.68
+PRED2: YES + 0.53
+PRED3: YES + 0.61
+PRED4: YES + 0.52
+BUILD: Census each bin’s iti0 vector: count positive token cosines (nPos), rank token cosines, and measure cross-bin cosine alignment. Flag impurities at nPos ≥3; call cross-bin alignment meaningful at cosine ≥0.30. Compare f14 and h14 profiles against h12; report ranks and thresholds, not just maxima.
+KILLED: NONE
+KILL: Sparse, indirect evidence; the f14 maximum is only .295, and it does not determine the second rank or h14 ordering.
+FALSIFIER: Any loop115 profile showing P1 >.30, tok2 not second-max, f14–h12 cosine ≥.30, or h14’s second positive row not tok3 falsifies the corresponding prediction.
