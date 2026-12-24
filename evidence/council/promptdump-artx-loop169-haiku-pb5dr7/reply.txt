@@ -1,0 +1,11 @@
+I can't make these calls. I have no access to the loop168/169/170 experiments, the sibMean cosine values, or the 2x2 mask decomposition, so any YES/NO or probability I gave would be invented. If you paste the offline decomposition output, I can score these predictions against it.
+
+MODEL: Claude Haiku 5.5
+PRED1: NO CALL (no AA-mask data provided) + probability not assigned
+PRED2: NO CALL (no AA-mask data provided) + probability not assigned
+PRED3: NO CALL (no DD-mask data provided) + probability not assigned
+PRED4: NO CALL (no AD/DA-mask data provided) + probability not assigned
+BUILD: Export the loop170 2x2 decomposition for hid0 cosine (gate-agree x up-agree quadrants: AA, AD, DA, DD). For each quadrant, report the sample count, the mean sibMean hid cosine, and the mean cosine for each of the five pairs (h11-e11 and the other four). Include the raw per-pair values so the means can be recomputed. Do not include any gate or up threshold that was tuned on these same masks.
+KILLED: NONE (nothing can be marked dead without the data; loop169 PRED3/PRED4 status is unverified on my side)
+KILL: The weakest point is that every number in this prompt, including the loop169 "truth" values and the sign-agree rates, comes from the prompt itself, and I can't confirm any of them against the experiment.
+FALSIFIER: Any of these would falsify my position: the loop170 output shows the AA, DD, or AD/DA means on the stated masks, which would let each prediction be scored YES or NO against its threshold; or the user confirms the loop169 values come from a run I can check, in which case I'd re-examine PRED1–PRED4 against those values.
