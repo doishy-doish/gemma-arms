@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.55 (no Wdown1 or Wdown0 measurements were provided, so this is a prior, not a computed result)
+PRED2: NO, 0.70 (prior only; the loop171 orthogonality result suggests within-bin cosines stay near zero)
+PRED3: NO, 0.50 (prior only; norm profiles could correlate even if directions don't)
+PRED4: NO, 0.50 (prior only; no hidD sign-rate data was supplied)
+BUILD: Permutation-null test on Wdown1. Permute the column labels within each bin 1,000 times and recompute sibMean aligned column cosines, within-bin pooled cosines, and Wdown0 norm-profile sibMean correlations. Report each observed value as a z-score against its null, with the 95th percentile threshold. For hidD, compute sign-agree rates for all five sibling pairs with bootstrap CIs over tokens, and test whether h11-e11 falls below the other four pairs' mean. Log the seed and bin counts.
+KILLED: Wdown0 column-share, both forms (per the KILLED line and loop171 results).
+KILL: The predictions are priors, not outputs from Wdown1 data, which was not supplied. The 0.0212 and 0.05 thresholds have no stated scale or null, so I can't judge whether they are large.
+FALSIFIER: If the permutation-null z-scores for Wdown1 aligned or within-bin cosines fall inside the 95th percentile of their null, PRED1 and PRED2 are confirmed as NO. If the observed norm-profile correlation exceeds its null by more than 2 SD, PRED3 is falsified. If h11-e11 sign-agree rate is not below the other pairs' mean CI, PRED4 is falsified.
