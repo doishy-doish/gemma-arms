@@ -1,0 +1,11 @@
+MODEL: gpt-6-luna
+PRED1: NO + 50%
+PRED2: NO + 50%
+PRED3: NO + 50%
+PRED4: NO + 50%
+BUILD: Loop207: score each specified row band from fresh offline dumps; compute per-row-normalized centered sib–nonsib differences and centered-vs-raw sibMean with a fixed, preregistered pipeline. Report sample counts, uncertainty intervals, and raw measurements; no modal pair inference.
+KILLED: Centered-minimum pair claims; centering-help thread.
+KILL: No underlying dumps or metric definitions are available here; predictions are uninformative priors.
+FALSIFIER: Replace any prediction if the prespecified computation on fresh dumps yields a result on the opposite side of its threshold.
+739. COUNT739
+PASSBAR
