@@ -1,0 +1,9 @@
+MODEL: gpt‑oss‑120B  
+PRED1: NO + 0.85  
+PRED2: YES + 0.78  
+PRED3: YES + 0.62  
+PRED4: NO + 0.71  
+BUILD: Loop109 lever should exploit the sharp spike at h12head by aligning token‑slot geometry so that the margin between the top‑ranked token (tok2) and the second‑best token exceeds the observed logit gap of 4.667 ± 1.558 std. A decisive metric is a minimum Δlogit ≥ 3.0 at h12head; any configuration yielding a larger Δlogit guarantees dominance across heads while suppressing runner‑up interference. Adjust the head‑row offset to place tok2 at the peak of the profile and enforce a token‑specific bias that depresses tok3’s activation at h12head.  
+KILLED: PRED1, PRED3, PRED4 (YES) – dead  
+KILL: The narrowest Δlogit between tok2 and any competing token at h12head, if it falls below 3.0, undermines the lever’s advantage.  
+FALSIFIER: If empirical evaluation of Loop109 shows winnerLogit(h12head) ≤ winnerLogit(f14head) or the winnerLogit range across heads drops ≤ 3.0, the constructed lever fails.  
