@@ -1,0 +1,9 @@
+MODEL: gpt‑oss‑120B
+PRED1: NO + 0.12
+PRED2: NO + 0.15
+PRED3: NO + 0.10
+PRED4: NO + 0.08
+BUILD: Deploy loop 157 as a **station‑localized repair audit**. Run a targeted ablation on each block‑0 station while measuring the sibling‑pair cosine similarity at postA0. The decisive metric is the *sibling‑pair drop*: if any station’s sibling mean at postA0 falls below 0.55 or the sibling‑non‑sibling gap narrows to < 0.03, flag that station for repair. Record the minimum sibling pair (h11‑e11) and compare it against the global non‑sibling maximum; if the minimum rises above the non‑sibling max, the audit fails and the station is marked defective.
+KILLED: NONE
+KILL: The weakest point is the lack of an explicit sibling‑postA0 mean value, forcing reliance on indirect thresholds that may miss subtle degradations.
+FALSIFIER: The loop fails if, after ablation, the sibling‑mean postA0 cosine **exceeds** 0.60 and simultaneously the sibling‑to‑b0out gap becomes **negative** (i.e., sibling mean surpasses 0.2605), proving the repair audit’s thresholds were too lax.
