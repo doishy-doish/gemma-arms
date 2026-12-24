@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: NO + 0.85
+PRED2: NO + 0.70
+PRED3: NO + 0.80
+PRED4: NO + 0.75
+BUILD: Loop202 lever: isolate the centering-induced sib collapse by measuring per-row-norm centered sibMin on E5/E6 with unrotated pair assignment (force f14-e14 for up1w, h14-e14 for up0w) to decouple "which pair wins" from "does centering kill the margin." If forced-pair centered sib stays <0.10 vs nonsib, the gate fails regardless of pair identity, confirming the mechanism is centering magnitude, not pair selection.
+KILLED: centering-help thread (loops195–198 inert); pair-rotation-as-lever (loop200 showed rotation doesn't rescue margin).
+KILL: PRED2 is weakest — h14-e14 was a loop200 winner for E1; E6 may behave differently if row-norm interacts with E6's embedding geometry. No E6-specific evidence.
+FALSIFIER: If loop202 shows up0w E6 centered sibMin pair = h14-e14 AND centered sib-nonsib diff >= 0.10, then centering does not uniformly collapse margins and the NOx4 pattern was E1-specific, not a general property.
