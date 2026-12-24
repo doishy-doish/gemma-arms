@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: YES, about 0.6. Your banked result that unfiltered top-2 drop rescues f14 in 60/60 rows, plus the 1.25 negative-hid share, points toward a strong negsign flip.
+PRED2: NO, about 0.3. Positive-hid neurons are net donor-disfavoring (-0.54), so dropping only them should flip fewer rows than the negative-hid arm.
+PRED3: NO, about 0.4. I have no scale for dlogitD, so this is a weak call that rests on the flip direction in PRED1.
+PRED4: NO, about 0.25. e14's negative-hid share is only 0.14 versus 0.44 for f14, so the negsign arm should transfer less to e14.
+BUILD: Set-overlap audit on the 60 f14 and 60 e14 rows. For each row, rank donor contributions by |contrib| and record the top-2 neurons. Compute the Jaccard overlap between the negsign top-2 and the possign top-2 sets, and check whether the n2 and p2 arms drop the same neurons. Add a gate/up sign dump for those neurons. Decisive cell: f14 n2 flip count. Threshold: n2 ≥50/60 and p2 <35/60 supports negative-hid causality. If overlap exceeds 0.5 or both arms flip ≥50/60, the sign split is not causal.
+KILLED: NONE
+KILL: The arms may not be causally independent. Dropping negative-hid neurons can change downstream positive-hid contributions, so the split may test a joint effect. The 1.25 figure is a median signed share, not a flip rate. These predictions rest only on the numbers you gave; I have no access to the offline loop data, so treat them as estimates.
+FALSIFIER: Kill the sign-split hypothesis if f14 n2 flips below 50/60 while unfiltered k=2 gave 60/60, or if p2 flips at least 35/60 with a similar n2 count, since that would mean negative-hid sign is not the causal driver. Also kill it if n2 flips at least 50/60 while its median dlogitD is at or below +5.0, since that would indicate the flip and logit measures disagree.
