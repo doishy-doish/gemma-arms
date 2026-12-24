@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop140-braveauto-kh2w2m.md
+prompt_bytes=1208
+reply_bytes=64
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop140 HALT-R, flip round). Loop139 truth: x1r sibling mean .19. Loop140 truth: attn1 sibling mean .102 (h14-e14 .253 strongest), non-sibling max .089 — signature gradient attn1 .10 -> x1r .19 -> vec .48 -> head .90. Loop141 (offline, hybrid38 dumps): hidD (post-SiLU hidden) sibling cosines, same-iti recipient rows. Reply ONLY in the format at the end. === TASK === PRED1: mean cos(hidD_h11, hidD_e11) >= 0.30? YES/NO (+ probability). PRED2: mean sibling hidD cos > 0.1018 (attn1 sibling mean)? YES/NO (+ probability). PRED3: mean sibling hidD cos < 0.4837 (vec sibling","is_navigational":false},"web":{"type":"search","results":[{"title":"oh-my-opencode-slim/src/agents/council.ts at master · alvinunreal/oh-my-opencode-slim · GitHub","url":"https://github.com/alvinunreal/oh-my-opencode-slim/blob/master/src/agents/council.ts","description":"","snippet":"Synthesis Process (MANDATORY — follow in
