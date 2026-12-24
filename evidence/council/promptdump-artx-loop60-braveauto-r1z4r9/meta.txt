@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop60-braveauto-r1z4r9.md
+prompt_bytes=1490
+reply_bytes=226
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop60 HALT-R, hid-neuron decomposition round on banked bins). Loop59 truth: donor mlpout row alone projects token4 > donor token in 33/33 f14 non-flips (own-rms), mlpout component carries the whole gap (median share 1.29; x1 component donor-favoring), xn2 rows cluster (cos .99). mlpout = Wdown1 * hid (170 neurons). Loop60 dumps block1 Wdown + donor hid rows at col5 and attributes the (token4-donor) gap per hid neuron offline (linear decomposition at xn2 rms scale, exact as loop59). Reply ONLY in the format at the end. === TASK === PRED1: Top-10 hid","is_navigational":false},"web":{"type":"search","results":[{"title":"TokenModel_CTC/TokModel.m at master · PhABC/TokenModel_CTC","url":"https://github.com/PhABC/TokenModel_CTC/blob/master/TokModel.m","description":"<strong>Token</strong> <strong>task</strong> model for neural data by Cisek, Thivierge and Castonguay - PhABC/TokenModel_CTC","s
