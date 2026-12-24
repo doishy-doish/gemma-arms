@@ -1,0 +1,9 @@
+MODEL: gpt-oss 120B
+PRED1: NO 0.51
+PRED2: NO 0.48
+PRED3: NO 0.53
+PRED4: NO 0.49
+BUILD: Construct loop 134 lever by targeting the strongest low‑cosine cell (tok2cos < 0.60) that also exhibits a margin ≥ 3.0, or alternatively audit any high‑cosine cell (tok2cos ≥ 0.80) that fails to argmax its own‑label. Use the identified cell’s margin as the decisive threshold; if the low‑cosine cell’s margin exceeds 3.0, flip the lever to suppress it, otherwise flip to penalize the high‑cosine miss. This dual‑criteria lever stays within the 600‑character limit and provides a clear, data‑driven trigger for the next iteration. 
+KILLED: NONE
+KILL: The weakest point is the reliance on a single margin threshold without accounting for variance among sibling‑escape cells, which may let marginal outliers slip through. 
+FALSIFIER: The lever fails if any cell with tok2cos < 0.50 and margin ≥ 3.0 appears, or if a sibling‑escape margin drops below 3.0, directly contradicting the predicted outcomes.
