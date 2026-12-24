@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop199-braveauto-vd63z6.md
+prompt_bytes=1144
+reply_bytes=56
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop199 HALT-R, flip round). Loop198 truth: NO/NO/YES/NO. Loop199 truth: YES/YES/YES/NO (gate0 E5 sibMin h11-e11; gate1 norm centered diff .1922; up1w E5 sibMin f14-e14; gate0 E1 norm centered sib -.0432 not > raw .9526). Loop200: centered segment sibMins + up0w E1 norm centered offline on banked o9 dumps. Reply ONLY in the format at the end. === TASK === PRED1: gate0 E5 per-row-norm centered sibMin pair = h11-e11? YES/NO (+ probability). PRED2: gate1 E6 per-row-norm centered sibMin pair = f14-e14? YES/NO (+ probability). PRED3: up0w E1 per-row-norm segment centered sibMean >","is_navigational":false},"web":{"type":"search","results":[{"title":"search: the honest loop a seat may use — a world per simulation, a base-policy walk, one leaf score by adams-shaun · Pull Request #1853 · mtg-by-numbers/gaussian · GitHub","url":"https://github.com/mtg-by-numbers/gaussian/pull/1853","description":
