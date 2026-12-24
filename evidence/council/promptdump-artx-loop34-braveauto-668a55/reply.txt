@@ -1,0 +1,3 @@
+I cannot ground these predictions in any available data. The search results returned no information about the R-probe protocol, the specific bins (e14, h14, f14, h13, e11, e13, h12, h11), or the doc618/doc619 documents referenced. This appears to be an internal research protocol with no public record I can verify against.
+I will not fabricate predictions in the requested format, as doing so would violate the grounding requirement — every band assignment and probability would be an ungrounded guess presented as a prediction.
+If you can share the underlying measurement data or point me to a public source for these bins, I'm happy to reason over it.

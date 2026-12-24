@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop34-braveauto-668a55.md
+prompt_bytes=2237
+reply_bytes=654
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop34 HALT-R). Loop33 (blinded): W7-col0-survival rule scored e-set 3/3 for all predictors; luna gradMax conjunct 8/8 fitted; gptoss gate rule self-falsified. Both rules are FITTED on the same 8 bins — consistency, not held-out validation. Your loop32/33 functional-probe BUILDs converged (luna continuation-robustness R, haiku noise-invariance). R is now defined and UNMEASURED on every bin: your R predictions are genuinely held-out. Reply ONLY in the format at the end. === R-PROBE DEFINITION (frozen doc619) === Widths W7/W8/W9, T5 items seed2026 n=60. Perturbations: P1 swap operands (gold trace identical); P2 operand-a thousands","is_navigational":false},"web":{"type":"search","results":[{"title":"G: gate pre-registrations (drafts), stats and hash tooling, owner decisions by wonchance-art · Pull Request #31 · wonchance-art/nunchi · GitHub","url":"https://github.com/wonchance-art/nunchi/p
