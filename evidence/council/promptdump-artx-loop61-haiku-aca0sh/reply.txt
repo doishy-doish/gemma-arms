@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.70. The loop60 attribution says the top neuron supplies most of the donor gap, so removing it should lower donor-token flips, not reach 35/60. This is a mechanism-based prior; I have no f14 baseline counts.
+PRED2: NO, 0.75. Dropping the top 10 neurons should remove more donor signal than dropping one, so reaching 45/60 is unlikely.
+PRED3: NO, 0.80. Removing a neuron contributing about +1.72 of a +2.17 gap should shrink the donor logit margin, so a median dlogitD above +6.0 is improbable.
+PRED4: NO, 0.60. Without e14 baseline data, this is the weakest call; the same causal logic points toward fewer flips.
+BUILD: Run a dose-response over k in {1, 3, 5, 10, all}, split by sign (positive-contributing vs. negative-contributing neurons). For each cell, report flip count out of 60, median dlogitD, and the fraction of the baseline gap removed. Add a matched-control arm that drops k random neurons with similar activation norms. Decisive cell: droptop1 should remove at least 50% of the median gap, while matched-random k=1 removes under 10%. If the top-1 drop does not beat random by that margin, the attribution is not causal.
+KILLED: Chair PRED1 NO-call and PRED4 YES-call are dead.
+KILL: My predictions rest on assuming the subtraction acts only through the neuron's direct contribution to the logit. I have no f14 baseline counts, so I cannot calibrate the flip thresholds, and I cannot run the trainer to check any of this.
+FALSIFIER: Attribution is not causal if droptop1 leaves median dlogitD above half the baseline gap, or if flips stay within 5/60 of baseline, while a matched random-neuron drop of equal size produces a similar change. It is also falsified if droptop10 yields more flips than droptop1, since that would contradict the monotone-removal prediction.
