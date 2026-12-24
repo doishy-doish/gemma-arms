@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: NO + 0.60
+PRED2: YES + 0.72
+PRED3: NO + 0.68
+PRED4: NO + 0.90
+BUILD: Capture the 13×64 input embeddings and block-0 outputs for matched sibling and non-sibling token pairs using identical tokenization. Compute pairwise cosine means, sibling-minus-nonsibling difference, and bootstrap 95% CIs across tokens and pairs. Decisive: sibling advantage if its CI lower bound > 0; strict separation only if min sibling mean > max non-sibling mean.
+KILLED: NONE
+KILL: Predictions are weakly grounded: the pair definitions, token identities, and cosine distribution are unavailable.
+FALSIFIER: Kill PRED2 if the sibling-minus-nonsibling mean is ≤0; kill PRED4 if any non-sibling pair mean equals or exceeds the minimum sibling-pair mean.
