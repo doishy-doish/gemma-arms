@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: NO + 0.65
+PRED2: NO + 0.60
+PRED3: YES + 0.62
+PRED4: NO + 0.55
+BUILD: For each damaged and matched-repair item, decompose hidD cosine into per-unit negative contributions; rank units by share of total negative mass. Report top-5 and max-unit share, plus top-10 Jaccard across sets. Also compare damaged-item ||hidD|| with its pair median. Bootstrap items for 95% CIs; call concentration only if lower CI for top-5 share exceeds 50%, and a dominant unit only if lower CI exceeds 20%.
+KILLED: Prior PRED2 YES; prior PRED3 YES.
+KILL: Sparse damage (16 items) makes unit-concentration and set-overlap estimates noisy; the observed negative cosine does not establish reduced hidD norm.
+FALSIFIER: Reverse PRED1/PRED2 if the corresponding 95% lower CI clears its threshold; reverse PRED3 if the 95% upper CI for mean top-10 Jaccard is below 50%.
