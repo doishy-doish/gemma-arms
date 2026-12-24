@@ -1,0 +1,9 @@
+MODEL: rank-drop prior
+PRED1: NO + 0.68
+PRED2: NO + 0.65
+PRED3: YES + 0.80
+PRED4: NO + 0.72
+BUILD: Loop71 pair-necessity map: measure each rank alone and all three pairwise drop combinations on the same 60 f14 rows. Record flips and NF increments; decisive cells are perm2-only and perm0+perm2 vs perm1+perm2. Thresholds: ≥50/60 for pair success; qa exceeds qb by >5.
+KILLED: chair PRED1/PRED4 YES dead
+KILL: perm2’s NF-row identity is unknown, so its independent effect and interaction with each rank are unconstrained.
+FALSIFIER: On the same 60 rows, qa reaches ≥50/60 or exceeds qb by >5; either result overturns the corresponding NO prediction.
