@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: YES + 0.50
+PRED2: NO + 0.50
+PRED3: YES + 0.50
+PRED4: NO + 0.55
+BUILD: On banked o9 dumps, freeze exact row windows and pair labels; per-row L2-normalize, apply the specified centering, then compute sibMin identity and centered-vs-raw sibMean per window. For gate1, compute centered sib-minus-nonsib mean. Report sample counts, ties, and bootstrap CIs; no pooled windows.
+KILLED: Centering-help thread; h14-f14 and h13-e13 modal centered minima.
+KILL: No access to the banked dumps or precise centering/pair definitions; these are weak-prior guesses, not measurements.
+FALSIFIER: Recompute on the frozen windows: any prediction fails if its stated binary outcome is opposite under the agreed metric and tie rule.
