@@ -1,0 +1,11 @@
+MODEL: DEAD
+PRED1: NO + 0.78
+PRED2: YES + 0.68
+PRED3: NO + 0.78
+PRED4: NO + 0.78
+BUILD: Loop199: On the banked o9 dumps, compute paired raw-minus-centered deltas for each requested segment and metric. Report per-segment values, aggregate direction, and uncertainty; keep up0w per-row-norm separate from sibMean.
+KILLED: Centering-help hypothesis; concede raw >= centered in 8/8 segments.
+KILL: Extrapolating the 8/8 trend to unseen E/metric combinations, especially up0w’s distinct per-row-norm comparison.
+FALSIFIER: Reverse any prediction if loop199’s corresponding paired measurement has the opposite sign; discard the general raw>=centered trend if centered wins in a replicated segment.
+739. COUNT739
+PASSBAR
