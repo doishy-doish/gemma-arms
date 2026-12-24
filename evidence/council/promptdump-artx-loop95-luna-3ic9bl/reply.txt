@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: NO + 0.78
+PRED2: NO + 0.70
+PRED3: YES + 0.62
+PRED4: NO + 0.75
+BUILD: Loop97: On identical paired rows, reconstruct xn2clean=x1r+mR, then compute D_clean, D_x1r, D_mR, and g_f14. Report all four cosines and norms; audit ||D_clean||²=||D_x1r||²+||D_mR||²+2⟨D_x1r,D_mR⟩ against dump. Thresholds: PRED1 .5, PRED2 .3, PRED4 .3; norm cutoff 7.5253.
+KILLED: Loop95 PRED1/PRED4 YES conceded dead.
+KILL: Main weakness: the supplied dump geometry does not determine clean-row geometry; D_mR could rotate or dominate the reconstructed displacement.
+FALSIFIER: Kill these forecasts if clean-row recomputation gives cos(D_clean,D_x1r)>.5, cos(D_clean,g_f14)>.3, ||D_clean||≥7.5253, or cos(D_mR,D_clean)>.3.
