@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: NO + 0.50
+PRED2: NO + 0.80
+PRED3: NO + 0.80
+PRED4: NO + 0.50
+BUILD: Log per-row raw and centered metrics for each requested slice, with exact row IDs, normalization, sib/nonsib labels, pair scores, and sample counts. Pre-register thresholds and compare results on a separate held-out dump.
+KILLED: centering-help thread; all modal centered-minimum pair claims
+KILL: No underlying row data or definitions were provided, so the unsupported calls are not evidence-based.
+FALSIFIER: Recompute each prediction from the specified rows using the declared normalization and centering procedure; any contrary measured result falsifies that prediction.
