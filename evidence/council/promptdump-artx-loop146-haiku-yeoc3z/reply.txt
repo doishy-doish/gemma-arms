@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO estimate. I don't have the hybrid38 dumps or the loop145–146 values, so I can't check the x1r and xin cosines for the 16 items. Without data, 50/50.
+PRED2: NO estimate. The attn1 cosines for the 16 items aren't available to me, so 50/50.
+PRED3: NO estimate. I have no sibling-pair or iti56 data, so 50/50.
+PRED4: NO estimate, about 0.5. The five known h13-e13 items sit at .315–.341, but the pooled mean over all 16 depends on the other 11, which I haven't seen.
+BUILD: Per-item audit of the 16 damaged items. At each station (attn1, x1r, xin, hidD), record cosine against the clean run. Decisive metrics: sign of the x1r minus xin cosine gap, count of attn1 cosines below 0, iti56 sibling-pair count, and pooled xin mean with a bootstrap 95% CI. Thresholds: majority means at least 9 of 16; PRED4 holds only if the CI lower bound exceeds 0.25.
+KILLED: NONE. I can't confirm any part as dead from data I can see; I'm taking the h14-f14 PRED3 concession as stated.
+KILL: My predictions rest on loop145–146 outputs and hybrid38 dumps I have not seen. The five h13-e13 items may not be a subset of the 16, so the xin evidence may not carry over to the pooled mean.
+FALSIFIER: If the per-item audit shows that fewer than 9 of 16 items have x1r cosine below xin cosine, PRED1 fails. If the pooled xin bootstrap CI includes 0.25, PRED4 is unresolved, not confirmed. If the h13-e13 five items are not among the 16, the PRED4 lean is void.
