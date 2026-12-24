@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: YES + 0.75
+PRED2: YES + 0.60
+PRED3: NO + 0.78
+PRED4: YES + 0.55
+BUILD: On banked loop157 dumps, directly census mlp0out sibling and non-sibling cosine distributions; report means, paired-bootstrap 95% CIs, and minimum sibling pair. Audit against cosine reconstructed from vector norms and interference angles. Decisive: PRED1 if sibling mean < .4088; PRED4 if < .20; PRED2 if sibling-minus-nonsibling mean > 0; PRED3 by exact minimum-pair identity. Mark hybrid43 supported only if direct census and angle audit agree on thresholds.
+KILLED: NONE
+KILL: Residual subtraction can amplify or cancel directions; loop156 activation cosines alone do not determine mlp0out cosines.
+FALSIFIER: Any loop157 census result contradicting a prediction falsifies it; especially sibling mean ≥ .4088, sibling mean ≥ .20, non-sibling mean ≥ sibling mean, or h11-e11 being the minimum pair.
