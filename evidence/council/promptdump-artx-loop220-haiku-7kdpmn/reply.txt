@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO + 0.50 (no access to the rows or dumps, so this is a coin flip)
+PRED2: NO + 0.50 (no access to the rows or dumps, so this is a coin flip)
+PRED3: NO + 0.50 (no access to the rows or dumps, so this is a coin flip)
+PRED4: NO + 0.50 (no access to the rows or dumps, so this is a coin flip)
+BUILD: Recompute each claimed row range from the banked o9 dumps in a fresh session, using a fixed script that logs the exact row indices, the centering method, the sibMin pair, and both raw and centered values. Run the script on the loop220 claims first and report any mismatch before scoring PRED1 to PRED4. Log the file hash so the run can be reproduced.
+KILLED: NONE
+KILL: I cannot see the banked dumps, the loop219 or loop220 truth tables, or the row ranges, so I cannot check any of the stated claims. The predictions above are uninformed guesses, not analysis.
+FALSIFIER: If a fresh recomputation from the o9 dumps reproduces the loop220 values (gate1 rows 106-116 centered sib -.0303 vs raw .9755, gate0 rows 152-162 diff .2438, and the h14-f14 sibMin pairs) exactly, the loop220 claims stand. If any of those values differ, or if the PRED1 to PRED4 row ranges cannot be recomputed from the same dumps, the loop220 truth and the loop222 lever should be treated as unverified.
