@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.60. I can't see the loop80 per-rank margins, so this is a prior, not a reading of the data.
+PRED2: YES, 0.45. I have no reduction values, so this is close to a coin flip with a slight lean against.
+PRED3: YES, 0.70. Systematic shifts from a full triple usually preserve most of the row ordering, but the chair's PRED3 claim is already conceded, so treat this as weak.
+PRED4: YES, 0.85. A flip on iti56 implies a negative margin, so this follows from the loop79 yield, though I'm inferring that from your description rather than from the dumps.
+BUILD: Tok2 contribution map. For each of the 26 rows, decompose the tok2 logit margin into per-permutation contributions (perm0, perm1, perm2) plus the donor-gap term. Decisive cell: iti56 under T1, metric is the sign of margin2 and whether perm0's contribution accounts for more than 50% of the total reduction. Threshold: a flip is margin2 < 0. Dose screen: scale the triple weight alpha in {0.25, 0.5, 0.75, 1.0} and record the alpha at which each row flips, to see whether iti56 is an outlier or the leading edge of a shared trend.
+KILLED: NONE
+KILL: I have no access to the h12 dumps or loop80 replica logits, so every number here is inferred from the summary you gave, not computed. PRED2 and PRED1 have no anchor in the data I was given, and the BUILD relies on the per-permutation decomposition being recoverable from the logits.
+FALSIFIER: The loop80 per-single-rank reductions show a different leader than PRED1 expects, or the median undropped-to-T1 reduction falls clearly below or above 0.3 nats. Also falsified if the Spearman between undropped and T1 margins is at or below 0.8, or if iti56's margin under T1 is non-negative while the loop79 flip set still includes it.
