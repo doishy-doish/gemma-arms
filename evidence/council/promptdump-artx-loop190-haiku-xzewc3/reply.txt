@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: **NO**, 0.50 (no banked o9 dumps or sibMean values were provided, so this is an uninformed coin flip)
+PRED2: **NO**, 0.50 (same limitation; no data to compare rows 128-148 against rows 107-127)
+PRED3: **NO**, 0.50 (cols16-31 vs cols32-47 cannot be computed from the input)
+PRED4: **NO**, 0.50 (the 0.03 threshold cannot be checked without the rows85-106 sib-nonsib values)
+BUILD: Load the banked o9 dump files for the gate1 and up1w matrices, then compute per-row and per-column sibMean and sib-nonsib diffs for the stated row and column bands. Report the raw values, band counts, and sample sizes before any YES/NO call. Also recompute the loop190 comparisons (gate0 E2 vs E7, gate1 E5 vs E4, up1w E1 vs E8, gate0 cols16-31 vs cols32-47) from those same dumps to confirm the loop190 truth labels before using them as a baseline.
+KILLED: PRED1, PRED2, PRED3, PRED4 (no data was supplied to evaluate them, so these are not supported predictions)
+KILL: No dumps, matrices, or sibMean values were included, so every prediction above is unverified. The loop190 truth labels are also unconfirmed, so the chair's 3/4 count has no checkable basis.
+FALSIFIER: If the recomputed band means from the o9 dumps show that the loop190 truth labels disagree with the data on any of the four comparisons, or if PRED1-PRED4 each come out opposite to the probabilities stated above (each stated 0.50 call is a null prediction, so any direction counts as a test), then this model is dead. The model is also dead if the dumps cannot be loaded or the band sample sizes are too small to support a mean comparison.
