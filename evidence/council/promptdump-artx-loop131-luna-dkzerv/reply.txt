@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: YES + 0.60
+PRED2: NO + 0.78
+PRED3: YES + 0.70
+PRED4: NO + 0.90
+BUILD: For each label, correlate tok2-row cosine with each own-label foreign margin across 56 cells. Report Pearson r with a cell-bootstrap 95% CI and a within-label permutation p-value. Compare a linear dose model against a binary sibling/non-sibling model by cross-validated error; call dose supported only if it improves error by ≥10% and r’s CI excludes 0. Repeat for iti0 tok2 and iti2 tok3.
+KILLED: NONE
+KILL: The weakest point is assuming strong same-ITI structure predicts a within-label dose correlation; separation between sibling and non-sibling groups could be binary, not graded.
+FALSIFIER: PRED1 or PRED2 is falsified if its corresponding measured Pearson r is below 0.40; PRED3 if sibling-escape mean is not higher; PRED4 if any sibling-head cell’s iti1vec argmax is not tok3.
