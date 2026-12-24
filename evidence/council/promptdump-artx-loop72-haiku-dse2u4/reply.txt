@@ -1,0 +1,9 @@
+MODEL: DEAD (no banked loop67-71 data, row-level margins, or drop-arm definitions are in this conversation, so no linear model can be fit or scored)
+PRED1: NO, 50% (I can't estimate per-row agreement without the row margins; 50% is an uninformed prior, not a forecast)
+PRED2: NO, 50% (no db flip count is verifiable here beyond the 47 you quoted, so a ±6 band has no basis)
+PRED3: NO, 50% (the da and dc counts you quoted, 59 and 51, point toward YES, but the predicted values depend on the unseen margins)
+PRED4: NO, 50% (no residuals exist to take a median of)
+BUILD: Share the per-row table for all 14 arms (drop set, scaling factor, dropped-contrib sum, unpatched margin mWD, actual flip flag) and the rms renormalization formula. Then I can compute predicted flips per arm, the agreement rate, and the signed residual median. Decisive cell: the 60-row margin distribution for da and dc, since the ordering in PRED3 depends on which rows sit near the threshold.
+KILLED: NONE (I can't verify the chair or luna concessions, so I'm not treating any loop71 part as dead on my own authority)
+KILL: The whole audit depends on loop67-71 numbers I can't see. If the actual per-row data contradicts the quoted counts (da 59, db 47, dc 51, dd 27), every prediction above falls with it.
+FALSIFIER: Any of the following would invalidate this reply's framing: the per-row table shows the quoted flip totals don't match the row-level flags; the rms-renormalized predictor fails to reproduce the observed da/db/dc/dd ordering on the 60 rows; or the median residual, computed on the shared data, has the opposite sign from what the PRED4 probability implies.
