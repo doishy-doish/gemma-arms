@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: YES + 0.62
+PRED2: YES + 0.58
+PRED3: YES + 0.67
+PRED4: YES + 0.56
+BUILD: For each sibling pair and row {0,1,2,3,12}, log gained−raw cosine difference; separately report all five tok0 signs, tok12 positive count, and mean digit-row difference. Verify raw-head replica first. Call PRED1 positive iff the 25-cell mean > 0; use paired bootstrap CI across sibling pairs, decisive if it excludes 0.
+KILLED: Loop136 PRED1 raw-clean part; chair YES dead.
+KILL: Prior clues describe raw cosine strength, not the gained-minus-raw differences or their consistency across sibling pairs.
+FALSIFIER: Kill the forecasts if the 25-cell mean is ≤0, tok0 has any nonpositive pair, tok12 is positive on fewer than 4/5 pairs, or mean digit-row diff is ≥0.
