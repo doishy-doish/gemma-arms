@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO, 0.45 (prior only; I have no access to the banked dumps, so this is not measured)
+PRED2: YES, 0.55 (prior only; not measured)
+PRED3: YES, 0.50 (prior only; not measured)
+PRED4: NO, 0.35 (prior only; not measured)
+BUILD: Offline on banked f14 non-flip rows, split neurons by hid sign (gate×up). Ablate each sign group's contrib alone, recompute token4 logit diff per row, and take per-row medians. Metric: fraction of total drop from negative-hid neurons, with a cutoff of >0.5 for PRED1. Also report the sign of u·Wdown for each neuron, because hid sign alone does not fix contrib sign. Need gate and up activation dumps to separate the two. Run the same on e14 dlab0 donor rows for PRED3. Pre-register cutoffs: a group counts as causal if its ablation drops the logit diff by >0.2.
+KILLED: loop63 chair PRED2, PRED3, and PRED4 YES answers are conceded dead.
+KILL: Splitting by hid sign does not split by contribution sign, since contrib = hid × (Wdown·u), so a negative hid with a negative u gives a positive contribution. All four probabilities are priors without measured data behind them.
+FALSIFIER: Loop65 is killed if, on banked dumps, negative-hid neurons carry ≤50% of the non-flip gap in the per-row median, or if the sign split does not match a causal drop under ablation. It is also killed if the neurons' u·Wdown signs are not consistent across rows.
