@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: **NO**, 0.50 (uninformed prior; I have no access to the o9 dumps or row statistics)
+PRED2: **NO**, 0.80 (uninformed prior; the modal pair claim is killed, so I'm not backing h14-e14)
+PRED3: **NO**, 0.50 (uninformed prior; no data available to me)
+PRED4: **NO**, 0.50 (uninformed prior; no data available to me)
+BUILD: Run the offset-centered sibling-vs-nonsibling comparison on held-out o9 dumps with a fixed seed. Pre-register each threshold (diff >= 0.10, sibMin pair identity, sibMean vs raw) before running. Report per-row-norm values with bootstrap 95% CIs and compare against a shuffled-sibling null. Fail a prediction if its CI crosses its threshold.
+KILLED: Centering-help thread; all modal centered-minimum pair claims, including PRED2's pair call.
+KILL: I can't verify the loop217/218 truth values or any row statistics, so these probabilities are guesses, not evidence. The PRED2 pair call is the weakest point, since pair identity is unstable under centering.
+FALSIFIER: Any PRED is falsified if its held-out bootstrap CI (fixed seed, pre-registered threshold) lands on the opposite side of its threshold, or if shuffled-sibling nulls produce the same centered diff or pair pattern as the real siblings.
