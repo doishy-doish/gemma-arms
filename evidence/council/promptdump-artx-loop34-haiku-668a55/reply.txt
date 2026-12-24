@@ -1,0 +1,17 @@
+MODEL: Claude Haiku 5.5
+
+PRED1: e14 high, h14 high, f14 high, h13 high, e11 low, e13 low, h12 low, h11 low. These are priors from the chair's stated split, not measurements. I have no access to the bins, the perturbed-prompt outputs, or the R-probe runs, so each band could be wrong.
+
+PRED2: 0.4. This is a guess anchored on the chair's 0.55, lowered because the bin outcomes and the exception bin are unobserved and nothing I can check supports a clean split.
+
+PRED3: h11 R7 band mid, probability 0.45 that it is mid, 0.3 that it is high, 0.25 that it is low. Its W7 is alive (55), so I expect partial robustness under perturbation, but I have no data to back that.
+
+BUILD: If R separation holds, the most informative refinement is P2 (operand-a thousands digit +1). It changes an input that feeds the column-0 computation while keeping the gold col0 fixed, so it should separate bins that carry the computation from bins that only pattern-match. P1 (operand swap) keeps the gold trace identical and tests order-invariance, which is a weaker discriminator. Report per-perturbation R, not just the pooled R_W, so the signal can be attributed to a specific perturbation.
+
+KILLED: The gptoss gate rule (already self-falsified). The fitted-rule-as-validation claim for the luna conjunct and the W7 survival rule, because both were fitted on the same 8 bins and cannot count as held-out support. I do not concede the pure-W7 rule as dead, since the R-probe does not test it directly.
+
+KILL: I have no measured data for any of these bins, so every band and probability above is a prior. My answer cannot confirm or refute the separation claim.
+
+FALSIFIER: Separation fails if any plateau bin (e14, h14, f14, h13) has R8 at or below 0.4, or any collapse or h11 bin (e11, e13, h12, h11) has R8 at or above 0.6. Also reject the P2 refinement if P2 and P3 show the same exact-rate pattern as P1 across all eight bins.
+
+COUNT739
