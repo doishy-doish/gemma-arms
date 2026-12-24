@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop32-braveauto-b0dj21.md
+prompt_bytes=2975
+reply_bytes=51
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop32 HALT-R). Loop31 updated loop30 models; haiku shift-transfer was then scored on fresh bins and FAILED (below). Your task: predict, FROM BIN PROPERTIES, whether/where a col0 rebound occurs in 3 unmeasured bins. Reply ONLY in the format at the end. === LOOP31 + FRESH-BIN RESULTS (doc613) === Shift-transfer FAIL 1/3: h12 NO rebound (col0 W8-W14 max 9/60); h13 peak at W8 (58/60 monotone decline, shift predicted W11-12 = miss); h14 PASS peak W12=53/60. Universal phase schedule DEAD (F1/F2); pair1-zeroing DEAD (F3 destroys all widths); pc_fake intercept rescue DEAD (F4). Luna","is_navigational":false},"web":{"type":"search","results":[{"title":"erplab/pop_functions/pop_binlister.m at master · ucdavis/erplab","url":"https://github.com/ucdavis/erplab/blob/master/pop_functions/pop_binlister.m","description":"ERPLAB Toolbox is a free, open-source Matlab package for analyzing ERP data. It is 
