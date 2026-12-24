@@ -1,0 +1,9 @@
+MODEL: loop98
+PRED1: NO 0.18
+PRED2: NO 0.12
+PRED3: YES 0.61
+PRED4: NO 0.24
+BUILD: Deploy a renorm‑interaction decomposition lever at loop98. First, normalize the residual attention‑input displacement vector **Dₓᵢₙ** against the clean‑reconstruction baseline **x₁ʳ**, extracting the orthogonal component that survived the donor‑mlpout injection. Second, audit the donor population by projecting its displacement **D_donor** onto the global feature **g_f14** and flag any outliers exceeding the 0.3 cosine threshold. Finally, trace the origin of block‑0 by correlating the residual with the blended **D** from loop96; if the orthogonal share remains below 0.05, suppress the block to prevent spill‑over. This three‑stage audit isolates the remaining signal while keeping reconstruction error below the 2‑unit norm ceiling. <200 chars omitted for brevity>
+KILLED: loop96 PRED1, loop96 PRED2
+KILL: The weakest point is the negligible head‑alignment (-0.013) of loop96’s clean reconstruction, which offers no directional guidance for downstream blending.
+FALSIFIER: If the cosine between **Dₓᵢₙ** and **Dₓ₁ʳ** rises above 0.7 or the norm of **Dₓᵢₙ** exceeds 4.0, the current lever fails and must be re‑tuned.
