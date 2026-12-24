@@ -1,0 +1,9 @@
+MODEL: gpt-6-luna
+PRED1: YES + 65%
+PRED2: YES + 70%
+PRED3: YES + 65%
+PRED4: NO + 75%
+BUILD: Loop140: measure same-item x1r cosine means for every sibling and non-sibling head pair, with item-level bootstrap CIs. Compare min sibling-pair mean to max non-sibling-pair mean; call separation only if the 95% CIs do not overlap and the gap is >0. Also report attn1 sibling census to localize where separation first appears.
+KILLED: NONE
+KILL: x1r retains shared residual-stream structure, so donor-vector dilution may not carry over; pairwise overlap could erase the sibling advantage.
+FALSIFIER: Reject PRED3 if mean sibling x1r cosine is ≥0.484. Reject PRED4 if any non-sibling-pair mean equals or exceeds the minimum sibling-pair mean.
