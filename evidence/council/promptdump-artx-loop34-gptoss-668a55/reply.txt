@@ -1,0 +1,8 @@
+MODEL: DEAD
+PRED1: e14 mid, h14 mid, f14 mid, h13 mid, e11 mid, e13 mid, h12 mid, h11 mid
+PRED2: 0.5
+PRED3: h11 R7 mid + 0.5
+BUILD: If full‑separation fails, propose a “bitsW7” functional property – a binary feature indicating whether the W7 operand’s least‑significant bit flips under perturbation P2/P3, which can discriminate surviving from collapsing bins. If separation holds, refine R by the perturbation that shows the strongest signal (typically P2, the thousands‑digit increment of operand a). 
+KILLED: gptoss gate rule, pure‑W7‑alone rule (rejected), loop33 fitted‑rule‑as‑validation
+KILL: The gptoss gate self‑falsifies under any perturbation, providing no discriminative power. 
+FALSIFIER: Any perturbation that changes the thousands digit of operand a (P2) and yields a mismatch between the predicted and gold col0 output for a plateau bin while a collapse bin remains correct would falsify the current R definition.
