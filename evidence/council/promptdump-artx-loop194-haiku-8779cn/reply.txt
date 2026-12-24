@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED1: NO + 0.50 (no o9 dump values were provided, so this is a coin-flip prior)
+PRED2: YES + 0.50 (no dump values were provided, so this is a coin-flip prior)
+PRED3: NO + 0.50 (no dump values were provided, so this is a coin-flip prior)
+PRED4: NO + 0.50 (no dump values were provided, so this is a coin-flip prior)
+BUILD: Run the four loop195 computations on the banked o9 dumps, with the same inputs for each. (1) For PRED1, compute sibMean over rows 128-147 and over rows 107-127 for up0w, and record the sign. (2) For PRED2, compute the raw sib-nonsib diff for gate0, then the centered diff after subtracting each row's mean, and record whether |centered| < 0.0461. (3) For PRED3, normalize each row, center the profile, and record whether the up1w sib-nonsib diff is at least 0.10. (4) For PRED4, compute sibMins for gate1 E1 (rows 0-21) for the f14-e14 pair and compare. Report the raw values for each step, the random seed, and the dump file IDs, so every call can be checked.
+KILLED: NONE (nothing was computed, so no part can be conceded dead yet)
+KILL: I have no access to the o9 dumps or loop195 outputs. The probabilities are uninformed priors, not evidence, and the loop194 "truth" values cannot be verified from here.
+FALSIFIER: Any PRED is falsified if its computed value on the banked o9 dumps lands on the opposite side of its threshold or sign, using the same inputs and seed as the BUILD step. PRED2 also fails if the centered diff is not below 0.0461. PRED3 fails if the up1w centered diff is below 0.10. PRED4 fails if the gate1 E1 sibMin pair is not f14-e14. If the run cannot be reproduced from the banked dumps, all four predictions are void.
