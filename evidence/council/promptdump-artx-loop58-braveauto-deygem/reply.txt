@@ -1,0 +1,9 @@
+MODEL: HALT-R (loop58)
+PRED1: YES + 0.70
+PRED2: YES + 0.85
+PRED3: NO + 0.65
+PRED4: NO + 0.30
+BUILD: Alpha dose-response completion: run alpha=3 and alpha=4 on the same banked 60 bins, logging per-cell flip indicator, winner-token id, and donor-token dlogit. Decisive cell: f14 median dlogit at alpha=3 — if increment <0.40 (i.e. alpha-3 median <5.61) the curve is saturating and PRED3 NO is locked; if >0.60 the linear term survives and PRED3 flips YES. Secondary: e14 flip count at alpha=3 — if it drops below alpha-2 value, off-manifold cost is monotone and PRED4 NO confirmed. Head-direction audit (xn2 row dumps on top-5 f14 non-flip cells) as tiebreaker only if token-4 share <80%.
+KILLED: chair PRED3 YES (dlogitD > 6.0 at alpha=4); pure-magnitude account of f14 deficit
+KILL: Sublinear dlogit increment (0.80 from α1→α2) rests on one step; a single α=3 point disambiguates linear vs. saturating without full α=4 run.
+FALSIFIER: α=4 f14 flips <33 (no gain over α=2) OR token-4 wins <60% of f14 non-flips → direction account dead, magnitude account revives.

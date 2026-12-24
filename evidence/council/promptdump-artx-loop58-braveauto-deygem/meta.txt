@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-loop58-braveauto-deygem.md
+prompt_bytes=1538
+reply_bytes=1062
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (loop58 HALT-R, alpha=4 extrapolation round on banked bins). Loop57 truth: alpha=2 mlpout blend flips f14 33/60 (up from 27 at alpha=1), winner token 4 ('2') in 27/27 non-flips, median donor-token logit +5.21 (sublinear vs alpha=1 +4.41; e14/h13 medians fell — off-manifold cost). Magnitude is a minor term; a constant token-4 attractor binds. Loop58 extrapolates further to alpha=4 on the same gated trainer: does f14 flip count keep creeping past 35 with token-4 still winning every non-flip (direction account), or does the winner change (magnitude account)? Flip = patched argmax equals","is_navigational":false},"web":{"type":"search","results":[{"title":"PLAN_HANDED.md: the loop that starts from a base compiled once from the prose manual, told at a reported error nothing, what the base decided, or the true queue by sergiparpal · Pull Request #370 · sergiparpal/adaptive-policy-compilation · 
