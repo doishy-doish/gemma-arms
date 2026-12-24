@@ -1,0 +1,9 @@
+MODEL: DEAD
+PRED1: YES + 60%
+PRED2: YES + 70%
+PRED3: YES + 65%
+PRED4: YES + 55%
+BUILD: Run the frozen replica and actual hybrid37 on all 26 tok2 rows for Q1 and Q2. Audit perm3 separately against the other three drops; record per-row flip agreement and exact aggregate counts. Decisive metric: exact-count match for each cell, with zero per-row disagreements as the strict pass threshold.
+KILLED: NONE
+KILL: Prior exactness covers arm-rows, not this four-neuron-drop regime; the quad predictions lack direct validation.
+FALSIFIER: Any Q1/Q2 actual aggregate differing from its predicted count falsifies that cell’s YES prediction; any per-row mismatch falsifies the strict zero-disagreement build threshold.
