@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED-A: 25
+PRED-B: 40
+PRED-C: 25
+PRED-D: 35
+BUILD: Frozen single-page receipt from existing runs only, with no new training. Cover 5 seeds (12345/777/31337/424242/55555) across 3 arms: SIGN-MAG pm2, COMPLEMENT rotation, and TEMPLATES diet, reporting W100 exact out of 60 with cell rates. Add W4 exact for complement and firstPerfect for complement and pm2, with -1 marked as never perfect. Put complement and pm2 side by side, ranked by seed, and headline the agreement on the top seeds (55555 and 31337). Label n=5, show no confidence intervals, and state that the diet arm is a separate comparison.
+KILLED: The regime-change reading of (c), since n=5 with a tie at 17000 and a censored -1 cannot establish a regime change.
+KILL: The n=5 seeds and 3 lines per arm, with no intervals, cannot carry the geometry or regime claims. In (d), a constant cell rate predicts about 53/60 at W4 (0.970^4), but the observed value is 46, so the compounding story does not fit cleanly.
+FALSIFIER: Falsified if a seed-level bootstrap on existing bins gives a complement-vs-pm2 seed rank correlation below 0.8, if complement failures show diffuse cell errors like pm2's, or if the firstPerfect-to-W100 correlation has the same sign in both arms.
