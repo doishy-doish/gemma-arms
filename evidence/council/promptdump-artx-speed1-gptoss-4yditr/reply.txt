@@ -1,0 +1,12 @@
+MODEL: nca7t  
+PRED-A: 78  
+PRED-B: 62  
+PRED-C: 55  
+PRED-D: 71  
+RANK: a>d>b>c  
+BUILD: Create a minimal validation harness that runs a single forward‑backward pass on a synthetic 1‑batch, H=64, 3‑way softmax layer. Instrument the forward pass to record route_probs into a tape buffer. In the backward pass, load those values instead of recomputing dot‑products and expf calls. Measure total wall‑clock time and verify output tensors match a baseline run to within 0 ulp (bitwise identical). If the check passes, record the speedup; otherwise abort.  
+KILLED: NONE  
+KILL: The only plausible failure is a mismatch in floating‑point rounding when loading stored probabilities, which could break bitwise identity if the tape storage uses a different precision or alignment.  
+FALSIFIER: If any element of the backward‑computed gradient differs from the baseline by any non‑zero bit (i.e., the gradients are not bitwise identical), the optimization is falsified and must be rejected.  
+
+739. COUNT739
