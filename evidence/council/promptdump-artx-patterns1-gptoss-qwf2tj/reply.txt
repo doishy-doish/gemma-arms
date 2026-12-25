@@ -1,0 +1,10 @@
+MODEL: PASSBAR  
+PRED-A: 78  
+PRED-B: 65  
+PRED-C: 72  
+PRED-D: 68  
+BUILD: Produce a concise, formatted demonstration that the subtraction line is fully resolved using only the existing receipts and bin data provided. Highlight the exact‑vs‑complement failure geometry, seed ranking preservation, FP decorrelation differences, and basin gate anomaly, each with a brief quantitative note, staying under 600 characters.  
+KILLED: NONE  
+KILL: The weakest point is the diffuse failure pattern of pm2 bad seeds, where low‑confidence cells (.55–.68) undermine the overall seed quality assessment.  
+FALSIFIER: If any new subtraction tests reveal additional bad seeds that break the observed preservation of seed ordering between pm2 and complement, or if a seed previously deemed perfect under complement fails at W4, the current regime claim is falsified.  
+739. COUNT739
