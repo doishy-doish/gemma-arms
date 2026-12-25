@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-sleep3-braveauto-cbr38n.md
+prompt_bytes=3516
+reply_bytes=2986
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,text_start,text_delta,text_stop,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (sleep3 HALT-R, owner-thinking round). Receipts: HR965 parDr (diet L2-5) tick sweep: exact flat vs ticks 1..40 at L8/L10, L6 declines 18->15 by t40; routing sharpness 0.84 constant all widths; tick lever DEAD as frozen. HR966 perK@readout: L6 exact MSD-limited (target cell k=W-1 = first B cell right of '+' separator: 0.32 vs all other positions >=0.95); L8 MSD 0.12 + mid-dip k3 0.18; L10 LSD->MSD decay .82->.10. HR967 BossFightB 2D multiplication: full arm trainSec 2239.7s (0.124 s/it vs owner benchmark 0.025 s/it), exact 0.0000 at D2-D8, cell .80-.87 plateau; descriptive","is_navigational":false},"web":{"type":"search","results":[{"title":"Measure four alternates for the slow push through a long row (#63) ...","url":"https://github.com/UnbrokenTechnology/latchengine/pull/94","description":"An experimental game engine. Contribute to UnbrokenTechnology/latchengine development by creating a
