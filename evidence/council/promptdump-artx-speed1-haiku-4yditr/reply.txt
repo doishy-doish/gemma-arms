@@ -1,0 +1,10 @@
+MODEL: Claude Haiku 5.5
+PRED-A: 85
+PRED-B: 70
+PRED-C: 15
+PRED-D: 40
+RANK: a>b>d>c
+BUILD: Fix the seed. Run nca7 and nca7t for 200 iters at batch 24, T14, S24, H64. Per iter, dump the loss bits and the full weight bytes, then memcmp every iter and require zero diff. In a debug build of nca7t, recompute route_probs in backward and memcmp against the taped values for every cell-channel-tick on iters 1 and 200. Then time 2000 iters on one host, 3 reps each, and take the median trainSec. Keep the strict-IEEE flags and no -ffast-math. Accept only if bitwise identical AND the median is at least 5% faster.
+KILLED: Task (c) as specified is dead against the predecessor. Per-example buffers reduced in a tree change the float association order, so outputs are not bitwise identical. It could only be revived as a new baseline, not as a lossless swap.
+KILL: Task (a) assumes the forward pass computes route_probs with the same op order the backward recompute uses. If the forward path is fused or ordered differently, the taped values will not match what the predecessor's backward produced, and the swap is not lossless.
+FALSIFIER: Any bit difference in loss, weights, or gradients at any iter in the fixed-seed test, any mismatch between recomputed and taped probs, or a median trainSec gain under 5% over 3 reps on the 2000-iter run. Task (b) is also killed if exp(0) does not return exactly 1.0 in the portable exp, or if the softmax does not subtract the max before exp.
