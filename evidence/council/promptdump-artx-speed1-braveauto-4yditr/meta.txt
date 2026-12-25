@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-speed1-braveauto-4yditr.md
+prompt_bytes=1772
+reply_bytes=672
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (HALT-R lossless-speed round). Owner rule: improvement = lossless+beneficial vs predecessor; a compute swap counts ONLY if outputs are bitwise identical AND faster; any improvement that tests lossless is provisionally accepted, and taken as a wall only if proven dead. Facts: nca7 C trainer, 18000 iters, batch 24, T14 rollout, S24 H64, strict-IEEE flags (no -ffast-math since HR938 parity ruling). trainSec receipts: pm2 subtraction arm 205-247s, nca6 BossFightA 341-535s, nca7 gate run D1 742.5s. Backward pass currently recomputes route_probs (3 dot products of length H=64 plus 3 expf per cell-channel-tick) that","is_navigational":false},"web":{"type":"search","results":[{"title":"@dadon: Validate submission 92937be2-e64e-4463-ab1d-488ed298bd83 by yukon-autoresearch[bot] · Pull Request #6303 · Layr-Labs/flock-challenge · GitHub","url":"https://github.com/Layr-Labs/flock-challenge/pull/6303",

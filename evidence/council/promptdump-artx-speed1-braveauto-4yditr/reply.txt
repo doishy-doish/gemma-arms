@@ -1,0 +1,10 @@
+MODEL: nca7t (TAPE-PROBS)
+PRED-A: 95
+PRED-B: 92
+PRED-C: 55
+PRED-D: 75
+RANK: a>b>d>c
+BUILD: Compile nca7t and nca7 with identical seed/flags. Run 100 iters each; dump all param bytes as hex; xdiff must be empty. Then full 18000-iter wall-clock: nca7t trainSec must beat 742.5 s (nca7 D1). Pass = bitwise-identical weights AND strictly faster.
+KILLED: NONE
+KILL: 6 MB/iter tape (14×24×64×3×24 floats) may evict hot weight pages from L3, erasing the recompute savings via cache pressure.
+FALSIFIER: Any single-bit diff in the 100-iter weight dump (tape index bug), or full-run trainSec ≥ 742.5 s after tape allocation (cache thrash negates the 3×64-FMA + 3-expf elimination).
