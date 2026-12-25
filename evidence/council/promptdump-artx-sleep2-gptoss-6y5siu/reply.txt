@@ -1,0 +1,21 @@
+MODEL: PASSBAR  
+ROTATION: variable **W** (weight matrix) must cancel; cancels at the **right‑neighbour evaluation** where zeroing had no effect.  
+TOY: start from a simple **bidirectional scalar NCA** (the “ball” of a single cell propagating forward and backward) and note that its learned rule is already causal before any scaffolding is removed.  
+NEIGHBOUR: the **right‑neighbour** interferes with the left‑neighbour’s update; price‑mingling occurs when zeroing that neighbour changes nothing, indicating the scaffold is not needed for inference.  
+SICKNESS: upstream **choice of training scaffold (bidirectional JS arm)**; downstream patches (zero‑ing, truncation) cannot fix the fundamental reliance on the scaffold if it is the root cause.  
+ASSUMPTION: BREAK the assumption that **full‑BPTT is required for perfect convergence**; truncation already yields perfect results across seeds.  
+
+RANK: B1>B2>B3>B4  
+
+PB1: 78  
+PB2: 62  
+PB3: 45  
+PB4: 30  
+
+BUILD: **Execute B1** – run the multi‑seed truncated‑BPTT replication (seeds 31337, 55555, 424242, 2024, 12345, 777) while keeping a full‑BPTT control. Record the pass rate (≥5/6 passes) and compare loss trajectories. If the truncated runs consistently hit perfect loss while the full runs show stochastic failures, adopt truncated‑BPTT as the canonical training recipe for future NCA builds.  
+
+KILLED: **B3** (unaligned routing) and **B4** (sample‑pool replay) are conceded dead under current evidence.  
+
+KILL: The weakest point lies in **B4’s assumption that replaying hard examples alone can out‑perform the intrinsic compute advantage of truncated‑BPTT**; without a clear gain in iteration‑to‑perfect, it adds unnecessary complexity.  
+
+FALSIFIER: For B1, a falsifier is **any seed where truncated‑BPTT fails to reach perfect loss while full‑BPTT succeeds**, indicating the scaffold is still essential. If ≥2 out of 6 truncated seeds diverge, the hypothesis that truncation is the definitive recipe is killed.  

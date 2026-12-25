@@ -1,0 +1,6 @@
+model=tinfoil/gpt-oss-120b
+reasoning=low
+tools=true
+prompt_file=scratch/duck-council-promptdump-artx-sleep2-gptoss-6y5siu.md
+prompt_bytes=4109
+reply_bytes=1976
