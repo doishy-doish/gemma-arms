@@ -1,0 +1,16 @@
+MODEL: algorithmic composition (conditional)
+ROTATION: Operand offset Δ cancels by indexing columns from the least-significant digit and zero-padding absent digits; width becomes loop length, not a learned coordinate.
+TOY: A known digit-addition cell on a right-aligned grid emits one result digit and carry; repeat it from right to left.
+NEIGHBOUR: Only adjacent columns interact through carry. A bad relay can propagate along a carry chain; a bad alignment shifts many digit pairings at once.
+SICKNESS: The upstream risk is learning fixed-width patterns instead of a reusable digit-state rule with stable place-value alignment.
+ASSUMPTION: Break equal-length operands: right-align both at the units column and treat missing digits as zero.
+MECHANISM: If short cases taught a reusable local transition—two digits plus carry-in map to result digit plus carry-out—and a right-to-left iteration rule, inference can apply that transition once per column, including zero-padded columns, until both operands and the final carry are exhausted. It needs no long-example lookup, but does need reliable state passing, position-independent rules, and enough context/output budget to finish.
+TRENDS: Under composition, per-cell accuracy should stay roughly flat as width grows, while whole-answer exactness may decline with more cells; longer carry chains should selectively raise relay errors. Offset should have little effect after right alignment and zero-padding; errors rising sharply with offset suggest alignment failure. First errors should track weak carry transitions or the first misaligned column, not a fixed memorized-width boundary.
+PFREE: 25
+PTICK: 20
+PCHAIN: 55
+PDELTA: 25
+BUILD: With no training, evaluate matched sets varying only width, carry-chain length, and leading-zero/unequal-length offset. Record exact answers, per-column correctness, and first-error column. Include widths beyond all short cases and score alignment relative to the units column. Composition predicts stable cell accuracy and no offset-specific shift; exact accuracy may still fall as columns accumulate. Keep the number of cases and decoding budget fixed.
+KILLED: NONE
+KILL: These probabilities are rough priors from the premise alone; the model’s representation, decoding budget, and actual short cases are unspecified.
+FALSIFIER: On a fixed-budget, read-only test, a systematic failure at widths beyond training cases—despite correct local digit/carry behavior on those same transitions—or errors that shift with operand offset would refute free, width- and offset-independent composition.
