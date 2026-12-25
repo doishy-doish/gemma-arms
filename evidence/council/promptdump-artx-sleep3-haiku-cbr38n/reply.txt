@@ -1,0 +1,15 @@
+MODEL: DEAD (no model is named in the receipts for these branches; the BossFightB full arm is held)
+ROTATION: Iteration count times s/it must cancel against the 600 s owner cap. At 0.124 s/it versus the 0.025 benchmark, the job runs about 5x slow, so the cut has to come from iterations or T, checked at D6.
+TOY: A kitchen timer with a 10-minute dial. A job that takes about 70 minutes needs roughly 7x less work, so turning the dial a little will not make it fit.
+NEIGHBOUR: Cutting iterations or T for B4 can lower the D10 bar that B1 and B2 depend on. Each B4 compute hour is an hour not spent on the B1 readout test or the B2 clone.
+SICKNESS: The upstream choice is the full-arm iteration budget and the 0.124 s/it cost. Changing the cell plateau or the readout first would patch symptoms while the cost is still unexplained.
+ASSUMPTION: Assumption to break: that exact>0 at D6+ needs more compute. If the failure sits in the encoding or readout, shorter training will not help, so the fast kill is the correct result.
+RANK: B4>B2>B1>B3
+PB1: 35
+PB2: 40
+PB3: 25
+PB4: 75
+BUILD: MECH:pending (no verdict yet; not called, and B4 does not depend on it). Run the BossFightB arm with the new freeze of reduced iterations and T. Measure s/it and exact at D2 through D10, with the D10>=36/60 edge-only bar unchanged. Kill and park if any run exceeds 600 s, or if exact stays 0.0000 at D6+ on the cap-compliant run.
+KILLED: The 70-minute-per-job full-arm schedule (held under the owner's 10-minute rule), and the tick-sweep lever on parDr, which is flat across ticks 1 to 40.
+KILL: A cap-compliant run with exact 0 at D6+ could be read as a dead architecture, when it may simply be too few iterations to learn. Park only if the reduced run is also clearly under-trained.
+FALSIFIER: B4 is dead if a cap-compliant redesign (at most 10 min per job) gives exact 0 at every D6+ length on two seeds, or any D6+ run exceeds 600 s. B4 stays alive if any exact>0 at D6+ appears within the cap. A PB-MECH verdict of (a) or (b) can re-rank B1 but does not reopen B4.
