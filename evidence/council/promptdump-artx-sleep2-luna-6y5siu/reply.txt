@@ -1,0 +1,16 @@
+MODEL: gpt-6-luna
+ROTATION: W cancels in per-cell coordinates: the same local update rule applies across a longer or shorter aligned strip.
+TOY: A repeated stencil on a row works the same at every position; map that to width-scaled NCA strips, where W changes the number of cells, not the rule.
+NEIGHBOUR: The right neighbor does not affect inference in Arm A; causal-only training may still lose a useful scaffold. B1 spends compute to measure seed variance.
+SICKNESS: The upstream risk is training/credit assignment, not runtime dependence on bidirectionality; truncation and initialization may change optimization stability.
+ASSUMPTION: Break the assumption that inference-time causality means causal-only training should work.
+RANK: B1>B2>B3>B4
+PB1: 90
+PB2: 80
+PB3: 60
+PB4: 70
+BUILD: Run B1 next: evaluate trunc and full arms on seeds 31337, 55555, 424242, 2024, alongside existing 12345 and 777 results. Apply the stated ≥5/6 trunc criterion and require full-arm failures to support the truncation-recipe claim.
+KILLED: The ≤0.65 time-to-perfect bet is dead; truncation’s speed advantage is not established. Arm A’s right-neighbor ablation already rules against a runtime need for bidirectionality.
+KILL: B1’s threshold is useful but six seeds still give a noisy estimate of recipe reliability.
+FALSIFIER: Kill the claim that truncation is the recipe if truncation is perfect on fewer than 5/6 seeds, or if the full-arm results do not show the stated lottery failures.
+739. COUNT739
