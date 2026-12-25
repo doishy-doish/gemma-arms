@@ -1,0 +1,16 @@
+MODEL: gpt‑oss‑120B
+ROTATION: carry‑propagation variable, cancels at the boundary of the local step grid where the next‑position carry input = 0 <200 chars
+TOY: a 2‑digit addition on a sheet of graph paper (ball‑and‑sheet toy) where each cell computes sum + carry‑in → sum digit + carry‑out <200 chars
+NEIGHBOUR: adjacent cells only exchange the single binary carry‑out; no other “price” (information) is mingled between neighbors <200 chars
+SICKNESS: the upstream choice is the representation of numbers as aligned digit streams (least‑significant‑digit first) <200 chars
+ASSUMPTION: NONE-FOUND
+MECHANISM: The model has learned a locally correct transition function f(d₁,d₂,c_in) → (s,c_out) that works for any single‑column addition. Because the transition is deterministic and only depends on the three inputs, a chain of such transitions automatically propagates carries across an arbitrary number of columns. Width is irrelevant: each column operates independently after alignment. Unequal operand lengths are handled by padding missing digits with zero, which leaves f unchanged. Thus, given any long addition, the model can iteratively apply the same learned step, stitching together the local computations without any need for new parameters—effectively performing a cellular‑automaton style addition. <600 chars
+TRENDS: As width increases, exact‑match probability stays flat if the learned step is truly compositional; error‑rate grows linearly with the length of the longest carry chain because each link adds a chance of a mistaken carry‑out; offset errors appear only when padding fails, producing a spike in first‑error position exactly at the first mis‑aligned column. <600 chars
+PFREE: 68
+PTICK: 12
+PCHAIN: 58
+PDELTA: 22
+BUILD: Feed the model a 3‑digit addition where the middle column forces a carry (e.g., 499 + 2) and verify that the output matches the correct 4‑digit result (501). No training or fine‑tuning is required; success proves the local step composes across a carry chain of length 2, the minimal decisive test. <600 chars
+KILLED: NONE
+KILL: none
+FALSIFIER: observing a systematic error that appears exactly at the first column where the operand lengths become unequal (e.g., always mis‑reading the padded zero) would demonstrate that the model cannot align operands arbitrarily and thus does not freely compose. <300 chars
