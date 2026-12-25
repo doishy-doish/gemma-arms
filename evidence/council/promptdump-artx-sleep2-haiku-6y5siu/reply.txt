@@ -1,0 +1,15 @@
+MODEL: 1D NCA (S12, H64, 4,558 params), trunc-BPTT recipe
+ROTATION: Seed variance cancels across the 6-seed count, so the verdict rests on perfect-count, not any single seed's luck.
+TOY: A coin flipped six times: five heads says the coin is biased, not that one flip was lucky. Full-BPTT is the control coin.
+NEIGHBOUR: Trunc vs full interferes through seed lottery; trunc's time gain (ratio 0.75) is already priced, so B1 prices only reliability, not speed.
+SICKNESS: Upstream choice is the full-BPTT gradient path, which makes seed777 stall at loss 1.95; the scaffold story is a downstream reading of that.
+ASSUMPTION: Seed-lottery failure is caused by full BPTT rather than by the seed itself; if full also fails on most new seeds, the cause is the recipe, not the truncation.
+RANK: B1>B2>B3>B4
+PB1: 80
+PB2: 60
+PB3: 55
+PB4: 40
+BUILD: In the C tunables workflow, run trunc-BPTT (detach18, 18k iters) on seeds 31337, 55555, 424242, 2024 plus existing 12345 and 777. Run full-BPTT on the same six seeds as control. Log firstPerfect iter, wallclock, and output hash per seed. Pass if trunc is perfect on at least 5/6 and full on at most 3/6. Sample one seed on the Intel runner under tunables as a lane check.
+KILLED: Time-to-perfect bet (ratio ≤0.65) stays dead. Full-BPTT as a reliable sole recipe is conceded dead by seed777.
+KILL: Six binary outcomes give a wide interval; 5/6 can occur by chance, and the Intel lane is unsampled, so a pass may not hold cross-lane.
+FALSIFIER: Kill the truncation story if trunc is perfect on 4 or fewer of 6 seeds, or if full is perfect on 5 or more of 6 seeds (then truncation is not the recipe). Either outcome sends the work back to recipe search.
