@@ -1,0 +1,16 @@
+model=brave-default(chrome-rail)
+transport=playwright-chrome-ui-drive
+prompt_file=scratch/brave-council-promptdump-artx-patterns1-braveauto-qwf2tj.md
+prompt_bytes=2002
+reply_bytes=49
+stream_urls=https://search.brave.com/api/tap/v1/stream
+seen_urls=https://imgs.search.brave.com/pBL5KIemIY567Pz2dbab--0wFqZz4xX34kleouTAfSY/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvY2Q4NjlkZjMz/NDIwNzQwNzhhM2Vi/ZTQ1YWQzZDZiZDBm/YzZmNDM5OTY4OTdl/YzA1MmRjMTVlMzVi/Mjg3YzRhYi9jb2Rl/Zm9yY2VzLmNvbS8,https://search.brave.com/api/tap/v1/has_current_state,https://search.brave.com/api/tap/v1/new,https://search.brave.com/api/tap/v1/stream,https://search.brave.com/ask,https://search.brave.com/ask/__data.json
+model_candidates=
+picker_pre=
+picker_menu=
+picker_target=brave-default
+picker_selected=
+button_texts=Close sidebar | New conversation Ctrl + Shift + O | Settings | Open sidebar | New conversation | Rerank | Add image | Deep Research | Goggles | Create Board | Clear | Start voice input | Ask | Close
+stream_types=initial_response,search,debug_labels,reasoning_progress,text_start,text_delta,text_stop,thinking_summary,usage,followups
+stream_model_fields=
+stream_head={"type":"initial_response","service_response":{"query":{"original":"PASSBAR You are a council seat (HALT-R pattern round, subtraction data). Owner ruling: subtraction is solved enough, no more subtraction tests needed; do not assume a wall unless proven. Data: 5 seeds x 3 lines, trunc arm, W100 exact/60 (+cell): SIGN-MAG pm2: 40(.987) 16(.679) 58(1.0) 2(.554) 60(1.0); COMPLEMENT rotation: 59(.9998) 6(.970) 59(.9998) 35(.984) 60(1.0); TEMPLATES diet: 43(.945) 40(.858) 3(.530) 0(.553) 31(.856). Seeds order 12345/777/31337/424242/55555. W4 exact complement: 60/46/60/60/60. firstPerfect complement: 8000/-1/14000/5000/3000; pm2: 11000/17000/8000/17000/5000. Reply ONLY in the format at the end. === TASK === (a) FAILURE GEOMETRY: complement bad seeds fail concentrated (few wrong cells per","is_navigational":false},"web":{"type":"search","results":[{"title":"GitHub - tkoz0/problems-online-judge: solutions to online judge problems · GitHub","url":"https://github.com/tkoz0/problems-online-judge"
