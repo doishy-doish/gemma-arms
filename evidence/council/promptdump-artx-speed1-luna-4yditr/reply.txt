@@ -1,0 +1,10 @@
+MODEL: nca7t
+PRED-A: 98
+PRED-B: 94
+PRED-C: 5
+PRED-D: 68
+RANK: a>b>d>c
+BUILD: On the same build, data, seed, and strict-IEEE flags, run baseline and nca7t. Compare taped probabilities, loss, gradients, updated weights, and final checkpoint bitwise on a deterministic short run; then benchmark repeated full 18000-iteration runs under identical conditions. Accept only if every comparison is identical and the speedup exceeds run-to-run noise.
+KILLED: NONE
+KILL: Batch parallelism changes floating-point accumulation order; a deterministic tree is repeatable, but not generally bitwise identical to the predecessor’s sequential reduction.
+FALSIFIER: For TAPE-PROBS, any bitwise mismatch in probabilities or downstream outputs, or no repeatable speedup beyond timing noise, kills the candidate as a lossless beneficial improvement.
