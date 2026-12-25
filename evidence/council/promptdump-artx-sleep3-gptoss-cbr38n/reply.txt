@@ -1,0 +1,15 @@
+MODEL: DEAD  
+ROTATION: variable that must cancel is **W** (Archimedes r) and it cancels at the **separator channel boundary**.  
+TOY: start from a **sheet** (flat, uniform substrate) and map the hard case of the frozen lever onto that sheet’s edge where the separator sits.  
+NEIGHBOUR: price mingling between the **boundary‑routing diet** and the **readout redesign** interferes; the wall‑sacrifice and jump‑gate τ compete for the same routing bandwidth.  
+SICKNESS: the upstream choice is the **diet L2‑5 assumption** used for the tick sweep; downstream patches on routing sharpness are drifting because the diet was never validated.  
+ASSUMPTION: break the assumption that **routing sharpness is constant across all widths** – it likely varies with tick density.  
+RANK: B1>B4>B2>B3  
+PB1: 78  
+PB2: 55  
+PB3: 32  
+PB4: 68  
+BUILD: MECH:a **Execute B1** – test the boundary‑cell lever by forcing a separator‑channel diet emphasis, then read out the L6 exact count. If L6 ≥ 36/60 median at zero‑shot length, pass; otherwise name the binding constraint and kill.  
+KILLED: NONE  
+KILL: weakest point is the **readout/head redesign** which may still output an incorrect MSD digit.  
+FALSIFIER: if the L6 exact count stays below 30/60 after the separator‑channel diet emphasis, the branch fails and the binding constraint is proved insufficient.
