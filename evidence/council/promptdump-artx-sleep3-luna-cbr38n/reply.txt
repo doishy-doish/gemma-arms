@@ -1,0 +1,15 @@
+MODEL: MSD-boundary readout bottleneck
+ROTATION: W must cancel in separator-relative coordinate k=W−1; compare cells by distance from the separator, not absolute position.
+TOY: A marked sheet: shifting its width leaves seam-relative coordinates unchanged. Map that to multiplication strings, where the first B cell stays k=W−1.
+NEIGHBOUR: Carries and adjacent digits can interfere at the separator; boundary emphasis may sacrifice interior cells. No evidence jump-gate tau is limiting.
+SICKNESS: Likely an upstream readout/diet mismatch: routing is flat, but MSD and boundary cells fail by position.
+ASSUMPTION: Break the assumption that uniform routing sharpness means uniform positional competence.
+RANK: B1>B2>B3>B4
+PB1: 70
+PB2: 75
+PB3: 55
+PB4: 85
+BUILD: MECH:b — provisionally, from uniform routing and position-specific readout errors. Run the frozen readout/head redesign for B1; use its specified L6 exact ≥36/60 median n≥5 zero-shot-length threshold, or record the binding constraint if it cleanly kills.
+KILLED: Tick lever; current full-arm BossFightB under the 10-minute rule.
+KILL: The main weakness is that the routing-by-position scan is still pending; it could overturn MECH:b.
+FALSIFIER: If the pending scan finds boundary-routing deviation >0.15, MECH:b is falsified; do not run the readout/head redesign—B1’s shape must follow the boundary-routing verdict instead.
