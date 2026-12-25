@@ -1,0 +1,9 @@
+MODEL: COMPLEMENT-ROTATION
+PRED-A: 96
+PRED-B: 89
+PRED-C: 20
+PRED-D: 84
+BUILD: Make one fixed panel from existing complement-rotation receipts, with five seed columns in the stated order. Show W4 exact counts (60/46/60/60/60) above W100 exact-count/cell-accuracy pairs (59/.9998, 6/.970, 59/.9998, 35/.984, 60/1.0). Label exact and cell metrics separately; call out 777 as the weak seed. Use existing bins only—no retraining or additional tests.
+KILLED: NONE
+KILL: Five seeds are too few to establish stable seed rankings or a general regime change; aggregate cell accuracy also cannot establish error geometry without per-case receipts.
+FALSIFIER: Existing per-case receipts contradict the reported counts, seed mapping, or cell rates—or show complement errors are not concentrated and pm2 errors are not diffuse.
