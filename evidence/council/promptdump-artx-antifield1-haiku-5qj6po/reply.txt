@@ -1,0 +1,45 @@
+## Summary
+
+**I can't verify the HR####/sha8 receipts.** I have no access to them, so I'm treating every receipt value as your claim, not something I've checked. My answers below use general knowledge of the named fields. For (a), **my honest answer is NONE for an exact match, with a near miss in carry-chain arithmetic.**
+
+---
+
+## (a) Closest system outside the prohibited list
+
+**No outside system matches all four properties at once.** The closest structural miss is the **asynchronous ripple-carry adder**, a digital circuit that adds numbers by propagating carries one stage at a time. Its variables map partly onto your composite:
+
+- **Ignition** corresponds to the start of a carry chain, and chain length is the random quantity.
+- **Settle vs. ring** could map to a carry that resolves versus one that metastabilizes at a stage.
+- **Per-site pinning** has no clear counterpart, because stages are not pinned in the dynamical sense.
+- **Hazard compounding** works here: with a per-stage error probability p, a W-stage success is roughly (1−p)^W, which is series-system reliability.
+
+It fails because carry propagation is static, feed-forward logic. It has no recurrent rule, no ringing class, and no multi-tick dynamics, so the dichotomy and pinning do not transfer.
+
+---
+
+## (b) Which resemblance is most likely coincidence
+
+The weakest claim is **excitable pinned rotors (HR1028)**. A site stuck "ringing" for 4009 ticks can be an ordinary fixed-period cycle in a deterministic finite system. A rotor requires a spatially localized spiral with a moving tip, and that is a much stronger claim.
+
+**Cheapest discriminating check (read-only):** run cycle detection on the stored per-site time series for ringing sites. Record each site's period and whether it is a fixed point or a short cycle. If the periods are small and constant with no spatial wave structure, the rotor analogy is a label, not a mechanism.
+
+---
+
+## (c) Field-free restatement
+
+Using only receipt variables: a deterministic local rule is run from random seeds. Each seed has an ignition iteration T, which varies across seeds. After ignition, each site ends in one of two terminal classes, settled or ringing. The active fraction a(t) tracks how many sites are in the ringing class. Each site may be pinned to its class, and a per-tick hazard λ governs failure, so exact success over W ticks is about (1−λ)^W.
+
+A textbook treatment of this would need:
+
+- **An order parameter**, probably a(t) or the settled fraction, with a control parameter such as cell reliability.
+- **A tail law for T** across seeds, to test whether ignition is heavy-tailed.
+- **A survival analysis** showing whether λ is constant in time (memoryless) or drifts.
+- **A universality class** only if the exponents hold across sizes. A conservation law is not obviously present, so I would not claim one.
+
+---
+
+## (d) A falsifying prediction outside P1–P6
+
+**Prediction:** conditioned on a site having settled, its per-tick failure probability should be constant in time and independent of its neighbors. If the fault events instead show spatial correlations whose length grows with W, then the independent-hazard reading fails. That would also undermine the far-field framing, since the framing rests on compounding of independent site hazards.
+
+I don't know what "Count 739" refers to, so I have not used it.
