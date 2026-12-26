@@ -1,0 +1,4 @@
+ANOMALIES: Loss 2000→3000: 1.8957→2.1998 (+0.3041); elapsed interval 13000→14000: 82.4→89.4s, then 14000→15000: 89.4→95.8s; exact stays 0 throughout; no uniquely anomalous cell transition is identifiable from this log alone.
+RANKED: 1) stochastic training variation; 2) optimizer instability; 3) logging/timing artifact — the log alone cannot distinguish them.
+DISCRIMINATOR: UNKNOWN — no artifact file or field is identified in the packet.
+PREDICTION: A same-configuration rerun will not necessarily reproduce the loss increase at iteration 3000.
