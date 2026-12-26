@@ -1,0 +1,4 @@
+SIGNATURE: By 3000 iters: s12345 exact 0→15/30, cell .18→.8733; s161803 0→18/30, .1667→.9000; s173205 0→26/30, .16→.9733.
+LATERISE: 1) s161803: loss .0312→.1212 (+.0900, 16k–18k); 2) s12345: .0028→.0025 (−.0003); 3) s173205: .0012→.0004 (−.0008).
+EARLYWARN: Iter 1000, s161803 cell .4533 vs s173205 .56 (exact 2/30 vs 1/30); earliest cell-score lag.
+PREDICTION: If training continues unchanged, s161803’s loss at 19000 will exceed .1212.
