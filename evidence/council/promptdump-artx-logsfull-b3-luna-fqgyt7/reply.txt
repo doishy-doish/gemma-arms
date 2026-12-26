@@ -1,0 +1,4 @@
+SIGNATURE: By 3,000 iterations, loss fell 76–89% from roughly 2.31, while exact30 rose from 0 to 7–26/30.
+SLOWEST: s141421 had the weakest early progress: at 3,000 it had the highest loss (0.5489) and lowest exact30 (7/30) and cell30 (0.7133).
+EARLYWARN: At 1,000, s141421’s loss was highest (1.783) and exact30 was 0; the zero exact30 was shared with s271828.
+PREDICTION: A repeat of s141421 will reach 30/30 exact by 8,000 iterations.
