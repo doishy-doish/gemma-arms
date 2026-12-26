@@ -1,0 +1,65 @@
+The ranking below uses the receipts as given. The clangV3 sub-line is the top candidate, but it is not yet an improvement under your definition because its speed evidence is cross-window.
+
+| Rank | Item | Adoption likelihood | Gate protocol | Falsifier | Honest compute-saving estimate |
+|---|---|---|---|---|---|
+| 1 | clangV3 sub-line (ctl recipe) | High, pending pooled timing | Same-window alternating A/B against the clangV3 baseline, pooled across draws, with bins checked against 9be81de7 on every draw and both jobs | Any bin mismatch on any draw, a ratio CI that includes 1.00, or a ratio below a pre-registered floor such as 1.05x | Plausibly 1.05x to 1.4x against clangV3. The 72.6/48.4 s versus 145 to 228 s gap spans different windows, so it is not an estimate. |
+| 2 | Tick-skip pilot-reproduction gate | High, and the cheapest to close | Reproduce the owed pilot set bitwise, then take paired same-window timings | Any pilot output mismatch, or a paired CI that includes 1.00 | About 1.13x paired, roughly an 11% cut. Closing it costs about 15 minutes of compute. |
+| 3 | Eval case-parallel or vectorized lanes | Medium to high | Per-case outputs bitwise equal to serial eval, no shared accumulators, SIMD across cases rather than within a dot product | Any per-case bit difference at any thread count | Unknown until eval's share of wall time is measured. If eval is about 20% of wall, the cap is roughly 15%. |
+| 4 | PGO | Medium, not yet started | Build the profile from a fixed training trace, then run the full gate suite bitwise under both compilers with same-window pooled timing | Any bin change under either compiler, a pooled CI that includes 1.00, or a profile that goes stale after a code change | Typically 1.05x to 1.15x, plus a rebuild and profile-maintenance cost. |
+| 5 | Bitwise threaded training with fixed-order reduction (HR995 redo) | Low to medium | Bitwise identical across 1, 2, 4, and 8 threads and across repeated runs, with partitioning only over independent outputs and a fixed reduction tree | Any bit difference across thread counts, or any descriptive regression of the s12345 W6 type | About 1.2x to 1.8x wall at best. The 2.3x to 2.5x from HR995 likely relied on non-deterministic ordering, so I would not expect it to survive. |
+| 6 | lrhalf family (descriptive lane) | Low as an improvement, since it cannot be one by definition | Descriptive only: a pre-registered seed set, pooled counts against control, and no seed allowed below its control floor | Any control-seed regression beyond the pre-registered tolerance | Zero toward the compute goal. The HR1017 lrscale0.5 result already reads as seed 12345 falling from 59 to 14, if the tuple order matches the control order. |
+
+One arithmetic note: the parDr line lists AB2a-gcc at 1.55x, but .0555/.0353 is about 1.57x. The 2.21x champion figure checks out.
+
+---
+
+## Missed compute levers
+
+The largest missing lever is process-level parallelism across seeds. The others are smaller, and two of them can silently break bitwise or strict-IEEE results.
+
+| Lever | Gate | Falsifier | Bitwise or strict-IEEE status |
+|---|---|---|---|
+| Process-level parallel seeds (independent single-thread runs executed concurrently) | Each run's bins must match its solo run. Report both wall time per sweep and core-seconds per run. | Any bin change under co-scheduling, or contention so heavy that sweep wall time does not fall | Safe by construction. It is a throughput change, not a per-run latency change, so the metric must be declared up front or the result will look like a definition dodge. |
+| Shared-prefix checkpoint branching for schedule-only variants (cooldown, lr tail) | Branched runs must match from-scratch runs bitwise at every branch point | Any mismatch at the branch point | Safe if the prefix is deterministic. Savings scale with the shared prefix length. |
+| Early-kill rule for sweep runs | Validate the kill rule on past full runs | Any run that would have recovered late is killed. Seed 777 went from 6 to 60 under lrscale0.5, so a naive kill rule would have discarded it. | Does not change the bits of completed runs. It does change the sweep report. |
+| Zero-skipping in matmul (skip exact-zero operands) | Compare raw bit patterns, including sign of zero and NaN and inf propagation | Any bit difference. Skipping an addition of negative zero or a 0 times inf term can change bits. | Risky. It only passes if sign and NaN behavior are preserved. Measure activation sparsity first, since the flops-bound finding argues against expecting much. |
+| Measurement variance reduction (affinity pinning, fixed frequency governor, quiet scheduling) | A/A pooled spread on identical code must fall below a set threshold | The A/A spread stays near the observed 1.9x | Not a speedup, but it makes every other gate decidable. |
+| Build flags (-O3, LTO, -fno-math-errno) | Bitwise under both compilers | Any bin change | **Silent breaker risk.** -march=native can enable FMA, and GCC's default -ffp-contract=fast in GNU mode can fuse multiply-adds and change bits. Set -ffp-contract=off explicitly. |
+
+Reduced-precision accumulation is also a lever, but it breaks bitwise by design, so it belongs only in the descriptive lane.
+
+---
+
+## Fastest safe sequence to a further 2x sub/opt cut
+
+The sequence below is a prediction, not a result. Multiplying the middle estimates for the first four steps gives roughly 1.8x, which is short of 2x. Reaching 2x needs fixed-order threading or sweep-level parallelism to land as well.
+
+### Order of work
+
+1. Finish the clangV3 sub-line same-window pooled comparison. No new code is needed.
+2. Close the tick-skip pilot gate, which takes about 15 minutes.
+3. Measure eval's share of wall time, then build bitwise-gated case-parallel eval if the share is large enough to matter.
+4. Add PGO on clangV3 under the full gate suite.
+5. Redo threaded training with fixed-order reduction, and run process-level seed parallelism in parallel with the rest, declaring the metric as sweep wall time.
+
+### What kills my top pick
+
+The clangV3 sub-line dies if the pooled same-window ratio against the clangV3 control has a CI that includes 1.00, or if any bin mismatch appears. If the same-window ratio sits near 1.0, the apparent three-fold gap was runner variance, which the 1.9x same-code spread makes plausible.
+
+I want to check one thing with you. Is the metric per-run latency or sweep wall time? The answer changes which levers count, and it decides whether process-level parallelism is a real improvement or a relabeled one.
+
+---
+
+## Verdicts
+
+| Item | Verdict |
+|---|---|
+| clangV3 sub-line | HOLD. Bitwise is confirmed on both jobs, but it is not an improvement by definition until same-window pooled timing passes. |
+| Tick-skip | HOLD. Equivalence passes, but the pilot gate is owed. |
+| Eval case-parallel | OPEN. Needs the eval wall-time share measured first. |
+| PGO | OPEN, not started. |
+| Fixed-order threaded training | PARK until the redo passes bitwise across thread counts. |
+| lrhalf family | DESCRIPTIVE ONLY. Not an improvement, and the existing seed evidence is adverse. |
+| Process-level seed parallelism | OPEN. The highest-value missed lever, provided the metric is declared. |
+
+Count 739.
