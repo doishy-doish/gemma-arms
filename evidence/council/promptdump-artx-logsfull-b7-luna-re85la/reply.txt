@@ -1,0 +1,4 @@
+SIGNATURE: MW1 at 3k: 28–30/30 exact, 0.9867–1.000 cell; at 1k: 18–20/30 exact.  
+GATE: At 3k, ctl is 15/30 exact and 0.8733 cell—13–15 fewer exact cases and 0.1134–0.1267 lower cell than MW1.  
+DISCRIMINATOR: Eval logs: compare `exact` by length (100/1000/2000) at matched FP.  
+PREDICTION: In a fresh MW1 run, exact will be at least 28/30 by 3k iterations.
