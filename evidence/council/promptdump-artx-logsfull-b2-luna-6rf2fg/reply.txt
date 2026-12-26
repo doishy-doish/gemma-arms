@@ -1,0 +1,4 @@
+DEATH: Workflow cancellation at the 180-minute timeout; the log ends after eval W1000 and has no DONE line.
+RANKED: UNKNOWN — the loss rises at iter 10000–11000, but the log has no schedule, data, or runner diagnostics to rank causes.
+DISCRIMINATOR: Compare elapsed-time increments around iter 13000–16000 with a matched batch1-family run; a shared step supports schedule, while a step unique to this run supports runner.
+PREDICTION: If continued unchanged, the next 1,000-iteration interval would take about 210 seconds, matching the 15000–18000 intervals.
