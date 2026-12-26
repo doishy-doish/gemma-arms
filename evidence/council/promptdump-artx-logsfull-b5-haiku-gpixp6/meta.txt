@@ -1,0 +1,6 @@
+model=claude-haiku-5-5
+reasoning=low
+tools=true
+prompt_file=scratch/duck-council-promptdump-artx-logsfull-b5-haiku-gpixp6.md
+prompt_bytes=1659
+reply_bytes=2175
