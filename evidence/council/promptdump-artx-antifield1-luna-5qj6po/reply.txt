@@ -1,0 +1,23 @@
+### (a) NONE
+
+The nearest miss is **series-system reliability**: if each site has an independent exactness-loss hazard \(\lambda_i\) per unit width, then survival is
+
+\[
+S(W)=\prod_i e^{-\lambda_i W}=e^{-W\sum_i\lambda_i}.
+\]
+
+That maps width \(W\) to exposure and global exactness to system survival; a shared per-site hazard gives the observed exponential form \( \text{exact}(W)\sim \text{cell}^{W}\), with \(\lambda=-\ln(\text{cell})\). But it does not naturally explain the ignition-iteration lottery, settled/ringing split, or long-lived site pinning. It resembles the hazard-compounding part, not the composite. (HR980, HR1014, HR1015, HR1025, HR1027)
+
+### (b) Most suspect resemblance: sandpile odometer
+
+The odometer analogy is the likeliest metaphor-coincidence: site activity counts alone do not establish sandpile-style toppling or conservation. Cheapest read-only check: use recorded site-update counts and state changes to test whether a local conservation/balance relation holds, and whether those counts determine the final state. A clear failure would undercut the odometer comparison without changing the run. (HR1027, HR1028)
+
+### (c) Field-free abstraction
+
+Across recipes, the ignition iteration is lottery-like. After ignition, active fraction distinguishes settled from ringing behavior; pinning is site-specific and can persist for many ticks. Separately, exactness falls approximately as a per-width compounded hazard, \( \text{exact}(W)\sim e^{-\lambda W}\). These are the reported patterns, not evidence that one mechanism causes all of them. (HR980, HR1014, HR1015, HR1025, HR1027)
+
+A textbook chapter would first need operational definitions and evidence that these variables share a mechanism. An order parameter is needed only if a transition is being claimed and measured; a conservation law requires an observed invariant; a universality class requires robust scaling evidence across conditions or systems. The supplied receipts motivate those tests but do not establish those classifications. (HR1014, HR1015, HR1027)
+
+### (d) Discriminating prediction
+
+For the hazard-compounding framing, compare matched recipes and trajectory strata: the conditional exactness ratio for each added unit of width should be roughly constant as \(W\) grows. A systematic width-dependent ratio after that matching would falsify this constant-hazard version of the far-field framing. It would not, by itself, disprove every possible analogy. (HR1015, HR1025, HR1027)
