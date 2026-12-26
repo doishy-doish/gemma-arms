@@ -1,0 +1,7 @@
+SIGNATURE: **All three runs start at exact30=0 and cell30 between 0.13 and 0.17. By iter1000 loss is 1.65–1.78 and cell30 is 0.23–0.27, while exact30 is only 0–1. By iter2000 loss has fallen to 0.65–1.03 and cell30 is 0.54–0.73. By iter3000 cell30 is 0.71–0.97 in every run, and exact30 is 7–26.**
+
+SLOWEST: **s141421 is the latest to ignite. Its exact30 is still 0 at iter2000 (the other two runs have 5 and 7), and its loss at iter2000 is 1.03 versus 0.65–0.69. Its cell30 is also the lowest at iter2000 (0.54 versus 0.73). Its wall-clock elapsed time per 1000 iters is about 2.6, lower than the other runs' 4.4–4.5, so "slowest" refers to ignition timing, not runtime.**
+
+EARLYWARN: **iter1000 loss 1.783 for s141421, the highest of the three (versus 1.6819 and 1.6514), with exact30=0 and cell30=0.2667. Loss is the only iter1000 value that separates it, since exact30=0 also appears in s271828, which ignited early, and cell30=0.2667 is shared with s271828 too. Three runs is a small sample, so the ~1.75 threshold is not validated.**
+
+PREDICTION: **Any run with iter1000 loss ≥1.75 will show exact30=0 at iter2000 and exact30 ≥5 at iter3000. This is falsified if such a run has exact30 ≥5 at iter2000, or exact30 <5 at iter3000.**
