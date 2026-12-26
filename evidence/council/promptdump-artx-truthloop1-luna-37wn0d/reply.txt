@@ -1,0 +1,11 @@
+MODEL: complement-rotation (cancel)
+PRED-A: 75
+PRED-B: 70
+PRED-C: 5
+PRED-D: 30
+BUILD: BLOCKED: the packet gives no primitive arities, input/output types, or semantics, so exact signatures cannot be frozen honestly. Once specified: count each primitive application as one depth; enumerate breadth-first; use fixed lexical primitive/argument order; deduplicate only by canonical syntax; break ties lexically. Freeze before searching.
+KILLED: The Shot1 depth-4 success probability is identifiable from this packet.
+KILL: No exact primitive signatures or semantics are given; BFS’s search space and what counts as a passing program are therefore undefined.
+FALSIFIER: Under frozen signatures and accounting, an independent exact rerun finds any nonzero error cells on W10000 for causal-add truncation; that would overturn the stated perfect-receipt claim.
+739. COUNT739
+PASSBAR
