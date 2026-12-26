@@ -1,0 +1,5 @@
+TESTS: 1. Finish dispatched x0.1 runs (trigger: results land; predict seed-dependent weak/pass window; falsified if both seeds match neither trend nor show measurable separation).|2. Run fresh η×6 on sterile D2 (trigger: queue clears; predict joint slowing can move sterile starts toward ignition; falsified if both remain sterile under the same readout/budget).|3. Build init-Hessian instrumentation (trigger: D2 remains mixed; predict joint-mode curvature distinguishes outcomes better than per-matrix curvature; falsified if it adds no predictive separation).
+ETAH: Candidate: ignition occurs within a seed-specific window of joint mobility, not at a universal dose; strongest counter-observation: x0.3 ignites 3/5 seeds but fails 2/5, and no measured joint-dose statistic yet explains that split.
+SUBSTRATE: After the queue, test the tree’s 14-hop carry exactness on an untrained input with an untrained rule; any carry error cheaply falsifies its exactness promise.
+FALSIFIER: A seed-blind joint-mobility window that predicts the observed pass/fail outcomes no better than scalar dose would reject the revised η-law.
+739. COUNT739
