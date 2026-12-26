@@ -1,0 +1,7 @@
+SIGNATURE: **UNKNOWN vs ctl**, because the packet has no ctl rows. Within the three muonw1 runs, exact30 reached 30 at iter 3000 (s314159, FP=3000), iter 3000 (s271828, FP=3000), and iter 5000 (s161803, FP=5000), then stayed at 27–30. Cell30 was at least 0.9867 at every logged iter from 1000 on. Loss fell from 2.31–2.32 at iter 1 to 0.0002–0.0003 at iter 18000. Eval exact at W100 / W1000 / W2000 was 0.8833 / 0.45 / 0.3 (s314159), 0.9667 / 0.7 / 0.45 (s271828), and 0.9167 / 0.45 / 0.4 (s161803).
+
+W2000TAX: **NONE-in-rows**. The packet has no ctl values to compare against, and no logged quantity is defined as a predictor of W2000 exact. The three W2000 exacts (0.3, 0.45, 0.4) vary with seed and FP, but FP is confounded with run (3000 vs 5000), and n=3 cannot separate a predictor. c999err (38, 7, 19) is not defined in the packet, so its meaning is **UNKNOWN**.
+
+DIVERGE: **UNKNOWN** vs ctl, because no ctl iterations are present. Within runs, the first iter at exact30=30 is 3000, 3000, and 5000 for the three seeds, but these are not divergence points without a ctl reference.
+
+PREDICTION: If the W2000 tax is real and not an FP artifact, a matched ctl run with seed s314159 at FP=3000 will show W2000 exact at or above 0.45, while the muonw1 run stays at 0.30.
