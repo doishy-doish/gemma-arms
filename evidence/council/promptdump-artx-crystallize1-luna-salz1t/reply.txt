@@ -1,0 +1,4 @@
+MODEL: NONE
+ATTACK: No single system is supported by these observations as matching all four regimes; “quench” is a metaphor, not a mechanism. Cheapest log-only discriminator: compare per-tick hidden-state novelty with readout margins and exactness. A mismatch between frozen dynamics and decodability would challenge a one-process quench account.
+RESTATED: Step size is associated with a nonmonotone shift among stalled, diffuse, partially coded, and robust recurrent computations. No textbook chapter predicts this; the needed chapter would be “Learning-Induced Bifurcations and Code Formation in Recurrent State Machines.”
+FALSIFIER: For the proposed dynamics/readout decoupling, a linear probe trained on saved sterile x1 hidden states should decode held-out examples above chance; chance-level performance would falsify that hypothesis.
