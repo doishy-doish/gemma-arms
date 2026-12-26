@@ -1,0 +1,4 @@
+SIGNATURE: Eval exact stays high at W100 (0.8833–0.9667) but falls at W2000 (0.30–0.45); ctl comparison is not quantified in these rows.
+W2000TAX: c999err ranks inversely with W2000 exact in these 3 runs: 7→0.45, 19→0.40, 38→0.30.
+DIVERGE: UNKNOWN — no ctl iteration values are shown.
+PREDICTION: A next run with this setup will have W2000 exact below 0.50.
