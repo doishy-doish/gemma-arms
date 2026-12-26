@@ -1,0 +1,4 @@
+MODEL: NONE
+ATTACK: The summaries do not identify a mechanism; the chair’s overshoot story is not established by weight growth alone. Cheapest discriminator: compare exact-match rates across existing bins grouped by neighbor-state share—concentration of failures in high-share bins favors S-dilution; broadly similar failure across bins is more consistent with a global training instability.
+RESTATED: At the larger width, the recurrent calculator fails to start learning even though its internal connections grow; its output connections barely change, and loss can worsen after an early dip. The missing textbook chapter would be “Width-Dependent Learning Failures in Recurrent Arithmetic Systems.”
+FALSIFIER: At S32/H384, lower the neighbor-state share from 83% to 64% while holding total input scale fixed; if ignition does not improve, that weakens the S-dilution explanation.
