@@ -1,0 +1,9 @@
+MODEL: Claude Haiku 5.5
+PRED-A: 35
+PRED-B: 40
+PRED-C: 10
+PRED-D: 45
+BUILD: Freeze before search. Primitives: pad_left_zero(s: str, n: int) -> str, the only signature I can name from the data, which states that its signatures are unstated. Ignite, Assemble, Hold, and Readout need frozen signatures of their own. Depth: input leaves are depth 0, and each primitive application adds 1 to the depth of its deepest argument. Enumerate by (depth, program size, primitive index in the frozen list). Ties break by lowest index. Log every candidate and its bar results. Do not re-rank after seeing scores. Publish a hash of the signature file before the first run.
+KILLED: Unary pad_left_zero solving length generalization within depth 4. The stated bound is at least 5 ops, which exceeds depth 4.
+KILL: I cannot access HR1005, the registry, or the 82 docs, so I can't verify the amendments, cycle results, or the ROTATION variable. Your ROTATION variable isn't named in the data, so I can't name it. The probabilities are unanchored guesses from the text you gave.
+FALSIFIER: E-R6 dies if complement rotation W1000 fails on a fresh seed set, using a fixed compute budget that includes the 2 non-converged seeds, with pass rate below 20/20 on converged seeds or below 3/5 overall. Shot1 dies if a pre-registered depth-4 search with the frozen signatures yields a pass on W100 60/60 and W1000 20/20 that vanishes on an unseen seed set.
