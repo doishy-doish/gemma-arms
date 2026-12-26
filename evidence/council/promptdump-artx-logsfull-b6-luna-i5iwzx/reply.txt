@@ -1,0 +1,4 @@
+SIGNATURE: Ignition: exact30 first reached at 3k, 3k, and 5k iterations; W100 eval exacts 0.8833–0.9667, while cell scores are 0.9977–0.9997. CTL comparison: UNKNOWN from these rows.
+W2000TAX: NONE-in-rows; W2000 exacts are 0.30, 0.45, 0.40, with cell scores 0.9989, 0.9996, 0.9994.
+DIVERGE: UNKNOWN; no ctl iteration values are provided.
+PREDICTION: In another fresh run, W2000 exact will be below W1000 exact while W2000 cell score exceeds 0.9988.
