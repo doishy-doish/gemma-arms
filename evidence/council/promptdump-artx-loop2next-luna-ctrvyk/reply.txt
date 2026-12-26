@@ -1,0 +1,6 @@
+TESTS: 1. D1 w1/w2 split: trigger—gp2 gate verdicts arrive; predict a within-seed split if weighting matters; falsifier—valid runs show no split|2. F1 remainder: trigger—six pending cheap runs complete; predict the current high/low spread persists, favoring seed-conditional behavior; falsifier—remaining seeds erase the spread and give consistent outcomes|3. Read-only codebook probe on saved bins: trigger—immediately, without new training; predict a detectable codebook structure if it explains the apparent eta*H pattern; falsifier—no structure or no relation to outcomes
+ETAH: Revise eta*H from a sufficient law to a conditional correlate: seed-specific trainability/geometry is the leading missing variable; next, dose-dependent optimization regime; then input alignment. The seven arms reject eta*H sufficiency, not its within-seed utility.
+SUBSTRATE: FINISH-QUEUE-FIRST — resolve the already queued, low-cost discriminators before a substrate pivot; cheapest falsifier is the queued verdicts showing no reproducible seed-conditional effect.
+FALSIFIER: A replicated, cross-seed eta*H-only prediction that correctly separates sterile from successful runs would overturn this revision.
+739. COUNT739
+PASSBAR
