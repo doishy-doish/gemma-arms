@@ -1,0 +1,7 @@
+SIGNATURE: **FP=3000 reaches exact30 ≥28 at iter 2000 (29/30, loss 0.0822, cell 0.9933, elapsed 6.9 s). FP=6000 also reaches it at iter 2000 (28/30, loss 0.0309, cell 0.9867, elapsed 13.5 s), so ignition is matched per iteration and the width cost is about 2x wall-clock (≈3.4 vs ≈6.8 s per 1000 iters).**
+
+GATE: **Yes. Ctl s12345 (FP=8000) shows no ignition by iter 1000 (exact 0, cell 0.36, loss 1.6594). At iter 3000 it is at exact 15/30 and cell 0.8733, versus mw1 FP=3000 at 30/30 and cell 1.0. FP is also confounded (8000 vs ≤6000).**
+
+DISCRIMINATOR: Artifact: the RUN block for each fresh run. Field: `elapsed` and `exact30` at iter 2000 (mw1 FP=3000: 6.9 s, 29; mw1 FP=6000: 13.5 s, 28).
+
+PREDICTION: A new fresh-mw1 run at FP=3000 with a different seed will show exact30 ≥28 at iter 2000 with elapsed ≤7.5 s; if its exact30 at iter 2000 is below 25, the speed-only explanation fails.
