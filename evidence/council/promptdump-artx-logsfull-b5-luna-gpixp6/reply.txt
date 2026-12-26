@@ -1,0 +1,4 @@
+DECIDERS: muP-overshoot vs readout-starvation: UNKNOWN; muP-overshoot vs input-dilution: UNKNOWN; readout-starvation vs input-dilution: UNKNOWN
+MISSING: Per-layer update-to-initial-weight ratios and gradient/update norms; activation and gradient statistics by layer; input-scale/normalization logs.
+RANKED: UNKNOWN — this table cannot identify or rank the mechanisms.
+PREDICTION: On a rerun, if readout starvation explains the dead big runs, their readout-layer gradient/update norms will be lower than those of the fresh controls.
