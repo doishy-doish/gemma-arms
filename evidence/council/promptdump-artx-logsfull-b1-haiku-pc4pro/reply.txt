@@ -1,0 +1,7 @@
+ANOMALIES: Loss jumps from 1.8957 at iter 2000 to 2.1998 at iter 3000 (+0.304), the main regression, and never returns below 2.09 after that; cell rises from 0.107 (iter 1) to 0.220 (iter 2000), then falls to 0.200 at iter 3000; elapsed time per 1000 iters rises from about 80-86s (iters 1000-13000) to about 89s at iter 14000 and about 94-96s from iter 14000 to 18000; exact stays 0 at every logged iter, so it has no transition; firstPerfectIter is -1.
+
+RANKED: 1) Adam at lr 0.003 overshooting after the iter-2000 minimum, since the loss jumps while cell drops; 2) the model settling into a plateau around loss 2.1-2.25 after iter 3000, since later losses never recover; 3) batch-to-batch variance from batch24 sampling, since the log shows only single-iter snapshots and cannot separate it from the other two.
+
+DISCRIMINATOR: UNKNOWN (the packet names no artifact files or fields beyond the log itself).
+
+PREDICTION: Every logged loss from iter 3000 onward stays at or above 2.0 (the packet's minimum is 2.0990 at iter 8000), so any logged loss below 2.0 at iter 3000 or later would falsify the claim that the regression persists.
