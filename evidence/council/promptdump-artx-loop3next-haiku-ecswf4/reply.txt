@@ -1,0 +1,10 @@
+TESTS: 1.Dose-grid completion (x0.1 on {161803,12345}): predict both seeds show a weak pass at x0.1 and fail at x0.3, matching the seed-shifted window. Trigger: the dispatched run finishes. Falsifier: either seed ignites at x0.1, or a seed fails at x0.1 where s271828 passed.|2.Fresh eta*6 sterile prediction (D2) on joint x0.3: predict eta*6 pushes s271828 and s161803 into a sterile pass and leaves s314159 igniting or sterile by the same ordering. Trigger: after the dose-grid returns. Falsifier: eta*6 gives the same outcome as eta*1 on all five seeds.|3.Hessian-at-init instrumentation build: predict top curvature at init ranks the two failing seeds above the three passing seeds, so curvature orders the dose windows. Trigger: after lp-a4full (18000it s314159) frees compute. Falsifier: no separation between failing and passing seeds, or rank correlation near zero across the five seeds.
+
+ETAH: Ignition requires the joint product of the two matrix doses to fall below a seed-specific curvature threshold, so the sterile window is set by joint slowing of both matrices rather than either alone.
+
+SUBSTRATE: Pointer-tape la!=lb alignment with transport zeroed is the cheaper discriminator, because it needs no training run, unlike the 14-hop tree carry exactness test. Falsifier: if la!=lb alignment still returns correct outputs with transport zeroed, the tape promise is falsified.
+
+FALSIFIER: The strongest counter-observation is that D1 splits are both sterile (1.96 and 1.89) while joint x0.3 ignites s314159, so no per-matrix scalar law can explain the result. A second counter is that the 2000it gate cannot separate slow learning from dead learning (x0.1 s314159 was mush at 2000 but reached W100cell .992 by 6000), so any window read at 2000it is budget-limited.
+
+739. COUNT739
+PASSBAR
