@@ -1,0 +1,37 @@
+## Verdict
+
+**The current table cannot discriminate a dose window from a one-sided dose cutoff.** For seed 12345, every sterile point (x4 to x6) sits above every ignition point (x1, x3). Any window needs a sterile point below x1, and none has been run.
+
+## Dose table
+
+| Run | Seed | Dose | FP | Outcome |
+|---|---|---|---|---|
+| s12345 | 12345 | x1 | 8000 | Ignite |
+| s12345 | 12345 | x3 | 9000 | Ignite |
+| s12345 | 12345 | x6 | -1 | Sterile |
+| s161803 | 161803 | x1, x3, x6 | -1 | Dud at all doses |
+| d2-12345x45 | 12345 (d2 config) | x4/x5 (inferred from tag) | -1 | Sterile; exact 0.667 at eval dose 4 |
+
+Checks on the bracket run: exact equals (uniform + high + chain) / 60 at every eval dose up to 100 (for example, key 4: 36+2+2 = 40/60 = 0.667). The 36/56 figure alone does not give 0.667, so the "exact" metric pools three counts. Keys 1000 and 2000 use a denominator of 20, not 60, so they are not directly comparable.
+
+## Strongest counter-reading
+
+**Monotone, seed-specific cutoff.** Ignition occurs when dose is below a seed-dependent threshold: c(12345) lies between x3 and x4, and c(161803) lies below x1. This fits every row. It needs no lower edge, so the "window" adds an untested parameter.
+
+Two other readings also fit the numbers:
+
+- **Measurement artifact.** "Sterile" (FP = -1) is a binary cutoff on a continuous metric. The d2 run reached W4exact30 = 13 by iteration 5000, so it learned something. FP = -1 may only mean it never met the perfect criterion within the run. The log is truncated at iteration 6000, so the final value is unknown. Cell accuracy stays between 0.86 and 0.92 at every eval dose, which shows no collapse.
+- **Bad dose for the lane.** Exact accuracy falls monotonically from 0.667 at eval dose 4 to 0 at eval dose 1000. This is consistent with the model being tuned to its training dose. It says nothing about the ignition pattern across the original doses.
+
+**Seed × dose interaction is not isolated.** Seed 161803 has only dud points, so its failure cannot be separated from a seed-level effect at every dose.
+
+## Cheapest discriminating test
+
+Run seed 12345 with the s12345 config (not the d2 config) at **x0.5**, 12000 iterations. The bracket run took 48.6 seconds, so this costs about one minute.
+
+**Pinned prediction:** the x0.5 run will show **FP ≠ -1 (ignition)**.
+
+- If it ignites, the cutoff reading is supported and the window needs its lower edge below x0.5.
+- If it is sterile (FP = -1), a window with a lower edge between x0.5 and x1 is supported.
+
+A sterile result does not rule out a cutoff that also has a sterile region for other reasons, and an ignition result does not rule out a window with an edge below x0.5.
