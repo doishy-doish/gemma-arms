@@ -1,0 +1,20 @@
+## Verdict: the window reading is not yet discriminated
+
+**The strongest counter-reading is a seed-specific basin: s161803 never enters the igniting basin at any dose in this lane, and s12345 is the only seed that ignites.** It fits every number: s161803 is FP-1 at x1, flat at x3, and FP-1 at x6, while s12345 ignites at x1 and x3. The window hypothesis is not contradicted by these results, because s161803 gives no dose-dependent signal to contradict it. Its three dud results are dose-invariant, so they carry no information about an eta*H window.
+
+**The x6 result itself does not separate the readings.** The window reading predicts that x6 is sterile (overshoot), but the only seed that could show a window is s12345, and its x6 result is not in the data. The s161803 x6 run is uninformative about the window because that seed is sterile at every dose.
+
+**Secondary issues that weaken the x6 evidence:**
+- The "exact 0" claims rest on tiny denominators (0/2, 0/0, 0/1, 0/3 in several cells), so they are not strong evidence of sterility.
+- The eval cell error falls from 0.19 to 0.099 as the eval prefix grows, which looks like a change in sample composition rather than learning.
+- The log shows loss flat-to-high (about 1.9 to 2.3) with no divergence through iter 5000, so there is no sign of the overshoot instability the window reading would usually predict. The log is truncated, so this is not conclusive.
+- Lane confound alone does not fit: both seeds share the S12/H64 lane, so a lane-level failure would predict s12345 also fails, and it ignites.
+
+## Cheapest discriminating test (about 50 seconds)
+
+Run **s12345 at x6** on the same S12/H64 Adam lane, 12000 iterations, and read FP and W1000 exact.
+
+- **Seed-basin reading predicts:** ignition at x6 with FP in the 8000 to 9000 range and W1000 exact at or above 0.8, matching x1 and x3.
+- **Window reading predicts:** FP-1 with flat loss, so x6 overshoots and the seed fails at that dose.
+
+If s12345 ignites at x6, the window reading loses its only remaining support in this dataset. If it fails, the window is supported at x6 for the igniting seed, and the seed-basin reading is weakened, though a single failed run should be replicated with another seed before the window is accepted.
