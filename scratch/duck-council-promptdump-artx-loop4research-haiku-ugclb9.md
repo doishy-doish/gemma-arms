@@ -1,0 +1,14 @@
+PASSBAR: attack closeness first. Name the strongest counter-reading that fits ALL numbers below. Honest NONE / cannot-transfer is valid and valuable. Propose exactly ONE cheapest next discriminating test (compute seconds) and its pinned prediction. Do not praise, do not soften.
+
+Deep-research digest (sidecar search + body fetch, Dec 2026) for a tiny float NCA subtraction project (57,578 params, S32/H384, tick=local MLP update, eval W1000 = 4010 sequential ticks):
+
+1. HARD RESETS COMPOSE (arXiv:2612.11799, FULL body): exact time-parallel recurrent training via piecewise-affine segment-map scans. Exact forward up to 5.6x vs tuned serial; paired median 6.17x zero-repair end-to-end (dedicated host), 1.66x shared. Conditions: forgetting resets -> linear maps compose; order-preserving non-expanding -> quadratic maps; sufficient conditions each necessary by counterexample.
+2. PARALLEL NEWTON GUIDE (arXiv:2603.16850, abstract SLICE): recast dynamics as nonlinear equations, solve with Newton + parallel associative scan. Precise condition rooted in dynamical stability: sign of largest Lyapunov exponent characterizes when parallelization provably accelerates and when it cannot.
+3. FAST AND SLOW THINKING IN AI (arXiv:2612.06928, body fetched, claims slice-extracted): adaptive-compute MoE, 19 architectures, 50 full training runs, exact FLOPs accounting; skip easy tokens, spend on hard ones.
+4. ADAPONDERLM (arXiv:2603.01914, abstract SLICE): learned token-wise early-exit in pretraining (ACT lineage); inference compute cut at about 10% (abstract truncated).
+5. PRICE OF CHOICE IN SELECTIVE PREDICTION (arXiv:2610.29067, FULL body): refuting an existential risk-coverage claim over a menu of K rules has sample cost growing with menu size (testing-estimation gap); exact intersection-union test avoids multiplicity correction.
+
+Our transferred claims to attack: (a) tick-parallel scan could cut our 4010-tick critical path if tick map composes cheaply — our tick map is a smooth tanh MLP, NOT piecewise-affine, unless crystallized to a snapped discrete rule; (b) largest-Lyapunov sign decides admissibility: our post-settle basin is contractive, transient is not; (c) adaptive halt (per-case settle tick) is demand-side saving bounded by O(W) settle; (d) prescreen threshold audits face Price-of-Choice menu costs (threshold mined from a menu).
+
+739. COUNT739
+PASSBAR: attack closeness first. Name the strongest counter-reading that fits ALL numbers below. Honest NONE / cannot-transfer is valid and valuable. Propose exactly ONE cheapest next discriminating test (compute seconds) and its pinned prediction. Do not praise, do not soften.
