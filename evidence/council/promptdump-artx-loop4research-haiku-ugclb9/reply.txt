@@ -1,0 +1,26 @@
+## Verdict: (a) cannot transfer; (b) is untested; (c) and (d) survive only as bounded claims
+
+**The strongest counter-reading is that the 5.6x and 6.17x speedups belong to a different map class, so they say nothing about our model.** The paper's exact scan needs piecewise-affine segment maps, and the composition conditions (forgetting resets give linear maps, order-preserving non-expanding gives quadratic maps) are what make composition closed-form. Our tick map is a smooth tanh MLP. Composing it exactly requires either a crystallized snapped rule (which changes the model) or a numerical approximation (which is no longer an exact scan). The digest's own counterexample requirement says the sufficient conditions are necessary, which means outside that class the guarantee does not hold.
+
+The arithmetic also works against (a). If the composed object is the H=384 linear map, each composition costs about 384³ ≈ 5.7×10⁷ MACs, versus about 1.5×10⁵ MACs for one sequential tick. A Blelloch-style scan over 4010 ticks does roughly 8,000 compositions, so about 4.6×10¹¹ MACs against about 6×10⁸ sequential. That is roughly 10³ more arithmetic. A parallel host would need to win by more than that factor to break even. If the composed object is the S=32 state, the cost is smaller, but there is no closed-form 32-dimensional map for a nonlinear tick, so the scan has nothing to compose. Either way, the 4010-tick critical path does not shorten for free.
+
+### Claim-by-claim
+
+| Claim | Verdict | Reason |
+|---|---|---|
+| (a) Tick scan cuts the 4010-tick path | **Cannot transfer** for the current smooth model | Map class mismatch; dense-map composition inflates work by roughly 10³. Only viable after crystallization, which is a different model. |
+| (b) Lyapunov sign decides admissibility | **Untested; partly plausible** | The abstract ties parallel acceleration to stability, but the digest has only the abstract (SLICE). Post-settle contraction does not show the transient is non-contractive, and a fixed point could be solved directly without any scan. |
+| (c) Adaptive halt saves compute | **Survives, bounded** | Savings equal the sum of (4010 − settle tick). Settle near tick 1000 caps saving near 75% per case, and only if the batch is not synchronized. |
+| (d) Prescreen threshold pays menu cost | **Survives conceptually** | Price-of-Choice cost grows with menu size K. A prespecified single threshold has no menu, so the cost only applies if the threshold was mined. K is not in the digest. |
+
+### Evidence quality
+
+Only 2 of the 5 sources were read in full (2612.11799 and 2610.29067). The 2603.16850 and 2603.01914 claims rest on abstracts, and the 2612.06928 claims are slice-extracted. The 19-architecture and 50-run figures should not be used as support until the body is read.
+
+## One discriminating test (seconds of compute)
+
+Measure the trained tick map's Jacobian along the actual W1000 trajectory. Compute the per-tick spectral radius ρ_t and a 50-tick finite-time Lyapunov exponent over the transient (ticks 0 to settle) and the post-settle basin (settle to 4010).
+
+**Pinned prediction:** post-settle, ρ_t < 1 on at least 95% of ticks and every 50-tick exponent is negative. In the transient, at least some windows have a positive exponent.
+
+**Falsifier:** if post-settle exponents are positive in a sustained block, claim (b) is refuted for this model. If the transient is also uniformly contractive, claim (b) has no discriminating power here and the sign criterion is idle for us.
