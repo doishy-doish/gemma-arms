@@ -1,0 +1,5 @@
+**Strongest counter-reading:** The firing run proves only that the rule triggers; it does not prove the trigger predicts failure. The cutoff was mined on N1, and the evidence is one seed in one lane. More pointedly, the inert twin’s cell30 rises from **0.160 at iter 1000 to 0.220 at iter 2000**—so the stop point can be a lagging snapshot, and the firing run censors whether it would recover. Its poor evaluation scores show this run performs poorly, not that the prescreen reliably identifies poor runs.
+
+**One cheapest discriminating test:** Freeze the **0.22** cutoff and run one fresh seed in the same lane in shadow mode: record whether it would stop at 1000, but continue to 2000 and evaluate as before. Estimated compute: **about 226 training seconds**, based on the observed 225.7-second run, plus evaluation overhead.
+
+**Pinned prediction under the counter-reading:** It triggers at 1000, then reaches **cell30 ≥ 0.22** by 2000. That would support the “lagging snapshot” objection; it still would not establish general validity either way.
