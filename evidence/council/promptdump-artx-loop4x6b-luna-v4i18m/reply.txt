@@ -1,0 +1,3 @@
+**Strongest counter-reading:** a seed×dose interaction. It fits the earlier s12345 ignitions at x1/x3 and both x6 failures: s12345 is not reliably ignition-prone across doses, and two x6 seeds cannot rule out a seed-specific basin. The x6 results favor overshoot, but do not isolate it from seed variation.
+
+**One next test:** run one fresh seed at x6 on the same lane. Cost: about **57 seconds** of training, using the reported 56.8-second run as the estimate. **Pinned prediction:** window-overshoot predicts FP = −1 and W1000 exact = 0; the seed-basin counter-reading predicts ignition (FP ≠ −1). A sterile result would weigh against that counter-reading, but one result cannot exclude a rare basin.
