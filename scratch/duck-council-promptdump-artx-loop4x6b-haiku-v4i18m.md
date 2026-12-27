@@ -1,0 +1,8 @@
+PASSBAR: attack closeness first. Name the strongest counter-reading that fits ALL numbers below. Honest NONE / cannot-discriminate is valid and valuable. Propose exactly ONE cheapest next discriminating test (compute seconds) and its pinned prediction. Do not praise, do not soften.
+
+D2x6 pair completion window-vs-seedbasin
+
+D2x6 pair now complete (12k it fresh lane): s161803x6 FP=-1 dud (loss flat 1.9-2.3). s12345x6 RESULT: {"tag":"d2-12345x6","trainSec":56.8,"FP":-1,"eval":{"4":{"exact":0.25,"cell":0.77,"uniformExact":"13/56","highExact":"0/2","chainExact":"2/2"},"6":{"exact":0.1333,"cell":0.7452,"uniformExact":"7/58","highExact":"0/0","chainExact":"1/2"},"7":{"exact":0.1167,"cell":0.7458,"uniformExact":"6/57","highExact":"1/3","chainExact":"0/0"},"16":{"exact":0.0167,"cell":0.7216,"uniformExact":"0/58","highExact":"0/1","chainExact":"1/1"},"100":{"exact":0.05,"cell":0.7211,"uniformExact":"0/53","highExact":"0/2","chainExact":"3/5"},"1000":{"exact":0,"cell":0.6927,"uniformExact":"0/19","highExact":"0/1","chainExact":"0/0"},"2000":{"exact":0.05,"cell":0.7103,"uniformExact":"0/18","highExact":"0/1","chainExact": Prior council pins (loop4x6 both seats): seed-basin reading predicts s12345 ignites at x6 (FP!=-1); window-overshoot predicts sterile (FP=-1, W1000 exact 0). History x1 s12345 FP8000, x3 FP9000 ignited. Attack the survivor reading: strongest remaining confound + cheapest next discriminator (dose bracket 4.5 or 9, or fresh seed at x6)?
+
+739. COUNT739
+PASSBAR: attack closeness first. Name the strongest counter-reading that fits ALL numbers below. Honest NONE / cannot-discriminate is valid and valuable. Propose exactly ONE cheapest next discriminating test (compute seconds) and its pinned prediction. Do not praise, do not soften.
