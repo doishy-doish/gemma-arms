@@ -1,0 +1,16 @@
+**Closeness fails. The FIRE pin for rm-s4lane314x10 rests on one number that is 0.0067 below the threshold, and that number is on a different scale from the one the threshold was calibrated on.**
+
+The strongest counter-reading fits every number given: the 314x10 FIRE is a scale artifact. The 0.22 threshold is on log-cell30, and the council's own gap (0.22 vs 0.1833) puts the eval-scale trigger near 0.1833. Read on that scale, 314x10's eval-cell values are 0.2133 at key "4", then 0.1405, 0.1604, 0.1255, and 0.0904 at keys 6, 7, 16, and 100. Only key "4" changes the verdict: 0.2133 is above 0.1833, so it would not fire there. The other four fire on either scale. The 271x01 NO-FIRE holds on both scales, since its eval-cell values run from 0.3967 to 0.5833. The only asymmetry in the data is that one key-"4" reading.
+
+Two further problems weaken the threshold itself:
+
+- **Lagging snapshot:** The inert twin went from .160 at 1000 steps to .220 at 2000. A reading at 1000 can understate a run's later state by about 0.06, which is far larger than the 0.0067 margin.
+- **Unmapped keys:** The eval keys (4, 6, 7, 16, 100) are not labeled as steps, so I cannot say which one is the 1000-step value. Both records are also truncated, so the chain and FP fields are unreadable.
+
+**Cannot discriminate yet, and a second reading fits too.** Without the threshold, "fires" could mean low cell with zero exact matches, a near-miss regime. 314x10 has low cell and 0/56 exact. 271x01 has high cell and some exact hits (3/56 at key 4). That reading also fits every number and does not depend on the 0.22 cutoff. The threshold was mined in-sample on these same two runs, so two points cannot separate the readings.
+
+**Cheapest next test (evaluation only, no training, seconds):** Map the eval keys to steps from the existing run logs, then rescore the saved 1000-step checkpoints of rm-s4lane314x10 and rm-s4lane271x01 under the eval-cell metric.
+
+**Pinned prediction:** The eval-scale cell30@1000 for rm-s4lane314x10 is at or above 0.1833, so it does not fire under the calibrated scale. If it reads below 0.1833, the scale counter-reading is dead and the FIRE pin stands on the threshold.
+
+A shadow-mode build spec produces no evidence, and a threshold robustness sweep reuses the same two in-sample runs, so it cannot separate the two readings.
