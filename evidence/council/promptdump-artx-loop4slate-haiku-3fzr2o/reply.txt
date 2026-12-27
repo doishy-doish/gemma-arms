@@ -1,0 +1,23 @@
+## Verdict by item
+
+| Item | Verdict | Why |
+|---|---|---|
+| 1. Float prefix-tree | **Survivor, but unproven.** Closest and strongest claim. | Exact 1.0 at W100, W1000, and W10000 on four seeds is the only result that exceeds the trained range. The evidence is weak at n=5, and the depth comparison is architectural. |
+| 2. DiffLogic twin | **Dead end dressed as progress.** | The 0/4096 associativity result is real, but it is the wrong bottleneck. Snapped end-to-end is 89% wrong on exhaustive W≤3, and pad-identity fails 14/16. The soft 0.85–0.90 exactness is not evidence for the snapped system. |
+| 3. Pointer-tape VM | **Expressivity result, not a learning result.** | The hand-written ripple proves the ISA can express the algorithm. Evolution plateauing at 0/16 is an unresolved learnability failure. It is neither dead nor progress toward the goal. |
+
+## Strongest counter-reading for item 1
+
+The float tree may have learned a **bounded-lookahead carry/borrow approximation**. It handles chains up to some fixed length k and fails beyond that. Random digit strings almost never produce long borrow chains. For random inputs, the chance of a chain longer than k falls off roughly as 10^-k, so the model scores 1.0 at any width and at small n.
+
+This fits every number. It explains why all exact results come from random inputs at small n. The same logic applies to the hand-written VM's "300 random unaligned" result, and to the NCA's W2000 n10 result. The 21-vs-4010 depth figure, and the 2093s NCA eval time, are not evidence of this either way. Depth is set by the architecture, and no tree wall-clock time is reported.
+
+The n=5 flag matters too. With a 2% per-case error rate, 5/5 correct happens about 90% of the time, so W10000 n=5 cannot separate a real scan from the shortcut.
+
+## The one test
+
+Evaluate the already-trained float tree at W=1000 on inputs with forced borrow chains of length L, for L in {1, 2, 4, 8, 16, 32, 64, 128, 256, 512}, with 20 cases per L, using the same seeds.
+
+**Pinned prediction:** exact 1.0 for L≤8, and accuracy at or below 0.5 for every L≥32. If the tree stays at 1.0 through L=512, the bounded-lookahead reading is dead and item 1 survives as a genuine prefix scan. If it fails already at L=4, the depth claim is weaker than stated.
+
+This runs in seconds: 200 forward passes on a model already trained.
