@@ -1,0 +1,36 @@
+## Strongest counter-reading
+
+The W1000/W2000 passes show that the readout produces the correct discrete answer on the sampled pre-aligned, zero-multiplication cases. They do not show a settled, width-general computation. Every settle check returned `settleTick -1` at tol 1e-9 with cap 600 (W1000 cases 0–3, W2000 cases 0–1), so none of the six settle checks reached tolerance. The counter-reading is that exactness is read from an unsettled transient, and the eval harness never tests convergence. It fits every number: exact 1.0 on all sampled cases, settle failure on all six, and chain 0/0 and 1/1 are too small to bear on it.
+
+A second reading also fits all the numbers: a local copy or identity rule that holds on aligned strips at any width. The data cannot separate that from a width-general algorithm, because every tested input is pre-aligned and the multiplication channels are zero.
+
+## Numbers against readings
+
+| Measurement | W1000 | W2000 | Supports | Does not support |
+|---|---|---|---|---|
+| Exact / cell | 1.0 / 1.0 | 1.0 / 1.0 | Correct decoded readout on sampled cases | Convergence, unaligned inputs |
+| Uniform | 19/19 | 8/8 | Exact match on this generator | Any claim beyond this generator's distribution |
+| High | 1/1 | 1/1 | Nothing reliable (n=1) | Any high-regime claim |
+| Chain | 0/0 | 1/1 | Nothing at W1000 (no cases) | Chain behavior generally (n=1 at W2000) |
+| Settle (tol 1e-9, cap 600) | −1 ×4 | −1 ×2 | Nothing; all failed | Settled fixed point |
+
+## What W1000/W2000 success does not show
+
+- **Convergence.** All six settle checks failed, so the eval does not show a settled state.
+- **Unaligned inputs.** Nothing tests arbitrary `la × lb` or shifted operands.
+- **Nonzero multiplication channels.** Zero-receipt is the only regime exercised, so the multiplication-channel goal is untested.
+- **Statistical power.** The sample sizes are 19 and 8 uniform cases, with n=1 for high and chain at W2000.
+- **Seed and checkpoint robustness.** It is one seed (s314159), one bin (0b8aba6d), and one checkpoint.
+- **Label fit.** The name is "a4full", but the run is the lite config at FP8000 for 18000 iterations. The label may overstate what was trained.
+
+The W100 perfect score and the W1000/W2000 passes are consistent with the same narrow claim. The W1000/W2000 runs add width coverage on that claim. They add no coverage of the goal axes.
+
+## Cheapest discriminator
+
+Run the W100 evalonly harness on the same bin with the 19-case uniform generator, but shift the left operand by one cell so the strips are unaligned. Keep the multiplication channels at zero.
+
+- **Pinned prediction:** exact falls to **≤ 0.5**. If the model is an aligned-strip shortcut, it fails on the shifted inputs.
+- **Discriminates:** if exact stays **≥ 0.95**, the aligned-shortcut reading is weakened and the alignment-independence claim gains some support. If exact collapses, the shortcut reading is supported and the W1000/W2000 passes are not evidence toward the goal.
+- **Cost:** this is not seconds. If the W100 run scales roughly linearly from the W1000 timing (1324s), expect on the order of 2–3 minutes. I cannot confirm that from the logs you pasted.
+
+I could not find a defined meaning for "COUNT739" in your message, so I have treated it as a label and not as a data field.
