@@ -1,0 +1,5 @@
+**Strongest counter-reading:** a seed-conditioned basin, not a shared dose window. Seed 12345 ignites at x1 and x3, but not x4.5 or x6; seed 161803 is sterile at x1, x3, and x6. That fits a lane-by-dose interaction: one seed is viable at lower tested doses, the other is not. The x4 evaluation peak and high cell scores do not establish ignition; the x4.5 run still has FP−1.
+
+**Does the table discriminate?** No. It shows a dose-associated change for one seed and a strong seed difference, but it cannot establish a seed-independent displacement window. Nor does it locate a lower sterile boundary: x1 ignites.
+
+**One next test:** run seed 161803 at x2 for 12,000 iterations, about **49 seconds** at the reported rate. Pinned predictions: a shared window that includes the x1–x3 ignition range predicts **ignite**; the lane-specific interaction reading predicts **sterile**.
