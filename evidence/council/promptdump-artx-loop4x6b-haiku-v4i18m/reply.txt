@@ -1,0 +1,25 @@
+## Closeness verdict
+
+**The survivor reading (window-overshoot) is not clearly closer than the seed-basin reading.** Its one matched pin is FP=-1 at x6, but the seed-basin pin already failed on that same outcome, so only one binary outcome is doing the work. The second pin, "W1000 exact 0," rests on 0/20 and is not diagnostic. Rule-of-three gives an upper bound near 15%, and x2000 returns 0.05, so exact is not monotone to zero.
+
+## Strongest counter-reading
+
+**Dose-x6 is a bad dose for this lane, and the eval curve points below it.** The model trained at x6 scores best when evaluated at x4 (exact 15/60 = 0.25), and exact falls as eval dose rises. The peak sits below the training dose, which suggests the learned structure matches a lower dose and the x6 run overshot. This fits every number: the x4 peak, the x6 dud, the x3 ignition, and the s161803 dud at the same dose. It is closer to the data than "window" as a bare label because it names a direction.
+
+**Confound that survives:** s161803 also duds at x6, so the x6 failure is shared across seeds. That means it cannot separate "x6 overshoots" from "x6 is a bad dose for any seed," and both are the same reading. The seed-basin reading is effectively dead for s12345 at x6, not merely weakened.
+
+**Second confound:** trainSec is 56.8 s. If FP is scored at a fixed step budget, a short run could end before ignition at any dose. I cannot check this from the numbers given, so I cannot rule it out.
+
+**Cell is not a discriminator.** It stays between 0.69 and 0.77 across all eval doses, including x1000, so it carries no signal here.
+
+**Sample sizes:** most doses have n≈60 but x1000 has n=20 and several subcategories have n≤5. The differences between 0.05 and 0 are 3 successes versus 0, which is not significant.
+
+## Cheapest discriminating test (~57 s)
+
+**Run s12345 at x4.5 from the same config.**
+
+- **Pin:** FP≠-1 (ignites), with eval-at-x4 exact ≥0.2.
+- **If it ignites:** the boundary lies in (4.5, 6]. The overshoot reading survives but narrows, and the "x4 peak" story is unsupported beyond that.
+- **If FP=-1:** the boundary lies at or below 4.5. This supports window-overshoot strongly, since a basin reading has no reason to predict a dud there.
+
+This does not separate the "one-off bad draw" reading from overshoot unless the x4.5 result is paired with a repeat at x6. If the pin fails in either direction, that is the outcome to log before any further runs.
