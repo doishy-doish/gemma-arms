@@ -1,0 +1,21 @@
+## Closeness attack
+
+**The run cannot test prescreen validity, because it contains no PASS case.** Every evaluated W4, W6, W7, and W16 result is 0 exact, and every uniform, high, and chain exact count is 0 or near 0. The prescreen's job is to separate PASS from FAIL, and here the only outcome is FAIL. A stop at iter1000 on this trajectory is correct by default, so this result cannot show a false stop.
+
+**The pinned prediction confirms determinism, not validity.** The firing job's STOP@1000 cell30 of 0.160 matches the inert twin's iter1000 log value of 0.16. That shows the pipeline is reproducible. It says nothing about whether 0.22 is the right cutoff.
+
+**The threshold sits on a noisy margin.** The log moves from 0.16 at iter1000 to 0.22 at iter2000, a 0.06 swing in one thousand iterations. The retrospective FAIL bound was ≤.22, so the threshold equals the iter2000 value, which is exactly the FAIL edge. The in-sample PASS floor was .3067, so the gap between the cutoff and the PASS floor is 0.087, which is about the same size as the iter-to-iter movement. The threshold was mined on this noise, so it is not clearly a separator.
+
+**The metric definitions disagree.** The log's iter2000 cell30 is 0.220, while the final eval on the same run gives W4 cell 0.1833. The threshold was mined on the log quantity, but the decision relies on the same name for a number that differs by about 0.04 on the same checkpoint. The threshold is therefore calibrated to a quantity that is not the one used in the eval.
+
+## Strongest counter-reading that fits all numbers
+
+**Counter-reading: cell30 is a training-progress proxy, not a lane-specific learnability signal.** A run that is slow to reach cell 0.22 by iter2000 is also a run that ends near 0.13–0.19 on eval, so the prescreen flags low-progress seeds and nothing more. The retrospective PASS/FAIL split would then be an in-sample artifact of which seeds were used to mine .22. Every number here fits this reading: the inert and firing trajectories match, all final evals are FAIL, and the threshold equals a logged FAIL-edge value.
+
+**Verdict: cannot discriminate.** One seed, zero PASS cases, and a 0.06 noise-scale margin are not enough to choose between "valid prescreen" and "progress proxy."
+
+## One cheapest discriminating test
+
+**Re-score the saved iter2000 checkpoint of the inert twin with the eval cell30 routine, and compare it to the log value.** This takes seconds and uses existing artifacts, assuming the checkpoint was saved.
+
+**Pinned prediction:** the re-score returns W4 cell **0.1833** (identical to the stored eval), not the logged **0.220**. If it does, the threshold was mined on a different quantity than the one the eval reports, and the prescreen is not calibrated to the metric it is meant to predict. If it returns 0.220, the mismatch is sampling noise in the log, and the threshold is at least measured consistently.
