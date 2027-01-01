@@ -1,0 +1,13 @@
+**One delta: a fixed New York-session eligibility gate.** Allow an otherwise-valid Rule46 entry only from **08:20 through 13:30 America/New_York**, with daylight-saving conversion; leave every other rule and parameter unchanged. It’s a distinct, implementable test—not a claim that the edge exists. Research on gold futures reports more evidence of informed trading in New York than Tokyo sessions, though that result does not establish profitability for OANDA XAUUSD. <citation src="2,5"></citation>
+
+| Change | Predicted effect | Condition for success | Falsifier | Cost |
+|---|---|---|---|---|
+| Apply the fixed NY-time gate to the exact 324-rule pool; no tuning or added features. | Fewer trades; hypothesized improvement in net WR/PF from concentrating entries in a session with more informative price discovery. No defensible numeric uplift forecast. | On a chronological untouched holdout, net WR >60%, PF >1, DD <2.5%, and ≥200 round trips/year, while also meeting the stated Goal C lower bounds. Preserve costs, slippage, flat time, risk limits, and no-lookahead rules. | Any required threshold fails, or gated results do not improve on the same-date ungated baseline. | Trade count may fall below 200/year; fixed clock gate adds no new data dependency, but requires DST-safe timestamps. |
+
+**Test discipline:** Freeze the clock window before running; compare gated and ungated trades on identical dates, charge the specified costs, and report the full-period result plus chronological holdout. Don’t retune the window if it fails.
+
+Why this is a distinct test: HR987/HR988 report failed footprint and London-auction deltas; HR990 reports a failed two-year USD/yield-veto pilot. HR980’s null comparison also cautions that a feature looking plausible is not enough—the observed delta must clear its baseline. Those results do not establish whether this NY gate succeeds.
+
+This is a research hypothesis, not a trading recommendation. I’m not a financial advisor.
+
+**Verdict: TEST ONLY; no evidence yet that this beats the incumbent or passes Rule46.**
