@@ -1,0 +1,12 @@
+The cleanest new test is **auction-round order imbalance**, not another clock-time or price-only feature. It is genuinely distinct from the closed price-based axes, but it is **unvalidated** and not a claim of alpha.
+
+| Required field | Proposal |
+|---|---|
+| **Change** | Add one causal feature: signed imbalance from the **most recently completed LBMA Gold Price auction round**, \(I=(B-O)/(B+O)\), where \(B\) and \(O\) are reported aggregate bid and offer volumes. Align its sign with the existing signal; use it only after the round’s data is demonstrably available. LBMA gold auctions start at 10:30 and 15:00 London time; the published transparency report includes round prices, aggregate bid/offer volumes, participant counts, and timings. <citation src="3,4"></citation> |
+| **Predicted effect** | Positive incremental OOS lift if auction demand imbalance contains information beyond the 30-feature base. **Pre-register** a minimum +0.01 AUC lift on the same full-period split; this is a test threshold, not an asserted result. Don’t expect the sparse auction observations alone to establish 200 round trips/year. |
+| **Condition for success** | Licensed historical/live data with usable timestamps; strict point-in-time availability; walk-forward evaluation with the frozen costs and no refitting on test data. To matter for the stated target, the resulting strategy must still clear the frozen WR, PF, DD, and cadence gates—AUC lift alone does not pass them. |
+| **Falsifier** | No +0.01 OOS AUC lift, lift disappears under timestamp-safe replay, or any apparent gain fails the frozen strategy gates. If the round data arrives too late for a legal entry decision, reject the axis outright. |
+| **Cost / risk** | IBA licensing and data-engineering cost; likely sparse coverage and possible mismatch between auction benchmark flow and OANDA execution. No live deployment before the replay and TV backtest. |
+| **Board basis** | HR979–983: measured AUC/cost hurdle and prior exact-core results. HR977: best filtered result still missed Goal C. These are the board references supplied in your prompt; no resolvable Board URL was included, so I won’t invent one. |
+
+**Verdict: TEST ONLY — a new, falsifiable delta, not a demonstrated beat of the incumbent.** I’m not a financial advisor.
