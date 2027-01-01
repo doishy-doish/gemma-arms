@@ -1,0 +1,44 @@
+## Audit: one measurable error found, in the silver veto label
+
+The silver veto result is mislabeled. Its PF of **0.864** sits above the placebo band of **0.824 to 0.840**, so it does not fall inside the placebo range and is not falsified by the placebo test. It fails the PF>1 gate instead. That is a Goal C fail, but the "FALSIFIED (placebo)" wording overstates what the placebo comparison shows.
+
+| Check in HR979-983 | Recomputed | Reported | Status |
+|---|---|---|---|
+| Net breakeven, 1/(1+0.9555) | 51.14% | 51.14% | Matches |
+| Gross breakeven, 1/(1+0.9309) | 51.79% | 51.79% | Matches |
+| Net PF from WR and b, (0.4648×0.9555)/0.5352 | 0.830 | 0.833 at cm=1 | Matches within rounding |
+| Exit count, 6532+187+5 | 6,724 trades, about 324.8/yr over 20.7y | 324 | Matches |
+| Roll share, 6532/6724 | 97.14% | 97.14% | Matches |
+| AUC gap, 0.6675−0.5855 | 0.0820 | 0.0820 | Matches |
+| Footprint delta, 0.5221−0.5246 | −0.0025 | −0.0025 | Matches |
+| US surprise delta, 0.5114−0.5129 | −0.0015 | −0.0015 | Matches |
+| GC=F delta, 0.5431−0.5734 | −0.0303 | −0.0303 | Matches |
+| Silver veto vs placebo band | PF 0.864 vs 0.824–0.840 | "FALSIFIED (placebo)" | **Error in label** |
+| DST flat row | Mixed units ("PF +0.102 R") | Unlabeled | **Unit ambiguity** |
+
+The exit table also implies something the board does not state. The weighted net mean per trade is (105.2 − 535.3 + 8.7) / 6,724, which is about **−0.063% per trade net**. That is consistent with net PF below 1, so it does not contradict the board's conclusion. It does show the cost-free edge per trade is only about +0.015% on a 0.08% round-trip cost, so the gross edge is very thin.
+
+The incumbent's claim that costs explain 0.0820 AUC checks out arithmetically, but it compares a gross required AUC against a measured AUC from a different pool, so treat it as an approximation.
+
+## One new falsifiable delta
+
+The closed-axes list covers exit timing (DST flat) but not **entry time-of-day**. I propose testing a session-restricted entry filter on the frozen exits.
+
+| Item | Specification |
+|---|---|
+| Hypothesis | Entries restricted to the hours with the highest historical forward-return dispersion improve OOS PF without changing exits |
+| Selection | Choose the hour windows on the first 70% of the 20.7y data only |
+| Holdout | Final 30%, untouched during selection |
+| Falsified if | OOS PF gain under 0.05, or OOS AUC delta ≤ 0, or the delta falls inside the shift-null 95th percentile |
+| Success condition | OOS PF > 1 after cm=1 costs, at least 200 trades/yr, and DD < 2.5% |
+| Expected outcome | Likely fails the DD and trade-count gates, given the best DD measured so far is 11.06% |
+
+The DD<2.5% gate is the binding constraint. Nothing tested so far comes close, so even a passing PF would not satisfy the frozen rule.
+
+## BOARD citations
+
+I cannot access the internal council files, so I cannot confirm the corrigendum contents or supply URLs for the BOARD cites. Please share the document text or a link, and I can check the specific claims against it.
+
+## Verdict
+
+**The board's core conclusion holds, and the one error I can confirm is the silver veto's "FALSIFIED (placebo)" label, which should read "fails PF gate; beats placebo band by 0.024 PF."** The entry-time-of-day delta is the only new axis I can propose that is not on the closed list, but it is unlikely to clear the DD<2.5% gate. This is research analysis, not investment advice. I'm not a financial advisor, and the results above do not support live trading.
