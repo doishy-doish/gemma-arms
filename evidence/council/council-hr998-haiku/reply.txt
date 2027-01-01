@@ -1,0 +1,26 @@
+## Audit result: one cost-multiple error in HR979-998
+
+The stated **frozen-cost multiple of 4.58x understates the gap: with the core slip included, the cost is about 9.1x the ceiling.** The 4.58x figure appears to count only the 0.08% round-trip commission and drop the 0.08032% mean slip.
+
+| Item | As stated | Recomputed | Status |
+|---|---|---|---|
+| Exact cost ceiling (round trip) | 0.01755% | Taken as given | Not independently verified |
+| Frozen-cost multiple | 4.58x | 0.01755% × 4.58 = **0.0804%** implied frozen cost | Matches 0.08% commission alone |
+| Core cost per round trip | 0.08% commission + 0.08032% mean slip | **0.16032%** | Matches the corrections list |
+| Core cost ÷ ceiling | Not stated | 0.16032 ÷ 0.01755 = **9.14x** | Error: 4.58x is about half the real multiple |
+
+The implied frozen cost of 0.0804% is almost exactly the commission term, so the slip appears to be excluded from the multiple. If the ceiling is already net of slip, then the corrections' own cost line contradicts it, and one of the two figures is wrong. Either way, the cost gap is roughly double what was reported.
+
+The frozen 2-tick slip is also not the same quantity as the 0.4/entryPrice% slip model, so I can't confirm the slip term without the entry price and tick size used in the runs.
+
+### What this does and doesn't change
+
+The gross expectancy checks out: at WR 53.09% and b 0.9221, expectancy is 0.5309 × 0.9221 − 0.4691 ≈ **+0.0205R per trade**. Any cost above the ceiling turns that negative, so the incumbent's conclusion that **costs bind** holds and is stronger than the 4.58x figure implied. The other table arithmetic I checked is correct: breakevens of 51.14% and 52.03% follow from 1/(1+b), and the oracle shares (61.64%, 18.38%) follow from K=4145.
+
+### Limitations
+
+I could not supply two BOARD citations. I have no access to the BOARD corpus in this session, and I won't invent them. Everything above is based only on the tables and corrections you provided, and I did not use local data, so the cost inputs are unverified.
+
+**Verdict: PASS with one error flagged.** The frozen-cost multiple should be restated as roughly 9.1x, with slip included.
+
+This is analysis of a strategy, not a recommendation to trade. I'm not a financial advisor, and trading gold on leverage carries a substantial risk of loss.
