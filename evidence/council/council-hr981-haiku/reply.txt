@@ -1,0 +1,40 @@
+The numbers in HR979-981 mostly reconcile, but the GC=F row does not. Its stated delta contradicts the base30 range in the same table, so the "FALSIFIED" label on that row isn't supported by the table's own figures.
+
+## Audit of HR979-981
+
+Most of the exact-core math checks out. Breakevens match the formula 1/(1+b) in every case (for example, 1/1.9555 = 51.14%), and the exit counts sum correctly (6532 + 187 + 5 = 6724). The 0.0820 cost gap is also right (0.6675 − 0.5855).
+
+| Row | Stated value | Recomputed from the table | Status |
+|---|---|---|---|
+| OANDA footprint + base30 delta | −0.0025 | 0.5221 − 0.5246 = −0.0025 | Reproduces |
+| GC=F 1h + base30 delta | −0.0303 | 0.5431 − 0.5246 = **+0.0185** (or +0.0147 against 0.5284) | **Does not reproduce; sign flips** |
+| US surprise + base30 delta | −0.0015 | 0.5114 − 0.5246 = −0.0132 (or −0.0170) | Does not reproduce; implies a base of 0.5129, which isn't listed |
+| Exit roll share (net column) | 97.2% | 6532 / 6724 = **97.14%** | Minor rounding error; the 97.2% may come from a different sample |
+
+The GC=F row is the material problem. If the base is 0.5246-0.5284, GC=F adds roughly +0.015 to +0.019 AUC, which clears the +0.010 threshold the table itself sets. That would make it a candidate positive axis, not a falsified one. The −0.0303 only works if the base is 0.5734, which appears nowhere in the table. Either the baseline is different (another fold or pool) or the delta was computed incorrectly. The US surprise row has the same kind of mismatch, though its sign is negative either way.
+
+This matters for the incumbent claim that "every tested causal information axis gives zero or negative incremental OOS lift." That claim currently rests on a GC=F result the table does not support.
+
+## One new falsifiable delta
+
+The closed-axis list covers information sources, instruments, models, and reward formulations, but not exit timing. The 20:45 UTC flat time is fixed, while the NY close moves with DST. Winter exits are about 74 minutes early, and summer exits about 14 minutes early, relative to the 16:59-17:05 NY close. This is a timing change, not a new information source.
+
+| Element | Specification |
+|---|---|
+| Delta | Replace the fixed 20:45 UTC flat with a DST-aware flat at 16:59 NY local, on the same 324-trade pool and 60/40 split |
+| Prediction | Net OOS profit factor rises, because the flat better matches the session close |
+| Success condition | OOS net PF rises by at least +0.05, WR stays within ±1pp, and the gain holds in both early-summer and early-winter subsets |
+| Falsified if | PF change is below +0.05, or the gain appears in only one season |
+| Expected size | Small. Only trades open in the final 14-74 minutes are affected, so statistical power is low and a null result is likely |
+
+This delta is not on the closed list, and it doesn't add information, so it avoids the lookahead and leakage concerns that affect the information axes.
+
+## Limits of this audit
+
+No BOARD sources or URLs were included in your message, and I don't have access to the HR-numbered experiments, so I can't cite BOARD entries. I also didn't run a web search, because the work here is checking internal consistency, which needs the underlying data rather than outside sources. Rather than invent URLs, I've limited the audit to what's in the table.
+
+This is an analysis of a trading strategy, not investment advice. Any live deployment should be reviewed with a qualified financial advisor.
+
+## Verdict
+
+**Not ready to pass.** The GC=F row must be recomputed against the correct baseline before the "every causal information axis is zero or negative" claim can stand. The proposed DST-aware flat is a valid new test if you want a clean falsification with a fixed success threshold.
