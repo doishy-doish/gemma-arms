@@ -1,0 +1,12 @@
+| Field | One proposed delta |
+|---|---|
+| **Change** | Add a fixed, causal **USD-and-yield headwind veto** to Rule46. For each candidate entry, calculate the prior completed 60-minute change in a locally cached USD-index series and 10-year Treasury-yield series. Standardize each against its trailing 20 trading days’ same-time-of-day median absolute deviation. Allow a **long** only if neither series is up by more than 0.5 scaled units; allow a **short** only if neither is down by more than 0.5. Otherwise skip. Use only series with timestamped intraday data; no daily-to-intraday filling. |
+| **Why this is new / predicted effect** | The supplied tests cover price/footprint, volatility, auction, release, and calendar axes—not this paired cross-asset veto. Hypothesis: fewer trades face simultaneous macro headwinds, improving net WR/PF; cadence may fall. This is only a testable hypothesis: gold’s short-term drivers can disconnect, including across sessions, so cross-asset alignment is not assumed to be reliable. <citation src="7,9"></citation> |
+| **Condition for success** | Freeze the rule and thresholds before one untouched chronological OOS run. Rebuild Rule46 unchanged otherwise, including costs and timestamps. Pass only if **all** frozen bounds hold (WR >60%, PF >1, DD <2.5%, ≥200 round trips/year, zero margin) and paired net expectancy beats the frozen baseline with a positive 95% block-bootstrap interval. |
+| **Falsifier** | Any hard bound fails; paired net lift is non-positive; or the apparent lift disappears when signals are shifted one bar later as a timing/leakage check. Don’t retune on the test. |
+| **Cost / constraints** | Likely fewer entries and dependence on clean, synchronized intraday series; if either required series is absent or stale in the local cache, the test is not executable as specified. No live funds. |
+| **Board evidence** | HR980: full-base30 lift was only +0.0012 and marginal; GC-period lift sat inside its null band. HR977: the filtered ≥200/year subset still had WR 48.99%, PF 0.913, DD 11.06%. HR973 R’s DST result is not a shippable substitute. Those results justify a strict untouched test, not confidence this delta will pass. |
+
+Research design only, not financial advice.
+
+**Verdict: Worth one preregistered falsification run; not a demonstrated edge or a reason to relax Rule46.**
