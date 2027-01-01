@@ -1,0 +1,11 @@
+| One delta | Predicted effect | Test, frozen before running |
+|---|---|---|
+| **Scheduled-release veto:** keep Rule46 unchanged, but block *new entries* from 15 minutes before to 15 minutes after scheduled U.S. CPI, Employment Situation/NFP, and FOMC rate-decision/statement releases. Use the release timestamps in the existing FF calendar; do not alter open positions. | Fewer entries into release-driven jumps and liquidity shocks may reduce stop-outs and improve net selection. Research supports testing news-related volatility/liquidity effects in gold, but does not establish that this veto is profitable. <citation src="2,3"></citation> | Replay the 20.7-year core with the window and event list fixed as written. Use strictly out-of-sample, year-blocked evaluation; report annualized trade count, WR, PF, DD, and AUC versus unfiltered Rule46. |
+
+| Pass condition | Falsifier | Cost / guardrail |
+|---|---|---|
+| On untouched OOS data: **≥200 round trips/year, WR >60%, PF >1, DD <2.5%**, plus AUC lift over 0.5129 with a year-block-bootstrap 95% CI wholly above zero. Require point lift **>0.0075** to exceed the marginal HR1000 signal, whose CI crossed zero. [HR1000] | Fail if any frozen lower bound is missed, AUC lift is not significant, or cadence falls below 200/year. No window retuning after seeing results. | Apply the frozen spread, commission, and slippage assumptions unchanged. Do not claim improvement from gross returns alone: costs materially bind [HR973 R]. A filter must beat the existing OOS bar, not just the failed HR977 filtered result [HR977]. |
+
+This is a testable hypothesis, not a claim that the strategy is viable; no live funds until the OOS pass and pending validation gates are complete. Not financial advice.
+
+**Verdict: Run this single pre-registered veto test; reject it unless every pass condition holds.**
