@@ -1,0 +1,11 @@
+| Field | Proposed single delta |
+|---|---|
+| **Change** | Add one completed-bar **flow-efficiency** feature to the exact 324-candidate pool: \(E_t=\operatorname{sign}(\Delta_t)\times(r_t/ATR_{15m})\), where \(\Delta_t\) is the prior 15m footprint’s signed bid/ask volume imbalance and \(r_t\) its close-to-close return. Add \(E_t\) as one predictor to the frozen causal selector; don’t change entries, exits, or tune thresholds. Positive values mean directional flow moved price; negative values mean price failed to respond in the flow’s direction. This is distinct from tested path-efficiency and session-return features (HR996). |
+| **Predicted effect** | Positive incremental out-of-sample ranking lift: effective imbalance should be more useful than imbalance alone. Order-flow research supports testing the mechanism, but not a gold-specific edge; Treasury evidence also finds imbalance effects depend on liquidity and news conditions. <citation src="1,6"></citation> |
+| **Condition for success** | Compute only from information available at the 15m close. Use chronological, day-blocked out-of-sample tests and compare against the same base model and day-block nulls. Require the 95% day-block CI for incremental AUC to be above zero **and** the unchanged frozen strategy to meet every stated gate: WR >60%, PF >1, DD <2.5%, at least 200 round trips/year, zero margin. |
+| **Falsifier** | CI includes zero or is negative; improvement vanishes under the day-block null; or any frozen gate fails. If the “footprint” is only broker tick activity rather than signed executed volume, reject this feature as unmeasured—not as a negative result. |
+| **Cost** | No new data purchase if local footprint is valid; compute-only. Score with frozen costs, including the stated extra 0.00288% round-trip slippage versus the understated core test—not the 0.2-tick test assumption. The existing null results and weak causal AUC make this a falsifiable probe, not an asserted edge (HR995; HR980). |
+
+The studies motivate the test only; neither establishes a tradable XAUUSD signal. This is research design, not financial advice; I’m not a financial advisor.
+
+**Verdict: Run this one locked ablation; reject it unless both the blocked causal-lift test and every frozen performance gate pass.**
