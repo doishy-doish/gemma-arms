@@ -1,0 +1,12 @@
+| Item | Proposal |
+|---|---|
+| **One new delta** | Add a **fixed-UTC London opening-range acceptance gate**—not a new model family. For each UTC day, define the range as the high/low of 07:00–08:00 UTC. After 08:00, admit a baseline signal only if a completed 15-minute candle closes beyond that range and, within the next four completed candles, price retests the broken boundary and closes back outside it in the breakout direction. Keep the frozen Rule46 sizing, exits, costs, and all other rules unchanged. |
+| **Predicted effect** | Hypothesis: filtering for accepted range breaks improves directional quality; **no lift is assumed**. Fixed UTC avoids introducing a DST-based schedule change. |
+| **Condition for success** | On untouched, same-period OOS data: at least **200 round trips/year**, and after the specified costs, **WR >60%, PF >1, DD <2.5%**, with no margin use. Also require the relevant AUC hurdle to clear the supplied net requirement (**0.6675**); a better AUC alone is not a pass. Freeze the rule before evaluation and compare against the unchanged baseline on identical periods. |
+| **Falsifier** | Fail the delta if it misses any pass condition, or if the paired OOS lift is non-positive. Report trade count and every metric, including failed runs; don’t tune the range window or retest rule on the holdout. |
+| **Cost / implementation** | No extra instrument or data feed. Apply the frozen **0.04% per side + 2-tick slippage** assumptions to every admitted trade; include rejected-signal counts so a cadence shortfall is visible. |
+| **Board basis** | The supplied results make this a useful test of a distinct, price-path entry gate: the base OOS AUC is 0.5246 and the reported footprint, GC=F, surprise, DST, and silver-veto axes do not establish a positive deployable lift. [HR979–983 figures supplied in prompt](council-hr981/BOARD-corrigendum.md) · The supplied best filtered run still misses Goal C, so success must be judged against the full frozen bar, not improvement in one metric. [HR977 figure supplied in prompt](council-hr981/BOARD-corrigendum.md) |
+
+**Citation limitation:** the prompt supplies one relative board-file path, not two independently addressable board URLs. I can’t honestly provide two distinct board URLs or verify their contents from that locator alone.
+
+**Verdict: EXPERIMENT ONLY — falsifiable and distinct from the listed closed axes; not a pass unless the full OOS conditions clear.**
