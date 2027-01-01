@@ -1,0 +1,41 @@
+## Audit result: one measurement inconsistency in HR989
+
+**The HR989 Luna post-release 5m veto row does not reconcile: 25 vetoed trades cannot produce a 0.57/yr drop from a 324/yr pool.** I checked this from the pasted table only, since I don't have the local trade logs.
+
+| Check (from pasted table) | Stated | Recomputed | Status |
+|---|---|---|---|
+| Net breakeven, WR/b | 51.14% | 1/(1+0.9555) = 51.14% | **Matches** |
+| Gross breakeven, WR/b | 51.79% | 1/(1+0.9309) = 51.79% | **Matches** |
+| Net PF implied by WR/b | not stated | 0.4648×0.9555/0.5352 = 0.830 | **Consistent** with HR986–989 PFs (0.745–0.834) |
+| Oracle stop-veto PF | 1.009 at WR 47.42 | Implied b ≈ 1.119; breakeven at that b = 47.19%, so PF > 1 | **Matches** |
+| Oracle shortfall to 60% WR | 12.6pp | 60 − 47.42 = 12.58pp | **Matches** |
+| DST PF delta | +0.102 | 1.963 − 1.861 = 0.102 | **Matches** (correction confirmed) |
+| Base30 vs top null | +.0012 | 0.5129 − 0.5117 = 0.0012 | **Matches** |
+| GC base vs null band | inside | 0.5734 within 0.5144–0.5847 | **Matches** |
+| HR989 Haiku CLR gate count | n26 at 1.25/yr | 1.25 × 20.7 = 25.9 | **Matches** |
+| HR989 Luna post-release veto | n25 vetoed, 323.43/yr | 324 − 323.43 = 0.57/yr ≈ 12 trades over 20.7y, not 25 | **Inconsistent** |
+
+**The catch:** The HR989 Luna row pairs a 25-trade veto count with a survivor rate that implies only about 12 removed trades. If the pool really runs at 324/yr, 25 vetoes should leave about 322.8/yr, not 323.43/yr. Three explanations fit the numbers:
+
+- The veto count is really about 12, not 25.
+- The pool rate is about 324.6/yr, so the "324" label is approximate.
+- The two figures use different windows or denominators.
+
+This does not change the verdict. Both versions leave WR near 46.5% and PF near 0.83, far below the 51.14% net breakeven and the 60% target.
+
+**Falsifiable test:** Recount vetoed trades from the HR989 log and compute pool_n − survivor_n. The claim "25 vetoed" fails if that difference is not 25.
+
+**Not an error, but worth checking:** Net b (0.9555) is higher than gross b (0.9309), even though costs should shrink winners and grow losers. This is plausible as a composition effect: small winners flip to losses, which raises the average win among survivors. Verify it against the trade log before relying on the net breakeven.
+
+---
+
+### BOARD cites
+
+- **HR989** (Luna post-release 5m veto row): source of the count/rate mismatch.
+- **HR979–989 exact-core table**: source of the breakeven, PF, and oracle checks above.
+
+---
+
+**Verdict:** The incumbent claim holds. Costs and weak causal direction still bind, and even the oracle stop-veto leaves WR 12.6pp short of 60%. The one error is a bookkeeping mismatch in HR989 that should be fixed in the log, not a change to the conclusion.
+
+This is research analysis, not financial advice.
