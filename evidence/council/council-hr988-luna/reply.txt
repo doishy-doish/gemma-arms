@@ -1,0 +1,12 @@
+| One new delta | Specification |
+|---|---|
+| **Post-release shock veto** | For a base signal in the first 15-minute bar after a scheduled US CPI, payroll/unemployment, GDP, or FOMC release in the local calendar, use only completed 1-minute data: calculate the release-to-+5-minute gold return. Skip the entry only if that return opposes the signal by at least **1.5×** the trailing 20-session, same-UTC-time median absolute 5-minute return. Freeze this rule; no threshold search. |
+| Change / predicted effect | A causal, event-conditional veto—not another general indicator. Hypothesis: remove some entries hit by fast macro-driven repricing, with limited annual trade-count loss. Research supports macro news as relevant to gold jumps and rapid gold-futures reactions, but does **not** establish profitable direction or that this veto works. <citation src="3,6"></citation> |
+| Condition for success | Untouched walk-forward test, with costs and every Rule46 constraint unchanged: **net WR >60%, PF >1, DD <2.5%, and ≥200 round trips/year**. Also report paired change versus the frozen baseline and event/non-event trade counts. |
+| Falsifier | Any frozen gate fails; fewer than 200 trades/year; or the veto fails to improve net outcomes versus baseline on the untouched period. No live funds before that test passes. |
+| Cost / caveat | Requires reliable historical release timestamps and timezone/DST alignment; adds event-time plumbing and reduces some trades. The local calendar must support those checks without using revised or future information. |
+| Board evidence | This is distinct from the listed GBDT-filtered result [HR977] and London auction gate [HR988]; neither establishes this event-conditioned veto. The board’s poor causal-direction results still argue for low expectations. |
+
+I’m not claiming this beats the incumbent yet; it is one implementable, pre-registered counter-test. This is a research hypothesis, not financial advice.
+
+**Verdict: Run this single veto test; do not promote it unless every frozen gate passes out of sample.**
