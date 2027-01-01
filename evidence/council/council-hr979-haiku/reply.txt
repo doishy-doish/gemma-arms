@@ -1,0 +1,44 @@
+## Arithmetic audit: HR979 reconciles, with two labeling defects
+
+HR979's ratios recompute correctly, so I found no material arithmetic error. The one substantive issue is a cost-basis question: the net column may charge stops at the modeled -2.58% rather than the measured -2.862% mean.
+
+| Check | Stated | Recomputed | Result |
+|---|---|---|---|
+| EXTREME_324 net breakeven, b = 0.9555 | 51.14% | 1/(1+0.9555) = 51.14% | **Matches** |
+| EXTREME_324 gross breakeven, b = 0.9309 | 51.79% | 1/(1+0.9309) = 51.79% | **Matches** |
+| HR973 R net breakeven, b = 1.1317 | 46.91% | 1/(1+1.1317) = 46.91% | **Matches** |
+| Gross-minus-measured AUC gap | -0.0609 | 0.5855 - 0.5246 = 0.0609 | **Matches** |
+| base30+footprint delta | -0.0025 | 0.5221 - 0.5246 = -0.0025 | **Matches** |
+| GC=F delta | -0.0303 | 0.5431 - 0.5734 = -0.0303 | **Matches** |
+| Trades per year, 324 pool | 324 | 6724 / 20.7 = 324.8 | **Matches** |
+| Roll share of exits | 97.2% | 6532 / (6532 + 187) = 97.22% | **Matches** |
+| Total exits vs. trade count | 6724 trades | 6532 + 187 = 6719 | **Off by 5 trades (0.07%)** |
+| Roll row cost basis | Not labeled net or gross | Only one value is given | **Labeling defect** |
+| Stop band | -2.58% modeled | -2.5 - 0.08 - slip = -2.58%; max observed -2.583% | **Consistent** |
+
+The five-trade gap is too small to change any conclusion, but it should be reconciled against the trade log. The unlabeled roll figure matters more, because the rule's edge depends on whether +0.0161% is net.
+
+I also checked the session assumption. OANDA's published forex break runs from 16:59 to 17:05 New York time, a six-minute window <citation src="1"></citation>. That is 20:59 UTC in summer and 21:59 UTC in winter. The rule flattens at 20:45 UTC and calls that "break onset," so it fires 14 minutes early in summer and 74 minutes early in winter. The measured 20Z→22Z gap is also much wider than a six-minute break. These figures may reflect an XAUUSD-specific schedule, which I could not verify, so this is a question to confirm with the broker's metals specification rather than a confirmed error.
+
+---
+
+## The one falsifiable delta: stop fill basis
+
+Stops are not among the closed axes. The delta is that HR979's net column may charge stops at the modeled fill rather than the measured one. Gap risk on stops is documented: a standard stop can fill at a worse price when markets reopen after a gap <citation src="7"></citation>, and a stop-loss becomes a market order that fills at the next available price <citation src="9"></citation>. OANDA also notes it does not offer guaranteed stops in the USA <citation src="9"></citation>, so the protection that would cap these fills is unavailable for a US-facing account.
+
+| Element | Specification |
+|---|---|
+| Change | Re-run HR979 net with stops filled at the measured mean (-2.862%), not the modeled value (-2.58%). |
+| Arithmetic | Excess fill is 0.282 pp per stop. Across 187 stops that is about 52.7 pp cumulative, or 0.0078% per trade over 6719 exits, about 2.5 pp per year. |
+| Predicted effect | Roll average falls from +0.0161% to about +0.0083%, roughly half the edge disappears. |
+| Falsifier | The delta is falsified if the corrected roll average stays at or above +0.0150%, or if the net code already uses measured stop fills (the change is then zero). |
+| Cost | One re-run over the existing exit log. No new data, and the frozen rule is unchanged. |
+| Condition for success | The delta is confirmed if the corrected roll average is at or below +0.0090% and EXTREME_324 net expectancy stays negative. That would mean the incumbent's "costs bind" line understates the problem rather than just stating it correctly. |
+
+I'm not a financial advisor, and nothing here is a recommendation to trade.
+
+---
+
+## Verdict
+
+**PASS on arithmetic, with a live cost-basis question.** All recomputed breakevens, deltas, and ratios match HR979 within rounding. The real defects are a five-trade reconciliation gap and an unlabeled roll figure. The delta to test is whether stops are charged at the measured fill: if so, the net edge is overstated by about 0.008% per trade, roughly half the roll average.
