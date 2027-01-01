@@ -1,0 +1,49 @@
+## Audit: one label/measurement inconsistency in HR990
+
+The HR990 cost correction is internally inconsistent. Its **0.1168R drag matches 0.08032% of price, not the "modeled 0.084%" it cites**. The exact-core gross-minus-net gap supports the 0.08032% figure. The conclusion survives either way, but the label should be fixed before anyone reuses the number.
+
+| Check | Stated | Recomputed from the table | Status |
+|---|---|---|---|
+| Net breakeven, EXTREME_324 | 51.14% | 1/(1+0.9555) = 51.14% | **Matches** |
+| Gross breakeven | 51.79% | 1/(1+0.9309) = 51.79% | **Matches** |
+| Net EV per trade | not stated | 0.4648×0.9555 − 0.5352 = **−0.0911R** | Derived |
+| Gross EV per trade | not stated | 0.5309×0.9309 − 0.4691 = **+0.0251R** | Derived |
+| Gross−net gap | 0.1168R (HR990 correction) | 0.1162R from the table | Matches 0.08032% |
+| Cost in R at 0.08032% | 0.1168R | 0.08032 / 0.6877 = 0.1168R | Matches |
+| Cost in R at 0.084% | labelled "modeled" | 0.084 / 0.6877 = **0.1221R** | **Does not match the gap** |
+| Same-period AUC margin | +.0012 | 0.5129 − 0.5117 = 0.0012 | Matches |
+| Top-K share, 324 pool | 61.6% | 200/324 = 61.7% | Truncation, trivial |
+| HR991 OSS reversion | 1.83/yr, WR 52.63% | ~38 trades over 20.7y; 20/38 = 52.63% | Consistent |
+
+If the true modeled cost is 0.084%, net EV falls to about −0.097R. That does not change any verdict, but the HR990 label needs to match the ledger.
+
+---
+
+## One new falsifiable delta: the cost-crossover ceiling
+
+This is not in the closed list, which covers signal filters and time exits, not cost. The gross edge is small, so **net PF > 1 requires cost below the gross edge in price terms**. Holding WR and avgLoss fixed to first order:
+
+- Gross edge per trade = 0.0251R × 0.6877% ≈ **0.0173% of price**
+- Modeled round-trip cost = **0.0803%**, so the cost must fall by about **78%** (to about 21.5% of modeled) for PF to reach 1.0
+
+| Round-trip cost (% of price) | Cost in R (÷0.6877%) | Net EV per trade (R, first order) | Status |
+|---|---:|---:|---|
+| 0.0000% | 0.000 | +0.0251 | Gross, cm=0 |
+| 0.0173% | 0.025 | 0.000 | **Crossover, PF ≈ 1.0** |
+| 0.0500% | 0.073 | −0.048 | Fails |
+| 0.0803% | 0.117 | −0.091 (stated) | Frozen model |
+| 0.0840% | 0.122 | −0.097 | HR990 label, corrected |
+
+**Falsifiable claim:** with WR and avgLoss re-derived from a ledger replay, net PF crosses 1.0 only when round-trip all-in cost is at or below about 0.017–0.02% of price. If the replay shows PF ≥ 1.0 at a cost above 0.02%, or the crossover falls more than about 10% from 0.0173%, this delta is falsified.
+
+**Condition for success:** all-in round-trip cost ≤ 0.0173% on actual fills, at ≥200 trades/yr, with the 324-pool WR and b held near their exact-core values.
+
+**Why it cannot ship under FROZEN:** the frozen spec already sets 0.04% per side, which is 0.08% round trip before slippage. The required cost is about a fifth of that, so the outcome is set by the spec itself. It also does not reach Goal C. Even at zero cost the WR is 53.09%, below the 60% gate. This delta only tests whether cost is the binding constraint for PF, and it is the binding constraint for PF on the frozen spec.
+
+I can only check the arithmetic in the table. I have no access to the trade ledger, OANDA fill data, or the tick size, so the replay and the actual cost on fills remain unverified.
+
+---
+
+## Verdict
+
+**The HR979–991 core is arithmetically sound except for one labelling error: HR990's "modeled 0.084%" should be 0.08032%, or the cost should be recomputed.** The new delta is a falsifiable cost ceiling of about 0.017% round trip, and the frozen 0.04%/side spec cannot reach it. This is analysis, not investment advice, and I'm not a financial advisor.
