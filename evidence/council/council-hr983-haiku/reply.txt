@@ -1,0 +1,55 @@
+The one real problem I found is in the execution model: the reported stop and trail fills cannot be reproduced from the stated rules and cost assumptions. I could not open HR979–983 or `scratch/council-hr981/BOARD-corrigendum.md`, so every check below uses only the numbers in your table.
+
+---
+
+## Arithmetic audit of HR979–983
+
+Most of the table reconciles. Breakevens, exit counts, the cost-explained AUC and the same-period deltas all check out. The stop and trail averages do not.
+
+| Check | Table value | Recomputed | Status |
+|---|---|---|---|
+| Net breakeven WR, b = 0.9555 | 51.14% | 1/(1+0.9555) = **51.14%** | Pass |
+| Gross breakeven WR, b = 0.9309 | 51.79% | 1/(1+0.9309) = **51.79%** | Pass |
+| Exit count | 6532 + 187 + 5 = 6724 | **6724** | Pass |
+| Roll share | 97.14% | 6532/6724 = **97.14%** | Pass |
+| Cost-explained AUC | 0.0820 | 0.6675 − 0.5855 = **0.0820** | Pass |
+| Same-period deltas | −0.0025, −0.0015, −0.0303 | Match the base and new-axis AUCs | Pass |
+| Gross vs net sums, full pool | Gross positive, net negative | Gross ≈ +117 %-units, net ≈ −421 %-units; sign flip matches the PF ladder | Pass |
+| Stop net floor | −2.8623% measured | −2.5% stop − 0.08% round trip = **−2.58% floor**; measured is 0.28 pp worse | **Fail** |
+| Trail net floor | +1.7477% measured | Arm at +4%, peak − 2 pp gives +2.0% gross, **+1.92% net floor**; measured is 0.17 pp short (5 trades) | **Fail** |
+| GCperiod base vs nulls | Base 0.5734 | Top shift null is **0.5847**, so the base sits inside the null band | **Fail** (significance label) |
+| Silver veto vs placebo | PF 0.864, labelled FALSIFIED | Placebo band is 0.824–0.840, so the veto beats placebo; it fails only the PF > 1 gate | **Label ambiguous** |
+
+### The catch: unmodelled stop overshoot
+
+The stop fills average 0.28 pp worse than the loss the rules allow, and the 0.08% round-trip cost cannot account for that gap. Gap-through fills on the 20:45 UTC flat and the 22Z and 23Z session opens are the most likely explanation, but the fills were not modelled that way. Quantified, 187 stops × 0.28 pp ≈ 52 %-units, or about 0.78 bp per trade across all 6724 trades. The roll edge is +0.0161% (about 1.6 bp) per trade, so unmodelled overshoot would consume roughly half of it. The full-pool mean is already negative (about −0.063% per trade), so this does not rescue net results. It does mean the net PF column may be optimistic, and it should be recomputed with bar-level fills before anyone relies on the cm = 1 column.
+
+The same problem appears in the trail: five trades averaging +1.75% net is below the +1.92% floor the rules imply. Five trades is too few to draw a conclusion, but every trail exit should be checked at bar level.
+
+---
+
+## One new falsifiable delta
+
+**Delta:** Filling stops at min(bar open, stop price) on gap bars, instead of at the stop price, lowers the 6724-trade net sum by about 52 %-units. That moves the average stop fill from −2.86% to about −2.58% or worse, and most of the excess falls on trades whose stops are hit after the 20Z→22Z or 21Z→23Z gaps.
+
+This is not one of the closed axes. Those tested signal inputs; this tests the execution model.
+
+**Falsifier:** If bar-level recomputation puts the average stop fill at −2.58% or better, or the net sum moves by less than 10 %-units, the delta is falsified and the −2.86% figure is explained some other way (for example, it is already inside the cost column).
+
+**Condition for success:** The recomputation must reproduce the measured −2.86% average from raw bars and move the net sum by roughly −52 %-units. That would make the cm = 1 net column optimistic and require the PF ladder to be restated. I have not run this recomputation.
+
+**Scope:** Even if confirmed, this does not rescue the frozen Goal C, which requires PF > 1 at ≥ 200 round trips per year. No configuration passes it in the table, and this correction would only move results further from the gate.
+
+---
+
+## Why the bar is high
+
+A search over 603 configurations means the best result is a selection winner, so it has to be judged against the best that luck alone would produce. The Deflated Sharpe framework prices that selection bias, and its authors find that the best of a large search fails to clear the multiple-testing null in practice. <citation src="6"></citation> A Monte Carlo study of the same issue finds that naive best-of-N verdicts produce a false-discovery rate of 1.000 under a global null, while deflation brings it to near α. <citation src="7"></citation> White's Reality Check tests the same question directly: it asks whether any model in the search beats the benchmark, and its bootstrap p-value accounts for the whole search. <citation src="2"></citation> These are the correct benchmarks for the "0 pass" and "0.5734 inside nulls" results, which is why the GCperiod base signal should not be read as a finding.
+
+*Those references are external methodology sources I located, not the BOARD files, which I could not access.*
+
+---
+
+## Verdict
+
+The arithmetic in HR979–983 is largely sound, but the net stop and trail fills are inconsistent with the stated rules, and the GCperiod base signal is not distinguishable from its null. The one new delta, bar-level stop-fill recomputation, is testable and could make the cm = 1 results worse. On the frozen Goal C criteria, the verdict stands: **no configuration passes**, and nothing here supports live trading. I'm not a financial advisor, and this is an analysis of your backtest, not a trading recommendation.
