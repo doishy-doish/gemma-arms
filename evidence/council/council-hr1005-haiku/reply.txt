@@ -1,0 +1,41 @@
+The one real inconsistency I can confirm is in the pool counts. The 1082/yr label does not match n=22550 over the 20.7247-year window. The proposed delta below is a new test, not a result.
+
+## Arithmetic check of HR979-1004
+
+| Item | Stated | Recomputed | Status |
+|---|---|---|---|
+| EXTREME_324 net breakeven (1/(1+b)) | 51.14% | 1/1.9555 = 51.14% | **Matches** |
+| EXTREME_324 gross breakeven | 52.03% | 1/1.9221 = 52.03% | **Matches** |
+| Cost in R (0.08032 / 0.68771) | 0.1168R | 0.1168R | **Matches** |
+| K = 200/yr × 20.724703y | 4145 | 4144.9 → 4145 | **Matches** |
+| Top-K share of 324/yr pool (4145 / 6724) | 61.64% | 61.65% | Rounding (0.01pp) |
+| Implied years, 324/yr pool (6724 / 324) | 20.75y | 20.7247y → 324.4/yr | **Consistent** |
+| 1082/yr pool, n=22550 | 1082/yr | 22550 / 20.7247 = **1088.3/yr** | **Does not reconcile** |
+| Net PF from WR and b (0.4648 × 0.9555 / 0.5352) | PF below 1 | **0.83** | Consistent with the falsified PF gate |
+| Gross PF (0.5309 × 0.9221 / 0.4691) | n/a | **1.04** | Cost alone moves PF across 1 |
+
+**The error:** the 1082/yr label implies about 22,425 trades over 20.7247 years, not 22,550. The gap is 125 trades, roughly 6 per year. Either the label comes from a different window or the count was taken from a different pool. The ceiling is non-causal and already dead, so the verdict does not change, but the label should not be cited until it is recounted.
+
+**Not an error, but unverified:** expectancy moves by about 0.1116R from gross to net in the table, versus the 0.1168R cost. The gap of about 0.005R is plausible if cost flips some trades between win and loss, since WR is defined on net PnL. This needs a flip count to confirm.
+
+## New falsifiable delta
+
+The +0.0124 USD 4h lift (HR1003) has a CI lower bound of +0.0002, which is close to zero. A sign-stability test has not been reported.
+
+| Element | Specification |
+|---|---|
+| Split | Two halves of the 20.7y sample, split at a date fixed before running |
+| Prediction | USD 4h lift is positive in **both** halves |
+| Falsifier | Lift is ≤0 in either half |
+| Secondary check | CI lower bound is above 0 in at least one half |
+| Reference | HR1003 full-sample lift +.0124; base OOS AUC .5129 |
+
+The full-sample lift is +0.0124, so this delta is a test of whether that lift is stable or concentrated in one regime. It is falsifiable on the existing local data. Under HR1003 and HR1004, USD pressure is the only axis with a positive lift, so a sign flip in either half would remove the last marginal positive.
+
+**Condition for success:** both halves must be positive. Even then, the lift would only be about 0.0124 on a base of .5129 to .5254, against a requirement of .6675 at 324/yr. It cannot reach Goal C on its own. It can only show whether the one positive axis is real.
+
+## Verdict
+
+The only confirmed error is the 1082/yr pool label, which should be recounted before it is cited. The new split-half test is falsifiable and would remove the USD 4h lift if either half is non-positive. Costs still bind: gross WR 53.09% is below the 60% gate even before costs. Under the frozen rule, Goal C has no path from this axis.
+
+I'm not a financial advisor, and this is research analysis, not trading advice.
