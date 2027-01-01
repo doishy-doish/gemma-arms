@@ -1,0 +1,44 @@
+**No hard arithmetic error in the reported HR979-995 core numbers. The one delta I'd test is a cost ceiling: with the trade set held fixed, net expectancy turns positive only if round-trip cost falls below about 0.0173%, versus the frozen 0.08%.** I don't have access to HR979-995 or the local files, so these checks cover only the figures you supplied.
+
+## Arithmetic audit of the reported figures
+
+| Check | Reported | Recomputed | Status |
+|---|---|---|---|
+| Net breakeven WR, b = 0.9555 | 51.14% | 1/(1+0.9555) = **51.14%** | Pass |
+| Gross breakeven WR, b = 0.9309 | 51.79% | 1/(1+0.9309) = **51.79%** | Pass |
+| Net expectancy (46.48% WR, b 0.9555) | not stated | 0.4648×0.9555 − 0.5352 = **−0.0911R** | Derived |
+| Gross expectancy (53.09% WR, b 0.9309) | not stated | 0.5309×0.9309 − 0.4691 = **+0.0251R** | Derived |
+| Gross-minus-net gap vs. cost | 0.1168R | 0.0251 − (−0.0911) = **0.1162R** | Pass (within rounding) |
+| Cost in R | 0.1168R | 0.08032% / 0.6877% = **0.1168R** | Pass |
+| Slip correction, rt | +0.00288% = +0.00418R | 0.00288 / 0.6877 = **0.00419R** | Pass |
+| Oracle top-K, 324 pool | 61.6% | 200 / 324 = **61.7%** | Minor mismatch (0.1pp) |
+| Oracle top-K, 1082 pool | 18.4% | 200 / 1082 = **18.5%** | Minor mismatch (0.1pp) |
+| Full base30 AUC lift over nulls | +.0012 | 0.5129 − 0.5117 = **+0.0012** | Pass |
+
+The two top-K mismatches are small. They may come from per-year averaging of pool counts, so the denominator should be confirmed.
+
+Two points need a check against the trade ledger rather than a calculation:
+
+- **Net b rises with cost (0.9309 → 0.9555).** For a fixed trade set, costs should lower b, because they shrink wins and enlarge losses. The rise is only possible if cost flips small winners into losers and changes the average win and loss. The net WR and b should be recomputed from the cost-adjusted trade list, not derived from gross statistics.
+- **Commission dominates cost.** The 0.08% round-trip commission is about 0.1163R of the 0.1168R total. Slippage at the core setting is negligible, so the 2-tick correction changes the result by only about 0.004R.
+
+The implied average price of about 1250 used for the slip figure (0.4/P = 0.00032%) is consistent with the reported numbers, but I can't confirm it against the price history.
+
+## Proposed new falsifiable delta: cost ceiling on the exact 324 pool
+
+Gross expectancy is +0.0251R, which is about **0.0173% of price** per trade (0.0251 × 0.6877%). Net expectancy is therefore positive only if round-trip cost is below roughly **0.0173%**, or about 0.0087% per side. The frozen spec is 0.04% per side (0.08% round trip), about 4.6 times that ceiling.
+
+| Item | Value |
+|---|---|
+| Hypothesis | Net expectancy on the exact 324 pool is positive once round-trip cost is below about 0.0173%, with other rules unchanged. |
+| Test | Recompute every trade's net result at 0.0087% per side, re-deriving WR and b from the adjusted trade list (including flips). |
+| Prediction | Net expectancy > 0, net PF > 1, at ≥200 round trips/yr. |
+| Falsified if | Net expectancy ≤ 0 after flip recomputation, or trade count falls below 200/yr. |
+| Success condition | Holds on both full and GCperiod samples, with WR still below the frozen 60% gate. |
+| Binding caveat | Even at zero cost, gross WR is 53.09%, below the frozen 60% gate, so cost reduction alone cannot satisfy Rule46. |
+
+This is a ceiling test, not a shippable configuration. The frozen cost stays at 0.04% per side, and I haven't verified any broker's fee schedule. If the ceiling test fails, costs are not the only binding constraint, and the causal-selection finding stands.
+
+## Verdict
+
+Across the reported figures, the core arithmetic checks out: breakevens, cost conversions, and the AUC margins reconcile. The two top-K percentages need a denominator check, and the net-b rise needs to be confirmed against the trade ledger. The proposed cost-ceiling delta is the only new testable claim, and it can't rescue the frozen Rule46 unless the 60% WR gate is also met. This is research analysis, not financial advice.
