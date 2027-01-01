@@ -1,0 +1,52 @@
+## Arithmetic audit: every derived figure recomputes, but gross and net are not the same trade set
+
+Every derived figure in HR979-1001 recomputes correctly. The one real measurement error is that the gross and net rows are not a same-trade comparison, so the table cannot isolate cost.
+
+| Check (HR979-1001 unless noted) | Stated | Recomputed | Status |
+|---|---|---|---|
+| Net breakeven, 324 pool: 1/(1+b) | 51.14% | 1/1.9555 = 51.14% | Pass |
+| Gross breakeven, 324 pool: 1/(1+b) | 52.03% | 1/1.9221 = 52.03% | Pass |
+| Cost in R: 0.08032% / 0.68771% | 0.1168R | 0.1168R | Pass |
+| Frozen ratio: 0.08032% / 0.01755% | 4.58x | 4.58x | Pass |
+| Top-K share: 4145 / 6724 | 61.64% | 61.64% | Pass |
+| Top-K share: 4145 / 22550 | 18.38% | 18.38% | Pass |
+| HR1000 lift: 0.5204 − 0.5129 | +0.0075 | +0.0075 | Pass |
+| Base vs. max null: 0.5129 − 0.5117 | +0.0012 | +0.0012 | Pass |
+| Trade count, 324/yr pool: 6724 / 324 | ~20.7y | 20.75y | Pass (rounding) |
+| Trade count, 1082/yr pool: 22550 / 1082 | ~20.7y | 20.84y | Flag: about 90 trades unexplained |
+| Expectancy, net: WR×b − (1−WR) | Not stated | −0.0911R | Derived |
+| Expectancy, gross: WR×b − (1−WR) | Not stated | +0.0204R | Derived |
+
+### The measurement error
+
+The net and gross columns differ in more than cost. Gross win rate is 53.09% and net is 46.48%, a 6.6-point drop from a cost of only 0.1168R per trade. That cannot come from cost alone on a fixed trade list. It means the exits, which use the +4% arm and the peak-2pp trail, are being evaluated on net PnL, so the trades themselves change.
+
+This also breaks the cost algebra. If both columns used the same trades, subtracting cost from wins and adding it to losses would always lower the win/loss ratio. The table shows the reverse: net b = 0.9555 is higher than gross b = 0.9221.
+
+The expectancy gap makes this concrete. Net minus gross is −0.0911R − 0.0204R = −0.1115R, against a stated cost of 0.1168R. The 0.0053R residual is about 11 times the mean slip in R (0.00032% / 0.68771% ≈ 0.00047R), so slip does not explain it.
+
+The fix is to rerun gross on the identical trade IDs as net, then report per-trade net and gross PnL with trade counts for each. Until then, the breakeven shift from 52.03% to 51.14% is not a clean cost measurement.
+
+## New falsifiable delta: signal-bar close location
+
+The 15m signal bar's close location (where the close sits within that bar's high-low range, from 0 at the low to 1 at the high) has not been tested. It is a different axis from the falsified ones: the 5x1m imbalance, its threshold gate, session windows, calendar boundaries, and DST flat. It uses only local 15m OANDA data.
+
+The gap it must close is large. At b = 0.9555, net win rate must rise from **46.48% to at least 51.14%**, a lift of **+4.66 points**. The best tested causal filter reached 48.99% at 202.8/yr, and its PF of 0.913 still fails.
+
+| Element | Specification |
+|---|---|
+| Feature | Close location = (close − low) / (high − low) on the 15m signal bar, signed by trade direction |
+| Pool | Exact 324/yr pool, frozen exits, net PnL |
+| Split | Fit on first 70% of time, test on last 30%, no lookahead |
+| Primary metric | Test AUC and 95% bootstrap CI |
+| Pass threshold | Test AUC ≥ 0.55 with CI lower bound > 0.5 |
+| Falsifier | Test AUC CI includes 0.5, or top-200/yr net WR < 51.14% |
+| Prior | Low: the 30-feature base reached only 0.5129 |
+
+**Condition for success:** a close-location gate must keep at least 200 trades per year, reach net win rate of at least 51.14% with PF above 1, and show a test-AUC CI that excludes 0.5. If any one fails, the delta is dead and closes Goal C for this axis. The trade-set fix above must be applied first, or the result cannot be compared against the net baseline.
+
+This is general research on a backtest, not a recommendation to trade. Trading gold on leverage carries substantial risk of loss, and I'm not a financial advisor.
+
+## Verdict
+
+**Verdict: the table is arithmetically sound except for one measurement flaw: gross and net are not on the same trades, so the cost attribution is unreliable.** The proposed close-location delta is falsifiable and untested locally, but its prior is low, and the board should not treat it as a likely path to Goal C.
