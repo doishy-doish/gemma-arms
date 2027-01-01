@@ -1,0 +1,43 @@
+**The exact-core arithmetic in HR979-985 checks out, but the GC-period base AUC does not clear its own null band, and the DST row reports an expectancy under a profit-factor label.** I recomputed the core figures from the board rows below. The one new delta I propose is an ATR volatility gate, which has not been tested.
+
+## Recomputed checks on HR979-985
+
+| Check | Recomputed from the board | Board value | Status |
+|---|---|---|---|
+| Net breakeven, 1/(1+b) | 1/1.9555 = **51.14%** | 51.14% | Match |
+| Gross breakeven, 1/(1+b) | 1/1.9309 = **51.79%** | 51.79% | Match |
+| Net expected R per trade, WR·b − (1−WR) | 0.4648×0.9555 − 0.5352 = **−0.091 R** | Negative, consistent with PF < 1 | Match |
+| Net PF, WR·b/(1−WR) | 0.4442/0.5352 = **0.830** | cm1 = 0.833 | Consistent with cm1 |
+| Gross PF, WR·b/(1−WR) | 0.4942/0.4691 = **1.054** | cm0 = 1.051 | Consistent with cm0 |
+| Footprint delta | 0.5221 − 0.5246 = **−0.0025** | −0.0025 | Match |
+| US surprise delta | 0.5114 − 0.5129 = **−0.0015** | −0.0015 | Match |
+| Union delta | 0.5071 − 0.5129 = **−0.0058** | −0.0058 | Match |
+| GC=F delta | 0.5431 − 0.5734 = **−0.0303** | −0.0303 | Match |
+| GC base vs. its null maximum | Base **0.5734** is below the null max of **0.5847** | Listed as a base beside a null band | Base does not beat its nulls |
+| DST "PF +.102 R" | Expectancy in R-multiples, not a ratio | Labeled as PF | Label error; not comparable to the PF > 1 gate |
+
+The net and gross PFs agree with the cost ladder, so the cost labeling holds. The two findings that need correcting are the GC-period base not clearing its null maximum and the DST row's metric label. Neither changes the incumbent's conclusion, but the GC result should not be presented as a base that beats nulls.
+
+## One new falsifiable delta: ATR regime gate
+
+The closed list covers footprint, GC=F, surprises, silver, union, DST, London range, hour windows, instrument sets, HMM, and direct models. It does not cover a fixed, pre-registered volatility filter. The delta is an entry-only gate: trade only when the 15m ATR(14) percentile over the trailing 20 trading days is at or above the 50th percentile. The threshold is fixed in advance and not learned, which keeps it distinct from the HMM test.
+
+| Element | Specification |
+|---|---|
+| Data | Local OANDA XAUUSD 15m, 20.7y |
+| Split | Fit on the first 14y; test on the last 6.7y, with no reuse |
+| Base | Frozen rule46 with base30 features, unchanged |
+| Added feature | ATR(14) percentile gate, threshold 0.50, no tuning |
+| Costs | cm1 (0.04%/side + 2 ticks slippage) for PF |
+| Prediction | Test AUC rises by **at least +0.005** over base30 and exceeds the null maximum; net PF > 1 at cm1 with at least 200 trades/yr |
+| Falsified if | AUC gain is below +0.005, or it falls inside the null band, or PF ≤ 1 at cm1, or trades < 200/yr |
+
+### Condition for success
+
+**The delta succeeds only if it clears the null maximum by at least +0.005 AUC and reaches PF > 1 at cm1 with at least 200 trades per year.** Even a pass would not meet Goal C, because the frozen rule requires WR > 60%. The best net WR on the board is 48.99%, and the required AUC of 0.6675 is about 0.09 above the best observed out-of-sample AUC of 0.5734. Treat this as a clean kill test, not a route to the target.
+
+---
+
+This is analysis of a backtest, not financial advice, and no live funds should be deployed on the strength of it. I am not a financial advisor.
+
+Verdict: **Keep the incumbent position.** The arithmetic is sound. The GC-period base fails to beat its own nulls, and the DST row needs a label fix. The ATR gate is a cheap, falsifiable test, but on this board it is unlikely to close the gap to Goal C.
