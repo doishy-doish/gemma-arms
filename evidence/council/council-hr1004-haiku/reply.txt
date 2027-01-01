@@ -1,0 +1,49 @@
+## Audit: the slip conversion is 100x too small
+
+**The mean slip is 0.0320% round trip, not 0.00032%, because 0.4 / 1251.61 = 0.000320 as a fraction.** The note calls 0.4/entryPrice "already percent," but dividing by the price gives a fraction that must be multiplied by 100. The table's gross-to-net gap (0.1116R) matches the 0.00032% version, so the net column was probably computed with the understated slip.
+
+| Check | Stated | Recomputed | Status |
+|---|---|---|---|
+| Net breakeven, EXTREME_324 | 51.14% | 1 / (1 + 0.9555) = 51.14% | Pass |
+| Gross breakeven, EXTREME_324 | 52.03% | 1 / (1 + 0.9221) = 52.03% | Pass |
+| Net EV per trade | Not stated | 0.4648 × 0.9555 − 0.5352 = −0.0911R | Negative, consistent with PF < 1 |
+| Gross EV per trade | Not stated | 0.5309 × 0.9221 − 0.4691 = +0.0205R | Positive but thin |
+| Gross minus net cost | 0.1168R | 0.0205 + 0.0911 = 0.1116R | Gap of 0.0052R needs reconciling |
+| Mean slip, round trip | 0.00032% | 0.4 / 1251.61 = 0.0320% | **Error, 100x low** |
+| Core cost in R | 0.1168R | 0.08% / 0.6877% = 0.1163R | Pass for core cost only |
+| Trade count, 20.7y | K = 4145 | 20.7247 × 200 = 4145 | Pass |
+| Top-K share of 324/yr pool | 61.64% | 4145 / 6724 = 61.64% | Pass |
+| Top-K share of 1082/yr pool | 18.38% | 4145 / 22550 = 18.38% | Pass |
+| 1082/yr pool size | n = 22550 | 22550 / 20.7247 = 1088/yr | Label or n is off (not counted as the error) |
+| AUC lift | +0.0124 | 0.5254 − 0.5129 = 0.0125 | Rounding, pass |
+| AUC gap to required | 0.1421 | 0.6675 − 0.5254 = 0.1421 | Pass |
+| Cost ceiling multiple | 4.58x | 0.08032 / 0.01755 = 4.58x | Arithmetic passes, but the ceiling itself needs a definition check |
+
+With the slip corrected, total round-trip cost is 0.0800 + 0.0320 = 0.1120%, which is about 0.163R. Net EV would be roughly 0.0205 − 0.163 ≈ −0.143R instead of −0.091R. The sign of the conclusion holds and gets worse, so the reported net results are optimistic. The ceiling and the 4.58x multiple are wrong in scale. The slip code should be checked before any of these numbers are reused.
+
+---
+
+## New falsifiable delta: ATR-gated entries, cost-relative
+
+**Test whether a causal volatility gate can concentrate the gross edge enough to cover costs while keeping the 200 trades/yr budget.** This is a sizing and selection filter, not a direction signal, so it is a different kind of test from the closed axes. I could not confirm it against the full 31-axis union, so check that list before counting it as new.
+
+| Element | Value | Basis |
+|---|---|---|
+| Trade budget | Keep 200 of about 324/yr, or 61.7% | 200 / 324.4 |
+| Gate | Rank entries by trailing 14-bar ATR on 15m, computed at the entry bar | Causal, fixed before the run, no search |
+| Current full-pool gross EV | +0.0205R | Table above |
+| Required kept-set gross EV | At least 0.1116R, or 0.163R with corrected slip | Must cover cost |
+| Lift needed | About 5.4x to 7.9x | Ratio of required to current |
+| Implied dropped-set EV | About −0.13R | Solves the pool mean at 61.7% kept |
+| Falsifier | Gated net EV ≤ 0, or CI includes 0, in either 10-year half | Prespecified |
+| Frozen-gate check | WR > 60% | Gross WR is only 53.09%, so this gate is unreachable |
+
+The key implication is that the gate must separate trades sharply. Keeping 61.7% of trades while lifting the mean from +0.0205R to about +0.11R means the dropped 38.3% would have to average near −0.13R. That is a strong claim, and the ATR axis is a plausible but unproven way to create that separation.
+
+**Condition for success:** net EV above zero in both 10-year halves with a CI lower bound above zero, at 200 trades/yr or more, using a gate fixed before the run. Even success would only pass the PF and DD gates, because the WR > 60% gate would still fail.
+
+---
+
+## Verdict
+
+**The one real error is the slip unit, 100x low, which makes the net column optimistic but does not change the sign of the result. The ATR-gated delta is the only new candidate, and I expect it to be falsified because it needs about 5x to 8x lift from a filter that must separate winners from losers sharply.** This is analysis, not financial advice, so please verify the cost inputs against your broker's actual spread and commission before relying on any figure.
