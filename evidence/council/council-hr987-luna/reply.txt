@@ -1,0 +1,12 @@
+| Element | Single delta: **London auction-bar exclusion** |
+|---|---|
+| **Change** | Keep Rule46 unchanged; suppress only entries whose 15-minute signal bar overlaps **10:30–10:45 or 15:00–15:15 London local time**. Convert with the Europe/London timezone so DST shifts are handled. No auction result or future price is used. IBA lists gold auction starts at 10:30 and 15:00 London time; the final price has no fixed publication time. <citation src="7"></citation> |
+| **Predicted effect** | Those narrowly defined bars may have worse net trade quality because they coincide with benchmark-auction activity. If so, excluding them should improve PF/DD with a smaller cadence reduction—not create a directional signal. |
+| **Why this is a distinct test** | This is an event-specific auction-window gate, not a generic clock cutoff or another feature axis. The board reports prior timing work as a DST flat and separately records failed representation/feature tests (HR973 R; HR986). |
+| **Falsifier** | On the untouched chronological holdout, compare paired Rule46 trades with and without this gate, using the frozen costs and no threshold tuning. Reject the hypothesis if excluded-bar trades are not worse net of costs, or if the gated result misses any frozen requirement. |
+| **Condition for success** | All frozen gates still pass: WR >60%, PF >1, DD <2.5%, and ≥200 round trips/year; plus the gated holdout improves net PF or DD versus the unchanged baseline. Otherwise, no promotion. |
+| **Cost / implementation** | Minimal code: timezone-aware bar timestamps and a two-window entry mask. No extra market feed; no position/exit-rule changes. Cadence loss is the main cost. |
+
+The auction schedule is a plausible reason to test this, not evidence of a profitable edge. The board’s results still make costs and weak direction the binding constraints; this delta is worth running only as a tightly pre-registered holdout test.
+
+**Verdict:** A clean, implementable falsification candidate—not a demonstrated Goal C path. Not financial advice.

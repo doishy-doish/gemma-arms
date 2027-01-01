@@ -1,0 +1,6 @@
+model=gpt-6-luna
+reasoning=low
+tools=true
+prompt_file=scratch/council-hr987/prompt-luna.md
+prompt_bytes=2437
+reply_bytes=2043
