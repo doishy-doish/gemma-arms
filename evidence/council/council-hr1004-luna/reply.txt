@@ -1,0 +1,17 @@
+**New delta:** test a single pre-entry, 1-minute footprint confirmation feature—not another multi-axis model. This is a proposed experiment, not a demonstrated edge.
+
+| Element | Specification |
+|---|---|
+| **Hypothesis** | The exact-core candidate trades perform better when recent signed order flow agrees with the candidate’s direction. Research on gold reports that order imbalance and trading costs help predict intraday jumps; that motivates the test but does **not** establish profitability for this rule. <citation src="5"></citation> |
+| **Feature** | For each candidate, calculate direction-adjusted net footprint delta divided by total footprint volume over the **five fully completed 1-minute bars immediately before entry**. Positive means flow is aligned with the candidate. Use only the local footprint feed; no future bars. |
+| **Rule** | Keep a candidate only if its feature is above the expanding-training 35th percentile. Compute that threshold using past data only, then freeze it for the next test block. The percentile is intended to retain roughly 65% of candidates—not selected for historical P&L. |
+| **Predicted effect** | Better WR/PF than the unfiltered 324/year pool, at the cost of fewer trades. This is a directional prediction, not a forecasted numerical lift. It is distinct from the reported 4-hour USD-basket axis: it tests immediate, entry-time flow confirmation. |
+| **Condition for success** | In untouched, chronological OOS blocks, meet **all** frozen Rule46 gates: WR >60%, PF >1, DD <2.5%, at least 200 round trips/year, zero margin, and unchanged execution costs and other rules. Also report the unfiltered baseline on those same blocks. |
+| **Falsifier** | Reject the delta if the frozen rule misses any gate, falls below 200/year, or fails to improve OOS WR and PF over the same-period unfiltered baseline. Do not rescue it with new thresholds or a revised feature after seeing test results. |
+| **Cost / implementation** | No new data source is needed if the local footprint bars are timestamped and usable before entry. Keep the specified 0.04%/side plus 2-tick slippage model unchanged; test both directions and retain the one-position and 20:45 UTC flat rules. |
+
+**Why this is a useful next test:** the board’s 31-axis union fell below its shift null [HR984], while the best ≥200/year GBDT filter still missed WR/PF targets [HR977]. This one-feature, pre-registered test asks a narrower question and limits room for model selection. It may simply fail; passing the thresholds is the only evidence that would distinguish it from another attractive but non-causal-looking axis.
+
+I can’t verify or claim the OOS result without running the local data. This is research design, not financial advice.
+
+**Verdict: Replace the incumbent’s next experiment—not its performance claim—with the pre-entry footprint-confirmation test; it beats the incumbent only if the frozen OOS gates pass.**
