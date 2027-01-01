@@ -1,0 +1,12 @@
+| Item | One delta: scheduled-news entry embargo |
+|---|---|
+| **Change** | Add one entry-only gate: skip an entry from 15 minutes before through 30 minutes after a scheduled **high-impact USD** release in the archived FF calendar. Keep every other Rule46 rule, including exits, sizing, costs and features unchanged. Use release timestamps as known at the time; if the local calendar lacks point-in-time timestamps, this test is invalid. |
+| **Why test it** | Gold-futures research finds fast reactions to macro releases, while another study links scheduled news with higher volatility and trading costs. That supports testing event-adjacent exposure—not assuming it has negative expectancy. <citation src="11,13"></citation> |
+| **Predicted effect** | The excluded trades should have worse net expectancy than retained trades; retained PF should improve by **at least 0.05**. This is a preregistered hypothesis, not a measured result. The filter can remove at most **38.3%** of a 324/year pool and still meet 200/year. |
+| **Condition for success** | On untouched chronological OOS folds, after the frozen costs, retain ≥200 round trips/year and meet **WR >60%, PF >1, DD <2.5%**. Compare against the identical unfiltered pool and report paired fold deltas plus a block-bootstrap CI. |
+| **Falsifier** | Fail if retained PF lift is <0.05, excluded-trade expectancy is nonnegative, or annual cadence falls below 200. Also fail if the apparent lift disappears against time-of-day-matched non-event windows. |
+| **Cost / board evidence** | Calendar coverage and timestamp/DST cleaning; fewer trades and possible missed winners. Board context: the exact core is only **46.48% WR / 0.9555 net breakeven** (HR979–1005); USD 4h is the only reported positive lift, still marginal (HR1003); the causal-axis union underperforms its shift null (HR984). So this is a narrow risk-selection test, not evidence of a path to the thresholds. |
+
+The premise is falsifiable and locally testable, but the supplied results do not establish it—and the baseline WR gap makes a pass a demanding outcome. I’m not a financial advisor.
+
+**Verdict: TEST, DON’T PROMOTE.**
