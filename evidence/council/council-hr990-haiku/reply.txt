@@ -1,0 +1,46 @@
+## Audit result: one measurement inconsistency, no arithmetic error in the core table
+
+**The breakeven and win-rate math checks out, but the net-versus-gross cost gap doesn't match the stated cost model.** I can't access the HR979–990 ledgers, so I checked only the figures you posted. I also have no BOARD citations to attach, so every claim below rests on your table.
+
+| Check | Stated | Recomputed | Status |
+|---|---|---|---|
+| Net breakeven, 1/(1+b) | 51.14% | 1/1.9555 = **51.14%** | Pass |
+| Gross breakeven, 1/(1+b) | 51.79% | 1/1.9309 = **51.79%** | Pass |
+| Net expectancy per trade, WR×b − (1−WR) | not stated | 0.4648×0.9555 − 0.5352 = **−0.091R** | Derived |
+| Gross expectancy per trade | not stated | 0.5309×0.9309 − 0.4691 = **+0.025R** | Derived |
+| Implied cost drag (gross − net) | not stated | **≈0.116R per trade** | Derived |
+| Cost drag predicted by stated model | 0.04%/side + 2 ticks | ≈0.032R if stop = 2.5% of entry | **Mismatch** |
+| 200 of 324 as a share | 61.6% | 61.7% | Rounding only |
+| 200 of 1082 as a share | 18.4% | 18.5% | Rounding only |
+
+### Where the cost gap comes from
+
+The stated model is 0.08% round trip plus about 4 ticks of slippage. If the stop is 2.5% of entry price, that works out to roughly 0.03R per trade. Your ledger shows about 0.116R. The two agree only if the effective stop is about 0.7% of price, or if real costs are roughly 3.6× the stated model.
+
+The net-versus-gross comparison is also distorted by the winner-flip composition you noted. Costs can move trades across the win/loss line, so the cost drag is not a clean per-trade subtraction. That is why I'd check the stop definition first.
+
+### Why it matters for the verdict
+
+If the stated cost model is right, net expectancy moves from about −0.091R to about **−0.007R**. That is still negative, so the incumbent verdict holds, but it is close to zero rather than clearly negative. The cost measurement is therefore the weakest number in the table.
+
+---
+
+## One new falsifiable delta
+
+**Prediction:** The average stop distance in the 324-trade pool, divided by entry price, is about 2.5%, and the per-trade cost drag is about 0.03R.
+
+| Outcome | Meaning |
+|---|---|
+| Mean stop ≈2.5% and measured drag ≈0.03R | Cost model is correct; the 0.116R gap comes from a composition or accounting error in the ledger |
+| Mean stop ≈0.7% and drag ≈0.116R | Stop definition in the docs is wrong; costs are fine |
+| Mean stop ≈2.5% but drag still ≈0.116R | Real fills are worse than the model (slippage or spread); the cost model is falsified |
+
+**Falsification condition:** the delta is falsified if the mean stop is at or above 2% of entry and the measured drag stays above 0.08R. That would mean the cost model underestimates execution costs by a wide margin.
+
+**Data needed:** per-trade entry, stop, and fill prices from the 324-trade pool, plus the actual spread at fill. This can be pulled from your local OANDA 15m/1m data without new sources.
+
+---
+
+## Verdict
+
+**The incumbent verdict stands: no Goal C path under the tested causal axes.** The one real problem is the cost measurement, which the ledger does not yet support. Even the most favorable reading, with the stated cost model, leaves net expectancy slightly negative. Treat any conclusion drawn from these numbers as a backtest result, not trading advice. I'm not a financial advisor, and no live funds should be committed on this basis.
