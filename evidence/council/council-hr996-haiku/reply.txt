@@ -1,0 +1,37 @@
+## Audit result: one arithmetic error in the exact-core block
+
+I found one reproducible error in HR979-996. I checked it only against the figures you supplied, since I can't access the local data, BOARD files, or HR records.
+
+| Item | Stated | Recomputed | Status |
+|---|---|---|---|
+| Gross breakeven (b = 0.9221) | 52.07% | 1/(1+0.9221) = **52.03%** | **Error, +0.04pp** |
+| Net breakeven (b = 0.9555) | 51.14% | 1/(1+0.9555) = 51.14% | Correct |
+| Net WR gap to breakeven (46.48 vs 51.14) | -4.66pp | -4.66pp | Correct |
+| Gross WR margin over corrected breakeven (53.09 vs 52.03) | n/a | +1.06pp | Verdict unchanged |
+| Commission-plus-slip correction (0.08032 / 0.6877) | 0.1168R | 0.1168R | Correct |
+| Slip delta (0.00288 / 0.6877) | 0.00418R | 0.00419R | Rounding only |
+| Base AUC above top null (0.5129 vs 0.5117) | +0.0012 | +0.0012 | Correct |
+
+**The gross breakeven should read 52.03%, not 52.07%.** The 53.09% gross win rate still clears it, so no conclusion in the table changes. The error is probably a rounding or input mismatch in the b value, and it's worth fixing before the numbers are cited again.
+
+### Open question (not counted as the catch)
+
+The cost ceiling doesn't reconcile with the stated normalization. Under the gross column, expectancy is about 0.0205R per trade. Multiplying by the net average loss of 0.6877% gives a zero-expectancy cost of about **0.0141% round trip**, not 0.0173%. That would make the frozen cost multiple about 5.7x rather than 4.6x. The gap could come from a different R basis for the gross column, so the pipeline's definition of R needs to be confirmed before the ceiling is quoted.
+
+---
+
+## Falsifiable delta
+
+I can't produce a new delta that needs fresh data, because I don't have access to the OANDA pulls or the HR pipeline. The reconciliation above is testable: if the pipeline uses the net average loss as R for the gross column, the zero-expectancy cost should be about 0.0141%. If it reports 0.0173% with the same R, then its R basis differs from what's written.
+
+## Conditions for success
+
+A causal axis would need to meet all of the following:
+
+- Same-period OOS AUC above the top of the GCperiod null band (0.5847), not just marginally above the full-period null.
+- Net profit factor above 1 after the frozen costs: 0.04% per side plus 2 ticks per side of slippage.
+- At least 200 round trips per year with a win rate above 60%.
+
+None of the tested causal axes meets these conditions in the figures provided. The oracle top-K results show that selection power exists, but the causal axes tested so far don't capture it.
+
+**Verdict: the exact-core math is sound apart from the gross breakeven correction to 52.03%. Under the audited figures, the strategy still has no Goal C path. The cost ceiling needs its R basis confirmed before it is used.** I'm not a financial advisor, and this is an audit of the numbers you provided, not an endorsement of trading the strategy.
