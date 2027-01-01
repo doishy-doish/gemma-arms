@@ -1,0 +1,37 @@
+| Check | BOARD value | Recomputed | Status |
+|---|---|---|---|
+| R breakeven, 1/(1+b), b=1.132 | 46.91% | 46.90% | Consistent |
+| EXTREME_324 breakeven, b=0.955 | 51.14% | 51.15% | Consistent |
+| Gap to 60%, R row | +13.52pp | **13.09pp** | Misread |
+| Gap to 60%, EXTREME_324 row | +13.52pp | **8.86pp** | Misread |
+| 60 minus EXTREME_324 raw WR (46.48%) | 13.52pp | 13.52pp | Matches the misread value |
+
+The breakeven formulas check out, but the gap column does not. Both rows show +13.52pp, yet their breakevens differ by 4.23pp, so they cannot share a gap to the same 60% gate. The value 13.52 equals exactly 60 minus 46.48%, which is EXTREME_324's raw win rate, so the column appears to have been copied from the wrong row.
+
+---
+
+## The one discussion delta
+
+The payoff-gap row should be recomputed against each strategy's own breakeven. Under that correction, R needs about 13.1pp above breakeven, not 13.5pp, and EXTREME_324 needs about 8.9pp, not 13.5pp. The BOARD therefore overstates EXTREME_324's distance from its requirement by about 4.7pp. The breakeven also omits the stated 0.04% per side and 2-tick slippage. Adding those costs raises both breakevens and shrinks both gaps, so the error runs in one direction.
+
+This matters less for the verdict than for the required-AUC chain. The binding claim depends on the AUC requirement (0.6675), which is derived from the required win-rate lift. A smaller corrected lift probably lowers that requirement, so the margin between 0.5262 and the target is likely narrower than the BOARD shows, though the direction of the gap is unchanged.
+
+---
+
+## Condition, falsifier, and cost
+
+**Condition for success:** Recompute the required win rate with costs included, then recompute the required AUC. The incumbent survives if the corrected requirement still sits above the 0.5262 OOS result by more than the 0.0187 spread between that result and the 0.5075 null. That spread is a rough scale, not a tested error bar.
+
+**Falsifier:** If the BOARD's formula yields 60.43% for R and 64.66% for EXTREME_324 under a documented definition, the row is not a misread. Neither target matches the stated WR>60 gate, so I consider that unlikely.
+
+**Cost:** Arithmetic on existing receipts only. No new data and no new tests, consistent with this turn's scope.
+
+Separately, OANDA lists a daily break of 16:59 to 17:05 New York time, which is about 22:00 UTC in January. It also says spreads typically widen before the close and at reopen. [citation src="1"></citation] [citation src="2"></citation] The 20:45 UTC flat sits about 75 minutes before that break. So the "97.2% rolls" label may not describe the rollover window at all, and the -2.862% stop mean (beyond the 2.5% nominal stop) needs its own check. I did not use the vendor blog results, since they are unvetted marketing.
+
+---
+
+## Verdict
+
+The incumbent's direction-binding conclusion survives this audit, but its specific number does not. The "required 0.6675" figure rests on a payoff row that contains a copied gap, so it should be marked unverified until the recomputation is done. I would keep the claim that closed axes sit at or below nulls, and treat the margin as open.
+
+This is research analysis, not investment advice. I'm not a financial advisor, and trading this strategy involves substantial risk of loss.
