@@ -1,0 +1,62 @@
+## Audit: one measurement error in HR979-999
+
+The most important finding is a **unit inconsistency in the cost-in-R conversion**. The table arithmetic itself is mostly sound, but the stated cost of **0.1168R** does not match the frozen 2.5% stop.
+
+| Check | Stated | Recomputed | Status |
+|---|---|---|---|
+| EXTREME_324 net breakeven, 1/(1+b) | 51.14% | 1/1.9555 = **51.14%** | Pass |
+| EXTREME_324 gross breakeven | 52.03% | 1/1.9221 = **52.03%** | Pass |
+| Net expectancy per trade | not stated | 0.4648×0.9555 − 0.5352 = **−0.091R** | Derived |
+| Gross expectancy per trade | not stated | 0.5309×0.9221 − 0.4691 = **+0.021R** | Derived |
+| Gross minus net gap | 0.1168R (cost) | 0.021 − (−0.091) = **0.112R** | Close, but not exact |
+| Top-K 324 pool, 4145/6724 | 61.64% | **61.65%** | Rounding only |
+| Top-K 1082 pool, 4145/22550 | 18.38% | **18.38%** | Pass |
+| Pool rate, 22550/20.7y | 1082/yr | **1089/yr** | Minor (0.7%) |
+| Slippage per side, 0.002/1250 | 0.00016% | **0.00016%** | Pass |
+| Frozen ratio, 0.08032/0.01755 | 4.58× | **4.58×** | Pass |
+| Cost in %R, 0.08032% ÷ 0.1168R | 0.1168R | R = **0.688% of price** | **Mismatch** |
+
+### The error
+
+The frozen rule uses a **2.5% stop**. If R is 2.5% of entry, then 0.08032% round-trip cost equals **0.032R**, not 0.1168R. The 0.1168R figure implies R ≈ 0.69% of price, which is not the frozen stop. One of three things is true:
+
+- The cost was converted using a different R definition, such as a volatility-scaled stop or a different notional.
+- The "0.1168R" figure is correct, and the stop definition in the rule text is wrong.
+- The cost was divided by the wrong base somewhere in the pipeline.
+
+The gross-net gap (0.112R) roughly matches 0.1168R, which suggests the table is internally consistent with 0.1168R. So the likely error is in the **stated stop definition or the R conversion**, not in the breakeven math. This matters because a cost of 0.032R versus 0.117R changes whether costs or signal are the binding constraint.
+
+### Second measurement issue
+
+The **6.6pp WR drop** from gross (53.09%) to net (46.48%) is too large to come from a 0.03–0.12R cost alone. Costs shift the WR only if they change which trades hit the +4% arm, the trail, or the stop. That means "gross (cm=0)" is not a pure cost-free counterfactual. It also changes path logic, so the gross-net gap mixes cost and path effects. The claim that costs alone bind should be tested by running the same path logic with costs added as a pure P&L deduction, with no change to fills or exits.
+
+### Stale assumption
+
+The slippage calculation uses entry price ≈ $1,250. Gold has traded well above that since 2020. At a higher price, percentage slippage is smaller, so the conclusion that costs are small relative to commission is unchanged. Still, the entry-price input should be updated to the actual 2027 price series.
+
+---
+
+## New falsifiable delta: volatility-regime gate on the 1082/yr pool
+
+This delta is **not in the falsified list** (Luna sweep, autocorrelation regime, WTI momentum, and DST time flat). It uses only information known at entry, so it is causal.
+
+| Element | Specification |
+|---|---|
+| Gate variable | 15m ATR(14) as a percentage of price, ranked against its trailing 20-day distribution, known at entry |
+| Pool | 1082/yr pool (not the 324/yr pool), because a tercile of 324/yr falls below the 200/yr floor |
+| Retention | Top two-thirds of the pool, about 720/yr, which clears 200/yr |
+| Prediction | Net PF > 1 and net WR ≥ breakeven for the realized b in the gated subset |
+| Falsifier | Net PF ≤ 1, or the gated subset does not beat a null where the gate is shuffled within each hour of day (1000 shuffles; must exceed the 95th percentile) |
+| Cost basis | Use the frozen 0.08% commission and 2-tick slip, with R defined as the 2.5% stop, resolving the unit error above first |
+
+**Condition for success:** the gate must keep at least 200 trades per year, achieve net PF > 1 after the corrected costs, and beat the time-of-day shuffled null. Failing any one of these falsifies the delta. If the corrected cost is 0.032R instead of 0.117R, the required WR falls to roughly 50%, so the threshold itself depends on resolving the unit error.
+
+This is a test to run on the 20.7 years of local data. It does not establish a profitable strategy, and no live capital should be committed based on it.
+
+I'm not a financial advisor, and nothing here is a recommendation to trade.
+
+---
+
+## Verdict
+
+**The arithmetic in the breakeven and oracle rows is correct. The real error is the 0.1168R cost conversion, which does not match the frozen 2.5% stop. Resolve that unit question before claiming costs or signal binds. The proposed volatility-regime gate is a new, testable delta that can falsify cleanly, but it must pass the 200/yr floor and the time-of-day null before it means anything.**
