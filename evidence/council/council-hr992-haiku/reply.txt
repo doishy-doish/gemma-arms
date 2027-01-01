@@ -1,0 +1,40 @@
+**Count 739.** I found one real arithmetic error in the cost correction: the components don't sum to the stated total. I also propose one new causal test, an entry-time volatility gate, that isn't in the falsified list. I'm auditing the figures you supplied, not the underlying HR files.
+
+## Arithmetic audit of HR979-992 figures
+
+The exact-core breakevens and the oracle pool fractions reconcile. The cost correction does not. The stated components are 0.08% round-trip commission plus about 0.00015% round-trip slip, which sums to **0.08015%**, not the **0.08032%** stated. The slip implied by the stated total is about 0.00032%. Either figure could be the intended one, but they can't both be right.
+
+| Check | Recomputed from your inputs | Stated | Status |
+|---|---|---|---|
+| EXTREME_324 net breakeven (1/(1+b), b=0.9555) | 51.14% | 51.14% | Matches |
+| EXTREME_324 gross breakeven (b=0.9309) | 51.79% | 51.79% | Matches |
+| Cost drag in R (0.08032 / 0.6877) | **0.1168R** | 0.1168R | Matches the stated total |
+| Cost drag in R using the components (0.08015 / 0.6877) | **0.1166R** | 0.1168R | **Mismatch, error** |
+| Base-vs-null AUC margin (0.5129 − 0.5117) | +0.0012 | +0.0012 | Matches |
+| GCperiod base 0.5734 inside null band 0.5144–0.5847 | Inside | Inside band | Matches |
+| Top-K pool fraction (0.616 × 324 and 0.184 × 1082) | ~200 and ~199 trades/yr | 200/yr | Matches |
+| Gross-to-net expectancy gap (0.0251R − (−0.0911R)) | **0.1162R** | 0.1168R drag | Residual of 0.0006R, needs trade-set check |
+
+The expectancy check uses E = WR×b − (1−WR). Net gives −0.0911R and gross gives +0.0251R. The gap of 0.1162R is close to the 0.1168R drag, but not exact. Turning costs off can change the trade set, because exits and roll timing shift, so this residual may be legitimate. It should be confirmed from the trade log before it is cited.
+
+**The error to fix:** restate the correction as either "0.08% commission + 0.00032% slip = 0.08032%, drag 0.1168R" or "0.08015%, drag 0.1166R." The verdict is unchanged either way, since the gap is about 0.0002R.
+
+---
+
+## One new falsifiable delta: entry-time volatility gate
+
+None of the falsified causal axes tests **volatility regime**. The tested axes were the NY session window, OSS microdislocation and reversion, Luna 1m path coherence, and the DST flat rule. Fixed-cost drag is larger in quiet markets, where the typical move is small relative to the 0.08% round-trip cost. So a gate on entry-time ATR percentile is a plausible causal filter that hasn't been tested.
+
+**Specification:** compute ATR(14) on 15m bars using only closed bars at entry, rank it against a trailing window of the prior 60 days, and keep entries whose percentile is at or above a threshold. The threshold is not fitted on the test period.
+
+**Falsifiable prediction:** on the exact 324 pool, the retained subset has net PF > 1 and net WR ≥ its net breakeven on the HR980 fit window, and the result holds on the held-out period.
+
+**Kill condition:** the retained set has net PF ≤ 1 on either period, or its net expectancy is not above the random-subset null (same size, 1000 draws).
+
+**Budget constraint:** the gate must keep at least 200 round trips per year. That is about 62% of the 324 pool, the same fraction the oracle top-K row needs. A gate that drops more than 38% of trades fails the frequency requirement before any performance test.
+
+**Condition for success:** the gate must lift net expectancy from −0.091R to above 0 while keeping at least 200 trades per year, with AUC above the null band (above 0.5117 on the full base30 fit). Causal AUCs in this family have been near 0.50, so my prior for success is low. Even a pass would not establish a Goal C path, because it has to survive the 0.1168R cost drag on out-of-sample data and the DD < 2.5% limit.
+
+---
+
+**Verdict:** The HR979-992 core figures are arithmetically sound except for one cost-correction error: the 0.08015% and 0.08032% totals don't reconcile, and the resulting R drag differs by 0.0002R, which doesn't change conclusions. The volatility-gate delta is the one new test worth running, and it has a clear kill condition. This is analysis, not financial advice, and it isn't a recommendation to trade live.
