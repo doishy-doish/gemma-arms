@@ -1,0 +1,46 @@
+## Verdict: one measurement inconsistency found, and one new delta to test
+
+The clearest error is that the pool counts don't agree on the sample period: 324/yr and 1082/yr cannot both match the same 20.7-year window.
+
+### Arithmetic check of the HR979-1000 figures
+
+| Check | Stated | Recomputed | Status |
+|---|---|---|---|
+| Net breakeven = 1/(1+b), b = 0.9555 | 51.14% | 51.14% | Pass |
+| Gross breakeven = 1/(1+b), b = 0.9221 | 52.03% | 52.03% | Pass |
+| Cost in R = 0.08032 / 0.68771 | 0.1168R | 0.1168R | Pass |
+| Frozen cost multiple = 0.08032 / 0.01755 | 4.58x | 4.58x | Pass |
+| Top-K share = 4145 / 6724 | 61.64% | 61.64% | Pass |
+| Oracle K = 200/yr × 20.7 years | 4145 | 4140 | Off by 5 |
+| Implied years from 324/yr pool = 6724 / 324 | n/a | 20.75 | Mismatch |
+| Implied years from 1082/yr pool = 22550 / 1082 | n/a | 20.84 | Mismatch |
+| Net expectancy gap vs cost (gross minus net, per trade) | 0.1168R | 0.1116R | Off by 0.0052R |
+| Net b vs gross b on identical trades | Net 0.9555 > gross 0.9221 | Costs can only lower b on the same trades | Needs check |
+
+### The catch
+
+**The pool counts imply two different sample lengths.** Six thousand seven hundred twenty-four trades at 324/yr implies 20.75 years, while 22,550 trades at 1082/yr implies 20.84 years. The oracle K of 4145 implies 200.24/yr, not 200/yr, so it is also off from the stated 200/yr over 20.7 years. These are probably rounding in the per-year rates or a different window for each pool, but one of them should be verified before anyone relies on the oracle ceilings.
+
+The net and gross b values also need a same-trade check. If the gross column uses the same trade set with costs removed, net b must be at or below gross b, but the table shows the reverse. If the gross run produced different trades (because costs change trail and stop triggers), that explains it and the table should say so.
+
+### New falsifiable delta: entry-time session gate
+
+This is a timestamp-only gate that is not in the falsified list. It uses only the bar's open time, so it is causal. It asks whether restricting entries to the 13:00–16:00 UTC London/NY overlap, on the exact 324 pool, can lift net expectancy above zero while keeping at least 200/yr.
+
+The arithmetic sets the bar. Net expectancy is −0.0911R per trade. To reach breakeven on a subset with the same b = 0.9555, WR must rise from 46.48% to at least 51.14%, which is +4.66pp. Keeping 200 of 324 trades per year means the gate must retain about 62% of the pool.
+
+| Item | Requirement | Value implied by the arithmetic |
+|---|---|---|
+| Trades retained | ≥200/yr | 61.7% of 324/yr pool |
+| Winners kept | Needed for 51.14% WR | 102.3 of 150.6 wins/yr (67.9%) |
+| Losers kept | Remainder | 97.7 of 173.4 losses/yr (56.4%) |
+| Separation gap | Winners kept minus losers kept | About 0.115 |
+| Implied causal AUC | Rough binormal approximation | About 0.56 |
+| Success | Net PF > 1 out of sample, AUC above null 95th percentile | Null band top is 0.5847 in the GCperiod test |
+| Kill | AUC inside null band, or PF ≤ 1 after the 0.08032% cost | Any result that fails either test |
+
+**Condition for success:** the gate must pass out of sample with at least 200 trades per year, net PF above 1 after the 0.08032% cost, and an AUC above the null 95th percentile. Because a session gate needs to separate winners from losers with roughly 0.56 AUC, and the base causal AUC is only 0.5129, I expect this to fail. A timestamp filter carries little information about trade outcome.
+
+### Verdict
+
+I don't expect the session gate to clear the bar, and I'd treat the pool-count mismatch as the first thing to fix. The incumbent view still holds: costs and weak causal direction bind, and the oracle result shows selection power exists but isn't yet causally reachable. This isn't financial advice, and any live use would need your own review and a licensed professional.
