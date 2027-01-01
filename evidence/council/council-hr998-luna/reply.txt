@@ -1,0 +1,11 @@
+| Change | Predicted effect | Condition for success | Falsifier | Cost |
+|---|---|---|---|---|
+| Add one **1-minute sweep-and-absorption flag** to the frozen 324/yr candidate pool. For each candidate, use only completed bars: compare the last 3 one-minute bars with the preceding 20. A long qualifies if their low sweeps the prior 20-bar low by at least 1 tick, the latest close reclaims that low, and 3-bar signed footprint delta is negative. Mirror for shorts. Freeze these rules; no threshold search. | The reclaim despite aggressive flow against the trade may identify absorbed selling/buying, improving the candidate’s directional ranking. This is a hypothesis, not an established XAUUSD edge. | On date-blocked OOS data, incremental AUC must improve by at least **0.01**, with a block-bootstrap 95% CI above zero; selected cadence must remain ≥200/yr; and the full frozen Rule46 run must clear every stated gate, including WR>60%, PF>1, DD<2.5%. | Reject if any condition fails, if the effect vanishes under date-block permutations, or if footprint signs cannot be validated. No rescue via retuning. | No intended change to frozen fees/slippage or entry timing; skipped candidates reduce cadence. Recompute fills and all metrics at the frozen cost model. |
+
+| Evidence / boundary | Implication |
+|---|---|
+| HR997: tested WTI momentum and 1m volatility acceleration failed to establish a useful causal delta; HR977: best tested GBDT filter still missed the WR/PF thresholds. | This is a distinct, pre-specified price–signed-flow interaction—not another macro or volatility feature. It still has to beat the incumbent OOS. |
+| HR980: full-base AUC 0.5129; HR979–998: zero-cost WR 53.09%, below 60%. | A small ranking lift alone is not enough; the complete Rule46 gates bind. |
+| Research finds short-horizon price changes associated with order-flow imbalance, but in other markets; a 2025 gold study reports liquidity/order imbalance predictability for jumps, not this setup’s profitability. <citation src="1,8"></citation> | Motivation only; neither source validates this filter on OANDA XAUUSD. |
+
+**Verdict: Test this one delta as a locked experiment; do not promote it unless every success condition passes.**
