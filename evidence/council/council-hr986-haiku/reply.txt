@@ -1,0 +1,34 @@
+The table does not contain a measurement error that I can confirm from its own numbers, but it does contain one **internal labeling conflict** in the 603-config row. I can only audit what you pasted. I don't have access to the HR979-986 logs or the 20.7-year OANDA files, so I can't check the underlying data.
+
+## Arithmetic checks
+
+| Item | Recomputed from table | Stated | Result |
+|---|---|---|---|
+| Net breakeven (1/(1+b), b = 0.9555) | 51.14% | 51.14% | **Matches** |
+| Gross breakeven (b = 0.9309) | 51.79% | 51.79% | **Matches** |
+| GC delta, +GC=F 1h 6f | 0.5734 − 0.5431 = 0.0303 | −0.0303 | **Matches** |
+| Union 63f delta | 0.5129 − 0.5071 = 0.0058 | −0.0058 | **Matches** |
+| US surprise 10f delta | 0.5129 − 0.5114 = 0.0015 | −0.0015 | **Matches** |
+| DST PF correction | 1.963 − 1.861 = 0.102 | +0.102 | **Matches** |
+| GC base vs. null ceiling | 0.5734 < 0.5847 | "fails null band" | **Correct** |
+| Net PF from WR and b (0.4648 × 0.9555 / 0.5352) | 0.830 | 0.833 (cm1) | Off by 0.003; column mapping unclear |
+| Gross PF from WR and b (0.5309 × 0.9309 / 0.4691) | 1.054 | 1.051 (cm0) | Off by 0.003; column mapping unclear |
+
+The two PF gaps are small and may come from how the ladder columns are defined, so I'm not counting them as errors.
+
+## The error: the 603-config row conflicts with HR977
+
+The row "603 ≥200/yr configs" reports the best WR as **48.47%** and the best PF as **0.893**. The row "best ≥200/yr filtered (HR977)" then reports **WR 48.99%** and **PF 0.913** at **202.8/yr**. If HR977 belongs to that same ≥200/yr population, both "best" figures are wrong, because the maximum WR and PF cannot be lower than a member's values.
+
+Two readings are possible:
+
+- **Same pool:** the 603-row maxima are understated, and the "0 pass" conclusion still holds, since PF stays below 1 either way.
+- **Different pool:** HR977 was filtered from a different universe, and its row label should say so.
+
+**Falsifiable check:** rerun the 603-config sweep and report its maximum WR and maximum PF. If HR977 is a member, the maximum WR must be at least 48.99% and the maximum PF at least 0.913. If the rerun shows maxima of 48.47% and 0.893 with HR977 inside the pool, the HR977 row is wrong. If HR977 is outside the pool, the label needs correcting.
+
+This doesn't change the Goal C conclusion. Every reported config, including the HR977 row, has PF below 1, so the frozen gates (PF > 1) still fail. The error affects how the sweep is described, not whether it passes.
+
+I'm not a financial advisor, and nothing here is a recommendation to trade. The table shows no configuration meeting the frozen gates.
+
+**Verdict:** One real inconsistency: the 603-config "best" figures cannot coexist with HR977 in the same ≥200/yr pool. Goal C remains unsupported by the table as written.
