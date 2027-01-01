@@ -1,0 +1,44 @@
+## Verdict on HR979-997: the core arithmetic holds, but the oracle's "200/yr" label doesn't match its pool sizes
+
+I don't have access to your local 20.7-year OANDA data or the HR-numbered reports, and I can't provide BOARD citations I haven't verified. So this audit checks internal consistency only. Breakeven, cost, and rounding claims can be recomputed from the figures you posted.
+
+### Recomputation checks
+
+| Check | Reported | Recomputed from posted inputs | Result |
+|---|---|---|---|
+| Gross breakeven, 1/(1+b), b = 0.9221 | 52.03% | 52.03% | **Pass** |
+| Net breakeven, 1/(1+b), b = 0.9555 | 51.14% | 51.14% | **Pass** |
+| Zero-cost WR vs. 60% gate | 53.09% < 60% | 53.09% < 60% | **Pass** |
+| Slip gap, 2 vs. 0.2 ticks/side (tick = 0.01, price ≈ 1250) | +0.00288% rt | 3.6 × 0.01 / 1250 = 0.00288% | **Pass**, but tick size and price are my assumptions |
+| Cost ratio, frozen vs. ceiling | 4.58x | 0.08032 / 0.01755 = 4.58x | **Pass**, but it uses the slip-inclusive mean; the 0.08% core cost alone gives 4.56x |
+| Top-K share, 200 of 324 pool | 61.6% | 200 / 324 = 61.73% | **Rounding error**: should read 61.7% |
+| Top-K share, 200 of 1082 pool | 18.4% | 200 / 1082 = 18.48% | **Rounding error**: should read 18.5% |
+| Oracle rate, "@200/yr" from the 324 pool | 200/yr over 20.7y | 200 × 20.7 = 4,140 trades needed; pool has 324 | **Fail** (see below) |
+
+### The substantive catch: the oracle's rate label is inconsistent with its pool
+
+The top-K shares only work if 200 is a total trade count over the whole sample, not 200 per year. Taken at face value:
+
+- At 200/yr over 20.7 years, the oracle needs about **4,140 trades**. The 324 pool cannot supply that.
+- The reported shares (61.7% of 324, 18.5% of 1,082) imply **200 trades in total**, which is about **9.7 per year**.
+
+So the oracle result (WR 75.39, PF 23.07) describes a selection of about 10 trades per year, not the 200/yr the frozen rule requires. The incumbent claim that "oracle top-K proves selection power suffices" at ≥200/yr is therefore not supported by the pool sizes shown. Either the pool units differ from what's labeled, or the oracle was run at the wrong K.
+
+### One new falsifiable delta
+
+**Rerun the oracle at the true rate.** Set K ≈ 4,140 trades (200/yr × 20.7y) drawn from the full candidate pool, which must contain at least 4,140 trades.
+
+- **Prediction:** at K ≈ 4,140, the oracle's net WR after the 0.08032% core cost stays **below the 60% frozen gate**, even though its gross WR remains above the 51.14% net breakeven.
+- **Kill condition:** if net WR is **≥60% with PF > 1** under 0.08032% cost at K ≈ 4,140, the oracle-rate claim survives and the "selection suffices" incumbent stands.
+- **Condition for success of the audit:** the pool's trade count must be reported in the same units as the "/yr" rate before any oracle result is cited.
+
+| Item | Status |
+|---|---|
+| Breakeven and cost arithmetic (HR979-997) | Pass |
+| Top-K rounding (61.6%, 18.4%) | Minor error; doesn't change conclusions |
+| Oracle "@200/yr" label vs. pool size | Fail; the oracle result is not a ≥200/yr result as labeled |
+| New delta | Rerun at K ≈ 4,140 with the stated kill condition |
+
+This is general information about backtest auditing, not financial advice. Trading gold with leverage carries substantial risk of loss, and you should consult a licensed financial advisor before trading with real money.
+
+**Verdict: FAIL on the oracle rate label. The breakeven and cost arithmetic in HR979-997 is correct, but the "200/yr" oracle result is not supported by its pool sizes and needs the rerun above.**
