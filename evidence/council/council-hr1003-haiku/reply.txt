@@ -1,0 +1,27 @@
+## Verdict: one real unit error in the slippage figure; it makes costs worse
+
+The reported mean slip of **0.00032% per round trip** does not follow from the formula it is derived from. The formula gives 0.4 / 1251.61 ≈ 0.000320 as a fraction, which is **0.0320%**, not 0.00032%. The figure is low by a factor of 100.
+
+### The error and what it implies
+
+| Item | As reported | Recomputed | Note |
+|---|---|---|---|
+| Slip, harmonic entry price $1251.61 | 0.00032% rt | **0.0320% rt** | 0.4 / 1251.61 = 0.000320, which is 0.0320% |
+| Core cost (0.08% rt + slip) | 0.08032% | **0.1120% rt** | 0.08 + 0.0320 |
+| Cost in R (R = 0.68771%) | 0.1168R | **0.1628R** | 0.1120 / 0.68771 |
+| Cost increase per trade | n/a | **about 39% higher** | 0.1628 / 0.1168 ≈ 1.39 |
+| Frozen cost vs. ceiling (0.01755% rt) | 4.58x | **about 6.4x** | 0.1120 / 0.01755 ≈ 6.38 |
+
+A 2-tick slip on a $0.10 tick gives $0.40 per round trip, which is exactly the numerator in the formula. That supports the reading that the formula is in dollars per round trip and was converted to percent incorrectly. If the tick is $0.01 instead, the true slip is about 0.0032% rt, so the reported figure is also too low under that assumption. The $0.10 case is the one that matches the 0.4 numerator.
+
+### What this changes and what it does not
+
+The gross-cost figures (WR 53.09%, b 0.9221, breakeven 52.03%) are unaffected, because cm=0 excludes slip entirely. The 46.48% net WR and the net breakeven of 51.14% also stand, since the 0.08032% total was used only to express cost in R. The error affects the cost-in-R and ceiling multiples, which now look worse.
+
+The incumbent's claim that "costs bind" is strengthened by this correction. The corrected cost is 0.1628R per trade, and the distance to the ceiling grows from 4.58x to about 6.4x. Nothing in the corrected figures moves the conclusion toward a Goal C path.
+
+### Falsifiable check
+
+**Condition for success:** re-derive the slip from the raw fill ledger (entry and exit fill minus signal price, in dollars, divided by fill price, times 100). If the mean is about 0.032% rt, the correction stands. If the ledger shows about 0.0032%, the 0.4-dollar assumption is wrong and the original 0.00032% was closer, and the tick size should be confirmed.
+
+**Secondary note:** 200/yr × 20.7 years gives 4140, not the stated K = 4145. The pool sizes also imply different spans (6724/324 ≈ 20.75y, 22550/1082 ≈ 20.84y). These are small, but the sample window should be fixed before the oracle ceilings are reported again.
