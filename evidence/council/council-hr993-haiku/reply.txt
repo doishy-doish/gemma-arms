@@ -1,0 +1,63 @@
+## Audit: the slippage term in the cost correction doesn't match the frozen rule
+
+The net and gross rows are internally consistent, but the slippage figure in the correction is about six times smaller than the frozen 2-tick spec implies. The cost-in-R number also disagrees slightly with the gross-net gap.
+
+| Check | Stated | Recomputed from HR979-993 table | Status |
+|---|---|---|---|
+| Net breakeven (46.48%, b 0.9555) | 51.14% | 1/(1+0.9555) = 51.14% | **Passes** |
+| Gross breakeven (53.09%, b 0.9309) | 51.79% | 1/(1+0.9309) = 51.79% | **Passes** |
+| Net expectancy per trade | not stated | 0.4648×0.9555 − 0.5352 = **−0.091R** | Derived |
+| Gross expectancy per trade | not stated | 0.5309×0.9309 − 0.4691 = **+0.025R** | Derived |
+| Gross-net gap | 0.1117R | 0.025 − (−0.091) = **0.116R** | **Mismatch of about 0.004R** |
+| Cost in R (0.08032% / 0.6877%) | 0.1168R | 0.1168R | Passes, and matches the table-derived gap within rounding |
+| Rule slippage, 2 ticks | 0.00032% rt | Tick 0.01 × 2 = $0.02 per side, about 0.001% per side at ~$2,000 gold, so about **0.002% rt** | **Error, about 6× too small** |
+
+### Catch 1: the slippage term does not match the spec
+
+The frozen rule says 2 ticks of slippage. The correction uses 0.4/entryPrice% and reports 0.00032% round trip. That figure only works for a price near $1,250 and implies a slip of well under one cent. Using 2 ticks at 0.01 gives roughly 0.002% round trip at $2,000 gold. The difference is about 0.0017% per trade, or about **0.0024R per trade** against the 0.6877% average loss. This is small relative to the 0.116R cost, but it is a real underestimate that makes the net result look slightly better than the rule allows.
+
+### Catch 2: the gross-net gap should be 0.116R, not 0.1117R
+
+If gross and net use the same trades, the gap should equal the cost in R, which the correction itself puts at 0.1168R. The table-derived gap is 0.116R. The stated 0.1117R is about 0.004R too low. The "denominator drift" explanation does not fully account for this, because the gap is a single cost divided by a single average loss. Either the gross and net trade sets differ, or the 0.1117R figure was computed with a different average loss.
+
+### A related sanity check, not an error
+
+Costs move WR from 53.09% to 46.48%, a drop of 6.6 percentage points. Commission and slippage of about 0.08% should only flip trades whose gross move lies between 0 and about 0.08%. A drop this large implies about 6–7% of trades sit in that near-zero band. This is worth confirming with a histogram of gross move, because it would show how much of the result depends on marginal trades.
+
+---
+
+## New falsifiable delta: a cost-relative range gate on bar t−1
+
+This delta is not the HR993 ATR14 percentile test. That test ranks volatility relative to its own 60-day history. This delta uses an absolute threshold tied to the cost hurdle: the prior 15m bar's true range must be at least **0.25% of price**, about three times the 0.08% round-trip cost. It uses only information available before entry, so there is no lookahead.
+
+**Prediction:** trades on bars that pass the gate will have higher net expectancy per trade than the unfiltered 324 pool, and the lift will exceed a matched random-subset null.
+
+| Item | Specification |
+|---|---|
+| Signal | Prior 15m bar (t−1) true range ≥ 0.25% of entry price |
+| Pool | Exact 324 EXTREME pool, frozen rule otherwise unchanged |
+| Expected trades | At least 200/yr, or the delta is not shippable |
+| Primary metric | Net expectancy per trade in R, versus the unfiltered baseline of −0.091R |
+| Null | Random subsets of the 324 pool matched to the same trade count, 10,000 draws |
+| Falsified if | Lift is inside the null band (5th–95th percentile), or trades fall below 200/yr |
+| Cost model | Exact: 0.08% round trip plus 2 ticks per side, with the slippage term corrected as above |
+
+---
+
+## Condition for success
+
+- Net expectancy improves by at least **+0.02R per trade** over the unfiltered baseline.
+- The lift's 95% confidence interval excludes zero.
+- The lift exceeds the 95th percentile of the matched null.
+- The result holds on the GCperiod (2y) out-of-sample window, not only on the full 20.7y history.
+- Trade count stays at or above 200/yr.
+
+Reaching a net-positive expectancy would require gross edge to rise from +0.025R to above +0.116R among gated trades. That is a large jump, so a success here would be notable, and a modest improvement that still leaves net expectancy negative would be a clear falsification of the cost-relative-range axis.
+
+I cannot run this against your local data, so the numbers above are specifications to check, not results.
+
+---
+
+## Verdict
+
+**The verdict is that HR979-993 contains one real measurement error, the slippage term, which understates cost by about 0.0024R per trade, and one bookkeeping mismatch, the gross-net gap of 0.1117R versus the table-implied 0.116R. Neither changes the incumbent conclusion that costs bind. The cost-relative range gate is a fair test of causal selection, but it is not a Goal C path unless the condition for success is met; a net expectancy of +0.02R per trade or more, sustained at 200/yr or above, is the threshold to watch.**
