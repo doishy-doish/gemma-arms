@@ -1,0 +1,45 @@
+## Audit: one measurement error in the correction line
+
+The error is in the CORRECTIONS line and the GC row. The brief says the GC base AUC of **0.5734 "fails own null band 0.5847."** The null band is 0.5144–0.5847, and 0.5734 sits **inside** that band, 0.0113 below its top. It does not exceed the band, so the accurate statement is that the base is **not distinguishable from nulls**, not that it fails a threshold. The direction of the conclusion holds, but the wording misstates the test.
+
+I cannot access your local 20.7y OANDA/Yahoo files, so I checked internal arithmetic only.
+
+| Check | Stated | Recomputed | Status |
+|---|---|---|---|
+| Net breakeven, b=0.9555 | 51.14% | 1/(1+0.9555) = **51.14%** | Pass |
+| Gross breakeven, b=0.9309 | 51.79% | 1/(1+0.9309) = **51.79%** | Pass |
+| Net expectancy, 46.48% / 0.9555 | PF<1 implied | 0.4648×0.9555 − 0.5352 ≈ **−0.091R** | Consistent |
+| Gross expectancy, 53.09% / 0.9309 | Edge before costs | 0.5309×0.9309 − 0.4691 ≈ **+0.025R** | Consistent |
+| Oracle shortfall | 12.6pp | 60 − 47.42 = **12.58pp** | Pass |
+| GC axis delta | −0.0303 | 0.5431 − 0.5734 = **−0.0303** | Pass |
+| DST PF delta | +0.102 | 1.963 − 1.861 = **+0.102** | Pass (PF units, as corrected) |
+| GC base vs null band | "fails own null band" | 0.5734 < 0.5847 → **inside band** | **Error in wording** |
+| Base30 vs null top | Beats nulls | 0.5129 vs 0.5117 → **+0.0012** | Passes by a sliver |
+
+The base30 margin is worth flagging too. It clears the top null by 0.0012, which is within what I would expect from sampling noise, so "beats nulls" should be labeled marginal.
+
+I have no BOARD documents in this thread, so I cannot provide BOARD citations. Please paste the BOARD text if you want those cited.
+
+## New falsifiable delta: prior-day close location (CLR)
+
+The tested axes (Luna prior-4bar, ATR14 percentile, footprint, London auction, silver veto) do not cover where the prior UTC day closed within its own range. That is known before the London open, so it is causal. The CLR is (prior UTC-day close − low) / (high − low).
+
+| Component | Specification |
+|---|---|
+| Feature | CLR on prior UTC day, known at 00:00 UTC |
+| Gate | Long only if CLR ≥ 0.80; short only if CLR ≤ 0.20; applied to the EXTREME_324 pool |
+| Data | Local 20.7y OANDA 15m, using only bars before entry |
+| Null test | Shuffle CLR labels within year, 1,000 draws |
+| Pass condition | Gated AUC lift ≥ +0.010 over base30 on held-out years, above the 95th percentile of nulls, **and** gated WR > 51.14% at ≥200 rt/yr |
+| Falsified if | Lift sits inside the null band, or gated WR stays below 51.14% at ≥200 rt/yr |
+| Goal C check | Passes only if WR > 60%, PF > 1, DD < 2.5% under the frozen Rule46 |
+
+**Prediction:** I expect this to fail. A WR of 60% would require roughly 9pp of gain over the net breakeven of 51.14%. Your ceilings suggest that a causal gate cannot supply that, since even the non-causal oracle stop-veto reaches only 47.42%.
+
+**Condition for success:** The gated WR must clear 51.14% at ≥200 rt/yr on held-out years, and the AUC lift must clear the null band. Passing both would justify a larger test, not a Goal C claim.
+
+This is general analysis, not financial advice, and I am not a financial advisor. Trading leveraged XAUUSD carries a high risk of loss.
+
+## Verdict
+
+**The brief's only arithmetic problem is the GC null-band wording: 0.5734 is inside the 0.5144–0.5847 band, so "fails own null band" should read "not distinguishable from nulls."** The CLR gate is a new, causal, falsifiable delta, and under your ceilings I expect it to fail to reach Goal C.
