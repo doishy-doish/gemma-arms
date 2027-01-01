@@ -1,0 +1,13 @@
+| One new delta | Exact, causal implementation |
+|---|---|
+| **Jump-sign continuation gate** | For each existing 15-minute candidate, inspect only the 15 completed 1-minute returns inside its just-closed signal bar. Find the return with the largest absolute size. Keep the candidate only if that return is at least **3×** the median absolute 1-minute return from the **48 preceding completed minutes**, and its sign matches the candidate direction. Otherwise skip it. Enter at the unchanged next executable price; leave every other Rule46 setting and cost unchanged. |
+
+| Predicted effect | Condition for success | Falsifier |
+|---|---|---|
+| A directional 1-minute shock may identify a continuation setup better than a generic regime or lag feature. Research on gold futures reports that intraday jumps are rare and that their predictors vary, so this is a hypothesis to test—not evidence it transfers to OANDA XAUUSD. <citation src="2"></citation> | On untouched chronological holdout data, **net** results must meet every frozen bound: WR >60%, PF >1, DD <2.5%, ≥200 round trips/year, zero margin, and the stated Goal C lower bounds. Use the frozen commission/slippage model and report all metrics, including the retained trade count. | Reject if the rule misses any bound, or if the paired day-block-bootstrap confidence interval for net-R lift over the exact 324/year core includes zero. No threshold tuning on the holdout. |
+
+| Why this is a distinct test | Board evidence |
+|---|---|
+| It tests **directional continuation after a price shock**, not sweep/absorption, lag autocorrelation, or WTI macro momentum. The 1m input and close-to-next-entry timing make it implementable without lookahead. | HR998 Luna 1m sweep-absorption: 25.72/year, WR 42.59%, PF 0.811, CI crosses 0. HR998 48-bar lag-1 regime: 182.15/year, WR 45.83%, PF 0.813, lift +0.0004. HR997 WTI 4h macro momentum: 159.18/year, WR 44.83%, PF 0.842, lift +0.0021. |
+
+**Verdict: Experimentalist’s single candidate, not a claimed edge.** It beats the incumbent only if the pre-registered holdout test clears every stated bound; otherwise the incumbent stands. I’m not a financial advisor.
