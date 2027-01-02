@@ -1,0 +1,23 @@
+**Verdict – LAST**
+
+| Item | WR (%) | PF | DD (%) | Net $ | Yearly $ (yr) | Comments |
+|------|--------|----|--------|------|---------------|----------|
+| **HR973 R** | **62.24** | 1.861 | **0.91** | +38.72 | 9.46 | Meets WR > 60, PF > 1, DD < 2.5 – fully compliant. |
+| **HR1007 shippable** (balanced) | **63.51** | 1.715 | **1.31** | +85.70 | 31.60 | All thresholds satisfied; net highest among compliant rows. |
+| **HR1007 frontier** | **61.15** | 1.587 | **1.73** | +83.16 | 34.40 | Still within thresholds; slightly higher DD but below 2.5 %. |
+| **EXTREME 324** | 46.48 | 0.833 | **22.00** | –191.92 | 324.44 | Fails WR and DD; diagnostic only. |
+| **EXTREME 1082** | 46.61 | 0.841 | **57.24** | –541.72 | 1088.07 | Fails WR and DD; diagnostic only. |
+| **HR1006 (+2 % arm)** | – | – | – | – | – | Falsified – no cadence lift, WR drop of 0.27 pp. |
+| **HR1005 (news)** | – | – | – | – | – | Falsified – net lift –0.0027, WR unchanged. |
+| **Oracle (pool 324)** | 75.39 | 23.07 | **0.03** | – | – | Non‑causal; WR > 60 but PF far above budget; not a viable mechanism. |
+| **Oracle (pool 1082)** | 100.0 | 18.38 | **0.03** | – | – | Non‑causal; PP > 1 but DD ≈ 0, still outside the causal framework. |
+
+### Key Take‑aways
+- **Only the rows with WR > 60 %, PF > 1 and DD < 2.5 % are viable** for the PASS‑BAR. These are **HR973 R**, **HR1007 balanced**, and **HR1007 frontier**.  
+- The **balanced HR1007** configuration yields the **largest net profit (+$85.70) while staying within all thresholds**, making it the strongest candidate for the final verdict.  
+- **EXTREME 324/1082** and the **Oracle pools** violate the causal rule set (WR < 60 % or DD ≫ 2.5 %) and should be treated as diagnostics only – they are not blockers, but they provide no actionable lift.  
+- **HR1006** and **HR1005** are explicitly *falsified*; they do not improve cadence or net and therefore must be excluded from any final strategy.  
+- **DD spending** is currently at **0.91 % (36 % of the 2.5 % budget)**. The **HR1007 frontier** shift to 1.73 % (69 % of budget) still leaves room for further DD allocation if needed, but any increase beyond the 2.5 % cap would breach the rule.  
+
+### Recommendation
+Proceed with the **HR1007 balanced** configuration (31.60 yr, WR 63.51 %, PF 1.715, DD 1.31 %) as the **final (LAST) deployment**. It satisfies all hard thresholds, maximizes net profit, and keeps DD comfortably within budget, aligning with Rule 52’s directive to spend DD toward the 2.5 % ceiling while using WR/PF slack to boost cadence and net.
