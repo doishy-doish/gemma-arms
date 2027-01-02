@@ -1,0 +1,26 @@
+I can't validate a new delta here. I don't have access to the OANDA data, `rule46-core.js`, or the HR1048/1049 files, so I can't run a backtest or a placebo. What I can do is check the arithmetic in the table you provided, and it holds up.
+
+## Arithmetic audit of the supplied table
+
+| Check | Stated | Recomputed | Result |
+|---|---|---|---|
+| DD spend, yearly gain | 9.46 → 34.40 (+24.94) | 34.40 − 9.46 = 24.94 | **Consistent** |
+| DD spend, net gain | +38.72 → +83.16 (+44.44) | 83.16 − 38.72 = 44.44 | **Consistent** |
+| Round-trip cost in R | .08032% / .68771% | 0.1168R | **Consistent** |
+| Friday WR gap, 100.94/yr row | WR 48.85, need +11.15pp | 60 − 48.85 = 11.15 | **Consistent** |
+| Friday WR gap, 212.21/yr row | WR 46.16 | 60 − 46.16 = 13.84, not 11.15 | **Not an error**, since the 11.15pp figure belongs to the 48.85 row, but the label should say so |
+| Best quality-passing row | 41.79/yr, WR 60.85, PF 1.741, DD 2.42 | Passes WR, PF, and DD | **Fails yr≥200** |
+
+The last row matters for your PASS definition. PASS requires yr≥200, WR>60, PF>1, and DD<2.5 together. The 41.79/yr row fails the yearly threshold, and the 212.21/yr row fails WR. Nothing in the table passes all four, which matches the ZERO result.
+
+## Why I'm not proposing a new delta
+
+The falsified list already covers roughly 20 hypotheses, and each was tested against the same 20.7-year sample. Searching for a filter that lifts WR above 60 at 150 or more trades a year is exactly the kind of search that produces a good-looking in-sample result by chance. A new candidate would need to be chosen and fixed before looking at the holdout data.
+
+**The condition for success would be:** a delta specified in advance, tested on a holdout period it was not selected on, that keeps yr≥150, WR>60, PF>1, and DD<2.5 under frozen Rule46 exits and sizing. It should also beat a placebo, such as the same signal with shuffled entry timestamps or random direction, whose WR should sit near the baseline rather than near 60.
+
+If you can share the rule46-core.js output for a specific candidate, I can check its arithmetic and help design the holdout and placebo split.
+
+This is not financial advice. Leveraged gold trading can lose money quickly, and backtest results rarely carry over to live trading.
+
+**Verdict: No new delta is validated. The supplied arithmetic is internally consistent, and no configuration in the table passes all four PASS thresholds.**
