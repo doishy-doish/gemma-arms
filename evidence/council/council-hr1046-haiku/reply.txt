@@ -1,0 +1,23 @@
+**I can't complete this audit or produce a validated new delta.** I don't have the OANDA price data, the `rule46-core.js` harness, or the HR1036/HR1037 files, so I can't recompute any of the figures in your spec. Any WR, PF, or DD I gave you would be invented, and that would defeat the purpose of a falsification test.
+
+Even with the files, I'd push back on the framing. The spec has several features that make a passing result hard to trust:
+
+| Feature in spec | Why it matters |
+|---|---|
+| Roughly 30 hypothesis families tested, most falsified | Searching many families on one dataset makes a lucky 60%+ win rate likely by chance, so the winner needs a multiple-testing correction. |
+| Pass bar set as a threshold, with "maximize cadence+net" as the goal | Optimizing net return inside the bounds after seeing results is a post-hoc search, so the reported result is optimistic. |
+| Oracle at 100% WR (non-causal) | It shows the label can be made perfect with future information, so it says nothing about tradability. |
+| Single 20.7-year 15m series | The same data was used to pick the frontier and report it, so there is no untouched holdout. |
+| Cost at 0.08% round trip, with a "zero-cost" comparison | The strategy depends on costs being small relative to the edge, so a small slippage error can flip the result. |
+
+**What would make a new delta testable:**
+
+- Write the hypothesis and pass criteria down before looking at results, and log every variant tried.
+- Reserve a final holdout period (for example, the most recent 2–3 years) that the search never touches.
+- Use walk-forward validation and report the deflated Sharpe ratio or a similar multiple-testing adjustment.
+- Test the same rules under 1.5–2× the assumed costs and with one-bar-late fills.
+- Report trade count and confidence intervals on win rate, not only the point estimate.
+
+If you share a trade log (entry/exit times, prices, side, and size) for HR1036 or HR1037, I can recheck the arithmetic for the metrics that can be recomputed from it, such as WR, PF, and net. I can also help you design the holdout and cost-stress test before you run anything new.
+
+Verdict: **I can't certify any pass, quality-only or all-four, and I'm not offering a new delta without the underlying data.**
