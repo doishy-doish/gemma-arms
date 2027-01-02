@@ -1,0 +1,36 @@
+## Audit result
+
+I can't run this backtest. I don't have the OANDA bars or `rule46-core.js`, and no BOARD document is available to me, so I have no cites to give. I checked the arithmetic in the figures you supplied and found no error.
+
+| Check | Calculation | Result |
+|---|---|---|
+| WR gap from Friday ceiling to 60% | 60 − 48.85 | **11.15pp**, matches |
+| DD-spend cadence gain | 34.40 − 9.46 | **24.94/yr**, matches |
+| DD-spend net gain | 83.16 − 38.72 | **+44.44**, matches |
+| Round-trip cost ratio | .08032 ÷ .68771 | **.1168R**, matches |
+| Best QUALITY set vs. PASS | 41.79 < 200/yr, while WR, PF and DD all pass | **Fails only the cadence threshold**, consistent with the "zero pass all four" label |
+
+One labeling point: I read `yr` as trades per year, not annual return. The PASS rule treats it as cadence, and the net figures only reconcile that way. If `yr` were a return, 9.46%/yr over 20.7 years would be far above +38.72 on $1k.
+
+## One new falsifiable delta
+
+**Delta:** Skip entries when the prior Asia session (00:00–07:00 UTC) range falls in the top or bottom tercile of its trailing 60-day distribution. This isn't on your falsified list. Exits and sizing stay frozen.
+
+| Element | Specification |
+|---|---|
+| Prediction | Filtered WR > 60% with no change to exits or sizing |
+| Holdout | Last 20% of bars, chronological, untouched during selection |
+| Pass criteria | WR > 60, ≥150 trades/yr, PF > 1, DD < 2.5 on holdout |
+| Placebo | Same filter using randomly shifted 7-hour windows of equal length, across the same days |
+| Placebo requirement | Filter WR must beat placebo WR by more than the bootstrap 95% interval |
+| Falsified if | Any criterion fails on holdout, or the placebo matches the filter |
+
+**Condition for success:** The delta passes only if all four criteria hold on the holdout and the placebo test clears. Passing on the development period alone doesn't count, because the brief already lists about a hundred falsified configurations. At that count, nominal significance means little without a clean holdout.
+
+I expect this to fail the cadence bar. A filter reduces trade count, and the frontier data shows WR above 60% only at 41.79/yr or below. Reaching 150/yr needs a base signal that already generates that many trades. The brief lists several high-cadence bases (compression at 708.48/yr, overnight fade at 228.95/yr), but it doesn't give their WR, PF or DD, so I can't tell which one to apply the filter to. If you share those figures, I can suggest which base has the best odds.
+
+This is analysis, not financial advice. Backtest results, especially after this many tested variants, often don't hold up in live trading.
+
+## Verdict
+
+**NOT VERIFIED.** The arithmetic reconciles with no error found, and the proposed delta is an untested hypothesis. No configuration in what you've shared passes all four thresholds.
