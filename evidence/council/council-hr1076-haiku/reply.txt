@@ -1,0 +1,29 @@
+I can't produce a tested new delta here. I don't have the OANDA data, the rule46-core.js harness, or a way to run backtests, so any win rate, annual trade count, or drawdown I wrote would be invented. I can check the arithmetic in the frozen table, though.
+
+## Arithmetic check on the frozen numbers
+
+| Check | Stated | Recomputed | Result |
+|---|---|---|---|
+| Round-trip cost in R | .08032% / .68771% | 0.1168R | **Matches** |
+| DD spend, yr gain | 34.40 − 9.46 | +24.94/yr | **Matches** |
+| DD spend, net gain | 83.16 − 38.72 | +44.44 | **Matches** |
+| Friday drop-WR gap to 60% | 60 − 48.85 | 11.15pp | **Matches** |
+| All-drop gap to 60% | 60 − 46.16 | 13.84pp | **Matches** |
+
+These checks confirm the internal algebra only. They don't validate the backtest results behind them.
+
+## What the frozen table shows about the constraint
+
+The most useful pattern in your table is the trade-off between win rate and cadence. Relaxing the WR>60 filter raises trades from about 41/yr (WR 60.85%) to about 101/yr (WR 48.85%) to about 212/yr (WR 46.16%), while win rate falls each time. A new filter that holds WR above 60% at 150+ trades/yr would need to break that pattern, which is why it deserves a strong falsification test.
+
+## How I'd test a candidate delta
+
+- **Hypothesis:** Name one specific entry condition and predict its direction, such as "entries filtered by condition X raise WR above 60% without dropping below 150 trades/yr."
+- **Placebo:** Apply the same filter to randomized entry timestamps matched on hour-of-day and volatility. The placebo should not reach WR>60%.
+- **Holdout:** Fix the rule on one period and test it once on a held-out period. With 1,076 candidates already counted, in-sample WR>60% at high cadence is likely to be selection noise.
+- **Kill criteria:** Abandon the delta if holdout WR is at or below 60%, trades fall below 150/yr, or the placebo matches the filter.
+- **Condition for success:** WR>60%, ≥150 trades/yr, PF>1, DD<2.5% on the holdout, with the placebo clearly below the filter.
+
+Verdict: I can't verify a new delta, and the frozen numbers are internally consistent but don't prove the strategy's edge. Treat any new candidate as unverified until it passes a holdout and placebo test on data you run yourself.
+
+This is analysis, not financial advice. Trading leveraged instruments like XAUUSD carries a substantial risk of loss, so consider consulting a licensed financial advisor before acting on any strategy.
