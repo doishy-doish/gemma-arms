@@ -1,0 +1,26 @@
+I can't produce a new verified delta or an arithmetic catch for HR1036/1037 from this chat. I can't access OANDA data, run `rule46-core.js`, or see the HR1036/1037 outputs, and I won't invent a backtest result to fill the slot. The figures you pasted are what I can check, and they reconcile.
+
+## Arithmetic audit of the figures provided
+
+| Check | Stated | Recomputed | Result |
+|---|---|---|---|
+| DD spend yr gain | 34.40 − 9.46 | 24.94 | **Matches** |
+| DD spend net gain | 83.16 − 38.72 | 44.44 | **Matches** |
+| Friday WR gap to 60% | 60 − 48.85 | 11.15 | **Matches the "+11.15pp" figure** |
+| Round-trip cost in R | 0.08032 / 0.68771 | 0.1168 | **Matches .1168R** |
+| Friday yr gain, maxLegs 4 → 8 | 41.79 − 25.04 | 16.75 | Consistent, though not a listed figure |
+| Oracle vs. causal WR | 75.39 vs. 60 | 15.39pp gap | Oracle is non-causal, so the gap carries no trading meaning |
+
+Every recomputable figure in the spec reconciles. I found no arithmetic error in the provided numbers.
+
+## What I can't verify
+
+- **The ">=150/yr inside PF>1/DD<2.5 with WR>60" delta.** A candidate would need to be run on the 20.72-year OANDA XAUUSD 15m series under the frozen Rule 46 exits and sizing. I can't do that here, and the closest candidates in your table (HR1007 at 34.40/yr, the 41.79/yr quality-passing run) fall well short of 150/yr.
+- **The placebo.** A placebo test needs the actual simulation, so I can't certify one.
+- **The "Count 1048" and "BOARD" references.** These aren't defined in this conversation, so I can't tell what they track.
+
+If you share the HR1036/1037 outputs and the relevant lines of `rule46-core.js`, I can audit the arithmetic line by line. To test a new delta, you'd need to run it locally against the frozen spec and report the placebo alongside it.
+
+This is research analysis, not financial advice. Backtest results on leveraged gold trading are highly sensitive to cost and slippage assumptions, and past simulated performance doesn't predict live results.
+
+Verdict: the provided figures are internally consistent, and I can't certify any new delta or catch from here.
