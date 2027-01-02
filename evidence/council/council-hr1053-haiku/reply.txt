@@ -1,0 +1,27 @@
+**I can't run this backtest, so I can't certify a new delta that lifts WR above 60 at 150+ trades per year.** I have no access to the OANDA data, the rule46-core.js script, or the HR1051/HR1052 outputs. Any new win rate or PF figure I wrote would be invented, so I'm not providing one. What I can do is check the arithmetic in the numbers you supplied, which is where a real error would most likely be.
+
+## Arithmetic Check on the Supplied Table
+
+| Claim in the spec | Recomputed | Status |
+|---|---|---|
+| Friday gap: 60 − 48.85 WR | 11.15pp | **Matches** |
+| DD spend cadence: 34.40 − 9.46 | 24.94/yr | **Matches** |
+| DD spend net: 83.16 − 38.72 | +44.44 | **Matches** |
+| DD step: 1.73 − 0.91 | +0.82pp drawdown | Not stated in the spec, but consistent |
+| Round-trip cost: 0.08032% ÷ 0.68771% | 0.1168R | **Matches** |
+| Best quality row: 41.79/yr, WR 60.85, PF 1.741, DD 2.42 | Passes WR, PF, DD | yr fails the ≥200 threshold |
+
+None of the supplied arithmetic is wrong. The one ambiguity is the column labeled "yr". Given the "cadence" language, it appears to be trades per year, not annual return, since a 41.79% annual return would not fit the +$125.70 net over 20.7 years. Please confirm that, because the 150/yr and 200/yr thresholds depend on it.
+
+## Why a New Delta Needs Extra Scrutiny
+
+The search has already covered a lot of ground: roughly 1,000 hypotheses by your count of 1053. At a 5% significance level, about 50 of those would pass by chance alone. A delta that lifts WR above 60 at high cadence is exactly what a multiple-testing process tends to surface spuriously. The non-causal oracle row (WR 75–100) shows the ceiling for a perfect-foresight filter, not a tradable target, so it shouldn't guide the search.
+
+## What Would Make a Result Credible
+
+- **Pre-registration:** the delta, its parameters, and the pass thresholds written down before the run, and the number of variants tried recorded.
+- **Placebo on the same data:** a shuffled or time-shifted version of the delta should fail WR>60 at the same cadence.
+- **Out-of-sample holdout:** a period the delta was not tuned on, with the same exits and sizing.
+- **Cost stress:** the result should survive the 0.08% round trip plus slippage, and the zero-cost WR (53.09%) already shows how much costs matter for the baseline.
+
+**Verdict: no new delta is certified.** The supplied arithmetic is internally consistent, but I haven't verified any backtest output or run the placebo. If you paste the trade-level results or the rule46-core.js output, I can check the arithmetic on those directly and help you design the placebo and holdout protocol.
