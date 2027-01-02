@@ -1,0 +1,18 @@
+**Single delta: veto Rule46 entries that are too close to the opposing extreme of the last completed OANDA session.** This tests whether limited room before a known prior-session boundary is a source of avoidable losses. Prior-day high/low rejection is a documented gold setup, but that is rationale to test—not evidence this filter works. <citation src="8"></citation>
+
+| Rule | Frozen, causal definition |
+|---|---|
+| Reference | Keep Rule46 entries, exits, sizing, and costs unchanged; apply only this entry veto. |
+| Long veto | Skip if the prior session’s high is above the candidate entry and within **0.25 × that session’s high–low range**. |
+| Short veto | Skip if the prior session’s low is below the candidate entry and within the same distance. |
+| Timing | Use only the last fully completed session, grouped by Rule46’s existing session boundary; calculate on closed bars. |
+
+| Test item | Preregistered criterion |
+|---|---|
+| **Condition for success** | On untouched chronological holdout data, net of the specified costs: **100–200 trades/year, WR >60%, PF >1, DD <2.5%**. Report all four; treat them as thresholds, not optimization targets. |
+| Falsifier | Reject the delta if any threshold fails, if cadence falls below 100/year, or if a boundary/session-alignment audit finds lookahead. No threshold sweep to rescue it. |
+| Cost | Fewer trades and possible missed continuations; no added data or execution-cost assumption. |
+
+**Board rationale:** the broad prior-day-break result reached 166.66/year but only 44.24% WR, so this tests the *opposing-boundary headroom* hypothesis rather than repeating breakout direction [BOARD: prior-day break r324]. The best quality-passing result was 41.79/year at 60.85% WR, making cadence the explicit risk of this veto [BOARD: best QUALITY-passing]. <citation src="3"></citation>
+
+**Verdict: TEST, NOT CLAIMED EDGE.** The delta is falsifiable and implementable; available evidence does not establish that it will meet the pass bar.
