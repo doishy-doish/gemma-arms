@@ -1,0 +1,32 @@
+I can't propose a new tested delta for this strategy. I don't have the OANDA data, the rule46-core.js harness, or the HR1029/HR1030 files, so any WR, PF, or DD figure I gave you would be invented. I can check the arithmetic in the numbers you pasted.
+
+## Arithmetic check on the pasted figures
+
+| Item | Pasted value | My recomputation | Result |
+|---|---|---|---|
+| DD-spend cadence gain | 34.40 − 9.46 | 24.94/yr | **Matches** "+24.94/yr" |
+| DD-spend net gain | 83.16 − 38.72 | 44.44 | **Matches** "+44.44 net" |
+| WR gap to threshold | 60 − 48.85 | 11.15pp | **Matches** "+11.15pp" |
+| Cost ratio | 0.08032% ÷ 0.68771% | 0.1168R | **Matches** ".1168R" |
+| Cost reconciliation | .04%/side ×2 + .002 abs slip | Not reproducible without the slip-to-price definition | **Cannot verify** |
+| Friday ceiling ordering | 25.04 < 41.79 < 100.94 < 212.21 | Monotonic, consistent with dropping constraints | **Consistent** |
+
+The pasted numbers are internally consistent where I can check them. I read "yr" as trades per year, since the cadence threshold (≥200/yr) only makes sense that way. If "yr" were an annual return, the "net $1k" figures would not reconcile with it.
+
+## What a valid new delta would need
+
+| Requirement | Condition for success |
+|---|---|
+| Cadence | At least 150 trades/yr on the holdout period |
+| Quality | WR >60%, PF >1, DD <2.5% together, on data not used to choose the delta |
+| Frozen exits | Rule46 exits and sizing unchanged |
+| Placebo | Beats a placebo (for example, time-shifted or shuffled entries) by a margin set before the test |
+| Search discipline | The holdout period is fixed before the search begins |
+
+The log already contains dozens of falsified signals, so the chance of a spurious pass from searching is high. The "prior-day break r324 (real placebo lift)" entry is the one I would scrutinize most: a placebo that shows a lift suggests the test may not be isolating what it claims.
+
+If you paste the HR1029/HR1030 text, I can recheck its arithmetic line by line. I can also help you write a holdout protocol.
+
+This is analysis, not financial advice. I'm not a financial advisor, and trading leveraged XAUUSD carries substantial risk of loss.
+
+**Verdict: No new delta is validated here. The pasted figures check out arithmetically, but I cannot verify the backtest results themselves.**
