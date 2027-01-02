@@ -1,0 +1,36 @@
+## Audit result: no arithmetic error found in the checkable figures
+
+I can't access your OANDA files or run rule46-core.js, so I checked only the numbers in your spec against each other. Every internal calculation I could verify is consistent.
+
+| Check | Calculation | Result |
+|---|---|---|
+| Cost in R | 0.08032% / 0.68771% | **0.1168R, matches** |
+| DD budget, shipped | 0.91% / 2.50% | **36.4%, matches** |
+| DD budget, frontier | 1.73% / 2.50% | **69.2%, matches** |
+| Cadence gained | 34.40 − 9.46 | **+24.94/yr, matches** |
+| Net gained | 83.16 − 38.72 | **+44.44, matches** |
+| WR gap, Friday-only to 48.85% | 60 − 48.85 | **11.15pp, matches** |
+| Balanced ceiling in R (derived, not in spec) | 0.33124% / 0.68771% | **0.4817R** |
+| HR1007 trade count | 34.40 × 20.7247y | **≈713 trades** |
+| HR973 trade count | 9.46 × 20.7247y | **≈196 trades** |
+| Balanced trade count | 31.60 × 20.7247y | **≈655 trades** |
+
+The trade counts matter for the sample-size question. HR973 rests on about 196 trades and HR1007 on about 713, so the WR estimates carry a sampling error of roughly ±3pp and ±2pp respectively at 95% confidence. Differences of a point or two between frontier candidates are inside that noise.
+
+## One new falsifiable delta (untested)
+
+I can't run this, so treat it as a hypothesis, not a result.
+
+| Element | Specification |
+|---|---|
+| Idea | Enter only when the 15m signal bar closes beyond the prior 15m range in the direction of the 5m trend, using data available at the close |
+| Predicted effect | WR rises by at least 5pp at 150/yr or more |
+| Kill criterion | WR stays at or below 60% at 150/yr or more, or PF falls to 1.0 or below |
+| Cost to test | One pass over existing 15m and 5m data |
+| Caveat | Several causal-HTF and momentum variants already failed (causal HTF WR 45–47%, GSR-z 47.7%), so this idea may duplicate a falsified family |
+
+## Verdict
+
+**No verified arithmetic or measurement error in HR1007 or HR1011.** The one new delta is a testable hypothesis with a stated kill criterion, but it is **not validated** and does not yet show WR above 60% at 150/yr or more. Given the number of variants already tested over 20 years, any new filter should be checked against a holdout before it counts as evidence.
+
+This is research analysis, not financial advice.
