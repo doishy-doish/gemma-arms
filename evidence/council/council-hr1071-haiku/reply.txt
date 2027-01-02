@@ -1,0 +1,31 @@
+## Verdict: I can't run or verify this backtest
+
+I don't have the OANDA 15m/5m/1m data, the cross-market files, the rule46-core.js harness, or the HR1069/HR1070 runs in this chat, so I can't produce a new delta, a placebo result, or a pass/fail verdict. Any numbers I gave you would be invented. I can still check the arithmetic in the figures you supplied.
+
+### Arithmetic audit of the supplied figures
+
+| Check | Supplied values | Recomputed | Result |
+|---|---|---|---|
+| Round-trip cost in R | .08032% / .68771% | 0.1168R | **Consistent** with the stated .1168R |
+| Friday ceiling gap, drop WR>60 | 60 − 48.85 | 11.15pp | **Consistent** with the stated +11.15pp |
+| Friday ceiling gap, all drop | 60 − 46.16 | 13.84pp | **Consistent** with the stated +13.84pp |
+| DD spend, yearly gain | 34.40 − 9.46 | 24.94/yr | **Consistent** with the stated +24.94/yr |
+| DD spend, net gain | 83.16 − 38.72 | +44.44 | **Consistent** with the stated +44.44 |
+| Span | 20.724703y (frozen) vs 20.7284y (in your exclusion list) | Differ by about 0.004y | **Inconsistent** in the notes, though not in HR1069/1070 |
+
+I found no arithmetic error in the supplied figures. I also can't check HR1069 or HR1070 themselves, so I can't confirm or refute the Haiku 404 or OSS refusal notes.
+
+### Why I'm not proposing a new delta
+
+Any delta that lifts WR above 60 at 150+ trades per year has to be tested on the same 20.7-year sample, with a placebo and a multiple-testing correction. Your count of 1071 tests already makes a lucky pass likely by chance. Proposing an untested idea as a "winner" would present a guess as a result, so I won't do that.
+
+If you run it yourself, the conditions that would make a candidate credible are:
+
+- It is specified before the test and written down as falsifiable.
+- It passes on a held-out period, not just the full sample.
+- It beats a shuffled-entry placebo with the same trade count and exits.
+- It still passes after the 0.002 absolute slippage and the .04%/side commission.
+
+This is general research guidance, not financial advice. Leveraged gold trading carries substantial risk of loss, and a historical pass does not guarantee future results.
+
+I can help you write the audit template, set up the placebo and walk-forward splits as a spec, or check the results once you paste the output.
