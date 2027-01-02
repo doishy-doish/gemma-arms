@@ -1,0 +1,43 @@
+## Direct answer
+
+**I can't catch an error in HR1054/HR1055 or validate a new delta, because I don't have those files, the OANDA data, or a backtest runner.** Any WR, PF, or yearly figure I gave for a new idea would be invented, so I won't supply one. What I can do is check the arithmetic in the numbers you posted and set out a falsifiable test that someone with the data could run.
+
+## Arithmetic check on the posted table
+
+I reconciled the figures that can be checked from the table alone.
+
+| Check | Posted values | Recomputed | Result |
+|---|---|---|---|
+| DD-spend yearly gain (HR1007 minus HR973) | 34.40 − 9.46 | 24.94 | **Matches the posted +24.94/yr** |
+| DD-spend net gain | 83.16 − 38.72 | 44.44 | **Matches the posted +44.44 net** |
+| Cost ratio in R | 0.08032% ÷ 0.68771% | 0.1168 | **Matches the posted .1168R** |
+| WR gap to 60 from Friday-ceiling baseline | 60 − 48.85 | 11.15 | **Matches the posted +11.15pp** |
+| Best quality-passing row DD vs. limit | DD 2.42 vs. limit 2.5 | Inside bound | **Passes DD<2.5** |
+
+None of these checks turned up an error. The 20.724703y spec versus the 20.7284y span is a 0.0037-year (about 1.4-day) difference. You've listed that as settled, so I haven't treated it as a fault.
+
+## Four-threshold screen of the posted causal rows
+
+| Row | yr ≥ 200 | WR > 60 | PF > 1 | DD < 2.5 | All four |
+|---|---|---|---|---|---|
+| HR973 R | No | Yes | Yes | Yes | **No** |
+| EXTREME_324 | Yes | No | No | No | **No** |
+| HR1007 frontier | No | Yes | Yes | Yes | **No** |
+| Best quality-passing (maxLegs8) | No | Yes | Yes | Yes | **No** |
+| Oracle K=4145 (non-causal) | Yes | Yes | Yes | Yes | **Excluded, non-causal** |
+
+Among the causal rows, none clears all four thresholds. This matches your statement that zero pass.
+
+## Proposed falsifiable delta (untested)
+
+The posted numbers show that loosening the leg cap or WR filter raises cadence but lowers WR. Any new delta has to beat that trade-off. One candidate that doesn't touch exits or sizing is a **volatility-regime filter applied only to entry eligibility** on the 15m London-range signal.
+
+- **Success condition:** at least 150 trades/yr, WR > 60, PF > 1, and DD < 2.5, all on the frozen Rule 46 exits and sizing, with the result holding in both halves of the sample.
+- **Placebo:** 20 random-time entries matched on count, direction, and session. The delta counts as real only if fewer than 1 in 20 placebos clear the same four thresholds.
+- **Falsifier:** the delta fails if WR falls to 60 or below out of sample, or if placebos pass at 1 in 20 or more.
+
+The Friday-ceiling row shows WR and cadence are in tension, so this bar is hard to meet. I'd expect most filters to fail it, and that is the result the placebo is there to catch.
+
+## Verdict
+
+**FAIL: no new delta is validated here, and none of the posted causal rows passes all four thresholds.** If you send the HR1054/HR1055 outputs or the rule46-core.js results, I can recheck those figures against the same arithmetic.
