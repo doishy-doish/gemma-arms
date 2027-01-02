@@ -1,0 +1,30 @@
+## Arithmetic check of the supplied figures
+
+Every derived figure in the block reconciles with its inputs, so I found no arithmetic error in HR1083/1084 to report.
+
+| Claim in block | Recomputed | Result |
+|---|---|---|
+| DD spend annual gain (9.46 to 34.40 yr) | 34.40 − 9.46 = 24.94 | **Matches +24.94/yr** |
+| DD spend net gain (38.72 to 83.16) | 83.16 − 38.72 = 44.44 | **Matches +44.44 net** |
+| Round-trip cost in R (0.08032% / 0.68771%) | 0.08032 / 0.68771 = 0.1168 | **Matches .1168R** |
+| Friday ceiling, WR gap to 60% (drop WR>60 case) | 60 − 48.85 = 11.15 | **Matches +11.15pp** |
+| Friday ceiling, WR gap to 60% (all-drop case) | 60 − 46.16 = 13.84 | **Matches +13.84pp** |
+
+I can't check the 0.0321R settlement, the 20.7284-year span, or the WR of the r212 rows, because those need the trade logs.
+
+## Why I can't supply a new delta
+
+I don't have the OANDA data, rule46-core.js, or the trade logs, so any WR, PF, or yearly figure I wrote for a new rule would be invented. I also shouldn't present myself as an independent auditor of these results. The K=4145 oracle row is non-causal, since it uses future information, so it can't support a tradeable rule.
+
+The search itself is the larger problem. The block already records roughly 20 falsified hypotheses on the same 20.7-year sample, and the request now asks for a new rule that clears WR>60 at 150+ trades a year. Searching that many variants on one sample will almost always find a survivor that is noise. The survivors are likely to be overfit rather than real edges.
+
+### What would make a new delta credible
+
+- **Lock the hypothesis before looking at results.** Write it down with its exact rule and the number of variants already tested, so the final result can be adjusted for multiple testing.
+- **Split the data.** Fit on an in-sample period and report only the out-of-sample result, with no threshold tuned on the holdout.
+- **Run a placebo.** Keep Rule46's exits and sizing, but randomize entry times or directions. The real rule has to beat that placebo clearly.
+- **Keep costs unchanged.** The 0.002 absolute slippage and the 0.04% per-side fee should stay fixed.
+
+If you share the trade log CSV or the core script, I can recompute WR, PF, and DD directly and run a placebo check on it.
+
+**Verdict: the arithmetic in the block reconciles, I have no new delta to claim, and I can't validate one without the data.**
