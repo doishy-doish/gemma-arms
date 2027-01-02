@@ -1,0 +1,17 @@
+| Change | Exact causal rule | Predicted effect |
+|---|---|---|
+| **Replace the prior-day-break entry with a break–retest acceptance entry**; leave exits, sizing, session rules, costs, and 20:45 flat unchanged. Define the prior day as the previous completed UTC calendar day. | Long: after a *closed* 15m bar closes above the prior-day high, wait up to four subsequent 15m bars for a retest (bar low touches or crosses the level) that closes back above it; enter at the next 1m open. Short: mirror at the prior-day low. One entry per boundary per day; no entry if the sequence does not complete. | The hypothesis is that requiring a completed break and a held retest filters some false breaks without a broad signal gate. It may also cut trade count below target; that is a failure, not a reason to loosen the rule. |
+
+| Evidence / BOARD cite | What it supports—and what it does not |
+|---|---|
+| **BOARD:** prior-day break r324 produced 166.66/yr, WR 44.24%. | There is observed cadence in the underlying event family; it does **not** show the retest version will reach 100–200/yr or improve WR. |
+| **BOARD:** 5m sweep produced 81.93/yr; 2×5m confirmation produced 208.06/yr. | The board’s tested variants do not establish this specific 15m prior-day acceptance sequence. |
+| Gold-futures research reports session differences in informational efficiency, including more informed trading in the New York session. That motivates testing price acceptance, but it is not evidence this OANDA rule has an edge. <citation src="1,4"></citation> | Futures/session findings may not transfer to this instrument, feed, execution model, or sample. |
+
+| Test / decision rule | Pre-registered condition |
+|---|---|
+| **No lookahead** | Build prior-day levels only from completed UTC days. Evaluate retests only after each 15m close; execute at the next available 1m open. Preserve the stated slippage, commission, and frozen exit logic. |
+| **Success** | On a chronological untouched holdout, achieve **100–200 trades/year**, WR >60%, PF >1, DD <2.5%, and net >$125.70 per $1,000 under the stated cost model. Report all four threshold metrics separately; they are pass/fail thresholds, not optimization targets. |
+| **Falsifier** | Any threshold fails, cadence falls outside 100–200/year, or net does not exceed the comparator: reject this delta. Do not tune its window or bar rules on the holdout. |
+
+This is a testable hypothesis, not a claim of expected profit; I’m not a financial advisor. **Verdict: run as one pre-registered replacement-entry experiment; do not promote unless every holdout condition passes.**
