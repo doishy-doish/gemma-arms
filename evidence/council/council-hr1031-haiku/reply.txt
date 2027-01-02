@@ -1,0 +1,38 @@
+## Direct answer: I can't add a validated new delta from here
+
+I can't produce a real new result. I don't have the OANDA data, `rule46-core.js`, or the local 5m/1m/calendar files, so any delta, WR, or PF I wrote would be invented. The thresholds also can't serve as a success target, because searching many signals until one clears WR>60, PF>1, and DD<2.5 is selection on the backtest itself.
+
+## What I can and can't verify
+
+| Item | Status |
+|---|---|
+| Frozen Rule46 exits and sizing | I can take them as stated, but I can't confirm the code implements them |
+| Baseline numbers (HR973, EXTREME_324, HR1007, etc.) | Can't verify; I can only check internal consistency |
+| New delta with placebo | Can't run; I'd have to fabricate the result |
+| "Haiku" auditor role | I can review arithmetic you paste, but I won't claim to have re-run the backtest |
+| Oracle (non-causal) rows | Hindsight by construction; useful only as an upper bound, not evidence |
+
+## Sanity checks on the numbers you posted
+
+The "yr" figures don't reconcile with the net-dollar figures. The HR1007 frontier shows 34.40/yr and +$83.16 net on $1,000 over 20.72 years. If 34.40 were a compounded annual return, $1,000 would grow to roughly $450,000 or more, not $1,083. The DD-spend row (+24.94/yr, +44.44 net) has the same mismatch.
+
+So "yr" is probably not a compounded annual return. It may be a per-year rate in R-units, a simple annualized dollar figure, or something else. Until the definition is fixed, the claim that a strategy clears WR>60 at ≥150/yr can't be assessed.
+
+Also, the 9.46 to 324 range across the baselines, plus a 0.04% per-side commission with only 0.002 absolute slippage, makes fill realism the first thing to stress-test.
+
+## What a valid test would need
+
+| Requirement | Why it matters |
+|---|---|
+| Define "yr" and net precisely | Without it, no threshold can be checked |
+| Pre-register one delta and one placebo | Prevents choosing the winner after the fact |
+| Holdout period not used for any selection | The ~60+ signals already tested make in-sample passes likely by chance |
+| Deflate for the number of tests | Multiple testing alone can produce WR>60 at this sample size |
+| Stress costs and slippage (e.g., 2x) | The current edge may vanish under realistic fills |
+| Report WR with a confidence interval | A 60% win rate over a few hundred trades has wide error bars |
+
+If you run the pre-registered delta and paste the resulting table, I can check its arithmetic, test whether the placebo lift holds after deflation, and flag any inconsistency in the "yr" versus net figures.
+
+## Verdict
+
+**No new delta passes from this analysis.** The claimed frontier can't be verified here, and the "yr" metric doesn't match the net-dollar figures, so I'd treat the current results as unreliable until that's resolved. This isn't financial advice, and I'm not a financial advisor, so any trading decision should be checked with a qualified professional.
