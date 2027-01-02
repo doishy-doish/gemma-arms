@@ -1,0 +1,42 @@
+## No arithmetic error in the stated figures, and no validated new delta
+
+I can't run this pipeline. I have no access to `rule46-core.js`, the OANDA 15m/5m/1m data, or the HR1072/HR1073 trade logs, and I can't execute backtests. I also won't invent a delta with WR, PF, or DD values, since that would be fabricated evidence. What I can do is recompute the figures the spec does give.
+
+## Arithmetic audit of the stated figures
+
+Every derived figure I could recompute from the spec matches. The one row that fails is failing on the yearly-return threshold, as expected.
+
+| Check | Stated inputs | Recomputed | Result |
+|---|---|---|---|
+| Round-trip cost in R | .08032% / R .68771% | **0.1168R** | Matches the stated .1168R |
+| Friday ceiling gap, drop WR>60 | 60 − 48.85 | **11.15pp** | Matches the stated +11.15pp |
+| Friday ceiling gap, all drop | 60 − 46.16 | **13.84pp** | Matches the stated +13.84pp |
+| DD spend, yearly return | 34.40 − 9.46 | **24.94/yr** | Matches the stated +24.94/yr |
+| DD spend, net | 83.16 − 38.72 | **+44.44** | Matches the stated +44.44 |
+| Best QUALITY row, DD | DD 2.42 vs <2.5 | Pass | Passes DD |
+| Best QUALITY row, yearly return | 41.79 vs ≥200 | Fail | Fails only the yearly criterion |
+
+The last row is the reason the "all-four" label is zero. The 41.79/yr row clears WR, PF, and DD but not the yearly threshold.
+
+## What I could not check
+
+- **HR1072 and HR1073:** The spec gives only summary lines. Without trade counts, per-trade R values, or the code path, I can't recompute them, so I can't confirm or refute an error there.
+- **Units of "yr>=200":** The spec doesn't say whether this means an annualized return of 200% or something else. Under a 20.7-year span, a "200 years" reading is impossible, so the threshold needs a definition before any row can be judged against it.
+
+## Why a new delta can't be certified at this count
+
+The spec lists 1,074 candidates. With a Bonferroni correction at α = 0.05, the per-test threshold is 0.05 / 1074 ≈ **4.7 × 10⁻⁵**. A placebo pool of 200 can only resolve p down to about 1/201 ≈ 0.005, so it cannot certify anything at that threshold. The placebo pool would need at least **21,480** permutations (1074 / 0.05) before a p-value could clear the corrected bar. The existing Haiku placebo results (200 placebos) therefore can't support a significance claim on any new delta.
+
+| Condition for a new delta to count | Required | Status |
+|---|---|---|
+| WR | >60% | Not tested |
+| Cadence | ≥150 trades/yr | Not tested |
+| PF | >1 | Not tested |
+| DD | <2.5% | Not tested |
+| Exits and sizing | Frozen Rule 46 | Not applicable until tested |
+| Placebo | Beats a pool of at least 21,480 shuffles at the corrected threshold | Not run |
+| Out-of-sample holdout | Same thresholds on unseen data | Not run |
+
+On the financial side, any strategy like this is a historical simulation, and results like a 324%/yr row with a 46% win rate and 22% drawdown show how sensitive the outcome is to assumptions. This is general information, not financial advice.
+
+Verdict: No new delta is validated. The stated figures are internally consistent, HR1072 and HR1073 can be neither confirmed nor refuted from this spec, and zero strategies pass all four thresholds.
