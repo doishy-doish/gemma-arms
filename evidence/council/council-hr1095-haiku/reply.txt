@@ -1,0 +1,50 @@
+## Arithmetic audit: the numbers hold, with one spec mismatch
+
+I found **no arithmetic error in HR1093/1094 within the checks I could run on the figures you pasted**. I can't rerun the OANDA backtest, so this covers internal consistency only.
+
+| Check | Stated | Recomputed | Result |
+|---|---|---|---|
+| DD-spend yearly gain (9.46 → 34.40) | +24.94/yr | 34.40 − 9.46 = 24.94 | **Matches** |
+| DD-spend net gain (38.72 → 83.16) | +44.44 | 83.16 − 38.72 = 44.44 | **Matches** |
+| Cost ratio (.08032 / .68771) | .1168R | 0.68771 × 0.1168 = 0.08032 | **Matches** |
+| Friday WR gap, drop WR>60 | +11.15pp | 60 − 48.85 = 11.15 | **Matches** |
+| Friday WR gap, drop all | +13.84pp | 60 − 46.16 = 13.84 | **Matches** |
+| Best quality row (41.79/yr, WR 60.85) | "passes" | Passes WR, PF, DD, but yr 41.79 < 200 | **Fails the yr gate, so it is quality-only, not all-four** |
+| Span | Spec: 20.724703y | Label: 20.7284y, a 0.0037y gap (about 1.3 days) | **Mismatch.** This falls under your settled list, so I flag it only as a transcription check. |
+
+### Why the pass label matters
+
+The best quality-passing row clears three of the four thresholds. Its 41.79/yr cadence misses the 200/yr gate, which is the gate that separates it from the all-four standard.
+
+---
+
+## The cadence–win-rate gap
+
+Your data shows that WR and cadence trade off against each other. No row at or above 150/yr reaches WR 60.
+
+| Row | Cadence (/yr) | WR (%) | Gap to 60% (pp) | Status |
+|---|---|---|---|---|
+| EXTREME_324 | 324.44 | 46.48 | 13.52 | Fails WR, PF, DD |
+| Drop-all Friday ceiling | 212.21 | 46.16 | 13.84 | Fails WR |
+| HR1090 slot-vol (placebo) | 197.64 | 46.19 | 13.81 | Placebo-level, falsified |
+| Drop-WR Friday ceiling | 100.94 | 48.85 | 11.15 | Below the 150/yr floor |
+
+**A new delta must close a gap of roughly 13.5 to 13.8pp at ≥150/yr while keeping PF>1 and DD<2.5.** The placebo row shows that the cadence-matched baseline sits near 46%, so any candidate has to beat that baseline, not just 50%.
+
+---
+
+## What I can and cannot offer as the new delta
+
+I can't propose a validated delta. I have no data access or backtest engine here, and any WR claim I made would be invented. A candidate would need to meet these conditions:
+
+- **Claim:** a specific entry or filter raises WR on the ≥150/yr subset by at least 13.5pp, with PF>1 and DD<2.5, under frozen Rule46 exits and sizing.
+- **Falsified if:** WR on the full 20.72-year sample stays at or below 60, or if randomly shuffled entries with the same cadence reach the same WR (the placebo test).
+- **Success condition:** it clears the placebo by a wide margin, holds on an out-of-sample split, and keeps the cost-adjusted net positive at the stated .08032% round trip.
+
+Your own table already falsifies several candidate families (60m cross, Luna pullbacks, ER gates, slot-volatility). A new candidate should come from a family not on that list.
+
+---
+
+## Verdict
+
+**No new delta is validated, and no arithmetic error was found in HR1093/1094 within the checks I could run.** The data gives no ≥150/yr configuration at WR above 60, so the gap is still open. This is research analysis, not financial advice, and it should not be used as a basis for trading decisions without independent validation by a qualified professional.
