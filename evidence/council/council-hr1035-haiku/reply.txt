@@ -1,0 +1,34 @@
+## Arithmetic audit of the supplied figures
+
+I can't re-run rule46-core.js or the OANDA data, so I checked only the internal arithmetic of the numbers you provided. The differences and ratios reconcile, but the yearly and net columns do not.
+
+| Check | Stated | Recomputed | Result |
+|---|---|---|---|
+| HR1007 vs HR973 WR/yr gap | 34.40 − 9.46 | 24.94 | **Matches** |
+| HR1007 vs HR973 net gap | 83.16 − 38.72 | 44.44 | **Matches** |
+| Friday WR gap | 48.85 + 11.15 | 60.00 | **Matches** |
+| Round-trip cost in R | .08032 / .68771 | .1168R | **Matches** |
+| HR973 $1k → net (yr 9.46%, 20.72y compounded) | +38.72 | about $6,500 | **Does not match** |
+| Best QUALITY-passing (yr 41.79%, 20.72y compounded) | +125.70 | about $1.4M | **Does not match** |
+| EXTREME_324 (yr 324.44%, net −191.92) | negative net | compounding at 324%/yr would be enormous | **Contradictory** |
+
+**The one substantive error I can establish is a definitional problem.** The "yr" figures cannot be compound annual returns on $1k if the "net $1k" column is also a $1k-based total. Either "yr" is a different quantity (for example, a CAGR on a different base or a per-trade annualization), or "net" is measured on a different basis. Until that is defined, I can't confirm any of the net figures.
+
+## Why I won't propose a new delta tuned to pass
+
+I won't propose a signal aimed at clearing WR>60 at ≥150/yr, because the search history makes that result unreliable. Your list already contains roughly 50 falsified variants, and the candidates that look closest to passing were selected from that same pool. Another search around the same 20 years of data would most likely find in-sample noise, and a placebo test on a selected winner doesn't fix that, since the placebo never covered the whole search.
+
+A more defensible path is one pre-registered hypothesis tested on data it hasn't seen:
+
+| Step | What to specify before running |
+|---|---|
+| Hypothesis | One mechanism stated in words, with its expected sign and instrument |
+| Holdout | A period never used in any earlier search (for example, the most recent 5 years) |
+| Placebo | Shuffled-label or time-shifted signal on the same holdout |
+| Costs | .08032% round-trip plus .002 absolute slip, as in Rule46 |
+| Pass rule | Your four thresholds, judged on the holdout only |
+| Failure rule | Any holdout miss, or placebo performance within noise, counts as falsified |
+
+If you send the hypothesis you want pre-registered, I can help you write its falsification criteria and check the holdout design.
+
+**Verdict: the supplied arithmetic reconciles except for the yearly and net columns, which need a definition before any pass or fail can be judged. I'd treat a new search for a WR>60 delta on this dataset as unlikely to hold up out of sample.** This is research analysis, not financial advice. Trading this system with real capital would carry substantial risk of loss, so consult a licensed financial advisor before acting on any strategy.
