@@ -1,0 +1,31 @@
+## Arithmetic audit: no error found in the checked items
+
+I found no arithmetic error in the figures you listed. I could not re-run any backtest, so this checks internal consistency only. I also can't produce a new validated delta, because I have no access to the OANDA data or the rule46-core.js harness here, and any WR or PF number I wrote would be invented.
+
+| Item checked | Stated | Recomputed | Result |
+|---|---|---|---|
+| DD spend yr gain | 34.40 − 9.46 | 24.94 | **Matches** |
+| DD spend net gain | 83.16 − 38.72 | 44.44 | **Matches** |
+| Friday drop-WR gap | 60 − 48.85 | 11.15pp | **Matches** |
+| All-drop gap | 60 − 46.16 | 13.84pp | **Matches** |
+| HR1064 blackout margin | 46.75 − 46.67 | 0.08pp | **Matches** |
+| Round-trip cost in R | 0.08032% ÷ 0.68771% | 0.1168R | **Matches** |
+
+One item is worth a look, though it may be a different variant rather than an error: HR1064 is reported at WR 46.71 in the Luna line and WR 46.75 in the blackout line. Both are labelled as blackout tests, so confirm they are the same configuration before citing either.
+
+## Why no new delta is validated
+
+The frontier data show the WR gap is steep. Removing the WR>60 constraint lifts cadence to about 101/yr at WR 48.85, and dropping it entirely reaches 212/yr at WR 46.16. Closing a gap of roughly 11 to 14pp while keeping at least 150/yr would need a filter that removes losing trades with very little loss of trade count. Nothing in the listed falsifications does that: the Luna, blackout, and countermove variants all stay near 46% WR.
+
+**Candidate to test (untested, no results claimed):** a volatility-regime entry filter, applied only to signals that already pass the frozen exits and sizing.
+
+- **Falsifiable claim:** it lifts WR above 60 while keeping at least 150/yr, PF above 1, and DD below 2.5.
+- **Condition for success:** all four thresholds hold on the full 20.72-year span with no change to the +4% arm, the trail, the stop, or the sizing.
+- **Placebo:** the same filter applied to entry times shifted by a fixed offset, which should show no WR lift if the effect is real.
+- **Kill condition:** if the placebo matches the real filter's WR lift within noise, or the count falls below 150/yr, the delta is falsified.
+
+This is a hypothesis for you to run, not a result. Backtest results on leveraged XAUUSD trading with 5% equity sizing carry large loss risk, and this is not financial advice.
+
+## Verdict
+
+**No arithmetic error in the checked HR1065/1066 figures; no new delta is validated because I could not run the test.**
