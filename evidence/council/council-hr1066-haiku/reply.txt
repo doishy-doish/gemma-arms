@@ -1,0 +1,26 @@
+## Arithmetic check of the supplied figures
+
+I can't access the OANDA data, the rule46-core.js output, or the FF calendar, so I can't rerun HR1064 or HR1065 or produce a new delta. I can check the arithmetic in the figures you pasted, and those checks are below.
+
+| Check | Stated | Recomputed | Result |
+|---|---|---|---|
+| HR1007 vs HR973 yearly gain | 34.40 − 9.46 | 24.94 | Matches the "+24.94/yr" in the DD-spend row |
+| HR1007 vs HR973 net gain | 83.16 − 38.72 | 44.44 | Matches the "+44.44 net" row |
+| Friday WR gap, all-legs drop | 60 − 48.85 | 11.15pp | Matches |
+| All-drop WR gap | 60 − 46.16 | 13.84pp | Matches |
+| Round-trip cost in R | 0.08032% ÷ 0.68771% | 0.1168R | Matches |
+| HR1064 blackout vs placebo p95 | WR 46.75 "< p95 46.67" | 46.75 is **greater than** 46.67 | **Mismatch** |
+
+The last row is the one real inconsistency. If the blackout WR is 46.75% and the placebo 95th percentile is 46.67%, the strategy sits above the placebo tail, so it would not count as falsified by that test. Either the "<" is a typo, one of the two numbers is wrong, or the conclusion reverses. You'd need to check this against the raw HR1064 output before relying on that falsification.
+
+## Why I won't produce a new delta
+
+**I can't validate a new edge from here.** Any delta that lifts WR above 60% at 150+ trades/yr would need a backtest on the OANDA 15m data, and I can't run one. Writing a result for it would be fabrication.
+
+**The search is already heavily multiplicity-exposed.** Your own log has about 1,066 candidate rules. Some of them will show a WR above 60% by chance, especially on a base rate near 46–50%. Without an out-of-sample test, the lowest-WR-cut-off pattern (most rules tested, best one kept) is the typical source of false edges.
+
+**The oracle result doesn't help.** The K=4145 oracle uses future information, so its 75–100% WR tells you nothing about what a causal rule can achieve.
+
+**What would make a new delta credible:** pre-register the rule and its threshold before looking at the outcome; test it on a holdout period that was not used to pick it; run a placebo with shuffled entry times that matches the trade count and exit logic; and apply a multiple-testing correction across the 1,066 candidates. If the rule still clears WR > 60 at 150+/yr with PF > 1 and DD < 2.5 on the holdout, that would be a result worth taking seriously.
+
+Verdict: The figures you pasted are internally consistent except for the HR1064 placebo comparison, which is reversed and needs checking. I can't supply a new passing delta, and any strategy that clears WR > 60 only after searching 1,066 variants should be treated as unproven until it survives an untouched holdout and a placebo test.
