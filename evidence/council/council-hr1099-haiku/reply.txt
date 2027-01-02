@@ -1,0 +1,34 @@
+## Verdict: no new delta, and the listed figures pass my arithmetic check
+
+I can't run this backtest. I have no access to the OANDA 15m/5m/1m series, the rule46-core.js output, or the HR1097/HR1098 trade logs, so any new WR, PF, or DD figure I wrote would be invented. I can check the arithmetic in the spec you provided.
+
+| Check | Calculation | Result |
+|---|---|---|
+| DD spend gain in yearly cadence | 34.40 − 9.46 | **+24.94/yr, matches** |
+| DD spend gain in net | 83.16 − 38.72 | **+44.44, matches** |
+| Cost in R units | 0.08032% ÷ 0.68771% | **0.1168R, matches** |
+| Friday WR gap, maxLegs8 case | 60 − 48.85 | **11.15pp, matches** |
+| Friday WR gap, all-drop case | 60 − 46.16 | **13.84pp, matches** |
+| E_324 zero-cost WR | Stated as 53.09% | Cannot verify without trade data |
+| Oracle K=4145 row | Uses future information | **Not a tradable benchmark; excluded** |
+
+I found no arithmetic error in the figures you supplied. I can't audit HR1097 or HR1098 because their trade-level data isn't included.
+
+### Why I'm not proposing a new delta
+
+A WR above 60% at 150 or more trades per year is the region where selection bias inflates results most. This search has already involved many hypotheses on one 20-year gold series, and your own Friday table shows the trade-off: filtering for higher WR cuts cadence sharply, from 212/yr to 41.79/yr. A delta I invented now would most likely be another curve fit to the same data.
+
+### What a valid test would need
+
+| Element | Requirement |
+|---|---|
+| Pre-registration | Write the delta, its parameters, and its success condition before touching the data |
+| Holdout | Fit on one period, then test once on a held-out later period |
+| Placebo | Same exits and sizing, but random or shuffled entry times with matched trade count |
+| Multiple-testing control | Deflate the WR and PF results for the number of hypotheses tried |
+| Success condition | WR>60, ≥150 trades/yr, PF>1, DD<2.5 on the holdout, with placebo WR near 50% |
+| Failure condition | Any holdout metric misses, or the placebo matches the delta's WR |
+
+If you run this test on your side, I'm happy to help interpret the output, check the placebo design, or review the code for lookahead bias.
+
+**Verdict: no candidate passes all four thresholds under the numbers you supplied. The best QUALITY-passing row (41.79/yr) fails the ≥200/yr condition, and I cannot validate a new delta without data.**
