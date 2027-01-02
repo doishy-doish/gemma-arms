@@ -1,0 +1,35 @@
+## Arithmetic audit of HR1091/HR1092
+
+I checked the internal arithmetic in the figures you supplied. I cannot rerun the OANDA backtest, so I can only confirm that the reported numbers agree with each other, not that they match the underlying data. Every internal check below passes, with one unit question flagged.
+
+| Check | Inputs | Result | Status |
+|---|---|---|---|
+| Cost in R units | .08032% ÷ .68771% | **.1168R** | Matches |
+| DD-spend yr delta | 34.40 − 9.46 | **+24.94/yr** | Matches |
+| DD-spend net delta | 83.16 − 38.72 | **+44.44** | Matches |
+| Friday WR gap (all-drop) | 60 − 46.16 | **13.84pp** | Matches |
+| Friday WR gap (drop WR>60) | 60 − 48.85 | **11.15pp** | Matches |
+| Slip basis | .08032% − .08% = .00032%, and .002 ÷ .00032% | **Implied price ≈ $625** | Check |
+
+The last row is the one to verify. A 0.002 absolute slip on gold near $2,000 is about 0.0001% per side, not the 0.00032% implied by the cost line. If the $625 figure is a historical average, that is plausible for part of the span but not for the whole run. The cost model should be checked per trade against the actual price at each fill, because a mismatch there would shift every net figure.
+
+A broader concern applies to the whole table. The program has tested 1,093 variants on the same 20.7 years of data. With that many tries, a WR>60 result at ≥150 trades/yr can appear by chance alone. Any new result needs a holdout period that was fixed before the test and never used for selection.
+
+## One new falsifiable delta (proposed, not tested)
+
+I have not run this, and I have no data access here, so treat it as a hypothesis. It is not on the exhausted list, and it changes entry mechanics rather than exits or sizing.
+
+| Element | Specification |
+|---|---|
+| Delta | Replace the market entry with a limit entry placed at the midpoint of the signal's 0-3.9% zone, cancelled if unfilled within 2 bars |
+| Hypothesis | Better average fill price lifts WR above 60 without cutting trades below 150/yr |
+| Placebo | Same fill rate, but limit placed at a random point inside the zone, over 200 random seeds |
+| Pass condition | WR>60, PF>1, DD<2.5, ≥150/yr, and WR above the placebo 95th percentile |
+| Holdout | Final 5 years, locked before the test |
+| Falsifier | Fill-rate-matched placebo reaches the same WR, or holdout WR falls below 60 |
+
+My prior is that this fails. Limit orders that fill less often tend to fill on the trades that were going to move against you, which can lower WR while looking better in-sample. The placebo is what separates a real fill-price effect from that selection effect.
+
+## Verdict
+
+**No pass.** I have no new backtest result to report, so the delta stays unverified and the four-way condition (WR>60, PF>1, DD<2.5, ≥200yr) is not shown to hold. The arithmetic in HR1091/HR1092 is internally consistent apart from the slip-basis check above. I would not treat any in-sample WR>60 from this search as a trading edge until the holdout passes. This is research analysis, not financial advice.
