@@ -1,0 +1,30 @@
+## Arithmetic check of the supplied figures
+
+I can't run the OANDA backtest or see HR1034/1035, so I can't verify those runs or propose a new delta with a real placebo. I can check the arithmetic in the figures you supplied, and they hold up.
+
+| Check | Stated | Recomputed | Result |
+|---|---|---|---|
+| DD spend yield gain | 34.40 − 9.46 | **+24.94/yr** | Matches |
+| DD spend net gain | 83.16 − 38.72 | **+44.44** | Matches |
+| Cost in R | .08032% ÷ .68771% | **.1168R** | Matches |
+| Friday WR gap | 60 − 48.85 | **+11.15pp** | Matches |
+| Round-trip cost | 2 × .04% sides | **.08%** before slip | Matches (the .002 abs slip is stated separately) |
+
+## Threshold check across the listed rows
+
+| Row | yr ≥200 | WR >60 | PF >1 | DD <2.5 | All four |
+|---|---|---|---|---|---|
+| Best QUALITY-passing (41.79/yr) | No | Yes (60.85) | Yes (1.741) | Yes (2.42) | **No** |
+| Friday drop-WR (100.94/yr) | No | No (48.85) | Yes | Unstated | **No** |
+| Prior-day break r324 (166.66/yr) | No | No (44.24) | Unstated | Unstated | **No** |
+| 5m semivariance wf (196.05/yr) | No | No (47.23) | Unstated | Unstated | **No** |
+
+No listed row clears all four thresholds, which matches the ZERO result. The closest candidates miss on yield or win rate.
+
+## What I can't confirm
+
+I have no access to the OANDA data or the rule46-core.js output, so I can't confirm any of the backtest values. I also can't produce a new delta lifting WR above 60 at ≥150/yr without running it, and any specific number I gave you would be invented. A placebo would need the same data and harness.
+
+If you paste the HR1034/1035 rows or the relevant code, I can check those tables for arithmetic consistency in the same way.
+
+**Verdict: ZERO. No supplied row passes all four thresholds, and I can't add a verified new delta from here.**
