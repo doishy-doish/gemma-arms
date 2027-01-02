@@ -1,0 +1,32 @@
+I can't run this backtest, and I can't validate a new delta. I don't have HR1028/1029, `rule46-core.js`, or the OANDA data, so any new WR, PF, or placebo figure I produced would be invented. What I can do is recompute the arithmetic in the table you pasted.
+
+## Arithmetic spot-check
+
+| Check | Stated | Recomputed | Result |
+|---|---|---|---|
+| DD spend, yearly gain | 34.40 − 9.46 | 24.94 | Matches the stated +24.94/yr |
+| DD spend, net gain | 83.16 − 38.72 | 44.44 | Matches the stated +44.44 |
+| Cost in R | .08032% ÷ .68771% | .1168R | Matches the stated .1168R |
+| Friday WR gap | 60 − 48.85 | 11.15pp | Matches the stated +11.15pp |
+| Best quality-passing DD | 2.42 vs limit 2.5 | Inside bound | Passes DD<2.5 |
+| Best quality-passing yearly rate | 41.79 vs threshold 200 | Below threshold | Fails yr≥200, as expected for a quality-only label |
+| Balanced frontier DD | 1.31 vs limit 2.5 | Inside bound | Passes DD<2.5 |
+| 20.724703-year span | Stated | Not checkable | Needs the raw data to verify |
+
+None of the lines I could check contain an arithmetic error.
+
+## Where a new delta stands
+
+The table shows no configuration that meets WR>60 at ≥150/yr. The closest lines are:
+
+- **Best quality-passing:** WR 60.85 but only 41.79/yr.
+- **Friday-ceiling variants:** 100.94/yr, but WR falls to 48.85.
+- **Prior-day break at r324:** 166.66/yr, but WR is 44.24 and it carries a real placebo lift.
+
+Two entries, **4h EMA50 r212** (156.67/yr) and **quartile-close r212** (201.11/yr), clear the rate bar but don't report WR. Those are the only leads in the table worth checking, since they could meet the rate threshold if their WR is above 60. Any result would still need PF>1, DD<2.5, frozen exits and sizing, and a placebo comparison.
+
+If you paste the rule46-core output or the HR1028/1029 lines, I can recheck them line by line.
+
+This is research analysis, not financial advice. Backtests don't guarantee future results.
+
+**Verdict: no arithmetic error found in the checked lines, and no new delta validated. The two untested r212 entries are the only leads, and their WR needs to be reported before they can count.**
