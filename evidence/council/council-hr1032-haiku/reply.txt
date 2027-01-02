@@ -1,0 +1,29 @@
+## Arithmetic check on the figures you supplied
+
+I can't run a backtest or pull OANDA data here, so I can't produce a new delta with real WR, PF, or DD figures. The numbers I can check are the ones you pasted, and they hold up:
+
+| Check | Calculation | Result | Status |
+|---|---|---|---|
+| Round-trip cost in R | 0.08032% / 0.68771% | **0.1168R** | Matches |
+| DD-spend yr gain | 34.40 − 9.46 | **+24.94/yr** | Matches |
+| DD-spend net gain | 83.16 − 38.72 | **+44.44** | Matches |
+| WR gap to 60% | 60 − 48.85 | **+11.15pp** | Matches |
+
+I didn't find an arithmetic error in the lines you gave me. HR1029 and HR1030 aren't in the message, so I can't audit them.
+
+## Why I won't propose a new lifting delta
+
+A candidate that lifts WR above 60% at 150+ per year, with PF above 1 and DD below 2.5%, would need real out-of-sample results. Writing one down now would mean inventing performance numbers. The log also shows a pattern that makes any new hit suspect: roughly 1,000 candidate signals and filters were tested on the same 20.7-year sample, and almost all of them failed. When many variants are tried on one dataset, the best one looks good by chance even if it has no edge. The one placebo-lift result you noted (prior-day break, 166.66/yr at WR 44.24%) doesn't clear the 60% bar either.
+
+The "Rule 52" framing also treats the pass thresholds as things to spend slack on, not limits to respect. That is the reverse of how a holdout test is meant to work.
+
+## What would make the work checkable
+
+- **Pre-register one hypothesis** with its entry, exit, and pass criteria written down before any test is run.
+- **Split the data** into a development period and a final holdout that is touched once.
+- **Correct for multiple testing** with a deflated Sharpe ratio or a similar adjustment, counting every variant tried.
+- **Report all trades**, including costs at the stated 0.08% round trip, and check how much of the result depends on a few large winners.
+
+I can help draft that protocol or review a specific hypothesis and its test design. I can also check any other numbers you paste. This is research discussion, not financial advice, and I'm not a financial advisor.
+
+**Verdict: no new delta is supplied, because I can't verify one, and the existing results don't meet the WR>60 target.**
