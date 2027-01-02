@@ -1,0 +1,34 @@
+## Direct answer
+
+I can't verify a new delta here. I don't have access to the OANDA 15m, 5m, or 1m data or a backtest engine, so any WR or PF I gave you would be invented. I can audit the arithmetic in the figures you provided.
+
+## Arithmetic audit
+
+| Check | Stated | Recomputed | Result |
+|---|---|---|---|
+| Round-trip cost in R | .08032% / R .68771% | 0.1168R | Matches the stated .1168R |
+| DD spend, yearly gain | 34.40 vs 9.46 | 24.94/yr | Matches +24.94/yr |
+| DD spend, net gain | 83.16 vs 38.72 | +44.44 | Matches +44.44 |
+| Friday ceiling, WR gap (drop-WR>60 row) | 60 − 48.85 | 11.15pp | Matches +11.15pp |
+| Friday ceiling, all-drop row | 60 − 46.16 | 13.84pp | Mismatch: the stated "+11.15pp" looks copied from the row above |
+| HR1058 blackout vs p95 | 46.95 vs 46.77 | +0.18pp | Consistent with the falsification label |
+| HR1059 60m-agree vs p95 | 47.10 vs 46.78 | +0.32pp | Consistent with the falsification label |
+
+I found no arithmetic error in HR1058 or HR1059 that I can recompute. The Friday all-drop gap is a real inconsistency, but it sits outside the HR1058/1059 scope you set. The zero-cost WR and the p95 comparisons can't be checked without trade logs.
+
+## Proposed delta (untested hypothesis)
+
+The candidate is a direction filter: take 15m signals only in the direction of the prior day's close relative to the Asian-session range midpoint. This is a different mechanism from the falsified London, news, sweep, clock, and 5m midpoint-reclaim variants. Exits and sizing stay frozen under Rule46.
+
+| Element | Specification |
+|---|---|
+| Prediction | WR rises at least 1pp with at least 150 trades/yr |
+| Placebo | Shuffle the prior-day direction label within each month, then repeat 1,000 times |
+| Holdout | Fit on the first 70% of the span, test on the last 30% |
+| Success condition | Holdout WR>60, PF>1, DD<2.5, and at least 150/yr, with the real WR above the placebo p95 |
+| Kill criterion | Any one condition fails, or the real WR is at or below placebo p95 |
+| Multiplicity | About 1,060 candidates have been tested, so a single-test p<0.05 is not enough. Require a corrected threshold (Bonferroni gives p<0.00005) |
+
+Without running this, the WR figure means nothing. The multiplicity point matters most here: after this many variants, some will clear WR>60 by chance, and the placebo and holdout are what separate a real edge from that.
+
+**Verdict: No new delta is verified, and no arithmetic error was found in HR1058 or HR1059 among the figures I could recompute. Run the placebo and holdout on your own data before treating any WR>60 result as real.** This is research analysis, not investment advice, and I'm not a financial advisor.
