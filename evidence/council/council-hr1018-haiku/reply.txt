@@ -1,0 +1,34 @@
+The supplied arithmetic checks out, so I can't catch an error in the visible figures. I can't run `rule46-core.js` or read the HR1016/HR1017 code, so the audit covers only the numbers in your spec. I also can't test a new delta, so the delta below is a prediction with a stated failure condition, not a result.
+
+## Arithmetic audit
+
+| Check | Stated | Recomputed | Result |
+|---|---|---|---|
+| Cadence gain, shipped to HR1007 | 9.46 to 34.40/yr | +24.94/yr | **Matches** |
+| Net gain, shipped to HR1007 | +38.72 to +83.16 | +44.44 | **Matches** |
+| DD share of 2.5% budget, shipped | 0.91% (36%) | 36.4% | **Matches** |
+| DD share of 2.5% budget, HR1007 | 1.73% (69%) | 69.2% | **Matches** |
+| Cost per round trip in R | .08032% / R .68771% | 0.1168R | **Matches** |
+| Friday ceiling WR gap | 48.85% to >60% | 11.15pp | **Matches** |
+| Best qualifying vs maxLegs8 top | 41.79/yr both | Same figure | **Consistent** |
+| Zero-cost WR vs threshold | 53.09% vs 60% | 6.91pp short | **Consistent** |
+
+I found no error in these. HR1016's label catch and HR1017's audit depend on code and trade logs that aren't in the spec, so I can't check them.
+
+## One new falsifiable delta
+
+The delta is a scratch-at-checkpoint exit. At a fixed time two hours before the 20:45 flat, any open trade showing at least +0.25R is closed. The entry logic stays the same, so the pool is unchanged. The idea is that some trades that would have reverted to losses are booked as small wins.
+
+| Field | Prediction |
+|---|---|
+| Pool tested | EXTREME_324 (324.44/yr, WR 46.48%, PF 0.833, DD 22.00%) |
+| Predicted WR | 49% to 53% |
+| Predicted cadence | Unchanged at about 324/yr, since entries don't change |
+| Falsifier | WR below 50%, or the lift is under 11.15pp |
+| Success condition | WR above 60% at 150/yr or more, with PF above 1 and DD below 2.5% |
+
+I expect this to fail. The WR lift needed is about 13.5pp, and I predict only 2.5 to 6.5pp. The starting pool also fails PF (0.833) and DD (22%) by wide margins, so a WR gain alone wouldn't make it pass. The Friday-only filter trades cadence for WR, and this delta doesn't change that tradeoff.
+
+This is research on a backtest, not a trading recommendation. I'm not a financial advisor, and any live use would need your own validation.
+
+**Verdict: no arithmetic error caught in the visible spec. The scratch-at-checkpoint delta is proposed but untested, and nothing supplied shows it meets WR above 60% at 150/yr or more with PF above 1 and DD below 2.5%.**
