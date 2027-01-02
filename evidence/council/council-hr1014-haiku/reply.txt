@@ -1,0 +1,47 @@
+No arithmetic error turned up in the HR1007/1013 figures I rechecked. The one new delta I'd test is an exit-only breakeven lock on the 212/yr base, which keeps cadence fixed by construction. I can't run rule46-core.js or pull OANDA data from here, so every number below is a recomputation from your board figures or a prediction for the board to test.
+
+## Arithmetic audit
+
+| Check | Board inputs | Recomputed | Result |
+|---|---|---|---|
+| Shipped DD share | 0.91% of 2.5% cap | 36.4% | **Matches the board's 36%** |
+| Frontier DD share | 1.73% of 2.5% cap | 69.2% | **Matches the board's 69%** |
+| Cadence gain, shipped to HR1007 | 34.40 − 9.46 | 24.94/yr | **Matches** |
+| Net gain, shipped to HR1007 | 83.16 − 38.72 | +44.44 | **Matches** |
+| WR gap at 100.94/yr | 60 − 48.85 | 11.15pp | **Matches** |
+| Round-trip cost in R | 0.08032 / 0.68771 | 0.1168R | **Matches** |
+| Best qualifying cadence | 41.79/yr | Below the 200/yr threshold | **Flag** |
+
+The flag is a constraint, not an arithmetic error. Every WR>60, PF>1, DD<2.5 candidate on the board tops out at 41.79/yr, so no listed candidate meets all four thresholds at ≥200/yr. The 11.15pp gap applies only at the 100.94/yr base. At 212.21/yr the board implies a 13.84pp gap, and any figure between those bases is my interpolation, not a board number.
+
+## The delta: entry-invariant breakeven lock
+
+**Base:** drop-all-quality, 212.21/yr, WR 46.16 [BOARD: Binding bound row]. This is the only board base with enough cadence to clear 150/yr after a WR lift.
+
+**Rule change (exit only):** when MFE is at least +1.0% and below the existing +4% arm, set the stop to max(existing stop, entry + 0.15%). Mirror for shorts. Once the +4% arm fires, the existing peak-2pp trail governs unchanged.
+
+**Why cadence is fixed:** entries, sizing and the 20:45 flat are untouched, so the trade count should equal the base exactly. Any count change means a bug, not a result.
+
+| Metric | Base (board) | Prediction under the lock | Falsified if |
+|---|---|---|---|
+| Trades/yr | 212.21 | 212.21 (exact) | Count differs from base |
+| WR | 46.16% | Needs ≥60% (+13.84pp) | Below 60% after costs |
+| PF | Not on board for this base | Must be above 1 | At or below 1 |
+| DD | Not on board for this base | Must stay below 2.5% | At or above 2.5% |
+| Net $1k | Not on board for this base | Must beat the +85.70 balanced frontier | Below +85.70 |
+
+**Prior:** low. Converting trades that reach +1% and reverse into small wins lifts WR, but it also truncates winners that would have reached the +4% arm. That trade-off is likely to hurt PF. I'd put the chance of clearing +13.84pp at well under even odds.
+
+### Condition for success
+
+All four hold on one OANDA 15m run under the frozen cost model: trades/yr at least 150 (expected exactly 212.21), WR above 60%, PF above 1, DD below 2.5%.
+
+### Kill criteria
+
+- **WR below 60%:** delta falsified, and the lock alone is not a WR lever.
+- **Cadence differs from 212.21/yr:** implementation error; rerun before drawing conclusions.
+- **WR passes but PF at or below 1:** the lock buys WR by sacrificing the tail; falsified.
+
+## Verdict
+
+Audit is clean on every figure I could recompute. The breakeven lock is a falsifiable, cadence-preserving test with a low prior; it should go to the board for a single run before anyone treats it as a lever toward the WR>60 at ≥150/yr target.
