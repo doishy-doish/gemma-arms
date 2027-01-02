@@ -1,0 +1,14 @@
+The cleanest new test is a **prior-UTC-day close-location direction gate**. It’s a hypothesis, not a demonstrated lift; the supplied results don’t establish that any untested filter will reach the requested thresholds.
+
+| Item | Pre-registered specification |
+|---|---|
+| **Change** | Keep the chosen high-cadence baseline’s entries and exits unchanged. For each entry, allow **longs only** if the previous *completed* UTC day’s close-location value is at least +0.50; allow **shorts only** if it is at most −0.50. Otherwise skip the signal. Compute \(CLV=(2C-H-L)/(H-L)\) from that day’s OANDA 15m bars; if \(H=L\), no trade. |
+| **Timing / no lookahead** | Use only the prior UTC day after it has closed. For an entry during UTC day \(D\), the filter uses day \(D-1\)’s completed high, low, and close—never a developing daily bar. |
+| **Predicted effect** | Hypothesis: yesterday’s strong close direction may favor same-direction follow-through, improving signal precision. The two extreme tails might retain roughly half of opportunities *if* eligible signals are evenly distributed across CLV values; that is only a cadence heuristic, not a backtest result. Intraday predictability has been reported in commodity ETFs, but its pattern varies by market, so it does not establish an edge for OANDA XAUUSD spot. <citation src="3"></citation> |
+| **Condition for success** | On chronologically held-out data, using the frozen costs and Rule 46 execution, achieve **100–200 trades/year, WR >60%, PF >1, DD <2.5%, and positive net**. Report net, cadence, and all four thresholds together; don’t treat within-bound DD differences as a ranking. |
+| **Falsifier** | Reject if the held-out run misses *any* requested threshold, or if the apparent WR improvement disappears with the specified costs. Don’t retune the ±0.50 cut on the holdout. |
+| **Cost / implementation** | No new data source or indicator dependency: only local OANDA 15m bars, with the existing 5m/1m data unnecessary for this delta. Preserve the supplied spread/slippage and exit assumptions exactly. |
+| **Board anchors** | **BOARD: EXTREME_324** is the high-cadence but failing-quality starting point (324.44/yr, WR 46.48%, PF .833, DD 22.00%). **BOARD: HR1007 frontier** shows quality can pass at much lower cadence (34.40/yr, WR 61.15%, PF 1.587, DD 1.73%). This filter’s claim is specifically that it can cut the former’s cadence while improving precision; that remains unverified. |
+| **Prior evidence / caution** | A separate published gold-and-silver ETF intraday-momentum test reported a strongly negative result, so broad “intraday momentum” findings should not be treated as confirmation of this exact rule or instrument. <citation src="2"></citation> |
+
+**Verdict: Run this as one locked, falsifiable experiment—not as a claimed solution.** This is research design, not financial advice; I’m not a financial advisor.
