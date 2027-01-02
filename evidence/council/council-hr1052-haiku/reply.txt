@@ -1,0 +1,28 @@
+## Arithmetic check on the supplied table
+
+I can't run OANDA data or `rule46-core.js` from here, so I can't reproduce HR1050/1051 or test a new delta. I can check the arithmetic in the table you gave me.
+
+| Check | Stated | Recomputed | Status |
+|---|---|---|---|
+| Cost in R | .08032% / R .68771% | **0.1168R** | Matches |
+| DD spend, yr gain | 34.40 − 9.46 | **24.94/yr** | Matches |
+| DD spend, net gain | 83.16 − 38.72 | **+44.44** | Matches |
+| Friday WR gap | 60 − 48.85 | **11.15pp** | Matches |
+| Luna +0.5R WR lift | 59.77 − 46.48 (EXTREME_324) | **13.29pp** | Stated as +13.5pp; does not match |
+| Span | 20.724703y (spec) | 20.7284y (your "settled" list) | Input conflict of about 0.004y |
+
+The one real discrepancy is the Luna **+13.5pp** figure. Against the EXTREME_324 WR of 46.48%, the lift is **13.29pp**. No other listed baseline gives 13.5pp either, so the reference baseline needs to be stated. The span mismatch is minor, but the spec and the settled list disagree on which value is correct.
+
+## A delta I have not tested
+
+A hypothesis to test, not a result: **a prior-bar close-location filter on 15m entries**, where longs are allowed only if the signal bar closes in the top third of its range and shorts only in the bottom third. Exits and sizing stay unchanged.
+
+- **Falsifiable claim:** it lifts WR above 60% at 150 or more trades per year while keeping PF above 1 and DD below 2.5%.
+- **Placebo:** shift the same filter by a random ±N bars, or apply it on a random-sign basis, and run the same test. If the placebo matches the lift, the delta fails.
+- **Condition for success:** the real filter beats the placebo on WR by a margin that holds out of sample, and the trade count stays at or above 150/yr.
+
+Until someone runs it on the frozen data, this is unverified.
+
+## Verdict
+
+**Not certified.** I found one arithmetic inconsistency (Luna +13.5pp versus 13.29pp) and one input conflict (span). I did not produce a validated delta, because I cannot run the backtest. This is research analysis, not financial advice; I'm not a financial advisor.
