@@ -1,0 +1,69 @@
+## Bottom line
+
+I can't run this test. I have no OANDA data access and can't execute `rule46-core.js`, so I can't verify HR1070/1071, confirm a WR for any new delta, or check the audit claims. What I can do is check the arithmetic in your table, show why the WR>60 and ≥150/yr targets conflict, and pre-register one falsifiable delta with a placebo and kill criteria. Nothing below is a measured result.
+
+---
+
+## Arithmetic checks on the frozen table
+
+| Check | Stated | Recomputed | Status |
+|---|---|---|---|
+| DD spend, yr gain | 34.40 − 9.46 | **24.94** | Matches |
+| DD spend, net gain | 83.16 − 38.72 | **44.44** | Matches |
+| Cost ratio | .08032% / .68771% | **0.1168R** | Matches |
+| Friday WR gap, drop-WR row | 60 − 48.85 | **11.15pp** | Matches |
+| Friday WR gap, all-drop row | 60 − 46.16 | **13.84pp** | Matches |
+| Cadence needed from best QUALITY row | 150 / 41.79 | **3.59×** | Gap to target |
+| Units of "yr" vs "net $1k" | 9.46%/yr compounded over 20.7247y | about **6.5×**, i.e. about $6,500 per $1k | **Inconsistent** |
+
+The last row is the one to resolve before comparing any delta. If "yr" is a percentage CAGR, the net column should be in the thousands, not +$38.72. The two columns likely use different definitions (per-trade units, scaled returns, or something else). I'd want that defined in the spec before anyone ranks configs by either.
+
+---
+
+## The trade-off you're working against
+
+| Configuration | yr | WR % | PF | DD % | Passes |
+|---|---|---|---|---|---|
+| HR973 R | 9.46 | 62.24 | 1.861 | 0.91 | WR, PF, DD (fails yr) |
+| HR1007 frontier | 34.40 | 61.15 | 1.587 | 1.73 | QUALITY |
+| Best QUALITY-passing | 41.79 | 60.85 | 1.741 | 2.42 | QUALITY |
+| Friday, drop WR gate | 100.94 | 48.85 | n/a | n/a | Fails WR |
+| Friday, drop all gates | 212.21 | 46.16 | n/a | n/a | Fails WR |
+
+Across the tested configurations, cadence and WR move in opposite directions. Every route to higher cadence has pulled WR below 60, and every route that keeps WR above 60 stops near 42/yr. Nothing in the table sits at ≥150/yr with WR>60. A delta has to break that pattern, not just sit on the frontier.
+
+A structural note: at 150 trades/yr, the standard error on a 60% WR estimate is about 4pp per year (√(0.6×0.4/150) ≈ 0.04). A single-year WR above 60 is therefore weak evidence. Any claim needs to be pooled across years and held out.
+
+---
+
+## One pre-registered delta (untested)
+
+**Hypothesis:** Add a second trigger source, a 15m reclaim of the prior Asian-session range during the London window, with exits, stop, sizing, and costs unchanged from Rule46. It is not a gate, so it adds trades rather than filtering them. The hypothesis is that these trades show WR above 60 and add at least 150/yr.
+
+**Falsifiable predictions:**
+- New-source trades number at least 150/yr on pooled data.
+- Their WR on held-out years is above 60.
+- Combined PF stays above 1 and DD stays below 2.5.
+
+**Placebo:** Keep the same entries and exits, but shift each trigger timestamp by a random 1–4 hour offset within the same calendar day. This preserves the day's volatility regime and breaks the session structure. Run at least 100 shuffles and report the placebo WR distribution.
+
+**Condition for success (all must hold):**
+- At least 150 trades/yr, pooled.
+- WR above 60 on out-of-sample years, not only in-sample.
+- PF above 1 and DD below 2.5.
+- Net positive after the .08032% round-trip cost.
+- Placebo WR below the delta's WR by a margin larger than the 4pp standard error.
+
+**Kill criteria:** Placebo WR at or above 58, out-of-sample WR at or below 60, or any cadence shortfall below 150/yr. Any one of these falsifies the delta.
+
+I'd put the odds of this passing as low, given the frontier above. It's worth running only if the unit definition is settled first.
+
+---
+
+*This is a research analysis of a hypothetical strategy, not financial advice. Backtests don't guarantee future results, and I'm not a financial advisor.*
+
+---
+
+## Verdict
+
+**FAIL (not tested).** I produced no measured delta, so no configuration passes any of the four thresholds here (yr≥200, WR>60, PF>1, DD<2.5). Zero of four pass, and the unit inconsistency in the baseline table has to be resolved before any result can be compared.
