@@ -1,0 +1,39 @@
+## Arithmetic check on HR1085/1086
+
+**I found no arithmetic error in the figures you listed.** The checked figures reconcile:
+
+| Check | Board figures | Result |
+|---|---|---|
+| DD-spend yr gain | 34.40 − 9.46 | **24.94/yr**, matches |
+| DD-spend net gain | 83.16 − 38.72 | **+44.44**, matches |
+| Distance to WR 60, drop-WR case | 60 − 48.85 | **11.15pp**, matches |
+| Distance to WR 60, all-drop case | 60 − 46.16 | **13.84pp**, matches |
+| Round-trip cost in R | .08032 / .68771 | **0.1168R**, matches |
+
+I did not recheck the oracle, the 200-year span, or the annualization basis, since those are settled in your spec.
+
+## New delta (untested hypothesis)
+
+I can't run the OANDA backtest here, so this delta is a **proposal with a prediction, not a result**. It is the only candidate I found that is not on your exhausted list: direction taken from the first 15m bar after a high-impact Forex Factory USD release, acting only inside that event window. Exits and sizing stay frozen under Rule 46.
+
+**Falsification:** the delta is rejected if its WR does not exceed 60, or if a placebo set of same-count windows at non-event times matches it within noise.
+
+| Element | Specification |
+|---|---|
+| Entry window | First 15m bar after each high-impact USD event, directional on that bar's close |
+| Placebo | Same number of windows at non-event times of day, same direction rule |
+| Frozen | 2.5% stop, +4% arm, peak-2pp trail, 20:45 flat, 5% equity, .04%/side + .002 abs slip |
+| Pass | ≥150/yr, WR>60, PF>1, DD<2.5, placebo WR gap clearly positive |
+
+**Prediction:** the cadence condition will likely fail. High-impact USD releases run at only a few dozen to about a hundred per year, below the 150/yr floor, so this delta probably cannot pass by construction. That would still be a clean falsification, and it tells you where the cadence limit sits.
+
+## Board citations
+
+- **HR1085 prior-day sign (199.52/yr, WR 48.22)** shows that a simple directional sign rule keeps cadence but lands well below 60 on WR. That is the gap the event-window delta must close.
+- **Cross 60m 0/14 and XAG 15m 0/72** show that cross-asset and cross-timeframe confirmation has not produced a WR>60 pass, which is why I avoided those axes.
+
+**Condition for success:** ≥150/yr with WR>60, PF>1, DD<2.5, and a placebo gap that is clearly positive. If any one condition fails, the delta is falsified.
+
+## Verdict
+
+**NOT PASS (untested).** No arithmetic error was found in HR1085/1086's checked figures. The proposed event-window delta is unverified and, on cadence grounds, is likely to fail its own ≥150/yr floor. Running it requires the OANDA 15m series and the FF calendar with the placebo in place.
