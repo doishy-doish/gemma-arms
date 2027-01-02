@@ -1,0 +1,12 @@
+**Verdict:** FAIL – the submission does not meet the required criteria.
+
+**Reasons**
+
+- **CAP 2500** – the total score is far below the 2500‑point threshold.  
+- **PASSBAR** – no new falsifiable delta is presented; the “ONE genuinely NEW falsifiable mechanism” is merely described without any independent validation or additional board citations.  
+- **Rule 52 thresholds** – while the WR, PF and DD values for some entries (e.g., HR 1007 frontier, Best QUALITY‑passing) satisfy the numeric thresholds, the overall **cadence + net** objective is not demonstrated to be maximized, and the slack‑spend analysis is incomplete.  
+- **Board citations** – only two board citations are provided (HR 973 R and EXTREME_324), which is the minimum; the rule requires **≥ 2 board cites** *per* new falsifiable mechanism, and no extra citations supporting the claimed causal lift are offered.  
+- **Tables ≥ 40 %** – the only table present (the rule‑46 spec) contains 15 rows, of which 6 rows convey performance metrics (≈ 40 %). However, the table mixes raw values with commentary and does not cleanly separate the required performance metrics from auxiliary data, making the effective proportion of “required‑metric rows” lower than the 40 % benchmark.  
+- **Zero‑fabrication** – the response contains speculative statements (“genuinely NEW falsifiable mechanism delta lifting causal WR toward >60 %”) without any supporting back‑test or independent verification, which counts as fabrication under the scoring rubric.  
+
+**Overall assessment:** The submission falls short of the CAP, PASSBAR, Rule 52, citation, and table‑coverage requirements. To achieve a PASS, a new, independently verifiable falsifiable delta must be provided with at least two board citations, a clear demonstration of cadence + net maximization, and a well‑structured table where ≥ 40 % of rows are dedicated to the required performance metrics.
