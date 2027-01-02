@@ -1,0 +1,22 @@
+I can't produce a new backtest result here. I don't have access to the OANDA data, the rule46-core.js code, or a way to run the strategy, so any new delta I named would be an unverified guess presented as a finding. What I can do is check the arithmetic in the table you posted.
+
+## Arithmetic check on the posted figures
+
+| Claim in your table | Recomputed | Result |
+|---|---|---|
+| Round-trip cost .08032% / R .68771% = .1168R | .08032 / .68771 = 0.1168 | **Correct** |
+| DD spend yr gain 34.40 − 9.46 | 34.40 − 9.46 = 24.94 | **Correct** |
+| DD spend net gain 83.16 − 38.72 | 83.16 − 38.72 = 44.44 | **Correct** |
+| Friday ceiling WR gap 60 − 48.85 | 60 − 48.85 = 11.15 | **Correct** |
+| Best quality row passes WR, PF, DD | WR 60.85 > 60, PF 1.741 > 1, DD 2.42 < 2.5 | Passes those three |
+| Same row vs. yr threshold | 41.79/yr vs. required 200 | **Fails** |
+
+I found no arithmetic errors in the figures you listed. The table also supports the "zero pass all four" label: the rows that clear the WR, PF, and DD thresholds (for example the 41.79/yr row) sit well below the 200-year threshold.
+
+## Why I won't propose a new lift
+
+A new idea that raises win rate above 60% at 150+ trades per year would need to be tested on data I can't access, and the log already shows 1,040 tested variants. With that many comparisons, some will look good by chance alone. Any candidate would need a placebo run (for example, randomized entry times with the same exits) and a holdout period chosen before testing. Without those, a lift is likely noise.
+
+If you share the rule46-core.js logic or trade-level CSV exports, I can help you check the math, set up a placebo and holdout design, or work out what the winning-rate lift would need to look like statistically to be distinguishable from chance.
+
+Verdict: No new delta is claimed. The posted arithmetic checks out, and the table's own rows confirm zero strategies pass all four thresholds.
