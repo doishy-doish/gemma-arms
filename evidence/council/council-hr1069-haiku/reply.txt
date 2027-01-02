@@ -1,0 +1,43 @@
+## Audit result: no arithmetic error found in the figures supplied
+
+**The headline numbers I could check are internally consistent.** The HR1067 and HR1068 row-level trades aren't in the spec, so I can only check summary figures. I have no access to rule46-core.js, the OANDA bars, or the trade logs, so I can't re-run either result.
+
+| Check | Stated | Recomputed | Status |
+|---|---|---|---|
+| Round-trip cost in R | .08032% / R .68771% | **0.1168R** | Matches |
+| DD spend yr gain | 34.40 − 9.46 | **+24.94/yr** | Matches |
+| DD spend net gain | 83.16 − 38.72 | **+44.44** | Matches |
+| Friday drop-WR gap | 60 − 48.85 | **11.15pp** | Matches |
+| Friday all-drop gap | 60 − 46.16 | **13.84pp** | Matches |
+| Frozen span | 20.724703y (Data row) vs 20.7284y (SEAT exclusion list) | Differs by ~0.0037y (about 1.4 days) | Flag only, since the exclusion list says it is settled |
+
+## Threshold check across the supplied configurations
+
+No listed configuration passes all four thresholds. Several fail only one or two, and the Friday all-drop row fails WR despite clearing the yr bound.
+
+| Config | yr ≥200 | WR >60 | PF >1 | DD <2.5 | Passes |
+|---|---|---|---|---|---|
+| HR973 R | 9.46 ✗ | 62.24 ✓ | 1.861 ✓ | 0.91 ✓ | **3 of 4** |
+| EXTREME_324 | 324.44 ✓ | 46.48 ✗ | 0.833 ✗ | 22.00 ✗ | **1 of 4** |
+| HR1007 frontier | 34.40 ✗ | 61.15 ✓ | 1.587 ✓ | 1.73 ✓ | **3 of 4** |
+| HR1007 balanced | 31.60 ✗ | 63.51 ✓ | 1.715 ✓ | 1.31 ✓ | **3 of 4** |
+| Best QUALITY-passing | 41.79 ✗ | 60.85 ✓ | 1.741 ✓ | 2.42 ✓ | **3 of 4** |
+| Friday all-drop | 212.21 ✓ | 46.16 ✗ | not given | not given | **Cannot fully score** |
+
+The Oracle row (WR 75.39, PF 23.07) uses future information, so it doesn't count toward any pass.
+
+## One new delta (proposed, not tested)
+
+**Hypothesis:** Blocking new entries within a short window around high-impact USD calendar releases (from the local FF calendar) raises WR above 60 while keeping cadence at or above 150/yr. Exits, sizing, and the 20:45 flat rule stay frozen. Only entry eligibility changes.
+
+**Falsifiable prediction:** On the 20.72y span, the filtered Rule46 run reaches WR >60 with ≥150 trades/yr, PF >1, and DD <2.5.
+
+**Placebo:** Apply the same number of blocked windows per year at random times of day, with the same window length. If the placebo produces a similar WR lift, the delta is rejected as a generic cadence effect.
+
+**Condition for success:** The real-calendar lift must exceed the placebo distribution (I'd suggest p95 as the bar, matching the Haiku tests) while all four thresholds hold.
+
+**Risk to check first:** Cadence. Blocking entries reduces trade count, and I don't know the baseline trades/yr for the 41.79 configuration, so the ≥150/yr requirement may fail before WR is even tested.
+
+## Verdict
+
+**I cannot certify a catch or a validated delta from here.** The supplied figures contain no arithmetic error I can verify. The calendar-window delta above is a hypothesis, and I haven't run it. To move forward, the HR1067 and HR1068 trade logs and the baseline trades/yr for the 41.79 configuration would let me audit the rows directly.
