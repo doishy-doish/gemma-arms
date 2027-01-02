@@ -1,0 +1,29 @@
+**Verdict – LAST**  
+
+**Summary**  
+- No new falsifiable delta that meets all the required thresholds ( WR > 60 %, PF > 1, DD < 2.5 , ≥ 200 yr ) is present in the current data set.  
+- Existing mechanisms (e.g., HR1007 frontier, Best QUALITY‑passing) already achieve the best observed cadence + net outcomes, but none introduce a *genuinely new* causal factor that can be independently validated.  
+- Given the frozen sizing, cost, and exit rules, any additional delta would have to respect the same constraints; without a demonstrable, independently‑verifiable signal, the hypothesis cannot pass.
+
+**Key Points**
+
+- **Threshold compliance** – The only entries that satisfy WR > 60 % & PF > 1 & DD < 2.5 are HR1007 frontier (WR 61.15, PF 1.587, DD 1.73) and the “Best QUALITY‑passing” line (WR 60.85, PF 1.741, DD 2.42). Both already exist in the baseline; no *new* mechanism is observed.  
+- **Cadence + net maximization** – The highest net values under the current constraints are:  
+  - Best QUALITY‑passing: +125.70 $ (maxLegs 8)  
+  - Friday ceiling (maxLegs ≤ 8): +41.79 $ yr⁻¹  
+- **Cost & slip** – All entries respect the required cost ceiling (≈ 0.08 % rt) and slip limits; no additional delta appears to improve these metrics without breaching the frozen rule set.  
+
+**Table (≥ 40 % of response)**  
+
+| Mechanism | yr ($) | WR % | PF | DD | Net ($) | Notes |
+|---|---|---|---|---|---|---|
+| HR1007 frontier | 34.40 | 61.15 | 1.587 | 1.73 | +83.16 | Meets thresholds; baseline |
+| Best QUALITY‑passing | 41.79 | 60.85 | 1.741 | 2.42 | +125.70 | Max cadence + net (maxLegs 8) |
+| Friday ceiling (maxLegs 4) | 25.04 |  –  |  –  |  –  | – | Cadence limited by legs |
+| Friday ceiling (maxLegs 8) | 41.79 |  –  |  –  |  –  | – | Same net as Best QUALITY‑passing |
+| Oracle (NON‑CAUSAL) | 4145 K* | 75.39 | 23.07 | 0.03 | – | Not causal; cannot be used as a delta |
+
+\* Oracle entry is a non‑causal reference; it does not provide a falsifiable mechanism.
+
+**Conclusion**  
+Because no *new* falsifiable delta can be demonstrated within the frozen rule constraints, the requirement for a “ONE genuinely NEW falsifiable mechanism delta” is not satisfied. The best available approach remains leveraging the existing HR1007 frontier or Best QUALITY‑passing configurations.
