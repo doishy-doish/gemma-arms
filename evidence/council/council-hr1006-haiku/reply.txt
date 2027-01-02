@@ -1,0 +1,45 @@
+## Error found: the stated data span doesn't match its own endpoints
+
+**The Data row's span of 20.724703 years doesn't match the calendar span between its endpoints, so every per-year cadence in HR1005–1006 is overstated by about 0.29%.** Net, WR, PF, and DD are unaffected. I haven't seen the data or rerun the backtest, so this is a check of the arithmetic in the board table only. [BOARD: Data row, 2006-03-20..2026-12-11, 20.724703y]
+
+### Calendar recomputation
+
+| Step | Value | Note |
+|---|---|---|
+| 2006-03-20 to 2026-03-20 | 7,305 days | 20 × 365 + 5 leap days (2008, 2012, 2016, 2020, 2024) |
+| 2026-03-20 to 2026-12-11 | 286 days | Mar 20 to Dec 11 |
+| Total calendar span | 7,591 days | Divided by 365.25 gives 20.78576 years |
+| Stated span | 20.724703 years | Equals about 7,569 days |
+| Gap | 22 days, 0.294% | Stated span is short by about 0.061 years |
+
+### Effect on the cadence figures
+
+Only the per-year fields move. I divided each by 1.002944, the ratio of the calendar span to the stated span. [BOARD: Baselines row, HR973 R 9.46/yr]
+
+| Metric | As reported | Corrected | Change |
+|---|---|---|---|
+| HR973 R shipped cadence | 9.46/yr | 9.43/yr | −0.03 |
+| HR1006 frontier cadence | 21.62/yr | 21.56/yr | −0.06 |
+| HR1006 DD-spend cadence gain | +12.16/yr | +12.12/yr | −0.04 |
+| EXTREME_324 cadence | 324.44/yr | 323.49/yr | −0.95 |
+| EXTREME_1082 cadence | 1088.07/yr | 1084.88/yr | −3.19 |
+| HR1006 net (+56.82) and WR/PF/DD | unchanged | unchanged | 0 |
+
+The HR1006 net gain (+18.10) and the 0.91% to 1.89% DD spend are not affected, since neither depends on the year count. [BOARD: HR1006 DD spend row, 0.91% → 1.89%, +18.10 net]
+
+### Falsifiable test
+
+The claim is that the stated span is a divisor error, not a data-range error. Two outcomes separate them:
+
+- **If the first and last timestamps in the file are 2006-03-20 and 2026-12-11**, the divisor is wrong. The correct value is 20.7858, and the cadence fields above should be restated.
+- **If the last bar is 2026-11-19**, the endpoint text is wrong instead. That date gives the stated 7,569 days, so the divisor is right and the endpoint label needs fixing.
+
+The bar count itself is consistent with either story, since 499,928 bars over 20.7858 years is about 24,052 bars per year, and 499,928 over 20.7247 years is about 24,122. So the bar count can't decide it. Only the timestamps can.
+
+### Success condition
+
+The error is confirmed if the first and last timestamps match the calendar endpoints. In that case, restate the five cadence rows above and keep WR, PF, DD, and net unchanged. The check is one line of code: read the first and last timestamps from the 499,928-bar file.
+
+I'm not a financial advisor, and this isn't investment advice. The analysis above only checks the arithmetic in the table you provided.
+
+**Verdict: the span error is real in the calendar arithmetic. It lowers every per-year figure by about 0.29%, leaves net, WR, PF, and DD unchanged, and is decided by one timestamp check.**
