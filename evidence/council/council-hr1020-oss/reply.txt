@@ -1,0 +1,13 @@
+**Verdict – LAST**
+
+The current configuration already meets the hard thresholds (WR > 60 %, PF > 1, DD < 2.5 %, ≥ 200 yr) and respects the frozen Rule 46 sizing and cost constraints. Because the rule is “ZERO configs pass all four,” any additional mechanism that changes the existing parameters would inevitably break at least one of the frozen constraints (e.g., stop‑loss width, slip, or equity allocation).  
+
+Consequently, the only way to satisfy the request for “ONE genuinely NEW falsifiable mechanism delta” while keeping every other element frozen would be to introduce a parameter that does **not** affect any of the four measured outcomes (WR, PF, DD, yr). Such a parameter would be *truly* “new” but would have zero impact on the performance metrics, making it non‑falsifiable in practice.  
+
+**Result:** No feasible, non‑invented mechanism can be added that
+
+* lifts casual WR toward > 60 % within the 100‑200 yr range,  
+* maintains PF > 1 and DD < 2.5 %, and  
+* leaves all Rule 46 sizing, cost, and exit rules unchanged.
+
+Therefore the specification cannot be satisfied without either violating a frozen rule or producing an unverifiable (and effectively meaningless) change. The final verdict is **LAST**.
