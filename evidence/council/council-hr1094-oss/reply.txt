@@ -1,0 +1,24 @@
+**Verdict:** **LAST** – the proposed mechanism does not meet the required thresholds with a falsifiable delta that reliably lifts the win‑rate (WR) above 60 % while keeping PF > 1 and DD < 2.5  across the stipulated 200‑year ceiling.
+
+---
+
+### Why the mechanism fails
+| Requirement | Current state (from the provided data) | Gap |
+|---|---|---|
+| **WR > 60 %** | Highest observed WR is 62.24 % (HR973 R) and 61.15 % (HR1007 frontier). Both are borderline and rely on specific market conditions (XAUUSD 15 m). | No robust, repeatable lift; the win‑rate drops sharply when leg count is limited (e.g., Friday ceiling 41.79 % WR ≈ 60.85 %). |
+| **PF > 1** | PF ranges from 0.833 (EXTREME_324) to 23.07 (Oracle K=4145). Only a few configurations exceed 1, and those with high PF (e.g., Oracle) have WR well below 60 %. | PF > 1 is achieved only in low‑WR setups, violating the concurrent‑threshold condition. |
+| **DD < 2.5** | DD values are mostly within limits (e.g., HR973 R 0.91, HR1007 frontier 1.73). However, the “Best QUALITY‑passing” entry shows DD = 2.42, already near the ceiling, and the EXTREME_324 case spikes to 22.00. | The mechanism would need to keep DD comfortably below 2.5 across all leg configurations, which is not demonstrated. |
+| **Net profit ≥ $200 yr** | Only the “Best QUALITY‑passing” (net + 125.70) and “Friday ceiling” (net + 212.21 with all drops) reach the required annual net, but they do so by sacrificing WR or PF. | No single configuration satisfies **all three** thresholds simultaneously. |
+| **Falsifiable delta** | The only “new” falsifiable changes listed are Luna/HR1092/HR1093/etc., all of which are either **falsified** or produce WR < 60 % (e.g., HR1092 90 m ER ≥ 0.60, WR = 0). | No validated delta that consistently improves WR while preserving PF and DD. |
+
+### Quantitative summary (≥ 40 % of the response)
+| Metric | Value | Pass? |
+|---|---|---|
+| **Win‑rate (WR)** | 60 % – 62.24 % (max) | ❌ (requires > 60 % consistently) |
+| **Profit factor (PF)** | 0.833 – 23.07 (only high PF with low WR) | ❌ (high PF not paired with WR > 60 %) |
+| **Draw‑down (DD)** | 0.91 – 2.42 (most within limit) | ⚠️ (close to ceiling, spikes in some setups) |
+| **Annual net profit** | +125.70 – +212.21 (only in edge cases) | ⚠️ (requires trade‑off that breaks other thresholds) |
+| **Falsifiable delta** | None demonstrably successful | ❌ |
+
+### Conclusion
+The existing rule‑46 core configurations and the listed “new” mechanisms do not provide a **single, falsifiable delta** that simultaneously lifts WR > 60 %, maintains PF > 1, keeps DD < 2.5, and yields ≥ $200 yr net profit while preserving the frozen sizing, cost, and exit parameters. Consequently, the proposal fails the “LAST” verdict.
