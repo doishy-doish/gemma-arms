@@ -1,0 +1,37 @@
+## Arithmetic audit
+
+**I found no real arithmetic error in the HR1007/1012 figures.** Every number I could recompute from the table ties out. I can't open rule46-core.js, the OANDA files, or [HR973 R], so this audit covers only the table's internal consistency.
+
+| Check | Stated | Recomputed | Result |
+|---|---|---|---|
+| DD share of 2.5% limit | shipped .91%, frontier 1.73% | 0.91/2.5 = **36.4%**; 1.73/2.5 = **69.2%** | Matches |
+| DD spend gain | +24.94/yr, +44.44 net | 34.40 − 9.46 = **24.94**; 83.16 − 38.72 = **44.44** | Matches |
+| WR gap at ~101/yr | need +11.15pp | 60 − 48.85 = **11.15pp** | Matches |
+| Cost in R | 0.08032% rt = 0.1168R | 0.08032 / 0.68771 = **0.1168R** | Matches |
+| Implied WR/PF win size | HR973 / HR1007 / balanced | 1.129R / 1.008R / 0.985R average win per 1R loss | Plausible, no contradiction |
+| Cost reference price | 0.08032% rt | 0.08% fee + 0.00032% slip implies 0.00016%/side, so a 0.002 absolute slip corresponds to a **~$1,250 reference price** | Open point, see below |
+
+The one point to check in code is the cost reference price. A fixed 0.002 absolute slip is a larger percentage at low gold prices and smaller at high ones. If the code uses a fixed ~$1,250 reference, the cost is slightly **overstated** for years above that price and **understated** for years below it (for example, around $600 in the early 2006–2010 period). The effect is about **0.0003–0.0005R per trade**, so it doesn't change any ranking or threshold result.
+
+## One new falsifiable delta
+
+Entries are allowed only when the 15m ATR(14) at the signal bar is below its trailing 90-day 75th percentile, so the top quartile of volatility is excluded. Pre-register the percentile cut on 2006–2015, then test once on 2016–2026.
+
+The arithmetic from the table sets a hard bar for this gate. Starting from the drop-all-quality pool (212.21/yr, WR 46.16%), the WR>60 condition at 150/yr means keeping about 90 wins out of roughly 98 wins available. That leaves at most **7.96 wins/yr** among the ~62/yr of trades removed, which is a removed-set WR of **≤12.8%**.
+
+| Item | Requirement for success |
+|---|---|
+| Base pool | 212.21/yr, WR 46.16% |
+| Kept trades | ≥150/yr (≥70.7% of base) |
+| Wins kept | ≥90/yr (60% of 150) |
+| Removed set | ~62/yr at WR ≤12.8% |
+| Subtraction-only ceiling | **163/yr max** while WR >60 |
+| PF | >1 on hold-out |
+| DD | <2.5% on hold-out |
+| Kill condition | Removed-set WR >12.8%, kept yield <150/yr, or hold-out WR ≤60% |
+
+The gate cannot reach 200/yr by subtraction alone, since that would need 120 wins from a pool with only ~98. Any pass above 163/yr would need new winning entries, not just filtering. My prior is that a volatility-quartile cut removes trades at close to the base win rate, so I expect this delta to be falsified. Cost2 and AUC remain diagnostics only.
+
+I'm not a financial advisor, and this is research output, not trading advice.
+
+Verdict: **No arithmetic error in HR1007/1012; the cost reference price (~$1,250 implied) is a code-check item worth about 0.0003–0.0005R, and the ATR-quartile gate is untested and must keep ≥150/yr with a removed-set WR ≤12.8% to pass.**
