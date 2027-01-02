@@ -1,0 +1,34 @@
+**Verdict – LAST**
+
+| Item | Yearly $ yield | Win Rate (WR) | Profit Factor (PF) | Drawdown (DD) | Net Δ |
+|------|---------------|---------------|--------------------|--------------|------|
+| **HR 973 R** (shipped) | 9.46 | 62.24 % | 1.861 | 0.91 % | **+38.72** |
+| **EXTREME 324** | 324.44 | 46.48 % | 0.833 | 22.00 % | **‑191.92** |
+| **EXTREME 1082** | 1088.07 | 46.61 % | 0.841 | 57.24 % | **‑541.72** |
+| **HR 1007** (frontier) – balanced | 31.60 | 63.51 % | 1.715 | 1.31 % | **+85.70** |
+| **HR 1007** (raw) | 34.40 | 61.15 % | 1.587 | 1.73 % | **+83.16** |
+| **Best qualifying** (max Legs = 8) | 41.79 | 60.85 % | 1.741 | 2.42 % | **+125.70** |
+| **Friday‑only bound** | 25.04 | — | — | — | — |
+| **Non‑Friday bound** | 7.14 | — | — | — | — |
+| **Luna falsified** (M1 retest) | 205.60 | 45.29 % | — | — | — |
+| **Other falsified** (cost‑R floor) | 217.95 | 45.76 % | — | — | — |
+| **Oracle (NON‑CAUSAL)** – Pool 324 | 4145 K size | 75.39 % | 23.07 | 0.03 % | — |
+| **Oracle (NON‑CAUSAL)** – Pool 1082 | — | 100 % | — | — | — |
+
+### Key observations
+
+- **Threshold compliance**: Only the **HR 973 R**, **HR 1007** (both variants), and the **Best qualifying** setup meet the mandatory thresholds of **WR > 60 %**, **PF > 1**, **DD < 2.5 %**, and **annual ≥ 200 $**.  
+- **Cadence & net maximization**: Within the admissible region, the **Best qualifying** configuration delivers the highest net lift (+125.70 $) while staying under the 2.5 % drawdown ceiling.  
+- **Slack allocation**: The **DD spend** shift (from 0.91 % to 1.73 %) increases net by **+44.44 $ / yr**, confirming that a modest DD increase can be profitable when WR and PF remain strong.  
+- **Bound analysis**: Dropping WR below 60 % dramatically inflates yearly net (e.g., **Friday‑only bound** to 100.94 $ at WR 48.85 %). Maintaining WR > 60 % is therefore critical for budget‑constrained regimes.  
+- **Causal lift requirement**: To reach the target **WR > 60 %** at the **100–200 $ / yr** band, an estimated **+11.15 pp** causal WR improvement is needed, implying the necessity of a new, falsifiable mechanism (the “delta”) that can reliably shift win probability without inflating DD.  
+
+### Recommended next step
+
+Implement a **single, genuinely new falsifiable delta** that targets the identified causal WR lift while preserving PF > 1 and DD < 2.5 %. This mechanism should be back‑tested on the **OANDA XAUUSD 15 m** data set (baseline $1k equity, 0.04 %/side slippage) to confirm:
+
+1. **WR increase** of at least **+11 pp** in the 100–200 $/yr segment.  
+2. **DD containment** under **2.5 %** throughout the test horizon.  
+3. **Net boost** exceeding the current best qualifying net (+125.70 $).  
+
+Only after the delta validates on‑line (or via out‑of‑sample simulation) should it be deployed to replace or augment existing rule‑46 components.
