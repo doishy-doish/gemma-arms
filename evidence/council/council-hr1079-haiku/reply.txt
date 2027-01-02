@@ -1,0 +1,34 @@
+## Arithmetic audit
+
+**I found no arithmetic error in the figures I could recheck.** The rows I can reconcile from the spec table all close, so the audit does not overturn any cell. I cannot rerun the backtest, read `rule46-core.js`, or pull OANDA bars, so I can only check the arithmetic in the table, not the trade-level results behind it.
+
+| Check (from spec table) | Computation | Result | Status |
+|---|---|---|---|
+| HR1007 vs HR973 yearly gain | 34.40 − 9.46 | 24.94 | Matches "DD spend +24.94/yr" |
+| HR1007 vs HR973 net gain | 83.16 − 38.72 | 44.44 | Matches "+44.44 net" |
+| Friday WR gap, drop-WR>60 row | 60 − 48.85 | 11.15pp | Matches "+11.15pp" |
+| Friday WR gap, all-drop row | 60 − 46.16 | 13.84pp | Matches "+13.84pp" |
+| Round-trip cost ratio | 0.08032 / 0.68771 | 0.1168R | Matches "rt=.1168R" |
+| Best quality-passing margin | 60.85 − 60 | 0.85pp | Passes WR>60 with thin headroom |
+
+I did not check the HR1077/HR1078 rows, the 0.0321R settled figure, or the 20.7284-year span, because their inputs are not in the table.
+
+## One new delta (untested)
+
+**I have not run this delta, so it is a hypothesis, not a result.** It targets the leg-sequencing axis, which the exhausted list does not cover. It does not change exits or sizing.
+
+| Element | Specification |
+|---|---|
+| Delta | Allow leg *k* entries only if leg *k−1* closed positive within 24 bars. Legs 1 and 2 are unchanged. |
+| Placebo | Shuffle the prior-leg outcome labels within each week and rerun with identical entries and exits. |
+| Success condition | WR>60 with ≥150 trades/yr, PF>1, DD<2.5 on a holdout period, and a placebo WR no higher than the unfiltered baseline. |
+| Kill condition | Any of the four thresholds fails on holdout, or the placebo matches the delta's WR. |
+| Expected risk | Reducing legs may cut cadence below 150/yr, since maxLegs<=4 already lowers the Friday ceiling to 25.04/yr. |
+
+## Why the PASS bar looks implausible
+
+**The spec's pass region (200+/yr, DD<2.5%) is far outside the baselines, which suggests overfitting or a data issue.** The best quality-passing row is 41.79/yr, and the only 200+/yr rows fail WR>60 or PF>1. The oracle row (WR 75.39 with PF 23.07) is non-causal, so it cannot be a target. After roughly 1,079 hypothesis rounds, some passing result is likely from chance alone. Any pass should be confirmed on untouched data with a placebo and a realistic slippage model before it is trusted.
+
+---
+
+**Verdict: ZERO pass all four.** The best candidate in the table, the 41.79/yr row, clears WR>60 and PF>1 but misses the ≥200/yr cadence threshold, and the 200+/yr rows all fail WR>60. I found no arithmetic error in the recheckable figures, and the new delta is untested. This is research output, not financial advice. I am not a financial advisor, so please consult a qualified professional before trading real capital.
