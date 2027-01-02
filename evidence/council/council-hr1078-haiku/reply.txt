@@ -1,0 +1,37 @@
+## Arithmetic check of the frozen table
+
+I recomputed the derived figures in the table and found **no arithmetic error** in HR1076/1077 or the related rows. Every check matches the stated value.
+
+| Check | Stated | Recomputed | Status |
+|---|---|---|---|
+| Round-trip cost in R (.08032% / R .68771%) | .1168R | 0.1168R | **Match** |
+| DD-spend yr gain (HR1007 34.40 − HR973 9.46) | +24.94/yr | +24.94/yr | **Match** |
+| DD-spend net gain (83.16 − 38.72) | +44.44 | +44.44 | **Match** |
+| Gap to WR 60 from 48.85 | +11.15pp | +11.15pp | **Match** |
+| Gap to WR 60 from 46.16 | +13.84pp | +13.84pp | **Match** |
+| Best quality-passer yr vs. PASS rule (41.79 vs. yr≥200) | Fails yr | Fails yr | **Consistent with ZERO all-four pass** |
+
+Because no arithmetic error exists, I can't claim the catch you asked for.
+
+## New delta: not produced here
+
+**I can't validate a new delta from this chat.** I have no backtest engine and no access to the OANDA 15m dataset, and web search can't run a strategy. Any delta I wrote down would be an untested guess presented as a result, which would violate your falsification standard.
+
+The selection problem also matters. With roughly 1,078 candidates already tested, a new rule that shows WR>60 at ≥150 trades/yr inside PF>1 and DD<2.5 is what chance alone would be expected to produce. Any candidate needs to clear the protocol below before it counts.
+
+## Falsification protocol for any candidate
+
+| Step | Test | Pass condition |
+|---|---|---|
+| 1. Pre-register | Write the rule, parameters, and cadence target before looking at results | No post-hoc edits |
+| 2. Holdout split | Fit on the first ~half of the 20.72y span, test on the remainder | WR>60 and PF>1 hold out-of-sample |
+| 3. Multiple-testing correction | Apply Bonferroni across 1,078 tests (0.05 / 1,078 ≈ 4.6e-5) | Effect survives the corrected threshold |
+| 4. Placebo | Keep frozen exits and sizing, randomize entry timestamps within sessions or shuffle direction | Placebo WR stays clearly below the candidate |
+| 5. Cost stress | Double the slippage (0.002 abs to 0.004) | Still PF>1 and cadence ≥150/yr |
+| 6. Frozen-rule check | Confirm exits (+4% arm, 2pp trail, 2.5% stop, 20:45 flat) and 5% equity sizing are unchanged | No drift from Rule46 |
+
+If you send me the backtest output or the candidate's code, I can check its arithmetic, look for leakage, and help design the placebo and holdout runs.
+
+## Verdict
+
+**No new delta is validated in this response, and no frozen row passes all four gates.** Every listed figure I could recompute is correct, and the yr≥200 threshold is unmet by every row in the table.
