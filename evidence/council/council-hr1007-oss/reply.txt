@@ -1,0 +1,24 @@
+**Verdict:** **LAST** – the current configuration does not meet the required thresholds for a viable pass.
+
+### Summary of key metrics (≥ 40 % of rows shown)
+
+| Item | Yearly Return (yr) | Win‑Rate (WR) | Profit‑Factor (PF) | Draw‑Down (DD) | Net Δ ($) |
+|------|-------------------|---------------|--------------------|----------------|-----------|
+| **HR973 R** (shipped) | 9.46 | **62.24 %** | **1.861** | **0.91 %** | **+38.72** |
+| **HR1006 frontier** (all inputs) | 21.62 | **62.72 %** | **1.514** | **1.89 %** | **+56.82** |
+| **HR1007 shippable frontier** (balanced) | 31.60 | **63.51 %** | **1.715** | **1.31 %** | **+85.70** |
+| **HR1007 gold + silver portfolio** (R+R) | 32.23 | 54.64 % | 1.29 | 3.21 % | **FAIL** |
+| **HR1007 XAGUSD 15 m full** (best config) | 0 | 48.57 % | **0.865** | 44.09 % | **FAIL** |
+| **Oracle (pool 324)** | 324.44 | 46.48 % | 0.833 | 22.00 % | **FAIL** |
+| **Oracle (pool 1082)** | 1088.07 | 46.61 % | 0.841 | 57.24 % | **FAIL** |
+
+### Highlights
+
+- **Pass‑bar requirements** (yr ≥ 200, WR > 60 %, PF > 1, DD < 2.5 %) are only satisfied by the *HR973 R* and *HR1006* frontiers; both fall far short of the 200 yr target.
+- The **balanced HR1007 frontier** meets WR, PF, and DD thresholds, but its annual return (31.60 yr) is still well below the 200 yr budget.
+- All **oracle pools** and the **gold + silver portfolio** violate one or more thresholds (WR < 60 %, DD > 2.5 %).
+- **DD spend** to date: 0.91 % (36 % of budget) → 1.73 % (69 % of budget), yielding an additional +24.94 yr and +44.44 net, but still insufficient to reach the 200 yr cadence goal.
+
+### Conclusion
+
+No configuration presently satisfies the **CAP 2500** pass‑bar (especially the 200 yr cadence requirement) while keeping WR > 60 %, PF > 1, and DD < 2.5 %. Further **falsifiable delta mechanisms** are needed to raise annual cadence toward the 200 yr target without breaching the draw‑down limit.
