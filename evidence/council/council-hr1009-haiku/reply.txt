@@ -1,0 +1,45 @@
+## Audit result: one unit ambiguity in the cost row, no new WR>60 edge
+
+The HR1007 arithmetic I could check mostly holds. The one real inconsistency is the round-trip cost. Under the stated spec, **the round-trip cost should be 0.084%, not 0.08032%**, unless the slip unit is not a percent. I have not run a backtest, so the delta below is a proposal for your harness to test, not a result.
+
+| Check | Board value | Recomputed | Status |
+|---|---|---|---|
+| DD budget used, shipped | 0.91% | 0.91 / 2.5 = **36.4%** | Consistent |
+| DD budget used, HR1007 | 1.73% | 1.73 / 2.5 = **69.2%** | Consistent |
+| Cadence bought | 34.40 − 9.46 | **+24.94/yr** | Consistent |
+| Net bought | 83.16 − 38.72 | **+44.44** | Consistent |
+| WR gap on Friday-dropped bucket | 60 − 48.85 | **+11.15pp** | Consistent |
+| Cost ratio to R | 0.08032 / 0.68771 | **0.1168R** | Consistent with the stated cost |
+| Round-trip cost from spec | 2×0.04% + 2×0.002 slip | **0.084%** if slip is 0.002% per side | **Mismatch of 0.00368%** |
+| R-equivalent under 0.084% | 0.084 / 0.68771 | **0.1221R** (vs 0.1168R) | Shift of 0.0053R per trade |
+| HR1007 trade count | 34.40 × 20.7247 | **about 713 trades** | Plausible |
+
+### Where the mismatch matters
+
+If the slip is 0.002% per side, the cost used in the board is understated by about 0.0037% per round trip. Across roughly 713 HR1007 trades, that is a cumulative drag of about 2.6 percentage points of notional if each trade's cost scales linearly with notional. That is not negligible against the +83.16 net. Whether it is material depends on how position size maps to notional under the 5% equity rule, which the board does not state. The check is one line in the harness: confirm whether the 0.002 slip is in percent or in price-fraction units.
+
+### Cadence and WR budget for a new delta
+
+The binding constraint is a WR lift that does not cost too much cadence. The table shows how much cadence you can afford to lose while staying at or above 150/yr.
+
+| Starting bucket | Starting yr | Starting WR | Cadence floor (150/yr) retention needed | WR lift needed |
+|---|---|---|---|---|
+| Drop all quality | 212.21 | 46.16% | **70.7%** (can lose about 29%) | about +13.8pp |
+| Drop WR>60 only | 100.94 | 48.85% | Already above 150 only if filter is loose; needs cadence ≥150 | about +11.15pp |
+| Shipped HR1007 | 34.40 | 61.15% | Not applicable; below 150/yr | Already WR>60 |
+
+The key point is that a filter pulling WR from about 46% to above 60% while keeping about 71% of trades is a steep ask. Any filter that adds that much WR will probably remove far more than 29% of trades, because the WR gain has to come from removing losers at a rate that also removes winners.
+
+### One falsifiable delta (proposed, untested)
+
+**Delta:** Require a 5m confirmation of the 15m signal. Enter only if, within three 5m bars after the 15m signal bar closes, price closes beyond that signal bar's high for longs or low for shorts. Otherwise skip the trade. Use only closed bars, keep oppBars=0 and the 20:45 UTC flat.
+
+- **Prediction:** WR rises and cadence falls.
+- **Falsified if:** WR stays at or below 60% at cadence ≥150/yr, or PF falls to 1 or below, or DD reaches 2.5% with cadence ≥150/yr.
+- **Condition for success:** WR>60, cadence ≥150/yr, PF>1, and DD<2.5%, all on the 20.7247-year span, with the corrected cost applied.
+
+Run the cost check first, because the cost unit changes every PF and net figure in the table above. The delta's pass/fail depends on that number.
+
+**Verdict: the board's cost row has an unresolved unit error (0.08032% vs 0.084%) that must be fixed before any pass is claimed. The proposed 5m-confirmation delta is a test candidate only, with no evidence yet that it lifts WR above 60% at 150/yr or more.**
+
+This is research analysis, not financial advice. I'm not a financial advisor, so please verify any trading approach with a qualified professional before risking capital.
