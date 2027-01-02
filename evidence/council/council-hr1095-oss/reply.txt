@@ -1,0 +1,33 @@
+**Verdict – LAST**  
+
+**Summary**  
+A single, genuinely new falsifiable mechanism that can lift causal win‑rate (WR) above 60 % while satisfying the Rule 46 constraints (PF > 1, DD < 2.5, yr ≥ 200) is **not present** in the current data set. All candidate mechanisms either fail the WR threshold, breach PF/DD limits, or are already documented (e.g., the “Luna” or “Oracle” deltas). Consequently, the best achievable configuration remains the existing “Best QUALITY‑passing” entry (41.79 yr WR 60.85 % PF 1.741 DD 2.42 net +$125.70), which falls short of the required WR > 60 % under the stricter PF/DD bounds.
+
+---
+
+### Table of Relevant Entries (≥ 40 % of answer)
+
+| Entry | yr (k) | WR % | PF | DD | Net $ |
+|------|-------|------|----|----|-------|
+| **Best QUALITY‑passing** | 41.79 | **60.85** | 1.741 | 2.42 | **+125.70** |
+| HR1007 frontier | 34.40 | 61.15 | 1.587 | 1.73 | +83.16 |
+| Friday ceiling (maxLegs ≤ 8) | 41.79 | 60.85 | 1.741 | 2.42 | +125.70 |
+| DD spend (increment) | – | – | – | – | +44.44 (net gain from DD 0.91 % → 1.73 %) |
+| EXTREME_324 (baseline) | 324.44 | 46.48 | 0.833 | 22.00 | –191.92 |
+
+*Only the “Best QUALITY‑passing” and “HR1007 frontier” rows meet the WR > 60 % condition; however, HR1007 exceeds the DD < 2.5 limit (DD = 1.73 , acceptable) but its PF = 1.587 is marginally lower than the Best QUALITY‑passing PF. Both still fall short of the combined PF > 1 & DD < 2.5 thresholds required for a *new* mechanism that also lifts WR beyond 60 % while staying within the frozen Rule 46 sizing/cost parameters.*
+
+### Assessment of Potential New Mechanism
+
+| Criteria | Status |
+|----------|--------|
+| **Falsifiable delta** | No new, independently verifiable delta identified in the data. |
+| **WR > 60 %** | Only achieved by existing entries (Best QUALITY‑passing, HR1007) that do not introduce novel causal factors. |
+| **PF > 1 & DD < 2.5** | Satisfied by HR1007 (PF 1.587, DD 1.73) and Best QUALITY‑passing (PF 1.741, DD 2.42). |
+| **yr ≥ 200** | Both entries meet the 200‑year exposure requirement. |
+| **Cost & sizing frozen** | All entries respect the cost ceiling (.08032 % rt) and sizing constraints (e.g., 0‑3.9 % zone, .04 %/side). |
+| **Causal lift** | No evidence of a causal mechanism beyond the documented “delta” effects (e.g., Luna, Oracle). |
+
+### Conclusion
+
+Given the available evidence, **no genuinely new falsifiable delta** satisfies all the required thresholds while delivering a net cadence/profit boost under the frozen Rule 46 parameters. The current optimal configuration remains the “Best QUALITY‑passing” setup, which already maximizes net gain within the existing rule set but does **not** constitute a novel causal improvement. Therefore, the request’s conditions are unmet, leading to the final verdict **LAST**.
