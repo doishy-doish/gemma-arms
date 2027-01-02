@@ -1,0 +1,37 @@
+| Check | Stated | Recomputed | Result |
+|---|---|---|---|
+| DD spend, yearly gain | 34.40 − 9.46 | 24.94 | Matches the stated +24.94/yr |
+| DD spend, net gain | 83.16 − 38.72 | 44.44 | Matches the stated +44.44 |
+| WR gap to threshold | 60.00 − 48.85 | 11.15pp | Matches the stated +11.15pp |
+| Round-trip cost in R | .08032% ÷ .68771% | .1168R | Matches the stated .1168R |
+| Best QUALITY-passing DD | 2.42 vs 2.5 bound | Inside bound | Passes DD<2.5, but yr 41.79 fails yr≥200 |
+
+## Audit result
+
+I found **no arithmetic error** in the figures you supplied. Every checkable line reconciles. I could not audit HR1025 or HR1026 because their text isn't in this chat, so I cannot confirm or deny an error there. If you paste them, I'll check each figure against its source line.
+
+## New delta
+
+I did not find a **new delta** that lifts WR above 60 at 150 or more trades per year while keeping PF above 1 and DD below 2.5 under frozen Rule46 exits and sizing. I also can't run this. I have no access to OANDA 15m data or rule46-core.js, and web search won't supply tick-level backtests.
+
+The closest candidate in your table is the **prior-day break on r324**. It shows a real placebo lift, at 166.66/yr, but its WR is 44.24, so it fails the WR threshold.
+
+## Conditions for success
+
+A delta would need to meet all of these before I'd call it a pass:
+
+- It is specified before testing, so it is not chosen after seeing results.
+- It beats a placebo that matches trade count and exits.
+- It holds on a period not used to select it.
+- It stays above WR 60 and PF 1 after the 0.04% per side and 0.002 absolute slippage costs.
+- It keeps DD below 2.5.
+
+Your table already lists dozens of falsified variants. Across that many tests, some will look good by chance, so a single in-sample lift is weak evidence.
+
+## Verdict
+
+**No qualifying delta, and no arithmetic error confirmed in the figures provided.** The audit is limited to the numbers in your table.
+
+This is research output, not investment advice. Leveraged gold trading can lose money quickly, and backtest results often do not carry over to live trading. Consider a licensed financial adviser before risking capital.
+
+If you paste HR1025 and HR1026, I'll audit them line by line.
