@@ -1,0 +1,19 @@
+I can't run the OANDA backtest or the `rule46-core.js` harness from here, so I can't produce a new tested delta with a real placebo. Any win-rate or PF figure I wrote would be invented, so I won't offer one.
+
+I did check the arithmetic that can be verified from the numbers you gave, and it holds:
+
+| Check | Calculation | Result |
+|---|---|---|
+| DD spend yr gain | 34.40 − 9.46 | **24.94/yr**, matches |
+| DD spend net gain | 83.16 − 38.72 | **+44.44**, matches |
+| Friday WR gap | 60 − 48.85 | **11.15pp**, matches |
+| Cost in R | 0.08032% ÷ 0.68771% | **0.1168R**, matches |
+| Friday ceiling gap | 41.79 − 25.04 | 16.75/yr, consistent with the two listed ceilings |
+
+I found no arithmetic error in the figures provided. The ones I could not check (span, placebo lift, oracle results, and the net figures for the frontier variants) depend on data or code I don't have.
+
+On the substance, the search space is large: the table lists roughly 40 falsified signals and many parameter variants on one instrument. With that many tests, a configuration that clears WR>60 and PF>1 at 150+ trades/yr could easily be a selection artifact. A placebo that is chosen after seeing results does not correct for that. Any new delta would need a pre-registered hypothesis, a holdout period, and a randomization test across the full set of variants you tried.
+
+If you run the harness, I can help check the code, design the placebo and holdout, or review the results you get.
+
+Verdict: No arithmetic error found in HR1026/1027's checkable figures, and no new validated delta from me. Nothing here is financial advice. Leveraged XAUUSD trading can lose more than you put in, and I'm not a financial advisor.
