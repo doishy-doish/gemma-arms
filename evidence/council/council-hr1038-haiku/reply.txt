@@ -1,0 +1,27 @@
+## Audit result: no arithmetic error found in the checked figures
+
+I can't run the backtest myself, and I don't have the OANDA data or the rule46-core.js code, so I can't confirm the strategy results. I checked the internal arithmetic that the spec makes possible, and it reconciles:
+
+| Check | Spec figure | Recomputed | Status |
+|---|---|---|---|
+| DD spend, annual gain | 34.40 − 9.46 | **24.94/yr** | Matches |
+| DD spend, net gain | 83.16 − 38.72 | **44.44** | Matches |
+| Friday ceiling WR gap | 60 − 48.85 | **11.15pp** | Matches |
+| Round-trip cost in R | 0.08032% ÷ 0.68771% | **0.1168R** | Matches |
+
+I did not check the 0.0321R figure, the 20.7284y span, or the oracle and cost inputs, because they need the underlying trade logs.
+
+## Why I won't propose a new delta
+
+I can't produce a new "falsifiable delta" with backtest numbers, because I would have to invent them. The spec also describes a search of roughly 1,000 tested variants, most of which failed. With that many tries, some configuration will look good in-sample by chance. Any new candidate would need a clean test before it counted as an edge:
+
+- **Held-out data:** Reserve a final slice of history (for example, the last 20%) that the search never touched, and evaluate the candidate there once.
+- **Multiple-testing correction:** Adjust the significance threshold for the number of variants tried, for example with a deflated Sharpe ratio or a White's reality check.
+- **Placebo:** Shuffle entry timestamps or randomize signal direction while keeping exits and costs fixed. If the placebo also clears WR>60 and PF>1, the result is an artifact.
+- **Costs in the loop:** Report results net of the spread and slippage you'd actually face, not zero-cost.
+
+The oracle line (WR 75–100% with non-causal information) shows the ceiling of what's achievable, but it isn't a tradable target.
+
+If you want, I can help with one of these: setting up the placebo and held-out test design for a specific signal you have in mind, or explaining how to read the metrics (PF, DD, WR) and their sample-size sensitivity.
+
+**Verdict: no arithmetic error found in the checked figures, and no new delta claimed. The WR>60 target hasn't been shown to be reachable with a validated edge.** This is general information, not financial advice, and you should consult a licensed financial advisor before trading real capital.
