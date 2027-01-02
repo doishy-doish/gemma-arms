@@ -1,0 +1,33 @@
+I can't run this backtest. I have no access to the OANDA data or rule46-core.js, and I won't invent results for a new delta. I did check the arithmetic in the figures you supplied, and I found no real error.
+
+## Arithmetic audit of the supplied figures
+
+Each row below recomputes a figure from the numbers you gave. Where a figure can't be checked from the text alone, the table says so.
+
+| Check | Supplied figures | Recomputed | Result |
+|---|---|---|---|
+| Round-trip cost in R | 0.08032% ÷ 0.68771% | **0.1168R** | Consistent |
+| DD spend, annual gain | 34.40 − 9.46 | **+24.94/yr** | Consistent |
+| DD spend, net gain | 83.16 − 38.72 | **+44.44** | Consistent |
+| Friday ceiling WR gap | 60 − 48.85 | **11.15pp** | Consistent |
+| All-drop WR gap | 60 − 46.16 | **13.84pp** | Consistent |
+| Cost vs. slippage | 0.08% round trip plus 0.002 absolute slip | Cannot verify | The absolute slip is in price units, so its percentage contribution depends on the price level. Check that conversion against the raw data. |
+| HR1059/1060 p95 thresholds | WR 47.10 vs. p95+5pp; WR 46.39 vs. p95 48.72 | Cannot verify | The p95 distributions aren't in the text. |
+
+## One untested delta, for you to run
+
+The only idea I can offer is a high-impact economic-calendar blackout, using your local FF calendar. It doesn't touch exits or sizing. It does not lift WR at constant cadence; it removes trades, so it will likely fail the cadence condition, and that failure is itself the falsifier.
+
+| Element | Specification |
+|---|---|
+| Change | Skip new entries within ±30 minutes of high-impact USD events. Exits, sizing, and the 20:45 flat rule stay frozen. |
+| Prediction | WR rises above 60 and PF stays above 1. |
+| Falsifier | Cadence falls below 150/yr, or WR doesn't beat placebo. |
+| Condition for success | WR>60, ≥150 trades/yr, PF>1, DD<2.5, and WR above the placebo p95. |
+| Placebo | Same number of blackout windows, same durations, placed at random times outside events, with matched removed-trade counts. |
+
+Given how the frozen spec is built, I expect this delta to fail the cadence condition, which would count as a real result.
+
+## Verdict
+
+No new validated delta, and no arithmetic error in the supplied figures that I can confirm. The recomputed numbers match, and the unverifiable items need the raw data. Treat any trading decision on this strategy as your own judgment; I'm not a financial advisor.
