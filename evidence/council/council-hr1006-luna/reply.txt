@@ -1,0 +1,11 @@
+### One delta: lower the profit-arm trigger from **+4% to +2%**
+
+| Change | Predicted effect | Condition for success | Falsifier | Cost |
+|---|---|---|---|---|
+| Change only the arm threshold to +2%. Keep the 2pp trail, 2.5% stop, dead zone, sizing, entries, costs, and 20:45 UTC flat unchanged. | Hypothesis: earlier trailing exits free the position sooner, increasing trade cadence; the trade-off may be lower WR/PF and more cost drag. No numeric uplift is claimed. | On the frozen full sample, meet **≥200/yr, WR>60%, PF>1, DD<2.5%**. Among configurations that pass, keep this only if it improves cadence and net versus the HR1006 frontier; compare cadence/net, not within-bound DD. | Reject if any gate fails, or if cadence/net do not improve. Treat OOS and cost-2/3 runs as diagnostics, not pass criteria. | More turnover may erode net; compute with the frozen 0.08032% round-trip cost. |
+
+**Test discipline:** make this one code change in `rule46-core.js`; run the same date range, data, and fills. Don’t retune other parameters on the same sample. Earlier profit-taking is a plausible cadence lever, not evidence of an edge: a separate gold-futures backtest reports more trades alongside a lower win rate, but uses different rules and a different instrument setup. <citation src="3"></citation>
+
+**BOARD cites:** HR1006 frontier is 21.62/yr and +$56.82; HR1006 DD-spend test raised cadence from 9.46 to 21.62/yr while DD rose from 0.91% to 1.89%. Those support testing slack expenditure, not predicting this trigger change will pass.
+
+**Verdict: TEST +2% arm as a single, falsifiable experiment; do not ship unless it clears every gate and improves both cadence and net.** Not financial advice.
