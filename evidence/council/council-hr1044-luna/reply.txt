@@ -1,0 +1,18 @@
+**One experiment: trend-leg efficiency → compressed pullback → 1-minute reclaim.** It’s a new entry rule, not a claim that the desired results are achievable. Keep Rule46’s exits, sizing, costs, session cutoff and risk limits unchanged; don’t tune these entry thresholds on the test sample.
+
+| Component | Frozen, causal rule |
+|---|---|
+| 15m direction | On a completed 15m bar, require the 8-bar efficiency ratio \(|C_t-C_{t-8}|/\sum_{i=0}^{7}|C_{t-i}-C_{t-i-1}|\) to be at least 0.45. Direction is the sign of \(C_t-C_{t-8}\). |
+| 5m pullback | After that signal, wait for a countertrend pullback of 0.25–0.75 of the preceding 15m net move, measured from the preceding 8-bar extreme. Require the pullback’s 5m true-range median over its last 3 completed bars to be below the impulse’s median. |
+| 1m entry | Enter in the 15m direction only on a completed 1m close beyond the pullback’s most recent 3-bar swing high (long) or low (short). One entry per pullback; no intrabar triggers. |
+| Evaluation | Run on the stated OANDA data with unchanged Rule46 costs and exits. Use chronological walk-forward splits and report the untouched final segment separately. Don’t select a threshold by looking at that segment. |
+
+**Condition for success:** On the untouched segment, achieve 100–200 trades/year, WR >60%, PF >1, DD <2.5%, and positive net after the stated costs. Then report cadence and net among the runs meeting every gate—don’t optimize toward the boundary values themselves.
+
+**Falsifier:** Reject this delta if the untouched segment misses any one of those gates, or if it cannot sustain 100 trades/year. Don’t rescue it by adjusting thresholds on the holdout.
+
+**Why this is a distinct test:** the board reports a 41.79/year quality pass and 100.94/year only after dropping the WR gate (BOARD cite: “Friday ceiling”); it also reports several failed breakout, continuity, volatility-surprise and follow-through tests (BOARD cite: “Luna falsified”). This tests a different conjunction: path efficiency for trend direction, pullback-range contraction, then a 1m swing reclaim. Research on precious-metals 5-minute data finds intraday periodicity in returns, volatility and spreads; that motivates checking the effect by session, but does **not** establish that this entry rule is profitable. <citation src="2"></citation>
+
+The stated round-trip cost is 0.08032% (0.1168R); keep it in every result. Any success is conditional on the local OANDA data and the specified execution assumptions. Not financial advice.
+
+**Verdict: TEST AS A SINGLE FROZEN EXPERIMENT; NO CLAIM OF EDGE UNTIL THE UNTOUCHED WALK-FORWARD SEGMENT PASSES ALL GATES.**
