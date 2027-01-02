@@ -1,0 +1,29 @@
+I can't propose a new delta that lifts WR above 60 at 150+ trades/yr while keeping PF above 1 and DD below 2.5. I don't have the OANDA data, rule46-core.js, or HR1036/HR1037, so I can't run or verify any candidate. Also, after roughly two dozen falsified signal families, a filter found by searching for one that clears these thresholds would probably be fitted to noise. The placebo check you specified is necessary but not sufficient.
+
+## Arithmetic I could check from the numbers you gave
+
+| Check | Stated | Recomputed | Result |
+|---|---|---|---|
+| DD spend, yr gain (HR1007 minus HR973) | +24.94/yr | 34.40 − 9.46 = 24.94 | Matches |
+| DD spend, net gain | +44.44 | 83.16 − 38.72 = 44.44 | Matches |
+| Friday ceiling, WR gap to 60 | +11.15pp | 60.00 − 48.85 = 11.15 | Matches |
+| Round-trip cost in R | .1168R | .08032 / .68771 = 0.1168 | Matches |
+
+None of these is an error in HR1036 or HR1037, which I haven't seen. If you paste those files or the trade log, I can check them line by line.
+
+## What the package supports
+
+The frozen baselines do not pass all four thresholds together. HR973 fails on yr and PF. HR1007 and the balanced variant pass PF and DD but fall short of 200 years, and the quality-passing configuration (41.79/yr, WR 60.85, DD 2.42) clears WR and DD but not the 200-year requirement. The zero-cost E324 result (WR 53.09) also shows how much of the apparent edge depends on the cost model.
+
+The oracle row (WR 100 at 1082 trades) is non-causal and should not be used as a target.
+
+## What would make a real test
+
+- Fix the candidate set before looking at results, and record every variant you try.
+- Use a holdout period or walk-forward split that the search never sees.
+- Require the placebo (shuffled-entry or time-shifted) runs to fail the same thresholds.
+- Report WR, PF, and DD with confidence intervals. At 150+ trades a year, the WR estimate alone is noisy enough that a 60 cutoff can be crossed by chance.
+
+If you share the trade log or the rule46-core.js code, I can help with the arithmetic checks and the holdout design.
+
+Verdict: No new delta is proposed. The checkable arithmetic is consistent, and under these thresholds the result remains ZERO configurations passing all four. This is not financial advice.
