@@ -1,0 +1,31 @@
+## Verdict: no pass, and I can't verify HR1055/1056
+
+I can't run OANDA backtests here, and HR1055/1056 weren't included in your message, so I can't check those rows for an arithmetic error. I also can't produce a new delta with verified results. What I can do is check the arithmetic in the figures you gave and lay out a falsifiable test you could run yourself.
+
+### Arithmetic checks on the supplied figures
+
+| Check | Stated | Recomputed | Result |
+|---|---|---|---|
+| Cost per round trip in R | .08032% / .68771% | 0.1168R | **Consistent** |
+| HR1007 DD-spend yr gain | 34.40 − 9.46 | 24.94/yr | **Consistent** |
+| HR1007 DD-spend net gain | +83.16 − +38.72 | +44.44 | **Consistent** |
+| Friday ceiling WR gap | 60 − 48.85 | 11.15pp | **Consistent** |
+
+The all-four check also holds for the rows you listed. Only EXTREME_324 meets yr≥200, and it fails PF (0.833) and DD (22.00). The 212.21/yr, 318.89/yr and 658.39/yr rows all fail WR>60.
+
+### One falsifiable delta to test
+
+The hypothesis is that a session-volatility filter (London/NY overlap, 15m ATR percentile above a fixed threshold) raises WR above 60 while keeping at least 150 trades per year. Exits, sizing and costs stay frozen per Rule46.
+
+| Element | Specification |
+|---|---|
+| Null | The filter does not lift WR above 60 at ≥150/yr |
+| Placebo | Same filter with session windows randomly shuffled across days (at least 20 seeds) |
+| Pass gate | WR>60, ≥150/yr, PF>1, DD<2.5, on out-of-sample data only |
+| Falsified if | Any gate fails, or placebo WR reaches the filtered WR |
+
+**Condition for success:** the filtered WR must exceed the placebo distribution's 95th percentile and clear all four gates on data not used to choose the filter.
+
+Your own table suggests the trade-off is hard: WR fell from 60.85 to 48.85 as trade count rose. So this delta is more likely to fail than pass, and a failure is still a useful result.
+
+This is a research test, not a trading recommendation. I'm not a financial advisor, and any live use would need independent validation.
