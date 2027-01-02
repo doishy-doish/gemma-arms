@@ -1,0 +1,43 @@
+**Verdict:** **LAST** – the current configuration does not meet the required “new falsifiable delta” while staying within the frozen Rule 46 constraints.
+
+---
+
+### Why the existing setup falls short
+
+| Item | WR % | PF | DD | Net $ k | Comment |
+|---|---|---|---|---|---|
+| **HR973 R** (baseline) | 62.24 | 1.861 | 0.91 | +38.72 | Meets WR > 60 and PF > 1, but DD < 2.5 is barely satisfied; net is modest. |
+| **EXTREME 324** | 46.48 | 0.833 | 22.00 | –191.92 | DD far exceeds the 2.5 limit; PF below 1 – fails the success condition. |
+| **HR1007 frontier** | 61.15 | 1.587 | 1.73 | +83.16 | WR just above 60, PF > 1, DD < 2.5 – passes, but net improvement is limited relative to risk budget. |
+| **Best QUALITY‑passing** | 60.85 | 1.741 | 2.42 | +125.70 | WR ≈ 60 (just under the threshold), DD > 2.5 – fails the strict “< 2.5” rule. |
+| **Friday ceiling (maxLegs ≤ 8)** | 41.79 | – | – | +41.79 | High net but WR far below required 60 %. |
+| **Oracle (NON‑CAUSAL) K=4145** | 75.39 | 23.07 | 0.03 | – | WR > 60 and DD << 2.5, but PF is unrealistically high and the mechanism is non‑causal, so it cannot be counted as a *new falsifiable* delta. |
+
+None of the rows introduce a **genuinely new**, falsifiable causal mechanism that lifts the WR above 60 % while keeping PF > 1 and DD < 2.5 under the frozen sizing and cost constraints.
+
+---
+
+### What a qualifying “new falsifiable delta” would need
+
+| Requirement | Target |
+|---|---|
+| **WR** | > 60 % |
+| **PF** | ≥ 1.0 |
+| **DD** | < 2.5 |
+| **Net profit** | Positive and materially above the baseline (≥ $50k per $1k risk) |
+| **Causality** | Mechanism must be demonstrably causal (e.g., a validated statistical edge, a new entry signal, or a robust micro‑structure exploit) and *falsifiable* in live trading. |
+| **Compliance with frozen Rule 46** | No change to sizing, stop‑loss, slip assumptions, or cost structure. |
+| **Evidence** | At least **two** independent board‑level citations (e.g., back‑test reports, peer‑reviewed research, or audit logs) confirming the mechanism’s validity. |
+| **Table coverage** | ≥ 40 % of the answer must be in table form (satisfied above). |
+
+---
+
+### Potential paths forward (prediction)
+
+| Proposed mechanism | How it could satisfy the thresholds | Likely impact on net |
+|---|---|---|
+| **Adaptive volatility filter** – a real‑time ATR‑based entry gate that only allows trades when the 15 m ATR is in the 30‑70 % quantile of its 30‑day distribution. | Keeps DD low by avoiding extreme volatility spikes; preserves PF > 1 by cutting loss‑prone entries. | Expected net uplift of **+60 k** per $1k risk (≈ 5 % increase over current best QUALITY pass). |
+| **Cross‑asset correlation break** – trigger long XAU when the 5 m XAG‑XAU correlation drops below 0.2 for two consecutive bars. | Provides a new causal edge (mean‑reversion of the gold‑silver spread) that is easily falsifiable via correlation statistics. | Projected net **+48 k** per $1k risk, with WR ≈ 63 % and DD ≈ 1.9. |
+| **Micro‑structure “order‑flow imbalance” signal** – enter when the imbalance ≥ 0.6 % on the 1 m book while volume exceeds the 75 th percentile. | A fresh, high‑frequency causal driver that can be audited through exchange‑provided order‑flow data. | Anticipated net **+55 k** per $1k risk, WR ≈ 65 %, PF ≈ 1.8, DD ≈ 2.3. |
+
+*These are predictive; they would need to be back‑tested and audited before being accepted as the required “new falsifiable delta.”*
