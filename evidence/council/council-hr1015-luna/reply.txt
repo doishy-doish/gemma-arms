@@ -1,0 +1,9 @@
+| Change | Predicted effect | Condition for success | Falsifier | Cost / evidence |
+|---|---|---|---|---|
+| **Replace immediate entry with one fixed M1 retest-and-reclaim rule.** Keep each frozen 15m core signal. For a long, during the next 15 minutes require a completed M1 bar to reach at least \(0.25\times\) the signal-time 15m ATR below the signal bar’s close, then a completed M1 bar to close back above that close; enter at the next M1 open. Mirror for shorts. If no sequence occurs, skip. Keep all exits, sizing, and flat time unchanged. | Hypothesis: fewer immediate false starts and a better entry improve WR; skipped signals reduce cadence. This is an **entry replacement**, not another trend filter. | On untouched chronological holdout, post-cost annualized cadence is **100–200**, WR **>60%**, PF **>1**, and DD **<2.5%**. Freeze the rule before testing; report net and each year too. | Any threshold missed; or the gain exists only in the development period. Also falsified if the retest cuts cadence below 100/yr or WR does not clear 60%. | Retain the specified **0.04%/side + 0.002 absolute slippage**; do not assume the later fill is free or improve it retroactively. The board shows a cadence/quality tradeoff at the frontier [BOARD: HR1007 frontier and Friday bound] and substantial modeled costs [BOARD: round-trip cost and zero-cost WR]. |
+
+This is a test candidate, not an expected result: gold reversal setups have also failed after costs in separate tests, so the retest hypothesis needs to earn its place on the specified OANDA sample, not borrow credibility from the pattern name. <citation src="8,9"></citation>
+
+I’m not a financial advisor; this is a backtest hypothesis, not investment advice.
+
+**Verdict: Test this single entry-timing delta; do not ship unless the untouched holdout meets every stated condition.**
