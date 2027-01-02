@@ -1,0 +1,17 @@
+| One delta: early-session sign → one scheduled entry | Frozen, testable rule |
+|---|---|
+| Signal | At 10:00 New York time, use the **closed** 09:30–10:00 return. Set threshold to the rolling median absolute value of that same 30-minute return over the prior 20 completed sessions. |
+| Direction and cadence | If the absolute return meets the threshold, enter at the next 15-minute bar’s open in its direction; otherwise skip. At most one entry per weekday. The median cutoff is intended to produce roughly half-session coverage—about 100–200 entries/year—not guaranteed to do so. |
+| Everything else | Keep Rule46’s sizing, costs, stops/trail, and 20:45 flat unchanged. No intrabar signal; do not tune the threshold on the evaluation period. |
+
+This is a **replacement entry rule**, not an extra filter on Rule46 triggers. The rationale is a testable transfer of the documented early-to-late intraday momentum pattern in four Chinese commodity futures, strongest in metals under higher first-session volume or volatility; that evidence is not XAUUSD proof. A separate gold test found weak win rates even after trend alignment, so the proposed WR lift is especially uncertain. <citation src="6,1"></citation>
+
+| Board evidence | Implication for this test |
+|---|---|
+| **BOARD: HR1007 shippable frontier** — 34.40/yr, WR 61.15%, PF 1.587, DD 1.73%. | Quality is attainable in the supplied runs, but current cadence is far below target. |
+| **BOARD: Friday ceiling** — 41.79/yr qualifying; dropping WR>60 yields 100.94/yr at WR 48.85%. | Simply increasing frequency has already broken the WR threshold; this signal must demonstrate a genuine quality lift, not just more trades. |
+| **BOARD: zero-cost WR 53.09% < 60%** | Any apparent improvement must survive the stated execution costs. |
+
+**Condition for success:** On a chronological, untouched evaluation segment, the fixed rule must produce 100–200 trades/year, WR >60%, PF >1, max DD <2.5%, and positive net after the frozen costs. Report trade count and all metrics by year and long/short side; do not call it a pass from pooled results alone.
+
+**Falsifier:** Any failed threshold—or a qualifying pooled result that fails on the untouched segment—rejects this delta. It is falsifiable, not an established edge; I can’t claim it will meet the gate without running the supplied OANDA data. I’m not a financial advisor. **Verdict: test as one preregistered candidate; do not ship unless the untouched test passes every condition.**
