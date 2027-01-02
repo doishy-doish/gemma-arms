@@ -2,5 +2,5 @@ model=claude-haiku-5-5
 reasoning=low
 tools=true
 prompt_file=scratch/council-hr1037/prompt-haiku.md
-prompt_bytes=2464
-reply_bytes=1800
+prompt_bytes=2485
+reply_bytes=2753

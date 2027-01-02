@@ -1,30 +1,42 @@
-## Arithmetic check of the supplied figures
+I can't produce a new delta that passes the gate from here. I don't have access to the OANDA feed, `rule46-core.js`, or the HR1036/HR1037 run outputs, so any new signal I proposed would be unverified. What I can do is check the arithmetic in the figures you supplied.
 
-I can't run the OANDA backtest or see HR1034/1035, so I can't verify those runs or propose a new delta with a real placebo. I can check the arithmetic in the figures you supplied, and they hold up.
+## Arithmetic check on the supplied figures
 
-| Check | Stated | Recomputed | Result |
+Every derived figure I could recompute from the table is internally consistent, so I found **no arithmetic error** to catch.
+
+| Check | Supplied | Recomputed | Result |
 |---|---|---|---|
-| DD spend yield gain | 34.40 − 9.46 | **+24.94/yr** | Matches |
-| DD spend net gain | 83.16 − 38.72 | **+44.44** | Matches |
-| Cost in R | .08032% ÷ .68771% | **.1168R** | Matches |
-| Friday WR gap | 60 − 48.85 | **+11.15pp** | Matches |
-| Round-trip cost | 2 × .04% sides | **.08%** before slip | Matches (the .002 abs slip is stated separately) |
+| DD-spend yearly gain (HR1007 − HR973) | +24.94/yr | 34.40 − 9.46 = **24.94** | Matches |
+| DD-spend net gain | +44.44 | 83.16 − 38.72 = **44.44** | Matches |
+| Friday WR gap to 60% | +11.15pp | 60 − 48.85 = **11.15** | Matches |
+| Round-trip cost in R | .1168R | .08032 / .68771 = **0.1168** | Matches |
+| Best quality-passing vs Friday ceiling | 41.79/yr both | Same maxLegs8 row | Consistent |
 
-## Threshold check across the listed rows
+## Gate status of listed rows
 
-| Row | yr ≥200 | WR >60 | PF >1 | DD <2.5 | All four |
+Against the four-way gate (yr ≥ 200, WR > 60, PF > 1, DD < 2.5), the rows you listed show the following.
+
+| Row | yr | WR | PF | DD | Passes all four? |
 |---|---|---|---|---|---|
-| Best QUALITY-passing (41.79/yr) | No | Yes (60.85) | Yes (1.741) | Yes (2.42) | **No** |
-| Friday drop-WR (100.94/yr) | No | No (48.85) | Yes | Unstated | **No** |
-| Prior-day break r324 (166.66/yr) | No | No (44.24) | Unstated | Unstated | **No** |
-| 5m semivariance wf (196.05/yr) | No | No (47.23) | Unstated | Unstated | **No** |
+| HR973 R | 9.46 | 62.24 | 1.861 | 0.91 | No, yr far below 200 |
+| HR1007 frontier | 34.40 | 61.15 | 1.587 | 1.73 | No, yr below 200 |
+| Best quality-passing | 41.79 | 60.85 | 1.741 | 2.42 | No, yr below 200 |
+| Drop WR>60 (all-legs) | 212.21 | 46.16 | n/a | n/a | No, WR fails |
+| EXTREME_324 | 324.44 | 46.48 | 0.833 | 22.00 | No, WR, PF and DD all fail |
 
-No listed row clears all four thresholds, which matches the ZERO result. The closest candidates miss on yield or win rate.
+The only rows that clear 200/yr are the ones that drop the win-rate or profit-factor condition.
 
-## What I can't confirm
+## Why a new "pass" needs strict controls
 
-I have no access to the OANDA data or the rule46-core.js output, so I can't confirm any of the backtest values. I also can't produce a new delta lifting WR above 60 at ≥150/yr without running it, and any specific number I gave you would be invented. A placebo would need the same data and harness.
+This search space is large. The list includes more than a dozen falsified families, often tested across many parameter combinations. With that many tries, a configuration that clears WR > 60 at 150+/yr is likely to be a data-snooping artifact unless it holds on data it was never tuned on.
 
-If you paste the HR1034/1035 rows or the relevant code, I can check those tables for arithmetic consistency in the same way.
+A credible next step would need:
 
-**Verdict: ZERO. No supplied row passes all four thresholds, and I can't add a verified new delta from here.**
+- **A holdout period** chosen before the search, with the final test run once.
+- **A placebo** that keeps the entry and exit logic but shuffles the signal timing, so you can see how much of the edge survives.
+- **Cost stress**, since the gap between the zero-cost and costed WR for E324 already shows how cost-sensitive these results are.
+- **Trade-count reporting** alongside the pass flags, so cadence is judged honestly and not just the threshold hits.
+
+If you can share the run outputs for HR1036/HR1037 or the rule46-core.js logic, I can check them line by line for arithmetic and logic errors. I can also help you write the holdout and placebo protocol in a form you can run yourself.
+
+**Verdict: No arithmetic error found in the supplied figures, no new delta proposed, and no listed row passes all four gates.**
