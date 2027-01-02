@@ -1,0 +1,9 @@
+| Change | Predicted effect | Condition for success | Falsifier | Cost / guardrails |
+|---|---|---|---|---|
+| **One delta:** replace only the current +4% arm / peak−2pp trailing exit with a fixed **+0.5R take-profit** from entry. Keep Rule46 entries, stop, sizing, time-flat, and costs unchanged; re-enter only on the next existing closed-bar signal. | Hypothesis: bank more small winners and free capacity sooner, potentially raising WR and annual trade count. This is **not established**; earlier exits may cut net and PF. | On the same 20.724703-year run, closed bars only, net of stated costs: **100–200 trades/yr, WR >60%, PF >1, DD <2.5%, and net >$125.70 per $1k**. Freeze +0.5R before testing; report yearly and walk-forward results, not just aggregate. | Fail if any threshold misses, net does not beat $125.70, or the lift disappears out of sample. No parameter sweep on the evaluation period. | A target hit earns about **0.3832R net** after the stated 0.1168R round-trip cost, assuming the specified execution model. No lookahead; retain the 20:45 flat. |
+
+**Why this is the one experiment:** the board shows a cadence gap—HR1007 is 34.40/yr at WR61.15, while the best quality-passing case is 41.79/yr at WR60.85 (BOARD: “HR1007 frontier”; BOARD: “Best QUALITY-passing”). The 41.79/yr result also shows that merely spending more DD slack is not the missing lever (BOARD: “DD spend”). This exit change tests whether faster realization and slot release can bridge the cadence gap without loosening entry quality; it is a hypothesis, not a promised lift. A gold-futures study reports different intraday microstructure across Tokyo and New York, so session-sliced results are useful diagnostics—not proof of this exit’s edge. <citation src="2"></citation>
+
+I’m not a financial advisor.
+
+**Verdict: TEST—single preregistered +0.5R exit; reject unless every condition passes.**
