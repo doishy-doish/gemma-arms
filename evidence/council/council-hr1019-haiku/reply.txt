@@ -1,0 +1,42 @@
+## Verdict: no qualifying delta is established
+
+I can't run the backtest or confirm the figures in this brief, so I can't certify a new delta that lifts WR above 60% at 150+ trades per year. I did check the arithmetic in the brief, and the results show a problem with the PASS framing.
+
+### Arithmetic check
+
+| Claim in brief | Recomputed | Status |
+|---|---|---|
+| DD share: .91% is 36% of 2.5% | 0.91 / 2.5 = **36.4%** | Consistent |
+| DD share: 1.73% is 69% of 2.5% | 1.73 / 2.5 = **69.2%** | Consistent |
+| HR1007 cadence gain vs shipped | 34.40 − 9.46 = **24.94/yr** | Consistent |
+| HR1007 net gain vs shipped | 83.16 − 38.72 = **44.44** | Consistent |
+| Friday WR lift needed | 60 − 48.85 = **11.15pp** | Consistent |
+| Cost in R | 0.08032 / 0.68771 = **0.1168R** | Consistent |
+
+The arithmetic holds, so I found no error to catch in the HR1017/1018 audit.
+
+### The PASS thresholds conflict with the reported "best qualifying" result
+
+| Configuration | Trades/yr (≥200?) | WR (>60?) | PF (>1?) | DD (<2.5?) |
+|---|---|---|---|---|
+| HR973 shipped | 9.46 (no) | 62.24 (yes) | 1.861 (yes) | 0.91 (yes) |
+| HR1007 balanced | 31.60 (no) | 63.51 (yes) | 1.715 (yes) | 1.31 (yes) |
+| Best qualifying | 41.79 (no) | 60.85 (yes) | 1.741 (yes) | 2.42 (yes) |
+| Friday ceiling, maxLegs8 | 41.79 (no) | 60.85 (yes) | 1.741 (yes) | 2.42 (yes) |
+
+Every configuration in the brief that passes the WR, PF, and DD gates falls far short of the 200/yr cadence threshold. The brief treats the ≥200/yr figure as a threshold and also calls a 41.79/yr result "best qualifying," which can't both be true under the stated spec. Either the cadence threshold is a budget rather than a pass condition, or nothing in the table passes. Which one applies changes the verdict, so it should be settled first.
+
+### Other issues with the evidence
+
+- **Oracle pools are non-causal.** The K=4145 pools use future information, so their 75–100% WR figures can't support a tradable rule.
+- **Multiple testing.** The brief reports 367 prior Friday-only variants plus dozens of other families. Among that many tests, a 60.85% WR result can appear by chance, so it needs an out-of-sample check before it counts.
+- **Missing WR for some results.** The Luna sweep16 result (386.98/yr) has no WR reported, so I can't tell whether it passes the quality gates.
+
+### Falsifiable test I'd propose
+
+- **Hypothesis:** A Friday-only filter with maxLegs capped at 8 keeps WR above 60% on data not used to select it.
+- **Setup:** Freeze the rule on the pre-selection period. Test it once on a held-out later period with the same Rule46 exits and sizing, and with the cost model unchanged.
+- **Pass condition:** WR > 60%, PF > 1, DD < 2.5%, and cadence of at least 150/yr on the held-out period, adjusted for the 367+ variants tested.
+- **Failure condition:** Any held-out metric misses its threshold, or the WR edge shrinks below the cost-adjusted breakeven of about 53.09% (the zero-cost WR figure from the brief).
+
+I'm not a financial advisor. Backtests like these often look better in-sample than they perform live, so treat any result from this brief as unconfirmed until it survives a held-out test.
