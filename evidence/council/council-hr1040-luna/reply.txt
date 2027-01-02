@@ -1,0 +1,15 @@
+The new delta I’d test is a **New York-session 15m impulse → 1m pullback-and-reclaim entry**, not another indicator added to Rule 46. It’s a hypothesis, not a credible promise of the requested performance: the board’s best quality-passing result is 41.79 trades/year, while its 5m follow-through test reached 176.12/year at 45.34% WR. **[BOARD cites: “Best QUALITY-passing”; “Luna falsified—5m follow-through.”]** The year-rate constraint also conflicts: if Rule 52’s `>=200/yr` is literal, a 100–200/year result does not pass; exactly 200 still meets that threshold. Research supports testing time-of-day differences in gold markets, but does not establish this entry rule’s profitability. <citation src="7,9"></citation>
+
+| Element | Preregistered specification |
+|---|---|
+| **One delta** | Replace the entry trigger with the following closed-bar rule; keep Rule 46’s exits, sizing, costs, risk limits, and other execution assumptions frozen. |
+| **Setup** | During 08:00–12:00 New York time, DST-aware, a completed 15m bar has range greater than the median range of the prior 20 completed 15m bars, and closes in its top quartile (long) or bottom quartile (short). |
+| **Entry** | In the *next* 15m block, wait for a 1m pullback of 30–60% of the setup bar’s range, then enter only after a 1m close breaks the prior 1m high (long) or low (short) in the setup direction. One entry per setup bar; no intrabar assumptions. No trigger by block end means no trade. |
+| **Predicted effect** | The pullback/reclaim may avoid some immediate failed breaks while the 1m trigger may create more opportunities than the 15m entry. Net effect on WR and cadence is unknown; the session literature is rationale for the time window, not evidence that this exact rule works on OANDA spot. <citation src="6,9"></citation> |
+| **Condition for success** | On concatenated, strictly out-of-sample walk-forward trades after the specified costs: WR >60%, PF >1, DD <2.5%, and **at least 200 trades/year** to satisfy Rule 52. If the intended cadence ceiling is 200, the passing cadence is exactly 200; 100–199/year misses the frozen rule. |
+| **Falsifier** | Any one threshold missed OOS falsifies the pass claim; also reject if the result depends on future bars, overlapping setups, or a single fold. Don’t retune the quartiles, pullback band, or session window after seeing the locked holdout. |
+| **Cost / guardrail** | Apply the stated 0.04%/side plus 0.002 absolute slippage on every fill, retain the frozen exit/risk rules, and report cadence, WR, PF, DD, and net separately by fold and direction. |
+
+This is implementable from the listed local bars and uses no lookahead. It is a testable candidate—not a claim that the thresholds are likely to be met. The board’s 41.79/year quality-passing result and 176.12/year low-WR follow-through result show why the cadence/WR combination remains the hard part. **[BOARD cites: “Best QUALITY-passing”; “Luna falsified—5m follow-through.”]**
+
+I’m not a financial advisor. **Verdict: TEST ONE PREREGISTERED CANDIDATE; NO PASS CLAIM UNTIL OUT-OF-SAMPLE THRESHOLDS ARE MET.**
