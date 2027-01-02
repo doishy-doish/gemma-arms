@@ -1,0 +1,10 @@
+| Field | Preregistered experiment |
+|---|---|
+| **Change** | Add one **intrabar extreme-order gate** to frozen Rule46 entries. For a long signal, retain it only if the 1-minute bar containing the completed signal 15-minute bar’s low occurs before the 1-minute bar containing its high. Reverse the order for shorts. If both extremes first occur in the same 1-minute bar, reject the signal as order-ambiguous. Don’t alter entries, exits, sizing, or other filters. |
+| **Predicted effect** | Hypothesis: removing signals whose completed 15-minute bar’s path runs against the trade direction raises WR while reducing cadence. Target the specified 100–200 trades/year; this is a testable target, **not** a forecast or established result. Timed OHLC features have shown value on a different prediction task, not demonstrated XAUUSD trading gains. Minute bars can still leave within-bar ordering ambiguous, hence the tie exclusion. <citation src="1,4"></citation> |
+| **Condition for success** | Freeze the rule and evaluate on the **last 20% of the 20.724703-year sample**, with no parameter tuning on that segment. Pass only if that holdout has **100–200 trades/year, WR >60%, PF >1, and DD <2.5%**, using the frozen costs and execution assumptions. Report net and cadence too; the thresholds are gates, not optimization goals. |
+| **Falsifier** | Fail if any pass threshold or the cadence band is missed on holdout. Also reject the result if timestamps are unavailable/inconsistent, or if apparent success depends on assigning an order inside a same-minute tie. No rescue tuning on the holdout. |
+| **Cost** | No intended change to trading costs: retain **.04%/side + .002 absolute slippage** and all Rule46 execution assumptions. Research cost is one frozen feature and one holdout run. |
+| **BOARD cites** | **HR1007 frontier:** 34.40/yr at WR61.15, PF1.587, DD1.73%; **HR973 R:** 9.46/yr at WR62.24, PF1.861, DD.91%. These show the trade-off the experiment must address, not evidence that this gate works. |
+
+**Verdict: TEST—one clean, falsifiable candidate; no claim of a lift until the holdout passes. This is research, not financial advice.**
