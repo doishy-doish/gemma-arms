@@ -1,0 +1,17 @@
+**One delta: add a standalone failed-auction reversal entry class—not another filter on HR1007.** It targets rejected breaks of a recent 15m range, using only completed bars and a next-1m-open fill. The hypothesis is that this selects a higher-quality subset of reversal events; it is unvalidated, and the targets below are predictions, not backtest results.
+
+| Item | Frozen proposal |
+|---|---|
+| **Exact trigger** | From the 12 *previous completed* 15m bars, calculate the high/low range; calculate ATR(14) using completed 15m bars only. A short candidate occurs when a completed 15m bar’s high exceeds the prior range high by at least 0.15 ATR, then closes back below that range high, with its close in the bottom quartile of its own high–low range. Long is the exact mirror: low breaches the range low by 0.15 ATR, close reclaims above it, close in the top quartile. |
+| **Confirmation / entry** | Within the next three completed 5m bars, require a same-direction candle whose close is beyond the 15m signal close (below for short, above for long). Enter at the next available 1m bar open after that 5m close. No confirmation by then means no trade. Use closed-bar values only; no intrabar signal or retroactive fill. |
+| **What changes** | Add this as a separate entry class; don’t require it to agree with an HR1007 entry, and don’t alter Rule46 exits, sizing, time flat, or cost assumptions. Limit to one entry per qualifying 15m signal. |
+| **Predicted effect** | Hypothesis: roughly **200–212 trades/year** and **WR just above 60%**—about a +12 percentage-point lift relative to the board’s 48.85% relaxed-quality reference—with PF >1 and DD <2.5%. These are targets to test, not measured outcomes. Net must be positive after the frozen costs. |
+| **Condition for success** | On the specified history and unchanged execution/cost model: annualized trades ≥200, WR >60%, PF >1, DD <2.5%, and positive net. Don’t rank candidates by within-bound DD or impose a margin buffer. Freeze the rule before running it; report annual results and OOS as diagnostics, not extra pass gates. |
+| **Falsifier** | Any required threshold fails under next-1m-open fills and 0.08032% round-trip cost; or the apparent lift vanishes when the exact same rule is run without changing parameters. No parameter sweep to rescue it. |
+| **Why this is a distinct test** | The board shows the WR constraint is binding: relaxing it raises cadence but drops WR, while HR1007’s best listed cadence is 34.40/year. A rejected range break supplies a new event definition rather than spending more DD or stacking another general-purpose filter. [BOARD—HR1007 frontier; BOARD—binding bound] |
+| **Evidence limit** | Order-flow research finds short-horizon price changes associated with order-flow imbalance in a sample of U.S. equities; it does **not** establish a gold reversal edge. This proposal tests a price-only rejection pattern on the specified XAUUSD feed, rather than assuming that result transfers. <citation src="6"></citation> |
+| **Cost / risk check** | Keep the board’s fixed execution costs. The cited 0.1168R cost is already material relative to the board’s stated average-loss R; don’t relax costs or infer profitability from WR alone. [BOARD—cost panel] |
+
+I’m not a financial advisor; this is a falsifiable research hypothesis, not a recommendation to trade it.
+
+**Verdict: TEST ONE FROZEN FAILED-AUCTION REVERSAL RULE; PASS ONLY IF EVERY RULE 52 THRESHOLD CLEARS.**
