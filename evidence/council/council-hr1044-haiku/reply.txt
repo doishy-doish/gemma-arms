@@ -1,0 +1,30 @@
+## Verdict: I can't validate a new delta or a real arithmetic error from this material
+
+I don't have the OANDA data, `rule46-core.js`, or the HR1036/HR1037 files, only the summary table. Any new WR>60 result I reported would be invented, so I won't produce one. I did check the arithmetic that the table makes possible.
+
+| Stated line | Recomputed | Status |
+|---|---|---|
+| DD spend: +24.94/yr (34.40 − 9.46) | 24.94 | **Correct** |
+| DD spend: +44.44 net (83.16 − 38.72) | 44.44 | **Correct** |
+| Cost ratio: .08032 / .68771 = .1168R | 0.1168 | **Correct** |
+| Friday gap: 60 − 48.85 = +11.15pp | 11.15 | **Correct** |
+| Luna, cross, Bollinger, and other family results | Need raw data | **Not checkable** |
+
+So I found no arithmetic error in the lines I could verify, and I can't check HR1036/1037 directly.
+
+## Why a WR>60 hit at 150+/yr is a warning sign
+
+The table shows a consistent trade-off. Every high-cadence variant falls short on win rate: Friday at maxLegs8 is 41.79/yr at WR 60.85, dropping the WR filter gives 100.94/yr at WR 48.85, and dropping all filters gives 212.21/yr at WR 46.16. The prior-day break variant reaches 166.66/yr at WR 44.24. Getting from 48.85 to 60 would need a large change in trade quality, not a small tweak.
+
+The search history also raises the multiple-testing problem. The table lists roughly 25 families and more than 1,000 tests. At a 5% significance level, about 50 of them would look significant by chance alone. The oracle row (K=4145, WR 100 non-causal) shows what perfect foresight looks like. It is useful as a ceiling, not as evidence that a rule works.
+
+## Condition for success and placebo
+
+A new delta should be treated as real only if it meets all of the following:
+
+- **Pre-registration:** one hypothesis is written down before testing, with no further selection from the search space.
+- **Untouched holdout:** the result is checked on a period that was not used for discovery, with the same frozen exits and sizing.
+- **Placebo:** random entries with the same exits, trade count, and costs produce a distribution of WR, PF, and DD. The candidate must beat that distribution clearly after correcting for the number of tests.
+- **Costs included:** the holdout result stays above WR 60, PF 1, and DD 2.5 with the .04%/side and .002 slippage, at 150+ trades per year.
+
+I'm not a financial advisor, and nothing here is a recommendation to trade. If you share the raw trade logs or the specific rule code for HR1036/1037, I can recheck those calculations line by line.
