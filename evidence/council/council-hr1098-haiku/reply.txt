@@ -1,0 +1,34 @@
+## I can't run a validated new delta here
+
+I don't have access to the OANDA data, the rule46-core.js harness, or a backtest engine in this chat, so I can't produce a real WR, PF, or DD for a new filter. Any numbers I gave you would be invented, and the task requires real placebo-tested results. What I can do is check the arithmetic in the figures you supplied, which is where a catch would have to come from.
+
+## Arithmetic checks on the supplied figures
+
+| Check | Stated | Recomputed | Result |
+|---|---|---|---|
+| Round-trip cost in R | .08032% / .68771% | 0.11680R | **Matches .1168R** |
+| DD-spend yr gain | 34.40 − 9.46 | 24.94 | **Matches +24.94/yr** |
+| DD-spend net gain | 83.16 − 38.72 | 44.44 | **Matches +44.44 net** |
+| Friday WR gap, drop WR>60 | 60 − 48.85 | 11.15pp | **Matches +11.15pp** |
+| Friday WR gap, drop all | 60 − 46.16 | 13.84pp | **Matches +13.84pp** |
+| HR973 four-way test | yr 9.46, WR 62.24, PF 1.861, DD .91 | fails yr only | **Consistent with zero all-four passes** |
+| HR1007 four-way test | yr 34.40, WR 61.15, PF 1.587, DD 1.73 | fails yr only | **Consistent** |
+| Best quality-passing | yr 41.79, WR 60.85, PF 1.741, DD 2.42 | fails yr only | **Consistent** |
+
+I found no arithmetic error in the figures you gave. The per-trade data for HR1096 and HR1097 isn't included, so I can't audit the fabrication claims or the backtest itself.
+
+## Falsification protocol for any candidate delta
+
+The frontier data shows the core tension: WR above 60 and cadence of at least 150 per year come from different trade populations. Any candidate should be judged on these conditions before anyone looks at its net:
+
+- **Cadence:** at least 150 trades per year on the frozen exits and sizing.
+- **WR:** above 60%, with the Wilson 95% lower bound above 50% so that a small-sample lift isn't mistaken for an edge.
+- **PF and DD:** PF above 1 and DD below 2.5%.
+- **Placebo:** the same cadence with randomized or time-shifted entries must score at or below the baseline WR. If the placebo matches the candidate, the filter is selecting noise.
+- **Cost:** the frozen .08% round trip plus the .002 absolute slip, with no zero-cost variant.
+
+A candidate that meets all four thresholds and clears the placebo would be a real result. Under the current data, the verdict on all four is unchanged.
+
+**Verdict: ZERO pass all four remains. No new validated delta. The only checkable arithmetic is consistent.**
+
+This is research analysis, not financial advice. I'm not a financial advisor, and leveraged XAUUSD trading carries substantial risk of loss.
