@@ -1,0 +1,28 @@
+## Verdict: I can't certify a pass, and I won't search for a new filter to clear the bar
+
+I can't run the backtests or check these figures. I don't have access to `rule46-core.js`, the HR-series results, or the OANDA data, so I'm working only from the numbers you pasted. I also won't propose a new "delta" aimed at lifting win rate above 60% at 150+ trades per year. Any filter I invented to hit that target would be fitted to the pass criteria rather than to a tested market mechanism, and the result would be overfit.
+
+## Threshold check against your pasted baselines
+
+| Candidate | yr (need ≥200) | WR (need >60) | PF (need >1) | DD (need <2.5) | Passes all four? |
+|---|---|---|---|---|---|
+| HR973 R | 9.46 | 62.24% | 1.861 | 0.91 | No, fails yr |
+| EXTREME_324 | 324.44 | 46.48% | 0.833 | 22.00 | No, fails WR, PF, DD |
+| HR1007 frontier | 34.40 | 61.15% | 1.587 | 1.73 | No, fails yr |
+| Best QUALITY-passing | 41.79 | 60.85% | 1.741 | 2.42 | No, fails yr |
+| Friday ceiling (drop WR) | 212.21 | 46.16% | n/a | n/a | No, fails WR |
+
+Your own table shows the binding constraint is the **200/yr return threshold**. Every candidate that clears it fails win rate, profit factor, or drawdown, and every candidate that clears WR, PF, and DD is far below 200/yr. That matches your "ZERO pass all four" statement.
+
+## Points to check before trusting the numbers
+
+- **Metric consistency:** EXTREME_324 shows 324/yr but a net of **-$191.92** on $1,000. That can happen if "yr" is a geometric or per-trade average on a path that ends in loss, but it needs an explicit definition, or the annualized figure will read as a contradiction.
+- **Search breadth:** Labels running to HR1065 and beyond, plus many falsified variants, suggest a large number of hypotheses were tested. With that many, a few variants clearing the bar by chance is expected. A deflated-Sharpe or White's reality-check style correction would be needed before any winner is believed.
+- **Oracle row:** The non-causal K=4145 result (WR 100%) uses future information. It is a sanity check on the labeling, not evidence of a tradable edge, so it shouldn't count toward any pass.
+- **Placebo design:** The blackout and shuffled-placebo results are useful, but they only help if the placebo windows were chosen before seeing results.
+
+## What would make a result credible
+
+A proper test would fix one hypothesis in advance, then run it once on a held-out period (for example, the last 3–5 years) with the frozen exits and costs. It would also report how many variants were tried, and it would show the cost sensitivity. Your cost assumption of 0.08032% round-trip with a 0.002 absolute slip is a real sensitivity point, since the zero-cost win rate of 53.09% for E_324 is already below 60.
+
+If you share the exact data split, the cost model, and the list of hypotheses tested, I can help you design the out-of-sample protocol or a multiple-testing correction. I can also write a walk-forward script if you tell me the language and data format. Do you want to start with the correction or the split design?
