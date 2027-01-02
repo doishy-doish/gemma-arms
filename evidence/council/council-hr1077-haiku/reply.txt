@@ -1,0 +1,36 @@
+## Status of this run
+
+I can't run this test. I don't have the OANDA 15m data, `rule46-core.js`, the Haiku or OSS auditor seats, or a backtesting environment, and web search can't reproduce a strategy backtest. Any WR, PF, or DD figure I wrote for a new delta would be invented, so I'm not reporting one.
+
+## What the spec supports on its own
+
+These checks use only the numbers you provided.
+
+| Check | Spec figure | Result |
+|---|---|---|
+| Round-trip cost in R | .08032% / R .68771% | **0.1168R, consistent** |
+| Best listed config passing WR and PF and DD | 41.79/yr, WR 60.85, PF 1.741, DD 2.42 | **Fails yr>=200** |
+| Highest-cadence listed config (all filters dropped) | 212.21/yr, WR 46.16 | **Passes yr>=200, fails WR>60** |
+| Listed configs at >=150/yr with WR>60 | Friday ceiling, frontier, and baseline rows | **None listed** |
+| Cadence vs WR trade-off | Drop WR>60 → 100.94/yr at WR 48.85 | **Cadence rises as WR falls** |
+
+The last two rows matter most for your question. In the listed data, no configuration reaches both cadence of at least 150/yr and WR above 60. The region you want is empty in the table you gave me, so a new delta would need to create it, not just move along an existing frontier.
+
+## Candidate delta (untested hypothesis)
+
+A cooldown after a stop-out: skip new entries for a fixed number of 15m bars after any 2.5% stop is hit. This is not on your exhausted list, and it doesn't change the exits or sizing. It does reduce cadence, so it is only worth testing if the WR gain outweighs the lost trades.
+
+| Element | Definition |
+|---|---|
+| Prediction | WR rises above 60 while cadence stays at or above 150/yr |
+| Falsified if | Holdout WR stays at or below 60 at cadence ≥150/yr, or PF ≤ 1, or DD ≥ 2.5 |
+| Placebo | Same trade count, with cooldown bars placed at random times |
+| Condition for success | Holdout WR > 60, cadence ≥ 150/yr, PF > 1, DD < 2.5, and WR beats the placebo by a clear margin |
+
+The placebo is the key control. If random skipping produces the same WR lift, the cooldown is selecting nothing real and the result is noise.
+
+## Verdict
+
+**UNVERIFIED.** The listed data contains no configuration that meets all four PASS thresholds, and the candidate delta above has not been run, so it has no result. Backtest results also don't predict live trading performance.
+
+I'm not a financial advisor. If you run this test, I can help you check the arithmetic or write the placebo code.
