@@ -1,0 +1,27 @@
+## HR1007 cost ceiling contradicts its own net figures
+
+**The cost ceiling of .01755% rt is a mis-stated measurement.** It cannot be the PF>1 breakeven implied by the board's own WR, PF and R figures. The implied breakeven is roughly 0.16% to 0.18% round trip, about nine times the ceiling. I can't open the local OANDA or trade files from this chat, so this audit uses only the numbers posted in the board table.
+
+The check uses the identity that PF=1 occurs when cost equals the gross expectancy per trade in R. Gross expectancy is WR×W−(1−WR), where W is the average win in R, implied by W = PF×(1−WR)/WR. I assumed the cost row's R (0.68771%) applies to each frontier row, since the board doesn't say otherwise.
+
+| Board row | WR / PF | Implied avg win W (R) | Gross expectancy = PF=1 breakeven cost (R) | Breakeven cost (% rt) | Net PF at stated 0.08032% cost |
+|---|---|---|---|---|---|
+| HR1007 shippable, 34.40/yr | 61.15% / 1.587 | 1.008 | 0.228R | **≈0.157% rt** | ≈1.26 |
+| HR1007 balanced, 31.60/yr | 63.51% / 1.715 | 0.985 | 0.261R | **≈0.179% rt** | ≈1.35 |
+| HR973 shipped, 9.46/yr | 62.24% / 1.861 | 1.129 | 0.325R | **≈0.224% rt** | ≈1.58 |
+| Board "ceiling" row | n/a | n/a | 0.0255R | **.01755% rt** | Would be negative |
+
+The stated cost of 0.08032% is 0.1168R, which matches the board's own R. Against that cost the frontier stays above PF 1 with room to spare. The .01755% ceiling would put every profitable row below breakeven, which contradicts the positive net figures. So the ceiling row is the likely error, not the cost or the net numbers.
+
+### Falsifier and open spec item
+
+- **Falsifier:** Re-run the HR1007 trade list at 0.08032% round trip. If net PF is near 1.26 for the 34/yr frontier, the ceiling row is mislabeled. If net PF is near 1.0 or below, the PF, WR and net rows are wrong instead.
+- **Cost components don't reconstruct cleanly:** 0.04% per side is 0.080% round trip. The extra 0.00032% implies slip of about 0.00016% per side. The spec's "0.002 slip" has no stated unit that produces that, so the slip unit should be pinned down before the cost row is reused.
+
+### What this does not deliver
+
+This is an arithmetic catch, not a new WR lift. It doesn't move the binding constraint, which is still the ~+11.15pp causal WR gap at about 101/yr. No new delta lifting WR above 60% at 150/yr or more is proposed here.
+
+*I'm not a financial advisor, and these figures are historical backtest checks, not a recommendation to trade.*
+
+**Verdict:** **The HR1007 cost ceiling (.01755% rt) is a mis-stated measurement, not a real breakeven. Its net and PF figures look internally consistent against the 0.08032% cost. Re-run the trade file at stated cost before treating any row as settled. No WR>60 lift at ≥150/yr was found.**
