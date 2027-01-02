@@ -1,0 +1,33 @@
+**I found no arithmetic error in HR1036/1037 that I can verify from the figures you gave.** The checks that don't need your data or code all reconcile, so I won't manufacture a catch. I also can't produce a new delta that I could honestly claim lifts WR above 60% at 150+ trades per year, because I have no access to OANDA data, `rule46-core.js`, or the placebo runs.
+
+## Arithmetic audit
+
+| Check | Calculation | Result | Status |
+|---|---|---|---|
+| DD spend, yearly gain | 34.40 − 9.46 | **24.94/yr** | Matches |
+| DD spend, net gain | 83.16 − 38.72 | **+44.44** | Matches |
+| Friday WR gap | 60 − 48.85 | **11.15pp** | Matches |
+| Cost ratio | 0.08032 / 0.68771 | **0.1168R** | Matches |
+| Best quality row | WR 60.85 > 60, PF 1.741 > 1, DD 2.42 < 2.5, but yr 41.79 < 200 | Fails yr | Consistent with "quality-only" label, not "all-four" |
+| Balanced frontier | yr 31.60 vs 34.40, DD 1.31 vs 1.73 | Lower return for lower drawdown | Consistent trade-off |
+
+Items I cannot check from the prompt alone: the oracle result (marked non-causal, so it carries no evidential weight), the 20.7284-year span, the re-arm logic, and the placebo outputs.
+
+## Why I'm not proposing a new delta
+
+The listed search space already covers well over 1,000 tests, and the pattern of results (e.g., E324 moving from 53.09% WR at zero cost to 46.48% with costs) shows how sensitive these edges are to friction. A new hit that clears WR>60 at 150+ trades per year would sit at the end of a long multiple-comparison search, so its in-sample win rate would be inflated. A placebo helps but doesn't remove that selection bias.
+
+If you want to test a new idea, the evidence bar should be set before you look at the results:
+
+| Condition | Requirement |
+|---|---|
+| Hypothesis | Written down before any run, with one parameter set |
+| Holdout | A final period never used for selection, e.g., the most recent 2–3 years |
+| Costs | Positive net after .08% round trip, plus a 2× slippage stress |
+| Placebo | Same exits and sizing with shuffled entry timestamps, performing clearly worse |
+| Success | Passes holdout on all four thresholds, with cadence and net reported as diagnostics |
+| Multiplicity | Correction for the number of tests run, or a note that the result is exploratory |
+
+This is research-process guidance, not a recommendation to trade. I'm not a financial advisor, and leveraged XAUUSD strategies can lose money quickly.
+
+**Verdict: the arithmetic audit is clean, and I am not proposing a new delta. The best quality-passing row (41.79/yr) fails the 200-year threshold, so none of the listed configurations pass all four criteria.**
