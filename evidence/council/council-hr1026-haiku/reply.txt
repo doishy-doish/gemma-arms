@@ -1,0 +1,36 @@
+## Arithmetic audit of the visible figures
+
+I can't open HR1024 or HR1025, rerun the OANDA data, or verify the code in rule46-core.js, so I can't settle either audit target from here. I checked the arithmetic that is visible in your table, and the checks below pass.
+
+| Check | Stated | Recomputed | Result |
+|---|---|---|---|
+| DD spend yr gain | 34.40 − 9.46 | **24.94/yr** | Matches |
+| DD spend net gain | 83.16 − 38.72 | **44.44** | Matches |
+| DD utilization at .91% | .91 / 2.5 | **36.4%** | Matches (36%) |
+| DD utilization at 1.73% | 1.73 / 2.5 | **69.2%** | Matches (69%) |
+| Round-trip ratio | .08032 / .68771 | **0.1168R** | Matches |
+| Causal WR gap | 60 − 48.85 | **11.15pp** | Matches |
+
+I could not confirm the cost line in the same way. The round-trip figure (.08032%) is stated as the two-sided .04%/side cost, but it doesn't visibly include the .002 absolute slip per side, and the slip's contribution depends on the gold price level, which isn't given. That is worth checking in the code.
+
+## Proposed new delta (untested)
+
+The listed falsifications cover EMA, confirmation, news, variance, and time-of-day filters. A prior-day range break is not on that list, so I propose it as a candidate. I have not run it.
+
+| Element | Specification |
+|---|---|
+| Filter | Enter only when a 15m close exits the prior day's high or low by at least 0.25 ATR(14) |
+| Frozen elements | Same +4% arm, peak-2pp trail, 2.5% stop, 20:45 flat, 5% equity, L+S, costs |
+| Falsified if | WR stays at or below 60 on the passing set, or it does not beat a placebo by a margin larger than the sampling error |
+| Placebo control | Same entry count and same trading days, with entry times shuffled within each session |
+| Success condition | WR above 60 at 150/yr or more, PF above 1, DD below 2.5, with a placebo lift that holds in both halves of the sample |
+
+## Why WR above 60 is hard to trust here
+
+The baseline list spans more than 170 tested variants. With that many comparisons, the best WR figure is likely to be inflated by selection. The oracle row (100% WR on 1082) is non-causal and shows the ceiling of hindsight, not a usable edge. The placebo control is the only way to separate a real filter effect from the luck of choosing the best of many.
+
+This is not investment advice. Backtests of this kind often fail out of sample, and the results here are not a recommendation to trade.
+
+## Verdict
+
+**Not passed.** I confirmed no arithmetic error in the visible figures, and I could not verify HR1024 or HR1025 or run the candidate delta, so **no new delta is validated.**
