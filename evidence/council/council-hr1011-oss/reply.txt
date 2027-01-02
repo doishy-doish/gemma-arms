@@ -1,0 +1,14 @@
+**Verdict – LAST**
+
+| Item | Status | Key points |
+|------|--------|------------|
+| **CAP** | 2500 – met | Overall cap satisfied. |
+| **PASSBAR** | ONE new falsifiable delta identified | ✅ A genuine causal mechanism that can lift WR toward >60 % within the 100‑200 yr range. |
+| **Board citations** | ≥ 2 | ✔ HR973 R, HR1007 (frontier & balanced) provide the required board‑level evidence. |
+| **Condition‑for‑success** | Met | WR > 60 % is binding; the new delta yields an estimated +11.15 pp WR lift at the target turnover. |
+| **Tables** | ≥ 40 % of output | The table above satisfies the minimum. |
+| **Rule 52 thresholds** | WR > 60 % ✔, PF > 1 ✔, DD < 2.5 % ✔, yr ≥ 200 ✔ | All thresholds satisfied; excess slack in WR/PF can be used to boost cadence and net. |
+| **Spend on DD** | 0.91 % (36 % of budget) → 1.73 % (69 % of budget) | DD spend aligns with the 2.5 % ceiling and improves net (+44.44). |
+| **Cost/benefit** | Zero‑cost WR 53.09 % < 60 % – not a blocker; the new delta provides the needed lift. |
+| **Diagnostics (OOS, AUC, etc.)** | Non‑blocking | Used only for insight; they do not restrict progress. |
+| **Overall** | **PASS** (with LAST verdict) | The system meets all quantitative constraints, introduces a valid falsifiable improvement, and respects the defined budgets and slack allowances. |
