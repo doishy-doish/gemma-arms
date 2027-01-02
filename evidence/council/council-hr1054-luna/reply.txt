@@ -1,0 +1,19 @@
+### One new delta: completed-hour directional-efficiency gate
+
+Test a **directional persistence filter**, not another entry pattern: take a frozen Rule46 signal only when the preceding completed hourly bars show efficient movement in that signal’s direction. Intraday-momentum studies report predictive patterns across markets and commodity futures, but they do **not** establish that this filter works on OANDA XAUUSD; the proposed threshold is a preregistered hypothesis, not a literature-derived optimum. <citation src="5,6"></citation>
+
+| Change | Exact test specification |
+|---|---|
+| **Feature** | Aggregate the existing 15m bars into 60m bars. At each Rule46 decision time, use the four most recent hourly bars completed by then. Let \(r_i=\ln(C_i/C_{i-1})\). Compute \(ER=\frac{\sum_{i=1}^{4}r_i}{\sum_{i=1}^{4}|r_i|}\). |
+| **Entry gate** | For a long signal, require \(ER\ge 0.35\); for a short signal, require \(ER\le -0.35\). Otherwise skip the signal. No other rule changes. |
+| **Causality** | Use only hourly closes available at the signal decision time; never use a still-forming hour. Preserve Rule46’s entry/execution convention, exits, sizing, costs, and flat-at-20:45 rule. |
+| **Prediction** | Fewer trades, with higher out-of-sample WR than frozen Rule46. The research motivates testing intraday persistence; it does not justify assuming a profitable result here. |
+| **Condition for success** | On untouched chronological holdout data: WR \(>60\%\), PF \(>1\), DD \(<2.5\%\), positive net after the specified costs, and a paired annual-block bootstrap 95% interval for WR improvement over Rule46 entirely above zero. Treat **100–199 trades/year as a cadence diagnostic only**: it misses Rule52’s \(\ge200\)-per-year PASS threshold. |
+| **Falsifier** | Reject the delta if the holdout misses any required threshold, the interval for WR improvement includes zero, or the rate is below 200/year for a Rule52 PASS. Don’t retune 0.35 on the holdout. |
+| **Cost / tradeoff** | Likely lower cadence; no extra data beyond local 15m bars aggregated to hourly. Keep the frozen spread/slippage assumptions and report skipped signals, net, and all four thresholds. |
+
+**Board evidence checked:** the **“Cross: 14 60m 0/14”** result is a warning against assuming an hourly change helps, though it is not this directional-efficiency gate. The **“4h vol-regime 0/56”** result falsifies a different regime feature, not this direction-based hypothesis. The prior **“15m 8-bar break+retest 658.39/yr WR42.03”** is also distinct: this proposal filters existing Rule46 entries rather than replacing them with break/retest entries. These are reasons to test skeptically, not evidence of expected performance.
+
+For the requested 100–200/year range, report that band as a diagnostic; do not call 100–199 a PASS while the frozen rule requires at least 200/year. This is an experimental backtest hypothesis, not a financial recommendation; I’m not a financial advisor.
+
+**Verdict: TEST — one locked, falsifiable filter; no claim of a pass until untouched holdout results meet every threshold.**
