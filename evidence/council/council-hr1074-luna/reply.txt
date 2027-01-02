@@ -1,0 +1,12 @@
+| Element | Preregistered test |
+|---|---|
+| **One new delta** | Add a **closed-bar profit-lock exit** to the existing entry stream: once a closed 1-minute bar confirms favorable excursion of **+1.00R**, move the stop to **+0.15R gross** from entry (long: entry +0.15R; short: entry −0.15R). Keep the existing entry, sizing, original stop, flat time, and other rules unchanged. The 0.15R lock is above the stated 0.1168R round-trip cost. |
+| **Why this hypothesis** | It targets trades that first move favorably but later reverse: locking a small net win on some of those may raise WR while leaving runners uncapped. It is an experiment, not a result inferred from the supplied summary. |
+| **Causal implementation** | Use only completed 1-minute candles. A candle that reaches +1R arms the new stop **from the next candle onward**; if stop and another exit are both touched within a candle, score the stop first. Apply the same spread, commission, and slippage model to both variants. |
+| **Condition for success** | On untouched walk-forward data, the unchanged entry stream plus this exit must produce **100–200 trades/year, WR >60%, PF >1, max DD <2.5%, and higher net than the paired baseline**. Also report the paired change in WR, net, and trade count; don’t select parameters on the holdout. |
+| **Falsifier** | Reject the delta if any pass threshold fails, net declines versus the paired baseline, or the WR improvement disappears out of sample. No rescue tuning of the +1.00R trigger or +0.15R lock in the holdout. |
+| **BOARD cites** | **BOARD—cost:** round-trip cost is 0.1168R, motivating a lock above modeled costs. **BOARD—cadence/quality gap:** all-gates-dropped is 212.21/yr at 46.16% WR, while the best quality-passing result is 41.79/yr at 60.85% WR. **BOARD—frontier:** HR1007 is 34.40/yr at 61.15% WR. These motivate testing an exit overlay rather than claiming the target is already achieved. |
+
+I can’t establish from the summary alone that this will pass; it’s one testable delta, not a validated edge. This is not financial advice.
+
+**Verdict: EXPERIMENTAL—run the preregistered paired walk-forward; no pass claim yet.**
