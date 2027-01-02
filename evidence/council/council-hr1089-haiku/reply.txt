@@ -1,0 +1,41 @@
+## Audit of the HR1087/1088 figures
+
+I can't run this. I have no access to OANDA data, `rule46-core.js`, or the placebo harness, so I can't produce a new backtested delta or placebo result. What I can do is check the arithmetic in the numbers you posted.
+
+| Check | Stated | Recomputed | Result |
+|---|---|---|---|
+| HR1007 vs HR973 cadence gain | 34.40 − 9.46 | 24.94/yr | **Ties** |
+| HR1007 vs HR973 net gain | 83.16 − 38.72 | +44.44 | **Ties** |
+| Friday ceiling WR gap (drop WR>60 row) | 60 − 48.85 | 11.15pp | **Ties** |
+| Friday ceiling WR gap (all-drop row) | 60 − 46.16 | 13.84pp | **Ties** |
+| Cost ratio | .08032 / .68771 | ≈ .1168R | **Ties** |
+| All-four PASS count | yr≥200, WR>60, PF>1, DD<2.5 | None of the listed rows meet all four | **Consistent with "ZERO"** |
+
+The cost constant is the one I can't confirm. A 0.08% round trip plus 0.2 ticks of absolute slip gives roughly 0.0802%, not 0.08032%. The gap implies a reference price near $1,250 that isn't stated. If the dataset's average price is different, the cost and every R-denominated figure shift. Ask for the price basis before relying on the .1168R number.
+
+## Why a WR>60 delta at 150+/yr looks unlikely
+
+The posted frontier shows WR falling as cadence rises, which is the pattern to beat:
+
+| Configuration (from your table) | Trades/yr | WR | DD |
+|---|---|---|---|
+| Best quality-passing | 41.79 | 60.85% | 2.42 |
+| Friday, WR>60 dropped | 100.94 | 48.85% | — |
+| All filters dropped | 212.21 | 46.16% | — |
+
+Reaching 150/yr at WR>60 with DD<2.5 would require a delta that breaks this trade-off curve, not just moves along it. That is the condition any candidate would need to meet.
+
+## Falsifiable test I would run (not executed)
+
+- **Delta:** an entry-timing filter that doesn't touch the exits or sizing (for example, requiring the 15m signal bar's close to sit in the top or bottom third of its range in the trade direction). This is not on the exhausted list, but it is a gate, so it must be checked against the cadence target.
+- **Success condition:** WR>60 at ≥150/yr, PF>1, DD<2.5, net above the 41.79/yr quality baseline's +125.70.
+- **Placebo:** shuffle the filter's bar labels within each day and rerun. Random-entry placebos must land well below 60% WR at the same cadence.
+- **Kill criterion:** if the placebo reaches within a few points of the real filter, or if WR falls below 60 once cadence passes about 60/yr, the delta is rejected.
+
+Across 1,089 tested candidates on one 20-year series, a few hits at WR>60 would be expected by chance alone, so out-of-sample data is required before any result counts.
+
+This is analysis of a backtest spec, not a trading recommendation. I'm not a financial advisor.
+
+## Verdict
+
+**No new delta is supported. The posted arithmetic ties, the cost constant needs its price basis, and no listed configuration passes all four thresholds.**
