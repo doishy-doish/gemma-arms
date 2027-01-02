@@ -1,0 +1,40 @@
+## Audit result
+
+**I found no real arithmetic error in the figures you provided, and I can't test a new delta.** I don't have HR1022/1023, rule46-core.js, or the OANDA 15m data, so I can't run a backtest or cite BOARD entries. Any WR or net figure I produced would be invented.
+
+The table below rechecks every derived number in your brief that I could recompute from the values shown.
+
+| Check | Stated | Recomputed | Status |
+|---|---|---|---|
+| DD spend, per-year gain (HR1007 vs HR973) | +24.94/yr | 34.40 − 9.46 = 24.94 | **Consistent** |
+| DD spend, net gain | +44.44 | 83.16 − 38.72 = 44.44 | **Consistent** |
+| Friday causal WR gap to 60% | +11.15pp | 60 − 48.85 = 11.15 | **Consistent** |
+| Round-trip cost in R | .1168R | .08032 / .68771 = .1168 | **Consistent** |
+| Slippage term in round-trip cost | .08032% | .08% fees + 2 × (.002 ÷ ~1,250) ≈ .08032% | **Consistent only if average gold price is near $1,250** |
+| Luna failed-range WR | 43.55% vs random 44.78–46.98% | Below the random band's floor | **Consistent with "falsified"** |
+| Span length | 20.724703y (frozen spec) vs 20.7284y (exclusion list) | 0.0037y (about 1.4 days) apart | **Labeling mismatch, not a computation error** |
+
+The only item that depends on an assumption is the slippage term. If your price series averages well away from $1,250, the .08032% figure would change and should be rechecked.
+
+---
+
+## Why no new delta is offered
+
+Any filter I proposed that lifts WR above 60% at 150+ trades per year would be a guess. Your log already records roughly 1,000 tested candidates, and the oracle result (WR 75–100% with non-causal labels) shows how much of the gap is future information. With that many tries, an in-sample WR above 60% is expected by chance alone, so the bar for any new filter is a held-out test against a placebo, not a better in-sample number.
+
+### Falsifiable design for a future test
+
+| Element | Specification |
+|---|---|
+| Hypothesis | One pre-registered filter raises WR above 60% at ≥150 trades/yr without breaking PF>1 or DD<2.5 |
+| Frozen elements | +4% arm, peak-minus-2pp trail, 2.5% stop, 0–3.9% zone, 20:45 flat, 5% equity sizing, long and short, cost model unchanged |
+| Placebo control | Same trade count and timing, with entry direction or bar randomly shuffled; WR must exceed the placebo band's upper edge |
+| Holdout | Fix the filter on one period, then test once on a later period that was never used for selection |
+| Condition for success | Holdout WR >60%, PF >1, DD <2.5%, ≥150 trades/yr, and WR above the placebo band |
+| Multiple-testing adjustment | Divide the significance threshold by the number of candidates already tried, or treat the result as exploratory |
+
+---
+
+## Verdict
+
+**No new delta passes. The arithmetic in the figures you provided is consistent, with one caveat on the slippage assumption and one labeling mismatch on span length. I can't verify HR1022/1023 or the BOARD citations because I don't have those files.** This is research analysis, not financial advice, and I'm not a financial advisor.
