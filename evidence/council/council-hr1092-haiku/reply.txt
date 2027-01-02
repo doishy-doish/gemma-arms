@@ -1,0 +1,41 @@
+## Arithmetic audit of HR1090/1091 and the frozen table
+
+I found no arithmetic error in the cells I could recompute. The one item that needs clarifying is the units of the "net $1k" column, which I can't verify from the table alone.
+
+| Check | Stated | Recomputed | Result |
+|---|---|---|---|
+| Round-trip cost in R | .1168R at R=.68771% | .1168 × .68771% = .08032% | **Consistent** |
+| DD-spend yr delta | 34.40 − 9.46 | 24.94 | **Consistent** |
+| DD-spend net delta | 83.16 − 38.72 | 44.44 | **Consistent** |
+| Gap to WR 60, Friday drop | 60 − 48.85 | 11.15pp | **Consistent** |
+| Gap to WR 60, all-drop | 60 − 46.16 | 13.84pp | **Consistent** |
+| Best quality-passing vs. HR1007 | 41.79 vs 34.40/yr | +7.39/yr | **Consistent** |
+| Net $ vs. annual rate | 9.46%/yr over 20.72y, net $1k | Compounding gives about 6.5× ($6,500), not +38.72 | **Unit ambiguity** |
+
+The last row is the only real question. If "yr" is a compound annual percent, a 9.46% rate over 20.7 years would turn $1k into roughly $6.5k, so "+38.72" must be a different quantity (a simple sum, a multiple, or a per-trade figure). Until the definition of "net $1k" is stated, the net column can't be compared with the yr column.
+
+## Proposed delta (not run)
+
+I can't execute the backtest because I have no access to the OANDA 15m/5m/1m data or to rule46-core.js, so the claim below is a hypothesis with a pre-registered test, not a result.
+
+### Hypothesis
+
+Filtering entries by whether the prior session's close sits in the upper or lower third of its daily range raises the win rate of the frozen entries, without changing the exits, sizing, or the 20:45 flat rule. The filter only removes entries, so it leaves the exit logic untouched.
+
+### Falsification and placebo
+
+- **Pass condition:** at least 150 trades/yr, WR > 60, PF > 1, DD < 2.5, with the WR lower 95% bound above 55 so that a small sample can't pass by chance.
+- **Placebo:** the same number of entries per weekday and hour, chosen at random from the frozen signal set. If the placebo reaches WR > 60 at similar cadence, the delta is noise.
+- **Kill rule:** if the filtered WR is within noise of the placebo WR, the hypothesis is falsified.
+
+### Condition for success
+
+The delta must beat its matched placebo on WR by a margin that survives the 0.002 absolute slippage and the 0.04%/side cost. A win-rate gain that only appears before costs does not count.
+
+The main risk is cadence. Filtering usually cuts trade count, and the frontier data shows WR above 60 has so far come with fewer trades. I would expect this filter to trade WR against cadence, so I can't predict whether it clears 150/yr.
+
+This is not financial advice, and any backtest result should be checked independently before it's relied on for trading decisions.
+
+## Verdict
+
+The frozen table is arithmetically consistent in every cell I could recompute. The only open issue is the definition of the net $ column, and the proposed prior-range filter is an untested hypothesis with no confirmed WR lift.
