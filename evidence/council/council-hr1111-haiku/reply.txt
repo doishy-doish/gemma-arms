@@ -1,0 +1,32 @@
+## Arithmetic audit of HR1109/1110/1111
+
+The sizing formula and most cadence figures reproduce, but the both-sided row has a labeling error. I can't verify the underlying backtests because I don't have the OANDA data or the HR logs, so this check covers only the arithmetic in the summary table.
+
+| Item | Stated | Recomputed | Status |
+|---|---|---|---|
+| XAUUSD max frac | 3.083% | 0.05 × 2.3 / 3.73 = **3.083%** | Reproduces |
+| XAUUSD scaled DD | DD2.05/2.31 | 3.73 × (3.083/5) = **2.30** | Second value (2.05) is undefined |
+| Both-sided frac | 4.618% | 0.05 × 2.3 / 2.49 = **4.618%** | Reproduces |
+| Both-sided scaled DD | 2.30 | 2.49 × (4.618/5) = **2.30** | Reproduces |
+| Both-sided trade count | 1374L/1S (66.35/yr) | 66.35 × 20.724703 = **1375** total | Sums correctly, but see below |
+| XAUUSD trade count | 99.93/yr | 99.93 × 20.724703 = **≈2071** | Reproduces |
+| Relaxed trade count | 100.94/yr | 100.94 × 20.724703 = **≈2092** | Reproduces |
+
+**The real error is the both-sided label.** If 1374 of 1375 trades are long, the "both-sided" row is effectively long-only, so its 4.618% sizing and 2.30 DD describe a long book. Either the short count is wrong or the row should be relabeled. This matters because the two-sided claim is the basis for the cadence argument.
+
+**The DD2.05 figure is undefined.** Until it's labeled (peak-to-trough, closed-trade, or intraday), the 2.31 number can't be checked against the 2.5 bound.
+
+## One new falsifiable delta (untested)
+
+I can't run this, so treat it as a pre-registration, not a result. It adds cadence without changing the Rule 46 exits, costs, or liquidity assumptions:
+
+- **Delta:** add a second entry trigger on 1H bars that uses the same 2.5% stop, +4% arm, trail, and 20:45 flat.
+- **Placebo:** compare against 20 sign-randomized versions of the same trigger on the same window.
+- **Condition for success:** on a window not used in HR1110 or HR1111 (the 2024–26 window is already spent), the delta must clear **≥200 trades/yr with WR >60, PF >1 after costs, and DD <2.5 at the solved fraction**, and beat the placebo maximum on WR.
+- **Falsified if:** any of those four fails on the fresh window, or the result doesn't beat the placebo maximum.
+
+The multiple-testing cost is high. After 90+ axes, any surviving WR figure needs a holdout that hasn't been touched.
+
+## Verdict
+
+**ZERO.** No configuration passes all four thresholds. The XAUUSD max (99.93/yr) and both-sided max (66.35/yr) both fail the ≥200/yr cadence bound, and the relaxed row fails WR and PF. The binding constraint is cadence, and the both-sided label needs correcting before that row can be cited.
