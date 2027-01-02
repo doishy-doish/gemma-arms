@@ -1,0 +1,52 @@
+**I can't run this backtest, so I have no new WR, PF, DD, or yearly figures to report.** I can check the arithmetic in the numbers you posted, and I can propose one delta with a placebo design. The delta is untested, and I'm not treating it as a result.
+
+---
+
+## Arithmetic audit of the posted figures
+
+I recomputed the checkable figures from the values in your spec. Nothing contradicts the posted numbers, with one item that needs a price basis before it can be confirmed.
+
+| Check | Posted | Recomputed | Result |
+|---|---|---|---|
+| Cost in R units | .08032% / R .68771% | 0.11680R | **Matches** .1168R |
+| Yearly gain, HR1007 vs HR973 | 34.40 − 9.46 | 24.94 | **Matches** +24.94/yr |
+| Net gain, HR1007 vs HR973 | 83.16 − 38.72 | 44.44 | **Matches** +44.44 net |
+| WR gap, Friday ceiling (drop WR>60) | 60 − 48.85 | 11.15pp | **Matches** +11.15pp |
+| WR gap, all-drop case | 60 − 46.16 | 13.84pp | **Matches** +13.84pp |
+| Round-trip cost components | .04%/side × 2 = .08%, plus slip | Residual .00032% | **Needs price basis** |
+
+**The open item is the slippage residual.** A flat .002 absolute slip per side produces about .00032% round trip only at an average gold price near **$1,250**. Over a 20.7-year span that is plausible, but you'd need to confirm whether the slip was applied at a period-average price or at each bar's price. If it was applied at each bar, the cost figure is off, and that would change the zero-cost comparison and the .1168R value.
+
+---
+
+## One new falsifiable delta (proposal, untested)
+
+I picked a signal family that isn't on your exhausted list and doesn't touch exits or sizing: **an entry-only filter based on where the prior day's close sits within the prior day's range.** The filter allows longs only when the prior close is in the upper part of that range and shorts only when it's in the lower part.
+
+This is a hypothesis. I have not verified it against your data, and I don't know your current trade count, so I can't tell you whether it reaches 150 trades per year.
+
+| Element | Specification |
+|---|---|
+| Delta | Entry-only filter: long if prior close is in upper third of prior day's range, short if in lower third |
+| What stays frozen | +4% arm, peak-2pp trail, 2.5% stop, 0–3.9% zone, 20:45 flat, 5% equity sizing, costs |
+| Falsifiable claim | Filtered WR exceeds 60 at ≥150 trades/yr with PF>1 and DD<2.5 |
+| Placebo | Shuffle entry-direction labels within each calendar day (same trade count, same direction mix), 1,000 permutations |
+| Success test | Real WR exceeds the 95th percentile of placebo WR distribution |
+| Kill test | Placebo WR ≥ real WR, or trade count < 150/yr, or PF ≤ 1, or DD ≥ 2.5 |
+
+**The binding constraint is cadence, not WR.** Most entry filters cut trade count sharply, and your frontier sits at about 34 per year. A filter that meets the 150/yr bar would need to be applied to a base signal that already fires frequently, and the posted spec doesn't show that base count.
+
+---
+
+## Condition for success
+
+- The filtered WR clears 60 at ≥150 trades/yr, with PF>1 and DD<2.5, on the frozen exits and sizing.
+- The real WR beats the 95th percentile of the day-shuffled placebo.
+- The result survives removing the single best year.
+- The slippage price basis is confirmed, so the cost comparison is valid.
+
+---
+
+## Verdict
+
+**Not run; no confirmed arithmetic error.** The posted figures reconcile except the slippage residual, which needs a price-basis check. The proposed delta is a hypothesis with a placebo and kill criteria, and it stays unverified until run on your OANDA data. This is research output, not financial advice, and leveraged gold trading carries substantial risk of loss.
