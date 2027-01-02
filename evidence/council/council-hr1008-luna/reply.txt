@@ -1,0 +1,12 @@
+| Delta | Predicted effect | Implementable rule |
+|---|---|---|
+| **1m sweep-and-reclaim reversal** | Hypothesis: add a distinct, higher-win-rate entry stream; target 200–250 trades/year and WR above 60%, with PF>1 and DD<2.5%. These are test targets, not backtest results. | On closed 1m bars, detect a sweep of the prior completed 15m high/low by at least 0.10×ATR(14) on 5m. If price closes back inside that 15m range within the next 3 one-minute bars, wait for a 5m close inside the range; enter opposite the sweep at the next 1m open. Allow at most 2 entries/day. Apply the frozen Rule46 exits, sizing, costs and 20:45 flat; no other changes. |
+| **Condition for success** | Test the new stream and its union with the frozen core on the full stated period, using only information available at each next-bar fill. Require **≥200 trades/year**, WR>60%, PF>1, DD<2.5%, and positive net after frozen costs. Rule52’s ≥200 floor means 100–199/year does **not** pass, despite the requested ~100–200 range. | Fix these parameters before testing. Report annual cadence and all thresholds; do not retune on the evaluation period. |
+| **Falsifier / cost** | Falsified if any pass threshold fails, or if the apparent WR gain vanishes under next-bar fills and frozen costs. | Cost is the given 0.08032% round trip plus slippage; no margin gate. |
+
+**Why this is the delta:** Research on gold finds intraday jumps associated with liquidity measures including trading activity, transaction cost and order imbalance; separate one-minute research finds US news surprises affect gold price discovery. That supports testing a local sweep/reclaim proxy, not assuming it works or that OHLC bars measure true order flow. <citation src="3,13"></citation>
+
+**BOARD cites:** HR1007’s WR>60% binding-bound result says the needed lift is about +11.15pp at higher cadence; the Luna pullback add-on falsification shows cadence alone can break WR and DD. Those argue for testing a new, mechanically defined reversal trigger against the entire pass bar—not merely celebrating more trades.
+
+I’m not a financial advisor.  
+**Verdict: TEST as a single preregistered hypothesis; not a pass until every Rule52 threshold is met.**
