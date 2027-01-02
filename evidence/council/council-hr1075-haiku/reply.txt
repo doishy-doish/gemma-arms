@@ -1,0 +1,44 @@
+I found no arithmetic error in the figures I could check, and I can't validate a new delta. I don't have access to the OANDA 15m data or the rule46-core.js harness, so any new WR, PF, or DD numbers I wrote would be invented.
+
+## Arithmetic audit
+
+Every recomputable figure in the HR1007 and cost lines reconciles:
+
+| Check | Stated | Recomputed | Result |
+|---|---|---|---|
+| HR1007 vs HR973, yr gain | +24.94/yr | 34.40 − 9.46 = **24.94** | Matches |
+| HR1007 vs HR973, net gain | +44.44 | 83.16 − 38.72 = **44.44** | Matches |
+| Round-trip cost in R | .1168R | .08032 ÷ .68771 = **0.1168R** | Matches |
+| Friday drop-WR gap | +11.15pp to 60 | 60 − 48.85 = **11.15** | Matches |
+| Friday all-drop gap | +13.84pp to 60 | 60 − 46.16 = **13.84** | Matches |
+
+The spec doesn't define the "yr" unit, and the ≥200yr threshold depends on it. I'd need that definition before treating any yr comparison as meaningful.
+
+## The binding constraint
+
+The real conflict is between the yr≥200 threshold and the WR>60 threshold. Of the causal rows that reach ≥200/yr, none passes WR>60:
+
+| Row | yr | WR | Passes WR>60? |
+|---|---|---|---|
+| EXTREME_324 | 324.44 | 46.48% | No |
+| Friday all-drop | 212.21 | 46.16% | No |
+| HR1067 retest (falsified) | 211.49 | not listed | Unknown |
+| HR1059 midpoint (falsified) | 210.86 | not listed | Unknown |
+
+The only row that passes all four is the oracle (K=4145, WR 75.39%, yr 324). It is non-causal, so it measures hindsight rather than a tradeable edge. The 1082 WR100 row is also non-causal.
+
+## Why I'm not proposing a lift from this data
+
+A new WR>60 claim at ≥150/yr would be the 1076th candidate tested on the same 20.7-year sample. The falsified list already shows that most signal-level variations fail placebo. Without a held-out period and a placebo run on the same trade count, any lift would most likely be selection noise.
+
+If you run it yourself, here is a falsifiable design to test:
+
+- **Delta (untested):** Trade the opening impulse only when the first 15m bar's range exceeds the trailing 20-bar median, with exits and sizing unchanged.
+- **Placebo:** Draw the same number of trades at random times within the same sessions, 1,000 times.
+- **Condition for success:** Real WR exceeds the placebo p99, placebo WR p95 stays below 60, cadence is ≥150/yr, PF>1, DD<2.5, and the result holds on a held-out half of the sample.
+
+## Verdict
+
+No arithmetic error in the checked items, no validated new delta, and no causal row passes all four thresholds. This is not a PASS.
+
+I'm not a financial advisor, and backtest results don't guarantee future trading performance.
