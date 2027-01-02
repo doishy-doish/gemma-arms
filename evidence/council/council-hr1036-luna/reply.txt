@@ -1,0 +1,9 @@
+Use **one stand-alone session failed-range setup**, not an add-on to HR973. Session timing is a plausible place to test, not evidence that this pattern has an edge. <citation src="6,10"></citation>
+
+| Change | Predicted effect | Condition for success | Falsifier / cost |
+|---|---|---|---|
+| **Entry rule:** For each day, calculate the Asia range from closed 15m bars, 00:00–06:00 UTC. During 07:00–10:00 Europe/London time, take only the *first* boundary sweep that extends at least 0.1× prior 15m ATR(20) beyond the range, then closes back inside it. Enter on the next 15m open, fading the sweep. If neither side qualifies—or both qualify on the same bar—skip the day. Use timezone-aware London timestamps for DST. | Hypothesis: failed breaks select more reversible moves than a generic entry; roughly 100–200 trades/year, with WR above 60%. That is a test target, **not** a performance estimate. | Test as a stand-alone engine over the full 20.724703y, preserving Rule46 sizing, exits, and execution costs. Require **all four** gates: ≥200 trades/year, WR>60%, PF>1, DD<2.5%; report net and cadence too. Freeze the rule before rolling chronological out-of-sample evaluation; no threshold tuning on test folds. | Fail if any gate misses, or if the result depends on pooled/in-sample performance. Measure 0.08032% round-trip cost plus the specified slippage; the extra bars do not add market data costs. **BOARD cites:** Frozen Rule46 (unchanged execution/exit contract); HR1007 frontier (WR/PF/DD can coexist, but cadence is far below target); Friday ceiling (cadence expansion has already damaged WR in tested variants). |
+
+This is falsifiable and uses only closed OANDA bars. It is **not** established as likely to pass: the proposed edge is the sweep-and-reclaim event itself, which still needs the locked test. I’m not a financial advisor.
+
+**Verdict: TEST ONE LOCKED CANDIDATE; do not merge it into the existing signal unless it independently clears every gate.**
