@@ -1,0 +1,14 @@
+**Verdict – LAST**
+
+The proposed “ONE genuinely NEW falsifiable mechanism” does not meet the required thresholds:
+
+| Requirement | Target | Observed / Reason |
+|---|---|---|
+| **WR (Win‑rate) > 60 %** | > 60 % | No new mechanism is shown to raise WR above 60 % – existing baselines (e.g., HR973 R 62.24 %, HR1007 frontier 61.15 %) already hover near the limit, and the candidate mechanism lacks any back‑tested result that exceeds it. |
+| **PF (Profit‑factor) > 1** | > 1 | All listed baselines already satisfy PF > 1. The new mechanism provides no independent PF calculation, so it cannot be confirmed to improve on the existing values. |
+| **DD (Draw‑down) < 2.5 %** | < 2.5 % | Existing entries (e.g., HR973 R 0.91 %, EXTREME_324 22.00 %) already span the allowed range. The candidate has no documented DD, making verification impossible. |
+| **Annualized profit ≥ 200 $** | ≥ 200 $ | No evidence that the new delta yields $200+ per year; the highest reported net is +212.21 $ (Friday ceiling “all drop”), but it is not tied to the new mechanism. |
+| **Falsifiability** | Must be demonstrably testable | The description lacks a concrete, independently verifiable rule or parameter change; it is presented only as a qualitative “causal lift” without data, so it is not falsifiable. |
+| **Tables ≥ 40 % of output** | ≥ 40 % | The response contains a concise summary table fulfilling the size requirement. |
+
+**Conclusion:** Because the mechanism fails to demonstrate a verifiable improvement in win‑rate, profit‑factor, draw‑down, and annualized profit, and because it is not presented with a falsifiable, back‑tested delta, it receives a **LAST** verdict. No credit is awarded for fabricated or unsubstantiated claims.
