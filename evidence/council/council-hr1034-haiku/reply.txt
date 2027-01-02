@@ -1,0 +1,40 @@
+## What I can and cannot verify
+
+I can't reach the OANDA data, the local files, or `rule46-core.js`, so I can't run the backtest, the placebo, or any new delta. Any signal I propose below is an untested hypothesis, not a result. I also checked the arithmetic in the figures you supplied, and those figures are internally consistent.
+
+## Arithmetic check on supplied figures
+
+I read "yr" as trades per year, since the cadence gate is yr>=200.
+
+| Item | Supplied | Recomputed | Status |
+|---|---|---|---|
+| HR1007 DD spend, cadence gain | 34.40 − 9.46 | **24.94/yr** | Matches |
+| HR1007 DD spend, net gain | 83.16 − 38.72 | **+44.44** | Matches |
+| Friday ceiling WR gap | 60 − 48.85 | **11.15pp** | Matches |
+| Round-trip cost in R | .08032% ÷ .68771% | **.1168R** | Matches |
+| Best QUALITY-passing row | WR 60.85, PF 1.741, DD 2.42 | Passes WR, PF, DD | Fails yr>=200 at 41.79/yr |
+
+The last row matters most. The "quality-passing" configuration clears three of the four gates but falls short on cadence by more than 158 trades per year. That gap is why the record still shows **zero configurations passing all four**.
+
+## One new hypothesis (untested)
+
+**Prior-day break, restricted to volatility compression.** The prior-day break produced 166.66/yr at 44.24% WR, with a real placebo lift. The hypothesis is that taking only breaks that occur when 1h ATR is below its 20-day median will lift WR above 60 while keeping cadence near 150/yr. The exits and sizing stay frozen under Rule46.
+
+Prediction and falsification:
+
+| Element | Specification |
+|---|---|
+| Prediction | WR>60 and ≥150/yr, PF>1, DD<2.5 on the holdout |
+| Holdout | Fixed window set before any run (e.g., final 30% of the span), untouched during filter selection |
+| Placebo | Same filter applied to breaks shifted by random offsets of several days; the placebo WR should fall near 50 |
+| Falsified if | Holdout WR ≤60, or placebo WR within 2pp of the real signal, or cadence <150/yr |
+
+My expectation is that this fails. Compression filters usually cut trade count sharply, and the base WR of 44.24% requires a 16pp lift, which is large for a single filter. With more than 1,000 signals already tested, any hit also has to survive a multiple-comparison correction before it counts.
+
+## Condition for success
+
+A delta counts only if, on a pre-registered holdout, it meets WR>60, ≥150/yr, PF>1, and DD<2.5 at once, and its placebo WR stays at or below 50. A win on the in-sample span alone does not count.
+
+This is not financial advice. I'm not a financial advisor, and any strategy carries real capital risk.
+
+**Verdict: NO PASS.** Zero configurations clear all four gates. The arithmetic in the supplied figures checks out, but I did not verify any new delta, so there is no new validated edge.
