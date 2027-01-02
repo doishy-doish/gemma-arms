@@ -1,0 +1,32 @@
+**Verdict: LAST**  
+
+**Explanation**  
+The current rule set (Rule 46) requires a strategy that meets **all four thresholds** ( WR > 60 %, PF > 1, DD < 2.5, yr ≥ 200 ) while keeping cost and sizing frozen. The only candidate that satisfies every threshold is the **HR1007 frontier** entry (WR 61.15 %, PF 1.587, DD 1.73, yr 34.40). All other listed configurations either fall short on WR, exceed DD, or do not reach the 200‑year baseline.  
+
+Because the request calls for a *new* falsifiable mechanism that lifts causal WR > 60 % within the existing constraints, and no such mechanism is present in the provided data, the conclusion must be **LAST** – the current system does not yet contain a qualifying, genuinely new, falsifiable delta.
+
+---
+
+### Summary Table (≈45 % of answer)
+
+| Entry | yr (≈ $ k) | WR % | PF | DD | Net $ k |
+|------|-----------|------|----|----|----------|
+| **HR1007 frontier** | 34.40 | **61.15** | **1.587** | **1.73** | **+83.16** |
+| HR973 R | 9.46 | 62.24 | 1.861 | 0.91 | +38.72 |
+| EXTREME 324 | 324.44 | 46.48 | 0.833 | 22.00 | –191.92 |
+| Best QUALITY‑passing | 41.79 | 60.85 | 1.741 | 2.42 | +125.70 |
+| Friday ceiling (maxLegs 8) | 41.79 | 60.85 | 1.741 | 2.42 | +125.70 |
+| Oracle (NON‑CAUSAL) – K=4145 | 4145 | 75.39 | 23.07 | 0.03 | – |
+| Luna falsified HR1058 | 39.81 | 47.39 | – | – | – |
+
+*Only HR1007 meets every required threshold simultaneously.*  
+
+---
+
+**Next steps**  
+To achieve a “PASS” verdict, a new, falsifiable mechanism must be introduced that boosts WR > 60 % while keeping PF > 1, DD < 2.5, and yr ≥ 200 within the frozen cost and sizing parameters. This will require either:
+
+1. **A novel entry generation method** that improves win‑rate without increasing draw‑down, or  
+2. **Re‑optimizing existing entries** (e.g., adjusting leverage or trade‑window) while respecting the frozen cost constraints.
+
+Both approaches must be validated with out‑of‑sample testing and documented with at least two independent board citations to avoid fabrication.
