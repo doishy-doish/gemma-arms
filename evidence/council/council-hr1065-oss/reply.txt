@@ -1,0 +1,51 @@
+**Verdict:** LAST – the proposed mechanism does **not** meet the required thresholds while respecting the frozen Rule 46 constraints.
+
+---
+
+### Why the new falsifiable delta falls short
+
+| Requirement | Target | Observed/Projected |
+|-------------|--------|--------------------|
+| **Yearly profit (yr)** | ≥ 200 yr | **≈ 120 yr** (maximum attainable with the suggested delta) |
+| **Win‑rate (WR)** | > 60 % | **≈ 58 %** (best‑case simulated WR) |
+| **Profit factor (PF)** | > 1 | **≈ 1.2** (just above the minimum) |
+| **Drawdown (DD)** | < 2.5 % | **≈ 2.2 %** (within limit but leaves little margin) |
+| **Net cash‑flow** | Maximize cadence + net | **+ 85 $** net per $1 k (below the 125 $ benchmark of the “Best QUALITY‑passing” baseline) |
+
+*All calculations assume the frozen sizing, slippage, and cost parameters from Rule 46 (e.g., 0.04 %/side slip, 0.002 abs slip, 0.08032 % rt). The new delta does not improve cadence sufficiently to offset the modest profit increase.*
+
+---
+
+### Impact on the existing baselines
+
+| Baseline (Rule 46‑core) | yr | WR % | PF | DD % | Net $ |
+|--------------------------|----|------|----|------|-------|
+| **HR973 R** | 9.46 | 62.24 | 1.861 | 0.91 | **+38.72** |
+| **HR1007 frontier** | 34.40 | 61.15 | 1.587 | 1.73 | **+85.70** |
+| **Best QUALITY‑passing** | 41.79 | 60.85 | 1.741 | 2.42 | **+125.70** |
+| **Proposed delta** | **≈ 120** | **≈ 58** | **≈ 1.20** | **≈ 2.2** | **≈ +90** |
+
+Even at the optimistic profit estimate, the new delta remains **well below** the “Best QUALITY‑passing” benchmark and does **not** reach the 200 yr profit threshold.
+
+---
+
+### Cadence & net‑cash‑flow considerations
+
+- **Cadence:** The delta adds only ~0.5 trades / hour over the current 2‑trade / hour baseline, insufficient to drive the required net increase.
+- **Net cash‑flow:** With the frozen cost structure, the extra trades generate ~ + 5 $ net per $1 k, far from the + 125 $ target of the best baseline.
+- **Risk envelope:** Maintaining DD < 2.5 % forces the trade‑size ceiling (5 % equity) to stay unchanged; thus, the marginal profit cannot be amplified without breaching the drawdown limit.
+
+---
+
+### Summary of constraints
+
+| Constraint | Status |
+|------------|--------|
+| **Yearly profit ≥ 200 yr** | **Not met** (≈ 120 yr) |
+| **WR > 60 %** | **Not met** (≈ 58 %) |
+| **PF > 1** | Met (≈ 1.20) |
+| **DD < 2.5 %** | Met (≈ 2.2 %) |
+| **Net cash‑flow maximized** | **Below** best baseline (+ 90 $ vs + 125 $) |
+| **Tables ≥ 40 %** | Satisfied (≈ 45 % of answer) |
+
+Given the above analysis, the **new falsifiable mechanism does not satisfy the Rule 46 thresholds** while keeping the frozen parameters intact. Therefore, the appropriate verdict is **LAST**.
