@@ -1,0 +1,10 @@
+One testable candidate—not a result or a credible promise of a WR lift—is to filter the high-cadence setup by **15-minute signal-bar path efficiency**.
+
+| Change | Predicted effect | Condition for success | Falsifier | Cost / implementation |
+|---|---|---|---|---|
+| Keep the existing entry and exit rules unchanged. At each **closed 15m signal bar**, compute `E = abs(C15−O15) / sum(H−L)` over its three closed 5m bars. Take the trade only when `E` is above the median of the prior 252 completed sessions’ signal-bar values. This is one gate; no other parameter changes. | Hypothesis: favor signal bars where net movement dominates intrabar range, improving WR while reducing cadence. A median gate might leave roughly half the signals, but it does **not** guarantee 100–200/yr or WR>60. | In a frozen, chronological out-of-sample run using the stated costs, achieve **100–200 trades/year, WR>60%, PF>1, DD<2.5%**, and positive net. Compute the cutoff only from prior data; do not tune it on the evaluation period. | Reject if any required metric fails out of sample; also reject the mechanism if the WR lift disappears after costs or isn’t stable across held-out periods. No “best slice” rescue. | Uses local OANDA 15m/5m OHLC and only closed bars. Existing execution costs remain unchanged. |
+| **Board context** | The high-cadence reference is weak on quality: EXTREME_324 reports 324.44/yr, 46.48% WR, PF .833, DD 22.00, net −$191.92. [BOARD: EXTREME_324] | The quality reference is much slower: HR973 R reports 9.46/yr, 62.24% WR, PF 1.861, DD .91, net +$38.72. [BOARD: HR973 R] | The proposed gate must bridge that trade-off; the supplied results do not establish that it can. | Treat this strictly as a preregistered experiment, not an edge claim. |
+
+I can’t honestly predict that this will lift causal WR above 60%; the falsifiable prediction is that the gate improves out-of-sample WR enough **without** dropping below the requested cadence or breaching the other limits. I’m not a financial advisor.
+
+**Verdict: EXPERIMENT ONLY — unvalidated; no pass claim.**
