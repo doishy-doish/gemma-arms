@@ -1,0 +1,38 @@
+## Audit result: no arithmetic error found in the figures I can check
+
+I can't see HR1023/HR1024 or `rule46-core.js`, so I can't audit those runs directly. I checked every derived figure in the frozen spec that can be recomputed from the numbers given, and they reconcile.
+
+| Check | Stated | Recomputed | Result |
+|---|---|---|---|
+| Round-trip cost in R | .08032% / .68771% | 0.11680R | **Matches** .1168R |
+| DD-spend yearly gain | 34.40 − 9.46 | 24.94/yr | **Matches** +24.94/yr |
+| DD-spend net gain | 83.16 − 38.72 | +44.44 | **Matches** +44.44 net |
+| Causal WR gap | 60 − 48.85 | 11.15pp | **Matches** +11.15pp |
+| Absolute slip as % of price | 0.004 ÷ P = 0.00032% | P ≈ $1,250 | **Consistent only at ~$1,250 gold** |
+
+The last row is the one real issue. A fixed $0.002-per-side slip is about 0.0001% of the price at $4,000 gold, but about 0.00032% at $1,250. So the cost per trade is price-dependent. The 0.08032% figure is correct only if the slip was calculated at roughly $1,250. At current gold prices the slip would be smaller. That makes the cost model slightly conservative in recent years and slightly generous in the early years of a 20-year sample, where gold was far cheaper. I estimate the effect at about 0.03R per trade, which is small but should be stated as an assumption. Percentage-based slippage, or slippage indexed to price, would remove the ambiguity.
+
+## What I cannot verify
+
+I don't have access to the OANDA data, the backtest code, or the HR1023/HR1024 outputs, so I can't confirm the 0.0321R settled value, the 20.7284-year span, or the zero-cost WR figure. I also can't run the backtest from here. Any new "delta" I report with win-rate or drawdown numbers would be invented, so I won't present one as a result.
+
+The search history is also a caution. With about 1,025 variants tested, the chance that at least one passes all four thresholds by luck is high. The passing hits listed (41.79/yr at WR 60.85, and the oracle pools, which use future information) are exactly what multiple testing tends to produce. A Bonferroni threshold for 1,025 tests at α = 0.05 is about p < 0.00005, so any new filter needs a much stronger result than a single pass.
+
+## Proposed delta (untested hypothesis)
+
+This is a design for the next test, not a finding.
+
+| Element | Specification |
+|---|---|
+| Hypothesis | A trade filter based on whether the 15m breakout occurs within a high-volatility session raises WR above 60% without reducing cadence below 150/yr. |
+| Frozen constraints | Exits, 5% equity sizing, +4% arm, 2pp trail, 2.5% stop, 20:45 flat, and cost model unchanged. |
+| Falsification | The filter fails if WR stays ≤60%, annual trade count is <150, PF ≤1, or DD ≥2.5 on the holdout period. |
+| Placebo control | Randomly reassign the filter's on/off flags across trades, preserving the trade count, and repeat at least 1,000 times. The real filter must beat the placebo distribution at p < 0.00005. |
+| Holdout | Fix the filter definition on one period (for example, 2006–2019) and test once on the remaining years, without re-tuning. |
+| Success condition | WR >60%, ≥150 trades/yr, PF >1, and DD <2.5 on the holdout, and beats the placebo at the corrected threshold. |
+
+## Verdict
+
+I found **no arithmetic error** in the checkable HR1023/HR1024 figures, and I can't verify the rest without the underlying data. The one modeling issue is the price-dependent absolute slippage, which should be made explicit or replaced with a percentage. I did not produce a passing delta, because I can't run the backtest and any claimed result would be fabricated.
+
+This is research analysis, not financial advice. Leveraged gold trading carries a substantial risk of loss, so please consult a licensed financial advisor before acting on any strategy.
