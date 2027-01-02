@@ -1,0 +1,13 @@
+| Field | One delta: **walk-forward UTC time-of-day gate** |
+|---|---|
+| Change | Keep Rule46 entries, exits, costs, and sizing unchanged. Permit entries only inside **one contiguous 1–8-hour UTC window**, chosen from the prior five years’ closed-bar results. Test candidate windows in 30-minute increments; among training windows that meet the stated gates, retain the nondominated cadence/net choices and select the highest-cadence one. No eligible window means no trades that year. |
+| Why this is new | It tests *within-session clock-time selection*, not a session veto or another price-pattern confirmation. Five-minute precious-metals research reports intraday periodicity, but that is only motivation—not evidence this OANDA rule will work. <citation src="2"></citation> |
+| Predicted effect | Hypothesis: remove low-quality time-of-day entries while retaining roughly 100–200 trades/year; WR may rise, but cadence and net may fall. The outcome is unknown until evaluated out of sample. |
+| Condition for success | On untouched, sequential yearly holdouts, aggregated results must meet **WR >60%, PF >1, DD <2.5%, ≥200 trades/year** per the frozen PASS rule; for the requested practical range, also report whether cadence lands around 100–200/year. Show net and cadence together on the Pareto frontier—don’t rank candidates by within-bound differences. |
+| Falsifier | Reject if the holdout misses any PASS threshold, if the gate is not selected in training often enough to support the required cadence, or if its holdout net/cadence advantage disappears versus ungated Rule46. Do not retune on failed holdout years. |
+| Cost / implementation | No new feed: use OANDA timestamps and closed 15m bars; calculate candidate-window trade statistics from prior years only. Preserve the stated spread/slippage assumptions and 20:45 flat. Keep the existing backtest’s sizing and equity/DD calculation identical. |
+| BOARD cites | **HR1007 frontier:** 34.40/yr, WR61.15%, PF1.587, DD1.73%, +$83.16; **Friday ceiling:** 25.04/yr at maxLegs≤4 versus 41.79/yr at maxLegs8. These show the cadence/quality tension this gate must test—not proof it solves it. |
+
+Financial results are uncertain; this is a testable research hypothesis, not a recommendation. I’m not a financial advisor.
+
+**VERDICT: TEST—do not promote unless the walk-forward holdout passes every frozen gate.**
