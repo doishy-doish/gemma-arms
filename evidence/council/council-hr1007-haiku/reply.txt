@@ -1,0 +1,43 @@
+## Arithmetic audit: one candidate error, needs verification
+
+The strongest candidate is the **cost-to-R conversion**. The spec gives **0.08032% round-trip = 0.1168R**, which implies **1R ≈ 0.688%** of price. The stop is stated as 2.5%, and 0.08032 / 2.5 = **0.0321R**. Either the R definition is missing from the spec or one of the two numbers is wrong. I can't resolve this from the spec alone, so I'm flagging it rather than calling it a confirmed error.
+
+| Check | Stated | Recomputed | Status |
+|---|---|---|---|
+| Span, 2006-03-20 to 2026-12-11 | 20.724703 y | 20 y (7,305 days) + 266 days = 7,571 days, / 365.25 = **20.7284 y** | **Off by ~0.004 y (~1.4 days)**. Effect on yr is about 0.02%, so no PASS flip. |
+| HR1007 cadence delta | +24.94/yr | 34.40 − 9.46 = **24.94** | Correct |
+| HR1007 net delta | +44.44 | 83.16 − 38.72 = **44.44** | Correct |
+| DD budget spent | 0.91% → 1.73% | 0.91/2.5 = **36.4%**; 1.73/2.5 = **69.2%** | Correct |
+| Cost ceiling ratio | 4.58x | 0.08032 / 0.01755 = **4.58x** | Correct |
+| Cost in R | 0.1168R | 0.08032 / 2.5 = **0.0321R** at a 2.5% stop | **Inconsistent**, needs R definition |
+| Implied trade count | n/a | 9.46 × 20.7247 ≈ **196** trades; 34.40 × 20.7247 ≈ **713** trades | Plausibility only |
+
+The span figure in the table also implies the "266 days confirmed" note is consistent with 20.7284 y, not 20.724703 y. The 20.724703 figure is likely a rounding or end-date artifact.
+
+I don't have any BOARD document in this conversation, so I can't give BOARD cites. I'm not going to invent them.
+
+---
+
+## One new falsifiable delta toward 200/yr
+
+The gap to the 200/yr threshold is large. The shipped rule is at 9.46/yr, and the best in-bound frontier is 34.40/yr, so reaching 200/yr needs about **5.8x** the frontier's cadence. A single re-arm rule will not close that gap. It is a step, not a solution.
+
+The proposed delta is **same-session re-arm**: after a stop-out inside the 0–3.9% zone, the +4% arm may re-trigger later that day before the 20:45 UTC flat. Current spec has oppBars=0, which suggests no opposite-bar block, so this is a small change to the rule.
+
+| Parameter | Current (HR1007 balanced) | Proposed delta | Kill criterion |
+|---|---|---|---|
+| Cadence | 31.60/yr | Increase of **≥5/yr** | Increase under 5/yr |
+| DD | 1.31% | Stays **≤2.5%** | Above 2.5% |
+| PF | 1.715 | Stays **>1** | At or below 1 |
+| WR | 63.51% | Stays **>60%** | At or below 60% |
+| Net $1k | +85.70 | Not a gate; reported only | Not a gate |
+
+**Prediction:** re-arm adds at least 5 trades per year while keeping all four thresholds. **Falsified** if the increase is under 5/yr or any threshold breaks. Note that the re-arm trades will carry their own stop risk, so DD is the most likely binding constraint.
+
+**Condition for success:** the delta counts only if it raises cadence inside thresholds on the full 2006–2026 sample, with the span fixed to 20.7284 y or the rounding corrected. Until the R definition is stated, the cost-in-R figures cannot be used to judge the rule's net edge.
+
+This is not financial advice. Backtest results don't predict live performance.
+
+---
+
+**Verdict: Catch is a candidate, not confirmed.** The cost-to-R inconsistency (0.1168R vs. 0.0321R at a 2.5% stop) is the one to resolve first, and the span figure is a small rounding discrepancy. The re-arm delta is a real, falsifiable test, but it alone cannot reach 200/yr, so it only moves cadence a small step.
