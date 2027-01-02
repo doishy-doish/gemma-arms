@@ -1,0 +1,42 @@
+**No real arithmetic error appears in the HR1088/HR1089 figures you posted, and I can't run a new delta because I don't have the OANDA data or your rule46-core.js code.** Below is the audit, one proposed delta for you to run, and my verdict.
+
+## Arithmetic audit
+
+| Check | Stated inputs | Recomputed | Result |
+|---|---|---|---|
+| Round-trip cost in R | .08032% / R=.68771% | 0.1168R | **Matches** |
+| DD spend gain in cadence | 34.40 − 9.46 | 24.94/yr | **Matches** |
+| DD spend net gain | 83.16 − 38.72 | 44.44 | **Matches** |
+| Friday WR gap, maxLegs8 path | 60 − 48.85 | 11.15pp | **Matches** |
+| Friday WR gap, all-drop path | 60 − 46.16 | 13.84pp | **Matches** |
+| HR1089 "below placebo" claim | 35.26% WR | Placebo WR not in the spec | **Cannot verify** |
+| Span for annualized figures | 20.724703y | Needs the raw equity curve | **Cannot verify** |
+| E_324 zero-cost WR | 53.09% | Needs the zero-cost rerun | **Cannot verify** |
+
+The one claim I would not accept yet is that HR1089 underperforms placebo. The placebo WR needs to be posted beside it, with the same trade count, before that comparison counts.
+
+## Proposed delta: month-end and quarter-end fixing-window blackout
+
+This is a pure entry filter. It changes which signals are taken, not exits, stops, arm levels, or sizing. It uses only clock time, so it is causal and can be run live.
+
+| Element | Specification |
+|---|---|
+| Rule | Skip new entries during the London fixing windows (10:00–10:30 and 14:30–15:00 London time), only on the last 3 trading days of each month |
+| Why it could help | Fixing-driven order flow may add noise to the entry bar, and excluding it may raise hit rate |
+| Falsifiable claim | Filtered WR exceeds 60% at ≥150 trades/yr, with PF>1 and DD<2.5 |
+| Placebo | 1,000 random blackout windows with the same daily minutes and the same calendar days, scored the same way |
+| Success condition | Real filter clears all four thresholds and its WR sits above the 95th percentile of the placebo WR distribution |
+| Failure condition | Cadence drops below 150/yr, or WR does not clear the placebo 95th percentile |
+| Cadence risk | The filter removes trades, so the cadence floor is the binding constraint |
+
+I don't have a prediction for this delta. The blackout touches a small share of trades, so a WR lift of the size needed (above 60%) would require it to remove mostly losing trades, which is possible but unproven. Use an untouched holdout period fixed before the run.
+
+## Methodological cautions
+
+The list of falsified and exhausted axes implies roughly 1,090 tested hypotheses. At that scale, some configurations will clear WR>60 by chance alone, so any passing result should be judged against a deflated or placebo-adjusted threshold rather than the raw number. The oracle rows (K=4145, WR 75–100%) use future information and cannot be used as evidence for a tradable rule. The 0.002 absolute slippage and .04%/side costs are also material: the .1168R round-trip cost alone consumes a large share of the edge in a 60% WR system, so cost sensitivity should be reported for every passing candidate.
+
+This is research analysis, not investment advice. Trading leveraged or high-turnover strategies can lose more than the invested capital, and I'm not a financial advisor.
+
+## Verdict
+
+**No new passing result is established: the posted baselines are internally consistent, no arithmetic error was found in HR1088/HR1089, and the proposed fixing-window delta is untested until you run it against its placebo and holdout.**
