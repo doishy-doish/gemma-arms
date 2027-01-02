@@ -1,0 +1,9 @@
+| One new delta | Exact test |
+|---|---|
+| **Pre-entry range-exhaustion veto** | Keep Frozen Rule46 unchanged. For each candidate entry on a **closed 15m bar**, compute today’s high–low range so far ÷ median full-day high–low range of the prior 20 completed OANDA sessions. Take the candidate only when the ratio is **≤0.60**. Use the same broker-session boundary throughout; retain all original entries, exits, costs, sizing, and flat time. No 5m/1m confirmation or extra indicator. |
+| **Predicted effect** | Hypothesis: avoid late, already-stretched days and improve causal WR while retaining enough candidates across weekdays. I cannot infer the effect size or 100–200 trades/year from the supplied summaries; treat that cadence as a test condition, not a forecast. Intraday periodicity in precious-metals activity is documented, but it does **not** validate this particular filter. <citation src="1"></citation> |
+| **Condition for success** | On untouched walk-forward years, after stated costs: **100–200 trades/year, WR >60%, PF >1, DD <2.5%**; report net and yearly dispersion too. Freeze the 0.60 cutoff before evaluation; don’t optimize it on the holdout. |
+| **Falsifier / cost** | Falsified if any threshold fails, or if the lift disappears out of sample. Report all skipped and taken candidates. Cost: fewer trades and possible missed trend continuation; implementation needs only local OANDA 15m bars. |
+| **BOARD cites** | **HR1007 frontier:** 34.40/yr, WR 61.15%, PF 1.587, DD 1.73%—quality passes, cadence misses. **Friday ceiling:** 41.79/yr at WR 60.85%; removing WR>60 reaches 100.94/yr but WR falls to 48.85%. This test targets that cadence/quality gap without asserting it closes it. |
+
+**Verdict:** Run as a preregistered experiment; do not ship unless the untouched walk-forward test passes. Not financial advice; I’m not a financial advisor.
