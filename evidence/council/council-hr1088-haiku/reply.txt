@@ -1,0 +1,40 @@
+## Arithmetic check on the reported figures
+
+I can't run the OANDA backtest or verify the underlying trades, so I can't confirm the WR, PF, or DD values. I did check the internal arithmetic, and the reported differences reconcile. I found no arithmetic error in HR1086/1087 to report.
+
+| Claim | Check | Result |
+|---|---|---|
+| DD spend: 34.40 − 9.46 yr | 24.94/yr | **Consistent** |
+| DD spend: 83.16 − 38.72 net | +44.44 | **Consistent** |
+| Cost: .08032% ÷ R .68771% | 0.1168R | **Consistent** |
+| Friday ceiling WR gap: 60 − 48.85 | 11.15pp | **Consistent** |
+| All-drop WR gap: 60 − 46.16 | 13.84pp | **Consistent** |
+| Best quality row DD 2.42 | Below the 2.5 bound | **Passes bound** |
+
+---
+
+## One new falsifiable delta
+
+**Hypothesis:** Entries filtered by the overnight gap direction will lift WR above 60% without changing the Rule46 exits or sizing. The filter is a gap-fill condition: take a short only if the session open gapped up from the prior 20:45 flat by more than a set multiple of ATR, and take a long only on a gap down. This is an entry-eligibility filter, not an exit or sizing change, and it does not repeat the exhausted session or volatility-regime gates.
+
+| Element | Specification |
+|---|---|
+| Delta | Gap-direction entry filter against the prior 20:45 flat |
+| Frozen elements | +4% arm, peak-2pp trail, 2.5% stop, 20:45 flat, 5% equity, .04%/side plus .002 abs slip |
+| Success condition | WR >60, PF >1, DD <2.5, and at least 150 trades/yr, on an out-of-sample split chosen before testing |
+| Placebo | Shuffle the gap sign across days while keeping magnitudes, then rerun identically |
+| Falsified if | Placebo WR reaches a similar level, or the real filter only passes by selecting the best of many gap thresholds |
+
+---
+
+## Limits of this result
+
+The main risk is selection bias. With 1,088 counted tests, the reported "best" rows are the maxima of a large search. Even a modest edge can look like WR above 60 after that many comparisons, and the placebo is the only check that addresses this. The oracle rows (K=4145, WR 75–100%) use future information, so they show the ceiling of the data, not a tradable result. Cadence and WR are also in tension, which is why the 150/yr requirement matters.
+
+This is research analysis, not financial advice. I'm not a financial advisor, and trading leveraged gold carries a substantial risk of loss.
+
+---
+
+## Verdict
+
+**Not verified.** The arithmetic in the reported results is internally consistent, and the proposed delta is falsifiable, but I cannot confirm any WR, PF, or DD figure without running the backtest on the OANDA data.
