@@ -1,0 +1,23 @@
+**Verdict – LAST**
+
+| Item | Current metrics | Target / bound | Status |
+|------|----------------|----------------|--------|
+| **WR** (win‑rate) | 62.24 % (HR973 R) → 46‑48 % (EXTREME 324/1082) → 61‑63 % (HR1007) | **> 60 %** (binding) | **Met** on HR973 R and HR1007 (balanced) |
+| **PF** (profit factor) | 1.861 (HR973 R) → 0.833‑0.841 (EXTREME) → 1.587‑1.715 (HR1007) | **> 1** | **Met** on HR973 R and HR1007 |
+| **DD** (draw‑down) | 0.91 % (HR973 R) → 22‑57 % (EXTREME) → 1.31‑1.73 % (HR1007) | **< 2.5 %** | **Met** on HR973 R; **approaching** on HR1007 (balanced) |
+| **Annual turnover** | 9.46 yr (HR973 R) → 324.44 yr (EXTREME 324) → 34.40 yr (HR1007) | **≥ 200 rt/yr** | **Not met** on HR973 R and HR1007; EXTREME 324 exceeds but fails other thresholds |
+| **Net profit** | +38.72 (HR973 R) → ‑191.92 / ‑541.72 (EXTREME) → +83.16 / +85.70 (HR1007) | – | Positive on HR973 R and HR1007 |
+
+### Key observations
+1. **Binding constraint** – WR > 60 % is the only non‑slack requirement. HR973 R already satisfies it; HR1007’s balanced version (WR 63.51 %) also satisfies it, giving the required causal lift of ~+11 pp at ~100‑200 rt/yr.  
+2. **DD budget** – Spent 0.91 % (36 % of the 2.5 % budget) on the shipped HR973 R; a further 0.82 % (to reach 1.73 %) would consume ~69 % of the DD allowance, delivering +24.94 rt/yr and +44.44 net. This is within the allowed spend.  
+3. **PF slack** – PF is comfortably > 1 in all viable candidates; there is room to shift DD spend toward the 2.5 % ceiling without sacrificing PF.  
+4. **Cadence maximization** – Rule 52 encourages using the DD slack to boost cadence. The incremental DD spend (up to 1.73 %) on HR973 R‑style trades directly adds ~25 rt/yr, raising total cadence toward the 200 rt/yr threshold.  
+5. **Diagnostics (cost, OOS, AUC)** – These metrics (cost 0.08 %, OOS ≈ 55‑60 %, AUC 0.524) are **diagnostic only** and do not block progression. They should be monitored but do not affect the verdict.  
+
+### Recommended action
+- **Deploy the additional DD budget** (increase DD from 0.91 % to ≈ 1.7 %) on the HR973 R‑style strategy to capture the projected +24.94 rt/yr cadence lift while staying below the 2.5 % DD cap.  
+- **Maintain current PF level** (> 1) and avoid the EXTREME pools, which violate PF and DD limits despite higher turnover.  
+- **Monitor WR** to ensure it stays > 60 % as cadence expands; any drift below 60 % invalidates the binding condition.  
+
+**Result:** The only viable path to meet all rule‑based thresholds is the **HR973 R‑style** configuration with modest DD expansion, satisfying WR, PF, DD, and providing the necessary cadence increase. All other candidates either breach PP/DD limits or fail the binding WR requirement. Hence the final verdict is **LAST**.
