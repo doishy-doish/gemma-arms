@@ -1,0 +1,11 @@
+I can’t honestly forecast a signal that will achieve all four targets from the supplied results. Here is one new, fully falsifiable entry hypothesis—not a claim of an edge.
+
+| Change | Predicted effect | Condition for success | Falsifier | Cost | BOARD cites |
+|---|---|---|---|---|---|
+| **One new entry branch: delayed, shallow-pullback continuation.** On a *closed* 15m bar, trigger a long when its close is above the high of the previous 8 completed 15m bars; short is symmetric. Over the next six completed 5m bars, track the post-breakout extreme. Permit one entry only if a 5m close retraces **25–50%** of the breakout-close-to-extreme move, without a 15m close returning inside the broken 8-bar range. Then enter at the next 1m bar open only after a completed 1m bar closes beyond the prior 3 completed 1m bars’ high (long) or low (short). Otherwise skip. | Hypothesis: the bounded pullback plus 1m resumption confirmation avoids some immediate false starts. Cadence could fall; **100–200/year and WR>60 are targets to test, not predicted outcomes**. | Freeze this rule and apply the stated Rule46 costs, sizing and exits unchanged. On a chronological untouched holdout, require **100–200 trades/year, WR>60%, PF>1, DD<2.5%**, and positive net after costs; also require a block-bootstrap 95% lower bound for WR above 60%. Any miss falsifies the target. Don’t tune thresholds on the holdout. | Same **0.08032% round-trip** cost and **0.1168R** stated in the board; next-bar execution avoids intrabar fills. | **BOARD:** 15m breakout-retest was 0/7. **BOARD:** 5m follow-through was 176.12/yr at WR45.34%. **BOARD:** 5m semivar WF was 196.05/yr at WR47.23%. These are warnings, not evidence this specific pullback rule works. |
+
+This is distinct in its **bounded pullback-depth plus delayed 1m resumption** condition, but it remains close enough to tested breakout families that the burden of proof is high. Published gold intraday work reports time-of-day patterns in volume and volatility; that does not establish a profitable directional signal for this rule. <citation src="6"></citation>
+
+I’m not a financial advisor.
+
+**Verdict: TEST-ONLY; no evidence yet that this clears the pass bar.**
