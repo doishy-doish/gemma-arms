@@ -1,0 +1,9 @@
+**One delta to test: delayed 5-minute continuation confirmation.** Use it as a single entry gate on the all-quality-rules-relaxed candidate stream—not as a claim of proven edge. Intraday continuation has been documented across a broad set of futures, but that evidence does not establish this rule for XAUUSD or these exits. <citation src="7"></citation>
+
+| Change | Predicted effect | Condition for success | Falsifier | Cost / BOARD cites |
+|---|---|---|---|---|
+| For each candidate from the relaxed stream, wait for **five completed 1-minute bars** after its 15-minute signal closes. Let \(d=+1\) for long and \(-1\) for short. Enter at the next 1-minute open only if \(d \times (\text{5th close}-\text{signal close}) \ge 0.25 \times ATR_{14,1m}\), with ATR computed from bars closed by the signal time. Otherwise skip. | Hypothesis: confirmation filters signals that immediately move against the intended direction, lifting WR; delayed entries may reduce cadence or net. | On the frozen sample with unchanged costs/exits: **100–200 trades/year**, WR>60%, PF>1, DD<2.5%, positive net. A rate below 200 meets the requested cadence range, but **does not** meet the separate ≥200/year PASS threshold. | Fail if any metric misses its stated bound, or if cadence is outside 100–200/year. Freeze the 0.25 cutoff before running; no threshold sweep. | Keep the stated 0.08032% round-trip cost and all frozen exits, recalculated from actual entry. **BOARD cite 1:** relaxed stream 212.21/year, WR46.16%. **BOARD cite 2:** target bounds and execution-cost assumptions in the supplied spec. |
+
+Use only completed bars; enter no earlier than the next 1-minute open. This is a hypothesis, not a backtest result. I’m not a financial advisor.
+
+**Verdict: TEST—plausible, unvalidated; not a PASS unless it reaches ≥200/year and clears every quality bound.**
