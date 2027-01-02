@@ -1,0 +1,32 @@
+I can't confirm an arithmetic error in HR1036/1037 because those files aren't in this chat, and I can't run the OANDA backtest or read `rule46-core.js`. I also have no results for a new delta, so I won't report a WR, PF, or placebo number. Below I check the arithmetic in the figures you supplied and sketch one untested hypothesis.
+
+## Arithmetic check on the supplied table
+
+The figures you gave are internally consistent. Every derived number I could recompute matches.
+
+| Check | Calculation | Result | Status |
+|---|---|---|---|
+| DD spend, yearly gain | 34.40 − 9.46 | **24.94/yr** | Matches |
+| DD spend, net gain | 83.16 − 38.72 | **+44.44** | Matches |
+| Cost in R | 0.08032 ÷ 0.68771 | **0.1168R** | Matches |
+| Friday drop-WR gap | 60 − 48.85 | **11.15pp** | Matches |
+| Span of 20.724703y | Not recomputable from the table | n/a | Cannot verify |
+| HR1036/1037 figures | Not in this chat | n/a | Cannot verify |
+
+## Gap to the cadence bar
+
+The binding constraint is cadence, not WR. Among the supplied rows that pass WR>60, PF>1, and DD<2.5, the highest yearly rate is **41.79/yr** (maxLegs8). Reaching 150/yr is about **3.6×** that, and the DD-spend row adds only 24.94/yr on top of the baseline. A delta that raises WR by filtering trades will usually cut cadence, so it would need to add trades in a way that keeps WR above 60.
+
+## One untested hypothesis
+
+**Hypothesis:** Take 15m breakout entries only on days when the prior session's range closed outside the 5-day value area, and leave exits and sizing unchanged.
+
+**Placebo:** Keep the same number of gated days but reassign them at random, matched on volatility. If the placebo reaches WR>60 at a similar rate, the gate is not the cause.
+
+**Condition for success:** WR>60.0%, PF>1, DD<2.5%, at least 150 trades/yr over the 20.72y span, and a placebo that does not meet the same bar. Failing any one of these rejects the hypothesis.
+
+I expect this to fail on cadence, since a filter reduces trades. It is also not in your falsified list, so it needs a run before it counts for anything.
+
+## Verdict
+
+No arithmetic error found in the supplied figures, and I can't check HR1036/1037. No new delta has been validated, and none of the rows meets all four PASS thresholds.
