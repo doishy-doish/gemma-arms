@@ -1,0 +1,25 @@
+I can't produce a new tested delta here. I have no backtest engine or OANDA price data in this session, so any WR, PF, DD, or yearly figure I wrote would be invented. That matters most for a pass/fail verdict, where a made-up "pass" would be worse than no result.
+
+I can check the frozen numbers by hand, though. The spec's arithmetic holds up, with one discrepancy:
+
+| Check | Stated | Recomputed | Status |
+|---|---|---|---|
+| Cost in R | .08032% / .68771% | **0.1168R** | Consistent |
+| DD spend gain | 34.40 − 9.46 | **+24.94/yr** | Consistent |
+| DD spend net gain | 83.16 − 38.72 | **+44.44** | Consistent |
+| WR gap, Friday ceiling | 60 − 48.85 | **11.15pp** | Consistent |
+| WR gap, all-drop ceiling | 60 − 46.16 | **13.84pp** | Consistent |
+| Span | Frozen 20.724703y vs. locked label 20.7284y | About 1.3 days apart | **Discrepancy** |
+
+The span mismatch is the only real error I found. Since you've marked 20.7284y as settled, check which value the data loader actually uses before any comparison relies on it. The 0.002 absolute slip also needs a unit check, since at gold prices near $2,000 it looks small relative to the stated .08032% round-trip cost. The oracle result (K=4145, WR 75.39) uses future information, so it tells you nothing about a deployable edge.
+
+**What I'd need to run a valid test:**
+
+- A fixed delta written down before seeing results, stated as one rule (for example, a single filter on the entry bar).
+- An in-sample / out-of-sample split fixed in advance, so the delta is judged only on data it wasn't tuned on.
+- A placebo: the same delta with randomized or time-shifted signals, which should fail WR>60 if the edge is real.
+- Pass criteria that match your own definitions: WR>60, PF>1, DD<2.5, at least 150 trades/yr, with frozen Rule 46 exits and sizing.
+
+If you run it and paste the output, I'll check the arithmetic and the falsification logic against the placebo. I can also draft the pre-registration document.
+
+**Verdict: no new delta tested, nothing passes or fails. The one concrete finding is the 20.724703y vs. 20.7284y span discrepancy.**
