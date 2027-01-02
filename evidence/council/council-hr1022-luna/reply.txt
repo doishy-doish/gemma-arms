@@ -1,0 +1,13 @@
+Test **one entry delta** on the 100.94/yr high-cadence candidate: delayed, closed-bar “first pullback acceptance.” It is a hypothesis, not an expected result. Session activity is not itself evidence of an edge; higher activity can also mean faster reversals. <citation src="2,3"></citation>
+
+| Item | Frozen, falsifiable specification |
+|---|---|
+| **Change** | After an existing 15m signal closes, wait at most four completed 5m bars. Keep the first pullback only if it retraces no more than 50% of the signal bar’s range. Enter only after a completed 1m bar closes beyond the prior three completed 1m bars’ high (long) or low (short). Execute at the next 1m open. No qualifying reclaim = no trade. |
+| **Unchanged** | Rule46 data, signal source, sizing, costs, exits, and 20:45 flat. Use only closed bars; don’t tune the thresholds on the test period. |
+| **Prediction** | On the same full sample, retain roughly 100–200 trades/year and lift causal WR by at least 11.15 percentage points versus the 100.94/yr, 48.85% WR reference. PF must remain >1, DD <2.5%, and net after stated costs >$0. |
+| **Condition for success** | All four gates pass in chronological walk-forward evaluation, with the final untouched period also meeting them; report trades/year, WR, PF, DD, and net separately for each fold and overall. |
+| **Falsifier** | Reject if any gate fails, annualized cadence falls below 100, or the WR lift is under 11.15pp out of sample. Don’t rescue it by threshold-searching the holdout. |
+| **Cost / implementation** | No new data feed: OANDA 15m/5m/1m candles. Charge the frozen 0.04%/side plus $0.002/side slippage, including the next-open entry. |
+| **BOARD cites** | “Friday ceiling”: 100.94/yr at 48.85% WR implies the stated +11.15pp gap. “Luna falsified”: prior 5m sweep and compression tests failed, so this is specifically a post-signal pullback/reclaim entry—not a claim those variants worked. |
+
+**VERDICT: Run this as one pre-registered experiment; the supplied evidence does not establish that it will pass. Not a financial adviser.**
