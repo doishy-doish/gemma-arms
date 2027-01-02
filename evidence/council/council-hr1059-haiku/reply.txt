@@ -1,0 +1,32 @@
+## Audit result: no arithmetic error found
+
+I can't run new backtests here. I have no access to the OANDA 15m/5m/1m data or the rule46-core.js engine, so I can't verify a new delta's WR, PF, DD, or cadence. I can recompute the arithmetic in the figures you supplied, and those check out.
+
+| Check | Recomputed | Reported | Status |
+|---|---|---|---|
+| Round-trip cost in R | 0.08032 / 0.68771 = **0.1168R** | .1168R | Matches |
+| DD-spend yr gain | 34.40 − 9.46 = **+24.94/yr** | +24.94/yr | Matches |
+| DD-spend net gain | 83.16 − 38.72 = **+44.44** | +44.44 | Matches |
+| Gap to 60% WR (drop WR>60 case) | 60 − 48.85 = **11.15pp** | +11.15pp | Matches |
+| Best quality-passing vs. Friday ceiling | Both listed at **41.79/yr** with maxLegs8 | 41.79/yr | Consistent |
+
+Two things I could not check: the 20.724703-year span and the HR1057/HR1058 placebo comparisons, because those depend on raw trade logs.
+
+## One proposed delta (untested)
+
+I can't claim this one works. It's a design you could run yourself under the frozen exits and sizing.
+
+| Element | Specification |
+|---|---|
+| Delta | Take a 15m entry only when the 60m trend agrees with its direction |
+| Frozen elements | +4% arm, peak−2pp trail, 2.5% stop, 20:45 flat, 5% equity, .04%/side + .002 abs slip |
+| Falsifiable claim | WR >60 at ≥150 trades/yr with PF >1 and DD <2.5 |
+| Placebo | Same entry timestamps, with the 60m direction randomly reassigned, run 1,000 times |
+| Rejection rule | Reject if real WR ≤ placebo p95 |
+| Overlap warning | HR1054 (60m ER) was already falsified at 44.23% WR, so this must be a distinct filter |
+
+**Condition for success:** WR >60 at ≥150/yr, PF >1, DD <2.5, and real WR above the placebo p95. Passing the WR bar alone would not count, because the previous filters mostly bought WR by cutting cadence.
+
+## Verdict
+
+**The arithmetic in HR1057 and HR1058 is correct as supplied, so I'm not reporting a catch. The proposed 60m-agreement gate is a hypothesis I haven't tested, so no new delta is verified.**
