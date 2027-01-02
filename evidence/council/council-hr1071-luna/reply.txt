@@ -1,0 +1,12 @@
+The strongest genuinely different axis left is **trade management**, not another entry filter. This is a falsifiable experiment—not evidence that the requested performance is achievable. A stop-only change also cannot create the requested trade cadence.
+
+| Item | Proposal |
+|---|---|
+| **One delta** | After a completed **5-minute** candle first closes at least **+0.75 initial R** in favor, move the protective stop to **+0.20R** from entry. Apply symmetrically long/short; keep the existing entries, sizing, other exits, and flat time unchanged. Activate only after that candle closes; simulate fills on subsequent 1-minute data, conservatively including gaps and costs. |
+| **Predicted effect** | Could turn some trades that first gained ground and later became losers into small net wins. Expect **WR up, average win and possibly net down**; no credible point estimate without running the test. Entry cadence should be unchanged. |
+| **Condition for success** | Freeze those two parameters before testing. On untouched chronological holdout, require **WR >60%, PF >1, DD <2.5%, positive net, and 100–200 entries/year**—with costs and the original sizing/exits intact. Compare paired trade outcomes against the unchanged baseline. |
+| **Falsifier** | Reject if holdout WR does not clear 60%, PF/DD/net fails, or cadence is outside 100–200/year. Also reject if apparent wins depend on same-bar or intrabar assumptions unavailable at decision time. |
+| **Cost / feasibility** | No extra feed beyond the stated OANDA bars; more stop-outs may truncate eventual winners. A +0.20R gross lock leaves only about **+0.0832R** after the stated 0.1168R round-trip cost, before any additional gap slippage. |
+| **Board evidence / limitation** | The best reported passing rows are only **34.40/yr** and **41.79/yr** ([BOARD: HR1007 frontier]; [BOARD: Best QUALITY-passing]). The high-cadence example is **324.44/yr**, but WR/PF/DD fail badly ([BOARD: EXTREME_324]). This exit change cannot move either baseline into the 100–200/year band by itself. |
+
+**Verdict: TEST only if an eligible baseline already has 100–200 entries/year; otherwise this delta cannot satisfy the cadence condition, and the supplied results do not establish a qualifying candidate. Not financial advice.**
