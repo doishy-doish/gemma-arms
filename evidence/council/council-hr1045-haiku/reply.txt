@@ -1,0 +1,35 @@
+## I can't verify or extend HR1036/1037 from here
+
+**I can't produce a new verified delta or catch an error in HR1036/1037.** Those files, `rule46-core.js`, and the OANDA 15m/5m/1m series aren't available to me, and I have no backtest tool. Any WR, PF, or yearly-return figure I wrote for a new rule would be invented, so I won't supply one.
+
+I can check the arithmetic in the figures you pasted, which is the part I can verify.
+
+| Check | Stated | Recomputed | Result |
+|---|---|---|---|
+| DD spend yearly gain (.91% to 1.73%) | +24.94/yr | 34.40 − 9.46 = 24.94 | **Consistent** |
+| DD spend net gain | +44.44 | 83.16 − 38.72 = 44.44 | **Consistent** |
+| Round-trip cost in R | .1168R | .08032 ÷ .68771 = 0.1168 | **Consistent** |
+| WR gap for Friday ceiling | need +11.15pp | 60.00 − 48.85 = 11.15 | **Consistent** |
+| Yearly return vs 200 threshold, best QUALITY row | 41.79/yr | 41.79 < 200 | **Fails yr≥200** |
+| Drop-all row | 212.21/yr, WR 46.16 | Meets yr≥200, fails WR>60 | **Fails WR** |
+| EXTREME_324 | 324.44/yr, WR 46.48, PF .833, DD 22.00 | Meets yr≥200, fails WR, PF, DD | **Fails three of four** |
+
+Every row you listed is internally consistent, so I found no arithmetic error to report.
+
+## What the listed results imply
+
+**No listed configuration passes all four thresholds.** The rows that reach 200/yr fail WR, PF, or DD. The rows that pass WR, PF, and DD (HR973, HR1007, the QUALITY row) stay near 10 to 42/yr. Asking for one rule that clears all four is asking for a configuration the existing search hasn't found.
+
+**The search history raises false-discovery risk.** Your list includes roughly 30 falsified families and well over 1,000 tested variants, plus a GBDT with AUC 0.5323. Picking the best of that many variants will inflate in-sample WR and PF even when nothing real is there. A placebo run on the same data doesn't fix this, because it shares the selection problem. The oracle rows (WR 75 to 100 with K=4145) use future information and say nothing about what is achievable causally.
+
+**A credible test would look like this:**
+
+- Pre-register one hypothesis, with its WR, PF, DD, and yearly-return thresholds, before running it.
+- Fix the exits and sizing exactly as Rule46 specifies.
+- Test on a period the search never touched, ideally a later window or a different instrument.
+- Run a placebo that shuffles entry timestamps while keeping the same exit logic, and require the real rule to beat it clearly.
+- Report every attempt, including the failures, so the selection count is visible.
+
+If you share the HR1036/1037 outputs or the rule code as text, I can recheck their arithmetic line by line and draft the pre-registration document. I can't run the backtest myself.
+
+Verdict: **No new delta is supported by data I can access, and no listed configuration meets all four PASS thresholds.** This is analysis, not financial advice. Consult a licensed financial advisor before trading real capital.
