@@ -1,0 +1,39 @@
+## Audit: no confirmed error in the supplied figures
+
+I checked every derived number in the spec against its inputs, and each one reconciles except the zero-cost win rate. HR1019 and HR1020 are not in the spec, so I cannot audit them.
+
+| Check | Calculation | Result |
+|---|---|---|
+| Cost in R | 0.08032% / 0.68771% | 0.1168R, matches |
+| Shipped DD utilisation | 0.91% / 2.5% | 36.4%, matches |
+| Frontier DD utilisation | 1.73% / 2.5% | 69.2%, matches |
+| DD-spend cadence gain | 34.40 − 9.46 | +24.94/yr, matches |
+| DD-spend net gain | 83.16 − 38.72 | +44.44, matches |
+| Friday WR lift needed | 60 − 48.85 | 11.15pp, matches |
+| Shipped trade count | 9.46 × 20.7247y | about 196 trades, plausible |
+| Zero-cost WR | 53.09% vs shipped 62.24% with costs | **Does not reconcile** |
+
+The zero-cost row is the one to verify. Costs only turn marginal winners into losers on the same trade set, so removing costs should not lower the win rate from 62.24% to 53.09%. This can happen only if costs change trade selection, for example through the trail logic or a different trade population, or if the row comes from a different config. Please confirm the config ID and whether the comparison uses the same trades. I am flagging this as a reconciliation question, not a confirmed error.
+
+## One falsifiable delta
+
+**Proposal:** a pre-registered entry-regime filter that uses 15m ATR percentile at signal time to drop the worst-volatility signals. It does not touch exits, stops, the 20:45 flat, or sizing. Fit the percentile cut on the first two-thirds of the 20.72 years and test on the final third.
+
+| Item | Specification |
+|---|---|
+| Prediction | Filtered WR exceeds 60%, with at least 150 trades/yr, PF above 1, and DD below 2.5% on the holdout |
+| Kill criterion | WR lift under 3pp versus unfiltered on identical trades, or cadence below 150/yr |
+| Base signal | Must not be the Friday-only family, since that ceiling is 41.79/yr |
+| Likely base | Luna 5m compression runs at 708.48/yr, but its WR is 39.77%, so it would need about +20pp lift |
+
+This is a hypothesis, not a result. A volatility filter typically trims a few points of WR at best, and the Luna base would need far more lift than that. The realistic expectation is that the holdout fails the kill criterion.
+
+## Condition for success
+
+The delta succeeds only if the holdout WR exceeds 60% with at least 150 trades per year, and the WR lift is at least 3pp over unfiltered trades on the same set. If the lift is smaller, or the cadence falls below 150/yr, the delta is falsified.
+
+## Verdict
+
+No confirmed arithmetic error in the supplied spec, with one reconciliation item to verify (the zero-cost WR). The proposed ATR-regime delta is falsifiable but, on the numbers given, unlikely to pass. I cannot claim a strategy that reaches WR above 60% at 150+ trades per year from this data.
+
+This is general analysis of backtest results, not financial advice. Please consult a qualified financial advisor before trading on any strategy.
