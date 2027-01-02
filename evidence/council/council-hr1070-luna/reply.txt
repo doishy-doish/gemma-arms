@@ -1,0 +1,11 @@
+| Change | Predicted effect | Condition for success | Falsifier | Cost |
+|---|---|---|---|---|
+| **One delta — 1-minute displacement confirmation:** Keep every Rule46 setup and all exits/size unchanged. After a 15m signal closes, enter only at the first of the next **three completed 1m closes** that moves at least **0.15 × ATR(14) of completed 15m bars** in the signal direction from the signal close. Long: close ≥ signal close + threshold; short: close ≤ signal close − threshold. If none qualifies, skip. | Hypothesis: rejects weak follow-through and raises WR; target **100–200 trades/year**, while retaining PF >1 and DD <2.5%. This is a testable hypothesis, not an expected or guaranteed result. | On the frozen OANDA sample, using unchanged costs/exits and no intrabar fills: annualized trades 100–200, WR >60%, PF >1, DD <2.5%, and positive net. Compute signals only from closed bars. | Any threshold miss, or if results depend on unclosed bars, altered exit rules, or selecting the threshold after seeing holdout results. If it misses cadence or any pass threshold, reject it—don’t rescue it with parameter sweeps. | Fewer entries; confirmed-close entry may worsen price. Measure net after the frozen costs. |
+
+**Why this test:** Your board shows the high-cadence baseline at 324.44/year has 46.48% WR, while the quality-passing result is only 41.79/year; the 5m retest is already falsified at 211.49/year and 45.70% WR. This tests a different, explicitly timed **1m post-signal displacement** rather than reusing that 5m retest. [BOARD: EXTREME_324; Best QUALITY-passing; HR1067] Public strategy descriptions also caution that confirmed-bar logic is needed to avoid repainting and that performance claims require substantiation; they do not establish this filter’s edge. <citation src="1"></citation>
+
+Freeze 0.15 before running. Report total trades, annualized count, WR, PF, max DD, net, and the same metrics by chronological year; don’t treat years as independent if overlapping positions or regimes distort comparisons. **No causality claim** follows from a historical pass; reserve the final contiguous portion as a holdout.
+
+This is a research hypothesis, not financial advice; I’m not a financial advisor.
+
+**Verdict: TEST ONCE, PRE-REGISTERED; NOT YET A PASS.**
