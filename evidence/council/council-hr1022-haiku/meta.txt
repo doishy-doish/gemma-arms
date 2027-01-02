@@ -1,0 +1,6 @@
+model=claude-haiku-5-5
+reasoning=low
+tools=true
+prompt_file=scratch/council-hr1022/prompt-haiku.md
+prompt_bytes=2486
+reply_bytes=2641

@@ -1,0 +1,42 @@
+## Arithmetic audit of the supplied table
+
+**I found no arithmetic or measurement error in the figures you supplied.** HR1020 and HR1021 are not in this chat, and I can't access your OANDA data or rule46-core.js, so I could only check the summary numbers.
+
+| Item | Recomputed | Stated | Result |
+|---|---|---|---|
+| Cost ratio (.08032 / .68771) | 0.1168R | .1168R | **Matches** |
+| Shipped DD share (.91 / 2.5) | 36.4% | 36% | **Matches** |
+| DD 1.73 share (1.73 / 2.5) | 69.2% | 69% | **Matches** |
+| Cadence gain (34.40 − 9.46) | +24.94/yr | +24.94/yr | **Matches** |
+| Net gain (83.16 − 38.72) | +44.44 | +44.44 | **Matches** |
+| Friday WR lift needed (60 − 48.85) | +11.15pp | +11.15pp | **Matches** |
+
+The table is internally consistent. The only thing I can't check is whether each config's PF and DD come from the same trade list, since I don't have the trade logs.
+
+---
+
+## One new falsifiable delta (untested)
+
+**Hypothesis:** Blocking new entries within a fixed window around high-impact USD calendar releases (from the local FF calendar) raises WR on the Friday-filtered set by removing trades that hit stops during news spikes. Exits and sizing stay frozen.
+
+**Why it's not yet in the falsified list:** The table covers daily macro, VWAP/CLV, and quartile-close filters, but not calendar-event exclusion. The FF calendar is listed as local data, so the test is feasible.
+
+| Element | Specification |
+|---|---|
+| Filter | Skip entries within ±30 min of high-impact USD events |
+| Target | WR > 60% with PF > 1 and DD < 2.5% |
+| Cadence floor | ≥150/yr |
+| Control | Remove the same number of trades at random from the same pool |
+| Prediction | News-window trades have lower WR than the control by ≥3pp |
+
+**Condition for success:** WR > 60% with a reported confidence interval, cadence ≥150/yr, PF > 1, DD < 2.5%, and a WR gain at least 3pp above the random-removal control.
+
+**Falsification:** The hypothesis fails if the random-removal control matches the filtered WR within 1pp, or if cadence drops below 150/yr before WR reaches 60%.
+
+**Caveat:** The 150/yr floor is plausible only if the news-window exclusion removes a modest share of trades. The table's no-quality pool (212.21/yr) suggests there is room, but I haven't verified what share of trades falls inside news windows. This is a hypothesis to test, not a result.
+
+I'm not a financial advisor. Backtests do not guarantee future performance, and spread and slippage assumptions can change results materially.
+
+---
+
+**Verdict: No arithmetic error found in the supplied figures. The news-window exclusion is a proposed, untested delta with a defined pass/fail test.**
