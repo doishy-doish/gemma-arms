@@ -1,0 +1,46 @@
+## Audit of HR1007/1014: one reconciliation flag, no confirmed arithmetic error
+
+**The frontier arithmetic checks out, but the zero-cost WR figure conflicts with the cost-inclusive WR, and that needs reconciling before it counts as a finding.** I can't see the trade ledger, so I've checked only the figures in your spec.
+
+| Check | Stated | Recomputed from spec | Status |
+|---|---|---|---|
+| Shipped DD share of 2.5% budget | 0.91% (36%) | 0.91 / 2.5 = 36.4% | **Pass** |
+| Frontier DD share | 1.73% (69%) | 1.73 / 2.5 = 69.2% | **Pass** |
+| Cadence gain, HR1007 vs shipped | +24.94/yr | 34.40 − 9.46 = 24.94 | **Pass** |
+| Net gain, HR1007 vs shipped | +44.44 | 83.16 − 38.72 = 44.44 | **Pass** |
+| Cost in R | 0.1168R | 0.08032 / 0.68771 = 0.1168R | **Pass** |
+| WR lift needed from 48.85 | +11.15pp | 60 − 48.85 = 11.15pp | **Pass** |
+| Zero-cost WR vs cost-inclusive WR | 53.09% vs 61.15% | Costs can only turn wins into losses, so same-trade-set zero-cost WR should be ≥ cost WR | **Flag** |
+
+The PF-implied payoff ratio (b) for each frontier row, using PF = WR·b / (1−WR) with losses at −1R, is a useful sanity check:
+
+| Row | WR | PF | Implied b (avg win / avg loss) |
+|---|---|---|---|
+| HR1007 shippable | 61.15% | 1.587 | **≈1.008** |
+| HR1007 balanced | 63.51% | 1.715 | **≈0.985** |
+| Best qualifying | 60.85% | 1.741 | **≈1.120** |
+| Shipped HR973 | 62.24% | 1.861 | **≈1.129** |
+| EXTREME_324 | 46.48% | 0.833 | **≈0.959** |
+
+These are approximations, since PF in a dollar-weighted ledger won't exactly match an R-based one. They still show that the qualifying rows trade a lower payoff for higher WR, which is consistent with the reported net figures.
+
+### The one flag: zero-cost WR
+
+A WR that rises when costs are added is directionally impossible for one fixed trade set. Either the cost-aware run selects different trades (a selection effect, which is plausible if cost enters the entry or exit logic), or one of the two labels is wrong. This is the single item I'd reconcile before treating HR1007 as a confirmed finding. I'm not calling it an error, only an unexplained direction.
+
+## New falsifiable delta: cost-to-R entry floor
+
+**Proposed delta:** skip entries where R < 0.5% of price, since cost/R then exceeds 0.16R. This uses only the ex-ante stop distance, so it isn't outcome-selected.
+
+| Element | Specification |
+|---|---|
+| Filter | Reject entries with R < 0.50% |
+| Mechanism | Fixed cost of .08032% consumes a larger share of small-R trades |
+| Prediction | WR rises to **≥60%** while cadence stays **≥150/yr** |
+| Kill condition 1 | WR ≤ 60% at ≥150/yr → **falsified** |
+| Kill condition 2 | PF ≤ 1 or DD ≥ 2.5% → **falsified** |
+| Kill condition 3 | Cadence < 150/yr → **falsified** as a cadence delta |
+
+My expectation is that this is falsified. Cost is only .1168R per trade, and the spec's own zero-cost WR sits at 53%, so removing the cost drag is unlikely to supply the roughly +11pp WR lift the binding bound requires. I can't run it here, so this is a prediction, not a result.
+
+**Verdict:** No confirmed arithmetic error in HR1007/1014; the zero-cost versus cost-inclusive WR direction is the one item to reconcile before it's treated as a finding, and the cost-to-R floor is a testable but likely-falsified candidate. This is research analysis, not financial advice, so verify any results on your own data before acting on them. Count 1015 logged.
