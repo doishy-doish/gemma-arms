@@ -1,0 +1,25 @@
+| Change | Frozen implementation |
+|---|---|
+| **One new delta:** a signed USD-breadth confirmation gate on the existing XAUUSD 15m candidate stream. It uses OANDA EURUSD, USDJPY, and USDCHF candles—no XAG, news calendar, or learned model. |
+| At each candidate’s decision time, calculate each pair’s return over the latest 15 minutes using only fully closed 5m bars. Form \(B=\operatorname{sgn}(-r_{\text{EURUSD}})+\operatorname{sgn}(r_{\text{USDJPY}})+\operatorname{sgn}(r_{\text{USDCHF}})\). Permit a **long** only when \(B\le-1\) (at least two votes say USD weakened); permit a **short** only when \(B\ge1\). Otherwise skip. Zero returns cast zero votes. |
+| Enter at the first executable time after the XAU signal and FX bars are closed. Keep every frozen Rule46 entry, exit, sizing, cost, and risk parameter unchanged. Missing or stale FX candles mean **no trade**, not a substitute feed. |
+
+**Prediction:** filtering for a contemporaneous, independently observed USD move in the direction normally supportive of the proposed gold trade should improve hit rate by removing some counter-driver entries. Because the gate is a two-of-three sign test, I predict it retains roughly half the broad candidate stream—about **100–200 trades/year** if that stream resembles the board’s 212.21/year all-constraints-dropped run. This is a hypothesis, not a result: the cited research supports investigating FX lead-lag and gold’s short-horizon response to macro shocks, but does not establish that this exact gate works on this strategy or after its costs. <citation src="3,4"></citation>
+
+| Condition for success | Falsifier / reporting rule |
+|---|---|
+| On chronologically walk-forward, out-of-sample trades only: annualized count **100–200**; realized WR **>60%**; PF **>1**; max DD **<2.5%**; and positive net after the frozen costs. Also report a day-block-bootstrap interval for WR; treat a lower 95% bound above 60% as the stronger confirmation, not a replacement for the stated WR threshold. |
+| Any one hard threshold fails: reject the delta. In particular, WR passing only in-sample, annual count outside range, or a backtest using same-time FX information before it was closed is failure. Publish accepted and rejected candidates, yearly results, costs, and the untouched baseline on the identical OOS dates. Do not tune the vote rule after seeing OOS outcomes. |
+| Net is the reported dollar outcome, not a new gate beyond positive net. Do not call a smaller DD “better” if both runs are under the limit; Rule52 makes these thresholds, not minimax targets. |
+
+| Board evidence / constraint | What it means for this test |
+|---|---|
+| **[BOARD: HR973 R]** — 9.46/year, WR 62.24%, PF 1.861, DD 0.91%, net +$38.72. | A passing WR/PF/DD combination exists, but its cadence is far below target. |
+| **[BOARD: HR1007 frontier]** — 34.40/year at WR 61.15%, PF 1.587, DD 1.73%; balanced point 31.60/year at WR 63.51%, PF 1.715, DD 1.31%. | Existing quality-passing frontier also misses 100–200/year; merely spending more DD slack is not the proposed delta. |
+| **[BOARD: Friday ceiling]** — 41.79/year at WR 60.85%, PF 1.741, DD 2.42%; dropping WR constraint yields 100.94/year at WR 48.85%. | The relevant falsifiable claim is that the new filter can recover WR without sacrificing the cadence target—not that a within-bound DD change ranks higher. |
+| **[BOARD: cross / exhausted]** — XAG 0/72; multiple timeframe confirmations and several price-shape, session, and regime axes already exhausted. | This is a distinct FX-driver breadth test, not a relabeled XAG, confirmation, or volatility gate. |
+| **[BOARD: cost / oracle]** — round-trip cost 0.08032%; oracle is explicitly non-causal. | Score with frozen costs and closed bars only; the oracle is not evidence for live predictability. |
+
+**Implementation check:** build the FX vote only from bar timestamps at or before the XAU decision; enter after those bars close. Run the unchanged Rule46 engine twice on the same dates—baseline and gated—and compare only the locked OOS trades. The key uncertain link is whether this coarse USD proxy adds enough *incremental* discrimination to lift WR from the broad-stream region toward 60% while retaining the requested cadence after costs. The FX lead-lag study itself cautions that statistical lead-lag does not guarantee profitability after transaction costs. <citation src="3"></citation>
+
+**Verdict: TEST — one pre-registered, closed-bar USD-breadth gate; no claim of a pass until it clears every condition above.**
