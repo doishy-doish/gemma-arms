@@ -1,0 +1,37 @@
+## Audit of the listed figures
+
+I found no arithmetic or measurement error in the figures you listed, and I could not audit HR1021/1022 because they are not in the spec. Every check I could reproduce from the table reconciles. Without the trade logs or `rule46-core.js`, I also can't confirm cadence (trades per year), which the table doesn't report.
+
+| Check | Stated | Recomputed | Status |
+|---|---|---|---|
+| DD share of 2.5% bound, low | 0.91% (36%) | 0.91 / 2.5 = 36.4% | **Consistent** |
+| DD share of 2.5% bound, high | 1.73% (69%) | 1.73 / 2.5 = 69.2% | **Consistent** |
+| Yr gain from DD spend | +24.94/yr | 34.40 − 9.46 = 24.94 | **Consistent** |
+| Net gain from DD spend | +44.44 | 83.16 − 38.72 = 44.44 | **Consistent** |
+| Friday WR lift needed | +11.15pp | 60 − 48.85 = 11.15 | **Consistent** |
+| Round-trip cost in R | .1168R | .08032 / .68771 = .1168 | **Consistent** |
+| Friday ceiling vs best QUALITY | 41.79/yr both | Same config (maxLegs8) | **Consistent** |
+| HR1021/1022 | Not in spec | Cannot verify | **Unauditable** |
+
+## One new falsifiable delta
+
+**Proposed delta:** Add a 4-hour trend-alignment entry filter. Take a long only when the 4h close is above the 4h EMA(50), and a short only when it is below. Exits, the 5% equity sizing, and the 20:45 flat rule stay unchanged.
+
+**Prediction:** The filter lifts WR above 60% while keeping at least 150 trades per year. If WR stays at or below 60%, or trades fall below 150 per year, the delta is falsified.
+
+| Element | Specification |
+|---|---|
+| Filter | Long if 4h close > 4h EMA(50); short if below |
+| Placebo control | Same trade count, with trend sign randomly permuted by day, run 1,000 times |
+| Pass rule | Real WR exceeds the placebo 95th percentile |
+| Cadence floor | At least 150 trades/yr |
+| Holdout | Discovery 2006–2016; untouched holdout 2017–2027 |
+| Cost basis | Same cost-inclusive basis as the shipped baseline |
+
+**Condition for success:** WR > 60, PF > 1, DD < 2.5, at least 150 trades/yr, and positive net after cost. All of these must hold in both the discovery and holdout periods, and the placebo test must clear its 95th percentile.
+
+Two cautions. First, the board has already falsified about 20 variant families, so the result needs a multiple-testing correction, and the holdout must stay untouched. Second, the EMA family appears in your falsified list ("44 non-EMA 0/176"), so check this filter against those runs before you spend holdout data on it. If you send the trade counts for the shipped and Friday configs, I can check whether the 150/yr floor is realistic.
+
+This is a research hypothesis, not a validated edge. I'm not a financial advisor, and this is not investment advice.
+
+**Verdict: No error found in the listed figures. HR1021/1022 cannot be audited from the spec. The 4h trend-alignment filter is a testable, falsifiable delta, but it is unvalidated and has not been shown to pass.**
