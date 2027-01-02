@@ -1,0 +1,9 @@
+| Field | Preregistered test |
+|---|---|
+| **Change** | **15m midpoint-reclaim entry.** For each existing 15m signal, wait up to three *completed* 5m bars. For a long, require a 5m bar to touch or cross the signal bar’s midpoint and close above it; for a short, touch/cross and close below. Enter at the next 5m open, or skip if no reclaim. No other rule changes. |
+| **Predicted effect** | Hypothesis: avoid some immediate follow-through failures while retaining enough signals for roughly **100–200 trades/year**. That’s a test target, not an established forecast. A public 15m gold-fade test reported 39.4% win rate, and its trend-filtered variant 51.4%; neither establishes this entry rule’s effect. <citation src="1"></citation> |
+| **Condition for success** | Freeze the rule and all Rule46 costs/exits. On the untouched chronological final 20% of the 20.724703-year history: annualized cadence 100–200; win rate’s weekly-block-bootstrap 95% lower bound **>60%**; PF **>1**; DD **<2.5%**; net positive. Use closed bars only and next-bar fills. |
+| **Falsifier** | Any one of those held-out conditions fails. Don’t retune the midpoint, wait window, or thresholds on the holdout; a failure means this delta did not pass. |
+| **Cost / board checks** | Keep the stated **0.08032% round-trip** cost and existing sizing, exits, and slippage. This is an entry-timing test, not DD optimization. The board’s best quality-passing result reached 41.79/year at WR 60.85%, while HR1058’s 5m clock test reached 39.81/year at WR 47.39%—so this specific reclaim rule must demonstrate both cadence and WR uplift, not inherit either result. |
+
+**Verdict: Test this single delta; no pass is claimed until the frozen holdout clears every condition. Not financial advice.**
