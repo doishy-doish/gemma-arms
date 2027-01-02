@@ -1,0 +1,46 @@
+I couldn't find an arithmetic error in the figures you gave, and I can't run a new delta. I don't have your OANDA data, `rule46-core.js`, or the HR-series outputs, so any result I wrote for a new delta would be invented. The design below is untested.
+
+## Arithmetic checks on the figures provided
+
+Every difference and ratio I could recompute from the numbers in your spec matches. The one item that needs reconciling is a span mismatch between two lines.
+
+| Check | Stated | Recomputed | Result |
+|---|---|---|---|
+| Cost in R | .08032% / R .68771% | 0.11680R | **Matches .1168R** |
+| DD-spend yr gain | 34.40 − 9.46 | 24.94 | **Matches +24.94/yr** |
+| DD-spend net gain | 83.16 − 38.72 | 44.44 | **Matches +44.44 net** |
+| Gap to WR 60 (drop WR>60) | 60 − 48.85 | 11.15pp | **Matches +11.15pp** |
+| Gap to WR 60 (all drop) | 60 − 46.16 | 13.84pp | **Matches +13.84pp** |
+| Data span | Data line: 20.724703y | Settled line: 20.7284y | **Differs by 0.0037y (about 1.35 days)** |
+
+The span difference is small, but the Data line and the "settled" line use different values. If the run uses 20.724703y, the settled label should say so, or the two should be reconciled.
+
+## A falsifiable delta to test (not run)
+
+The main constraint is that WR>60 and cadence ≥150/yr pull against each other. Your own baselines show it: HR973 gets 62.24% WR at 9.46/yr, while the high-cadence EXTREME_324 gets 324/yr at 46.48%. Any filter that adds trades will tend to dilute WR unless it removes mostly losing trades.
+
+| Element | Specification |
+|---|---|
+| Hypothesis | Signals taken when the 15m entry bar closes in the upper half of its own range (longs) or lower half (shorts) have higher WR than the unfiltered set. This is a close-location filter, not a new gate family. |
+| Exits/sizing | Unchanged (+4% arm, peak−2pp trail, 2.5% stop, 0–3.9% zone, 20:45 flat, 5% equity). |
+| Fit window | Earlier portion of the data, chosen before any run. |
+| Holdout | Final portion, never used for selection. |
+| Placebo | Same rule with side flipped, plus the same rule with the signal timestamp shifted by one 15m bar. |
+| Falsified if | Holdout WR ≤60, or cadence <150/yr, or PF ≤1, or DD ≥2.5. |
+
+## Condition for success and placebo
+
+| Criterion | Requirement |
+|---|---|
+| Holdout WR | >60% |
+| Holdout cadence | ≥150/yr |
+| Holdout PF / DD | PF >1 and DD <2.5 |
+| Placebo (side flip) | WR near 50% at similar trade count |
+| Placebo (shifted bar) | Loses the edge; if it keeps WR >60, the effect is likely a timing artifact |
+| Multiple testing | With 1,086 counted tests, a pass at WR >60 on in-sample data alone is weak evidence. Only a holdout pass counts. |
+
+Before running anything, record the hypothesis and thresholds in writing so the holdout can't be reinterpreted afterwards.
+
+This is research on backtests, not investment advice. I'm not a financial advisor, and past backtest results don't predict live trading performance.
+
+**Verdict: No arithmetic error found in HR1084/HR1085 as provided; the one reconciliation item is the 20.724703y vs 20.7284y span. No new delta is validated. The proposed close-location filter is untested and needs the holdout run to decide anything.**
