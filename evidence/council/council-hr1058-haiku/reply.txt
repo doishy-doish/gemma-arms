@@ -1,0 +1,38 @@
+## Arithmetic audit
+
+I can't access HR1056 or HR1057, rule46-core.js, or the OANDA data, so I can't check those rows directly. I did recompute every figure in your frozen-spec block. The reported "yr" column reads as trades per year, which makes the integer-count check possible: each rate times 20.724703 years should land near a whole number of trades.
+
+| Check | Recomputed | Status |
+|---|---|---|
+| DD spend: 34.40 − 9.46 cadence | **24.94/yr**, matches | Pass |
+| DD spend: 83.16 − 38.72 net | **44.44**, matches | Pass |
+| Need +11.15pp: 60 − 48.85 | **11.15pp**, matches | Pass |
+| Cost ratio: .08032 / .68771 | **0.1168R**, matches | Pass |
+| HR973 9.46/yr × 20.7247y | **196 trades** (196/20.7247 = 9.46) | Pass, integer |
+| HR1007 34.40/yr × 20.7247y | **713 trades** (713/20.7247 = 34.40) | Pass, integer |
+| HR1007 balanced 31.60/yr | **655 trades** (655/20.7247 = 31.60) | Pass, integer |
+| Best quality row 41.79/yr | **866 trades** (866/20.7247 = 41.79) | Pass, integer |
+| Friday 25.04/yr | **519 trades** (519/20.7247 = 25.04) | Pass, integer |
+| Friday 100.94/yr | **2092 trades** (2092/20.7247 = 100.94) | Pass, integer |
+| Friday 212.21/yr | **4398 trades** (4398/20.7247 = 212.21) | Pass, integer |
+| EXTREME_324 324.44/yr | **6724 trades** (6724/20.7247 = 324.44) | Pass, integer |
+
+Every row I could test is internally consistent. That doesn't prove the backtest is right, only that the reported figures agree with one another. If HR1056 or HR1057 contain a mismatch, paste those rows and I'll check them against the same trade-count test.
+
+## One new delta: news-blackout entry filter
+
+I haven't run this. It is a pre-registered spec you'd need to execute.
+
+| Element | Specification |
+|---|---|
+| Change | Block new entries within a fixed window around FF high-impact releases. Exits, stops, sizing, 20:45 flat, and costs stay frozen. |
+| Falsifiable prediction | Retained trades show WR more than 5pp above the placebo mean. If not, the delta is falsified. |
+| Placebo | Same number of blackout windows and durations, placed at random times within the same trading days, with at least 200 draws. |
+| Success condition | WR>60, cadence ≥150/yr, PF>1, DD<2.5, and the real WR above the placebo 95th percentile. |
+| Prior | Low. Baseline 324/yr sits at WR 46.48, so this filter would need to add about 14pp, which calendar filters rarely do. |
+
+The 60-ish falsified tests in your log also raise the bar on any "win." A result that passes a single placebo comparison should be adjusted for how many deltas were tried before it counts as evidence.
+
+## Verdict
+
+**No new delta is confirmed, and I have not run a backtest.** The reported figures pass the integer trade-count and arithmetic checks, and I found no error in the rows provided. The proposed news-blackout filter is untested and has a low prior for reaching WR>60 at ≥150/yr. Run count: 1058, as requested.
