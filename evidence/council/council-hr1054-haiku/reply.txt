@@ -1,0 +1,34 @@
+I can't produce a new passing delta or verify HR1052/1053 here. I don't have the OANDA data, the rule46-core.js code, or those files, and I can't run a backtest. Any delta I named would be invented, so I won't propose one. I can check the arithmetic in the figures you pasted and test them against your thresholds.
+
+## Arithmetic checks on the pasted figures
+
+| Check | Stated | Recomputed | Result |
+|---|---|---|---|
+| DD spend: yr gain from .91% to 1.73% DD | +24.94/yr | 34.40 − 9.46 = 24.94 | Correct |
+| DD spend: net gain | +44.44 | 83.16 − 38.72 = 44.44 | Correct |
+| Friday ceiling: WR gap to 60% | +11.15pp | 60 − 48.85 = 11.15 | Correct |
+| Cost in R | .1168R | 0.08032 / 0.68771 = 0.1168 | Correct |
+
+All four figures you listed reconcile. I can't check the settled items you named (0.0321R, the 20.7284y span, the E324 ceiling, or the zero-cost WR) because their source files aren't in this chat.
+
+## Threshold grading of the pasted rows
+
+| Row | yr ≥ 200 | WR > 60 | PF > 1 | DD < 2.5 | Passes |
+|---|---|---|---|---|---|
+| HR973 R | Fail (9.46) | Pass (62.24) | Pass (1.861) | Pass (.91) | 3 of 4 |
+| EXTREME_324 | Fail (324.44) | Fail (46.48) | Fail (.833) | Fail (22.00) | 0 of 4 |
+| HR1007 frontier | Fail (34.40) | Pass (61.15) | Pass (1.587) | Pass (1.73) | 3 of 4 |
+| Best QUALITY-passing | Fail (41.79) | Pass (60.85) | Pass (1.741) | Pass (2.42) | 3 of 4 |
+| Luna NY08-11 5m | Pass (318.89) | Fail (43.33) | Not given | Not given | Fails WR |
+
+The pattern is consistent across rows: the cadence threshold (yr ≥ 200) and the win-rate threshold (WR > 60) trade against each other. Rows with high yearly return have low win rates, and rows with high win rates have low yearly return.
+
+## What a real test of a new delta would need
+
+- **Code and data:** The delta written as code, run on the full OANDA 15m series with the frozen Rule46 exits and sizing unchanged.
+- **Holdout:** Parameters chosen on one period and scored on a later period the selection never saw.
+- **Placebo:** The same delta applied to randomized entry times with identical exits, showing it doesn't reproduce the result.
+- **Multiple-testing correction:** Your list already contains dozens of falsified deltas. Each new test raises the chance that a pass is noise.
+- **Condition for success:** WR > 60 with yr ≥ 150, PF > 1, and DD < 2.5 in the holdout, with the placebo failing to match.
+
+Verdict: ZERO. None of the pasted rows passes all four thresholds, and I have not produced a new delta that does. This is not financial advice, and any live trading decision should be made with a licensed financial advisor.
