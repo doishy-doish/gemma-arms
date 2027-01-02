@@ -1,0 +1,29 @@
+## Direct answer: I can't run this, and I found no confirmed arithmetic error
+
+I can't access the OANDA bar data, `rule46-core.js`, or the HR1034/HR1035 files, so I can't reproduce any backtest or produce a validated new delta with a placebo. I checked the arithmetic in the summary you pasted, and the only open item is a cost term whose basis I can't confirm.
+
+## Arithmetic checks on the pasted summary
+
+| Check | Stated | Recomputed | Status |
+|---|---|---|---|
+| DD spend yr gain (.91% to 1.73%) | +24.94/yr | 34.40 − 9.46 = 24.94 | **Matches** |
+| DD spend net gain | +44.44 | 83.16 − 38.72 = 44.44 | **Matches** |
+| Friday WR gap to threshold | +11.15pp | 60 − 48.85 = 11.15 | **Matches** |
+| Round-trip cost in R | .1168R | 0.08032 / 0.68771 = 0.1168 | **Matches** |
+| Round-trip cost basis | .08032% | 2 × 0.04% = 0.08%, plus a slip term of 0.00032% | **Unverified** |
+
+The last row is the only candidate. The 0.002 absolute slip adds only about 0.00032% of price if the reference price is near $625, and gold's price is far from that over most of a 20-year span. Either the slip term uses a fixed or period-specific price, or the constant was scaled differently from the stated convention. I can't tell which without the price series or the code, so this is a question to check, not a confirmed error.
+
+## Passbar status for the pasted rows
+
+No row you listed passes all four thresholds. The nearest rows fail on the annual-trade threshold: HR1007 has 34.40/yr, and the best quality-passing row has 41.79/yr, far below 200. The highest-cadence rows reach 196 to 290/yr only with WR below 50, so the cadence and win-rate thresholds conflict in this data.
+
+## Why I did not produce a new delta
+
+A new delta needs WR above 60, at least 150 trades a year, PF above 1, and DD below 2.5, all without changing the frozen exits or sizing. Producing one here would mean inventing a result. The pasted log also shows about 30 falsified hypotheses on the same 20 years of data, so any new hit would face a heavy multiple-testing penalty. The prior-day break row, with a real placebo lift but WR of 44.24, suggests structure exists, but it needs out-of-sample confirmation on data I haven't seen.
+
+## Verdict
+
+**No PASS row, and no validated new delta.** The only open item is the cost basis (.08032%), which I can't confirm from the numbers alone. To resolve it, check the reference price used for the slip term, then rerun the cost line on the raw bars.
+
+This is analysis of historical data, not financial advice; trading gold with leverage carries a substantial risk of loss.
