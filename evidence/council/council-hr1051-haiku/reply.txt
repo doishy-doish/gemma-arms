@@ -1,0 +1,15 @@
+**I can't complete this audit as specified.** I don't have the OANDA 15m/5m/1m data, the cross-asset or calendar files, `rule46-core.js`, or the HR1049/HR1050 outputs, and I can't run backtests. Any new delta I proposed would come with invented WR, PF, DD, and yearly-cadence numbers, which would contaminate the audit rather than add to it.
+
+I can check the arithmetic on the numbers you've pasted. The cost line holds: **.08032% / .68771% = 0.1168R**, matching the stated round-trip cost in R. The Friday-ceiling gap also checks out: **60.00 − 48.85 = 11.15pp**, which is the stated shortfall for the WR>60 constraint. I can't verify HR1049/HR1050 themselves without their rows.
+
+| Item | Status |
+|---|---|
+| Cost in R (.08032% ÷ .68771%) | Verified: 0.1168R |
+| Friday WR gap (60 − 48.85) | Verified: 11.15pp |
+| New delta with WR>60 at ≥150/yr | Not produced: requires a backtest I cannot run |
+| Arithmetic error in HR1049/1050 | Not checkable without those outputs |
+| Placebo run | Not possible without the data |
+
+If you paste the HR1049/HR1050 rows or the `rule46-core.js` output, I can recheck the specific arithmetic. I can also help you write the falsification spec for a new delta (the condition, the placebo design, and the pass/fail thresholds) so you can run it in your own pipeline. I'm not a financial advisor, so treat any strategy result as something to validate independently before risking capital.
+
+**Verdict: not completed. No new delta has been verified, and I can only confirm the cost and WR-gap arithmetic above.**
