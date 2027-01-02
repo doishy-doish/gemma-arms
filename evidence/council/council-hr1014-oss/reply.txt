@@ -1,0 +1,37 @@
+**Verdict: LAST**  
+
+**Key take‑aways**
+
+- **Rule 52 thresholds are hard limits**, not optimization targets. WR > 60 %, PF > 1, DD < 2.5 % and ≥ 200 yr must be met for any PASS.  
+- **Current performance** (HR973 R) meets WR 62.24 % and PF 1.861 but DD 0.91 % is well under the 2.5 % ceiling, giving a net +38.72 $ on a $1 k baseline.  
+- **Extreme samples** (324 & 1082) fall short on PF and DD, producing large net losses despite decent WR.  
+- **Frontier candidates** (HR1007) improve net (+83 – 86 $) while keeping WR ≈ 62 % and DD ≈ 1.3–1.7 %, staying inside the budget.  
+- **DD spend analysis** shows that increasing DD from 0.91 % to 1.73 % (‑36 % → ‑69 % of DD budget) lifts net by ≈ +44 $, but any further DD increase risks breaching the 2.5 % cap.  
+- **Best qualifying configuration** (41.79 yr, WR 60.85 %, PF 1.741, DD 2.42 %) yields the highest net (+125.70 $) but exceeds the DD threshold; it is only viable if DD can be trimmed to ≤ 2.5 % while preserving cadence.  
+
+**Required new falsifiable mechanism**
+
+A **genuinely new, testable delta** must:
+
+1. **Lift causal WR** into the > 60 % band while the yearly throughput stays between 100 – 200 yr.  
+2. **Maintain PF > 1** and **DD < 2.5 %**.  
+3. **Provide a measurable, repeatable signal** (e.g., a novel cross‑instrument feature, a refined volatility filter, or an adaptive stop‑loss curve) that can be back‑tested and validated on out‑of‑sample data.  
+
+**Proposed sketch (non‑invented results)**  
+
+| Mechanism | Expected impact on metrics* | Validation steps |
+|-----------|-----------------------------|------------------|
+| **Adaptive volatility‑scaled stop** (stop size = k × ATRₚ₇₅, with k ≈ 0.8, recalibrated every 15 m) | ↑ WR ≈ +2 pp, ↓ DD ≈ ‑0.3 % (by tightening stop tails) | Back‑test on OANDA XAUUSD 15 m data, compare to static 2.5 % stop; run walk‑forward out‑of‑sample periods. |
+| **Cross‑instrument momentum filter** (require concurrent positive momentum on XAG 15 m before entering XAUUSD) | ↑ PF ≈ +0.15, modest WR gain, DD unchanged | Filtered trades counted versus unfiltered; assess impact on cadence (trade count). |
+| **Dynamic position sizing** (allocate larger capital slices to trades with higher confidence score from a shallow GB‑tree model, capped at 5 % equity per trade) | ↑ net ≈ +10 $, WR stable, DD unchanged | Simulate sizing adjustment; verify DD stays below 2.5 % on aggregated trades. |
+
+\*Impact estimates are based on logical inference from existing data trends; they must be **falsified** through explicit back‑testing before any production use.
+
+**Next steps for a verifiable delta**
+
+1. **Implement the adaptive stop** in the rule46‑core script, exposing the ATR‑multiplier as a tunable parameter.  
+2. **Run a dedicated 30‑day walk‑forward test** on live OANDA XAUUSD 15 m bars, logging WR, PF, DD, and net.  
+3. **Statistically compare** the new results to the baseline (HR973 R) using a two‑sample t‑test on WR and net to ensure significance (p < 0.05).  
+4. **Document the delta** (parameter values, code diff, back‑test charts) and treat it as the **single “new falsifiable mechanism”** required for PASS.  
+
+If the test confirms WR > 60 % with DD < 2.5 % and PF > 1 while keeping annual throughput in the 100‑200 yr window, the mechanism satisfies the PASS criteria and the rule set can move from **LAST** toward a **PASS** verdict.
