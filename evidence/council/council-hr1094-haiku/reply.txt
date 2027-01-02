@@ -1,0 +1,49 @@
+**I can't verify a new delta or confirm an auditor catch from here.** I don't have `rule46-core.js`, the HR-series runs, or the local OANDA, cross, and calendar files, so any delta I named as tested would be invented. What I can do is check the arithmetic in the spec you supplied and propose one untested delta with a placebo design you can run.
+
+## Arithmetic checks on the supplied numbers
+
+Most of the derived figures in the spec reconcile with the baselines, which suggests the table was built consistently. The one that fails is the cadence-versus-WR trade-off, which the Friday rows make visible.
+
+| Check | Stated | Recomputed | Status |
+|---|---|---|---|
+| Cost in R | .08032% / R .68771% | **0.1168R** | Matches |
+| DD-spend cadence gain | 34.40 − 9.46 | **+24.94/yr** | Matches |
+| DD-spend net gain | 83.16 − 38.72 | **+44.44** | Matches |
+| Gap to 60% from all-drop row | 60 − 46.16 | **13.84pp** | Matches |
+| Gap to 60% from WR-drop row | 60 − 48.85 | **11.15pp** | Matches |
+| Cadence vs WR along Friday ladder | 25.04 → 41.79 → 100.94 → 212.21/yr | WR falls 60.85 → 48.85 → 46.16 | **Trade-off confirmed** |
+
+The ladder shows the core constraint. Each step that pushes cadence toward 150–200/yr pulls WR further below 60. A delta that gates trades down will usually lower cadence, so it has to raise WR while keeping at least 150/yr, which is a hard combination to reach.
+
+## All-four check on the causal rows
+
+| Row | yr ≥ 200 | WR > 60 | PF > 1 | DD < 2.5 | All four |
+|---|---|---|---|---|---|
+| EXTREME_324 | Yes | No (46.48) | No (.833) | No (22.00) | **No** |
+| Friday all-drop | Yes (212.21) | No (46.16) | Not listed | Not listed | **No** |
+| Best QUALITY-passing | No (41.79) | Yes | Yes | Yes | **No** (fails yr) |
+| HR1007 frontier | No (34.40) | Yes | Yes | Yes | **No** (fails yr) |
+| Oracle (K=4145) | Not listed | Yes | Yes | Yes | **Excluded** (non-causal) |
+
+Among causal rows in the table, **none passes all four thresholds**, which agrees with the ZERO outcome you set. The Friday all-drop row is the closest on cadence but fails WR.
+
+## One proposed delta (untested)
+
+The spec's exhausted list covers sessions, volatility regimes, EMAs, ATR, sweeps, wicks, breadth, entropy, clustering, and FF blackouts. It does not mention real yields, so I'd test that as a direction filter.
+
+| Element | Specification |
+|---|---|
+| Hypothesis | Entries aligned with the 60-minute change in 10-year TIPS real yield (gold long only when real yields fell, short only when they rose) lift WR above 60 |
+| Frozen elements | Same exits, 5% sizing, 20:45 flat, costs, and L+S logic as Rule46 |
+| Data needed | A real-yield series at 60m or finer, timestamped to match the 15m bars. This is external and not in the local list |
+| Pass condition | WR > 60, cadence ≥ 150/yr, PF > 1, DD < 2.5, with the result stable on a held-out split |
+| Falsifier | Any failure of the pass condition, or observed WR not exceeding the 95th percentile of the placebo |
+| Placebo | Circularly shift the real-yield series within each trading day, 1,000 draws, same entries and exits |
+
+The key risk is that a direction filter reduces entries, so the cadence condition is the likely failure point. If the placebo distribution overlaps the observed WR, the delta is falsified regardless of the headline number.
+
+If you can share the real-yield series or the rule46-core output, I can check the placebo arithmetic and the cadence numbers directly.
+
+## Verdict
+
+**Verdict: No verified delta and no confirmed arithmetic error.** The supplied table reconciles internally, and under it zero causal configurations pass all four thresholds, so Frozen Rule46 stands as the reference.
