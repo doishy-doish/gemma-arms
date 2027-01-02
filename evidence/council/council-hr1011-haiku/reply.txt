@@ -1,0 +1,32 @@
+## Arithmetic audit of HR1007 (from the supplied table only)
+
+I can't rerun rule46-core.js or pull OANDA data, so this audit checks internal consistency of the numbers you gave me. The check that fails is the round-trip cost reconciliation.
+
+| Check | Stated | Recomputed | Result |
+|---|---|---|---|
+| Cost in R | 0.08032% rt = 0.1168R | 0.08032 / 0.68771 = 0.1168R | Pass |
+| DD budget used, shipped | 0.91% (36%) | 0.91 / 2.5 = 36.4% | Pass |
+| DD budget used, frontier | 1.73% (69%) | 1.73 / 2.5 = 69.2% | Pass |
+| Cadence bought | +24.94/yr | 34.40 − 9.46 = 24.94 | Pass |
+| Net bought | +44.44 | 83.16 − 38.72 = 44.44 | Pass |
+| WR gap to 60 from drop-WR pool | +11.15pp | 60 − 48.85 = 11.15 | Pass |
+| Frontier avg win/loss implied by PF | ≈1.008R | PF·(1−WR)/WR = 1.587 × 0.3885 / 0.6115 = 1.008 | Consistent |
+| Spec round-trip cost | 0.04%/side + 0.002 slip | 0.08 + slip; 0.08032 implies slip of only 0.00032% rt | **Does not reconcile** |
+
+## The one real catch: cost does not reconcile with the spec
+
+The frozen spec is 0.04% per side plus 0.002 slip. Under either reading of the slip term, the round trip should be larger than 0.08032%:
+
+| Slip convention | Round trip | Implied R (÷ 0.68771%) |
+|---|---|---|
+| Slip 0.002% total | 0.082% | 0.1192R |
+| Slip 0.002% per side | 0.084% | 0.1221R |
+| Stated figure | 0.08032% | 0.1168R |
+
+The stated 0.08032% is only reproduced if the slip term contributes about 0.00032% round trip. That is neither convention. The gap is about 0.002 to 0.004 percentage points per trade, or roughly 0.003 to 0.005R.
+
+This affects the results differently depending on what was used. Trade outcomes and WR are unaffected, since they are computed from price paths, so the WR>60 and PF>1 checks stand. Net and PF would be overstated if the 0.08032% figure was applied in the backtest. The DD and net figures for HR1007 would need rerunning under the correct cost. The 0.1168R figure also feeds the ceiling of 0.01755%, so that ceiling needs rechecking too.
+
+I have not verified which slip convention the code used. The catch is that the reported cost and the spec disagree, and the cost number should be traced to its source before HR1007 is treated as shippable.
+
+**Verdict: one real measurement discrepancy in HR1007 (round-trip cost 0.08032% does not match 0.04%/side + 0.002 slip). Pending confirmation of the slip convention in rule46-core.js, the cost figure and anything built on it (net, PF, ceiling) need recomputing.**
