@@ -1,0 +1,20 @@
+**I can't produce a verified new delta for this test, because I have no backtest engine or OANDA price data here.** Any WR, PF, DD, or net figure I wrote for a new signal would be invented, and I won't present invented numbers as a passing result.
+
+| Requirement in the brief | What I can do here | What I can't do |
+|---|---|---|
+| Name one falsifiable delta | Write a hypothesis with a clear mechanism and a kill condition | Confirm it against 20.7 years of 15m XAUUSD data |
+| Two BOARD cites | Cite public sources on gold microstructure or session effects if you share them or I search for them | Verify the internal BOARD or Rule46 files you referenced |
+| Placebo | Describe a placebo design, such as shuffled entry times or matched random entries | Run the placebo and report its results |
+| Verdict | Give a reasoned view on whether the design is sound | Certify a pass on the four thresholds |
+
+A few design points matter more than any single number:
+
+- **Multiple testing:** the brief lists more than 1,000 tested variants and many falsified families. Any strategy that emerges from that search is likely to be selected partly by chance, so a 60%+ win rate found this way needs out-of-sample confirmation on data the search never touched.
+- **Threshold treatment:** treating WR>60, PF>1, and DD<2.5 as "diagnostics, not gates" changes what counts as a pass. If you want a pass, those thresholds should be fixed before the test runs.
+- **Cost sensitivity:** the brief shows that the candidate's win rate depends on costs. A small slippage or fee change can move a strategy across the 60% line, so the test should report results at several cost levels.
+
+If you want to proceed, I can help you write a pre-registered test plan: one hypothesis, a fixed train/test split, a placebo design, cost sensitivity, and explicit pass/fail rules set in advance. You would run the backtest yourself, and I can help interpret the output.
+
+Verdict: no new delta is certified in this reply, and the frozen baselines are not verified here.
+
+This is general information, not financial advice. Trading leveraged gold carries a high risk of loss, and you should consult a licensed financial advisor before risking capital.
