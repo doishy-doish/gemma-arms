@@ -1,0 +1,35 @@
+**No arithmetic error in the spec figures I can check.** I can't open HR1016 or HR1015, rule46-core.js, or the OANDA files from here, so this audit covers only the numbers in the spec table. The one new delta below is untested.
+
+## Audit of derived figures
+
+| Check | Stated | Recomputed | Status |
+|---|---|---|---|
+| Round-trip cost in R | .08032% / .68771% | 0.1168R | Reconciles |
+| Shipped DD share of 2.5% budget | .91% | 36.4% | Reconciles |
+| Frontier DD share | 1.73% | 69.2% | Reconciles |
+| HR1007 vs shipped, yr delta | 34.40 − 9.46 | +24.94 | Reconciles |
+| HR1007 vs shipped, net delta | 83.16 − 38.72 | +44.44 | Reconciles |
+| Friday WR gap to 60% | 60 − 48.85 | +11.15pp | Reconciles |
+| Friday ceiling, 44 families | 44 × 4 | 176 tests | Reconciles |
+
+The slip-convention and span items are excluded because the board settles them.
+
+## New falsifiable delta: Friday-only WR filter at ≥150/yr
+
+Using the board's "drop all quality" pool (212.21/yr, WR 46.16%), I derived the filter selectivity needed to pass all four gates at once. Frozen exits and costs stay unchanged.
+
+| Quantity | Value |
+|---|---|
+| Pool trades per year | 212.21 |
+| Pool winners per year | ≈97.96 (46.16%) |
+| Pool losers per year | ≈114.25 |
+| Target trades per year | ≥150 (cut ≤62.21) |
+| Target WR | >60%, so winners kept ≥90 if 150 trades |
+| Max winners dropped | ≤7.96 (≈8.1% of winners) |
+| Min losers dropped | ≥54.25 (≈47.5% of losers) |
+
+**Falsifier:** the filter fails if it drops more than about 8% of winners or less than about 47% of losers, or if any half of the OANDA span falls below 50% WR. Random direction-shuffling on the same filter should not reproduce WR above 50%.
+
+**Condition for success:** the filter must remove nearly half the losers while removing almost no winners. A generic trend or volatility gate probably won't do this. The board already falsifies ATR-P75, vol-imbalance, slot, and breakeven filters, so the candidate must be a new entry-context feature not on that list. I have not verified that the candidate is absent from the board's 44 families.
+
+**Verdict: NO CATCH in the supplied figures; ONE delta proposed, untested. The spec's own arithmetic says the filter must separate losers from winners at close to 6:1 on the board's pool, which is a high bar.** This is research analysis, not financial advice, and you should confirm results with an independent backtest before relying on them.
