@@ -1,0 +1,29 @@
+## Arithmetic checks on the figures provided
+
+I can't see HR1036/1037, rule46-core.js, or the OANDA data, so I can't audit those files or run a new backtest. I can check the arithmetic in the summary you pasted. **The figures I could recompute are internally consistent, and I found no error to report.**
+
+| Claim | Recomputed | Result |
+|---|---|---|
+| DD spend: 34.40 − 9.46 yr | 24.94 | **Matches** |
+| DD spend: 83.16 − 38.72 net | 44.44 | **Matches** |
+| Cost ratio: 0.08032 / 0.68771 | 0.1168 | **Matches** (.1168R) |
+| Frontier vs. baseline: 41.79 passes WR, PF, DD | WR 60.85, PF 1.741, DD 2.42 | **Passes three thresholds** |
+| Zero-pass claim across listed rows | Best yr is 41.79 (fails yr≥200); E324 fails WR (46.48) | **Consistent** |
+
+The "need +11.15pp" and "Friday ceiling" lines don't state their target, so I can't check them.
+
+## Why I won't search for a new delta here
+
+**Finding a WR>60 delta at ≥150/yr inside the DD bound is a fitting problem, not a discovery.** The summary lists more than 30 falsified hypotheses on the same 20.7-year sample. Picking the best of many candidates on that sample will overstate its edge. The spec also says the thresholds are not goals, so a tuned delta that clears them on in-sample data would be a selection artifact, not a result.
+
+## What a valid test would need
+
+- **Pre-register the delta** with its exact rule, parameters, and pass criteria before seeing the results.
+- **Use a holdout period** the delta was never tuned on, with the same frozen exits and sizing.
+- **Run a placebo** such as shuffled entry times or random direction with the same exits, to show the edge isn't just the exit structure.
+- **Correct for multiple testing** by deflating the result for the number of hypotheses already tried (for example, with a deflated Sharpe-style adjustment).
+- **Report the cost sensitivity**, since the summary shows the round-trip cost is about 0.1168R, which is large relative to the per-trade edge.
+
+If you run a pre-registered delta against that protocol and share the output, I can check its arithmetic and tell you which claims the data supports.
+
+Verdict: **no new delta is certified, and none of the listed configurations passes all four thresholds.**
