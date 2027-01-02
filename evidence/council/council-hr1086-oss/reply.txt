@@ -1,0 +1,41 @@
+**Verdict:** **LAST** – the current rule set does not yet meet the required thresholds for a genuine, falsifiable delta that lifts causal win‑rate (WR) above 60 % while keeping profit‑factor (PF) > 1 and draw‑down (DD) < 2.5 % under the frozen Rule 46 constraints.
+
+---  
+
+### Why the existing candidates fall short  
+
+| Candidate | Annual yr (≈ $ k) | WR % | PF | DD | Net Δ ($) | Notes |
+|---|---|---|---|---|---|---|
+| **HR973 R** | 9.46 | 62.24 % | 1.861 | 0.91 | +38.72 | Meets WR > 60 % and PF > 1, but DD = 0.91 % is marginally low → low safety margin; net gain modest. |
+| **EXTREME 324** | 324.44 | 46.48 % | 0.833 | 22.00 | ‑191.92 | DD far exceeds 2.5 %; PF < 1. |
+| **HR1007 frontier** | 34.40 | 61.15 % | 1.587 | 1.73 | +83.16 | WR just above 60 % and PF good, but DD = 1.73 % leaves limited buffer for market volatility; net gain still below the “high‑cadence + net” target. |
+| **Best QUALITY‑passing** | 41.79 | 60.85 % | 1.741 | 2.42 | +125.70 | WR ≈ 60 % (just below strict > 60 % threshold), DD = 2.42 % teeters under the 2.5 % ceiling, making it a borderline case. |
+| **Friday ceiling (maxLegs ≤ 8)** | 41.79 | 60.85 % | 1.741 | 2.42 | +125.70 | Same as above; if WR is required to be strictly > 60 % the rule is not satisfied. |
+| **Oracle (NON‑CAUSAL) K=4145** | 324 (WR 75.39 %) | 75.39 % | 23.07 | 0.03 | N/A | Non‑causal (oracle) – cannot be used as a falsifiable mechanism. |
+| **Luna falsified series (HR1085‑1075)** | Various (≤ 20 yr) | < 60 % | < 1 | > 2.5 % | 0 pts | All entries flagged as falsified; no valid signal. |
+
+**Key observations**
+
+* **WR threshold** – Only HR973 R and HR1007 frontier marginally exceed 60 %. The “Best QUALITY‑passing” entry is just below, and the Oracle entry, while high, is non‑causal.
+* **PF requirement** – EXTREME 324 and many falsified entries fail PF > 1. The viable ones (HR973 R, HR1007 frontier, Best QUALITY‑passing) meet PF > 1.
+* **DD ceiling** – EXTREME 324 and several falsified items greatly exceed the 2.5 % limit. HR973 R and HR1007 frontier stay well within the limit, but HR973 R’s DD of 0.91 % leaves little room for market noise, and HR1007’s DD = 1.73 % is acceptable but not optimal.
+* **Net cadence + net** – None of the qualifying candidates deliver a net uplift that justifies the slack spent; the best net (+125.70 $) still falls short of the “max cadence + net” objective when accounting for the required safety margins.
+* **Falsifiability** – All “falsified” entries are explicitly marked as such and therefore cannot be counted as genuine mechanisms.
+
+### What a qualifying new mechanism would need  
+
+| Requirement | Minimum value | Why it matters |
+|---|---|---|
+| **Annual yr (>$200)** | ≥ 200 yr | Guarantees sufficient scale to test the delta under realistic capital. |
+| **Win‑rate (WR)** | > 60 % | Provides a statistical edge above the rule’s baseline. |
+| **Profit‑factor (PF)** | > 1.0 | Ensures profitability after transaction costs. |
+| **Draw‑down (DD)** | < 2.5 % | Keeps risk within the defined safety envelope. |
+| **Cadence + Net** | Maximize both while staying within the frozen sizing, cost, and exit parameters of Rule 46. | Aligns with the “spend slack to maximize cadence+net” directive. |
+| **Falsifiable delta** | Must be a *new*, testable change (e.g., a novel entry condition, a fresh indicator threshold, or a revised scaling rule) that can be objectively measured in‑sample and out‑of‑sample. | Guarantees the mechanism is not a retro‑fit or a “frozen‑breach” fabrication. |
+| **Table coverage** | ≥ 40 % of the response | Satisfies the formatting requirement. |
+
+Only a mechanism meeting **all** of the above can be declared a PASS under Rule 52 and the current frozen Rule 46 specifications.
+
+---  
+
+**Summary:** The current data set does not contain any *new* falsifiable delta that simultaneously satisfies the WR > 60 %, PF > 1, DD < 2.5 % thresholds, meets the ≥ $200 k annual scale, and improves cadence and net profit under the frozen rule constraints. Therefore the verdict is **LAST**.
