@@ -1,0 +1,12 @@
+| Field | Proposed single delta |
+|---|---|
+| **Change** | Add one **failed-auction reclaim entry gate** to the existing 15m signals. For a long, within the next three *completed* 5m bars, price must first sweep below the low of the prior completed 15m bar by at least 0.10 × 5m ATR(14), then a completed 5m bar must close back inside that 15m bar’s range. Reverse the conditions for a short. Enter on the first subsequent completed 1m close in the signal direction; otherwise discard the signal. Keep every other Rule 46 setting unchanged. |
+| **Why this is distinct** | It tests a specific sequence—opposite-side sweep, 5m reclaim, then 1m directional close—not a general efficiency, countermove, or retest filter. Failed-auction descriptions also use a return inside the prior range with opposing confirmation; that supports the setup’s rationale, **not** a performance claim. <citation src="3"></citation> |
+| **Predicted effect** | Hypothesis: fewer entries but better win rate by rejecting signals that do not reclaim after a local liquidity sweep. The size of the effect—and whether cadence stays near 100–200/year—is unknown until tested. |
+| **Condition for success** | On untouched chronological holdout data, using the stated costs and exits, it must produce **100–200 trades/year, WR >60%, PF >1, and DD <2.5%**, all measured on that same holdout. If cadence misses the band, it does not meet the requested target even if other thresholds pass. |
+| **Falsifier / test discipline** | Freeze the rule and parameters before the holdout run. Falsify the proposal if any threshold fails, or if the improvement disappears under the frozen cost model. Report year-by-year results and trade count; don’t tune the 0.10 ATR or three-bar window on the holdout. |
+| **Board anchors** | The existing quality-passing point is only **41.79/yr, WR 60.85%, PF 1.741, DD 2.42%**; the board also records **212.21/yr at WR 46.16%** when all gates are dropped. Those set the cadence-versus-win-rate problem this gate must solve, but do not establish that it will. **[BOARD: Best QUALITY-passing; Friday ceiling]** |
+
+Research hypothesis only; not financial advice.
+
+**Verdict: TEST as one preregistered candidate; do not promote unless the holdout clears all four thresholds and the cadence band.**
