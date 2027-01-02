@@ -1,0 +1,32 @@
+## Verdict: one real inconsistency, the Friday bound of 25.04/yr
+
+The stated Friday ceiling of **25.04/yr under the WR>60 gate** cannot be the maximum of the same pool that contains the **41.79/yr, WR 60.85, PF 1.741, DD 2.42** Friday-only setup. I can't rerun the backtest from here, so this is an audit of the table's internal arithmetic and labels, not a confirmed code error.
+
+## Recomputed checks
+
+| Check | Stated inputs | Recomputed | Status |
+|---|---|---|---|
+| Cadence gain, shipped to 1.73% DD | 34.40 − 9.46 | **+24.94/yr** | Matches |
+| Net gain, shipped to 1.73% DD | 83.16 − 38.72 | **+44.44** | Matches |
+| Shipped DD utilization | 0.91 / 2.5 | **36.4%** | Matches (36%) |
+| Frontier DD utilization | 1.73 / 2.5 | **69.2%** | Matches (69%) |
+| Balanced DD utilization | 1.31 / 2.5 | **52.4%** | Derived, not stated |
+| Cost in R | 0.08032 / 0.68771 | **0.1168R** | Matches |
+| WR gap at drop-WR pool | 60 − 48.85 | **11.15pp** | Matches |
+| WR gap at drop-all-quality pool | 60 − 46.16 | **13.84pp** | Derived, not stated |
+| Friday ceiling vs best qualifying | 25.04/yr vs 41.79/yr | **Conflict under the same gate** | Mismatch |
+
+## The error
+
+The best qualifying setup is labeled fridayOnly with maxLegs 8. It passes all three gates: WR 60.85 > 60, PF 1.741 > 1, and DD 2.42 < 2.5. Its cadence is 41.79/yr. The binding-bound row, however, says the Friday top under WR>60 is 25.04/yr. If both come from the same pool and gate, the maximum must be at least 41.79, so 25.04 is either stale, computed under a different maxLegs or exit setting, or mislabeled.
+
+This matters for the narrative, not for the PASS status. The 11.15pp WR gap rests on the drop-WR row (100.94/yr at WR 48.85), which doesn't depend on the 25.04 figure. But the claim that Friday is capped at 25.04/yr, and therefore that the frontier is binding at that level, is contradicted by a row that already clears the gates.
+
+## Falsifiable test
+
+- **Rerun:** Friday-only, WR>60, PF>1, DD<2.5, maxLegs 8, with the same exits and costs.
+- **Prediction:** The 41.79/yr, WR 60.85 setup reproduces, so the 25.04 figure is stale or uses a different configuration.
+- **Falsified if:** The top filtered result is 25.04/yr. In that case the 41.79 row is the error, and it should be removed from the best-qualifying claim.
+- **Condition for success:** One of the two numbers reproduces within rounding, and the bound label states its maxLegs and DD gate explicitly.
+
+Verdict: the error is real at the level of the table's labels. Until the pool definitions are reconciled, the Friday ceiling should not be quoted as 25.04/yr.
