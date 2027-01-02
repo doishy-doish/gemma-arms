@@ -1,0 +1,35 @@
+## Arithmetic audit of the frozen numbers
+
+I can't run the OANDA data or rule46-core.js from here, so I can't reproduce HR1079 or HR1080 or test a new delta. I can check the arithmetic in the frozen table, and it is internally consistent.
+
+| Check | Stated inputs | Recomputed | Result |
+|---|---|---|---|
+| DD-spend yr gain | 34.40 − 9.46 | 24.94 | **Matches the stated +24.94/yr** |
+| DD-spend net gain | 83.16 − 38.72 | 44.44 | **Matches the stated +44.44 net** |
+| Friday WR gap, drop-WR case | 60 − 48.85 | 11.15 | **Matches the stated +11.15pp** |
+| Friday WR gap, all-drop case | 60 − 46.16 | 13.84 | **Matches the stated +13.84pp** |
+| Cost in R | .08032 / .68771 | 0.1168 | **Matches the stated .1168R** |
+
+I found **no arithmetic error** in the checkable items. I can't audit the other claims (the 20.7284y span, E324 zero-cost WR, the oracle and Haiku results) without the underlying data.
+
+## Proposed delta (hypothesis only, not tested)
+
+The one candidate that doesn't touch exits or sizing is an **entry-timing delta**: fill the signal on the next bar's open instead of the signal bar's close. This is a hypothesis, and I have not run it.
+
+| Element | Specification |
+|---|---|
+| Change | Entry fills at next-bar open rather than signal-bar close; exits, 5% sizing, and cost model unchanged |
+| Falsified if | WR stays ≤60, or PF ≤1, or DD ≥2.5, or the result doesn't beat a placebo |
+| Placebo | Shuffle entry timestamps within the same trading day, keeping trade count and direction fixed, and repeat many times |
+| Condition for success | WR >60 at ≥150 trades/yr with PF >1 and DD <2.5, and the real result beats the 95th percentile of placebo WR |
+| Multiple-testing guard | Count every variant tried and apply a correction to the placebo threshold |
+
+## Why I'm not claiming a pass
+
+- The frozen table says **no configuration passes all four thresholds**. Any new variant that does is more likely to be a lucky hit from the search than a real edge, which is why the placebo and the variant count matter.
+- The brief says "≥150/yr" for cadence but the pass bar is **yr ≥200**. I've read the first as trades per year and the second as annual return in %. Please confirm, since the two thresholds are easy to conflate.
+- Even a clean result here would be a backtest on one instrument and one sample, so it should go to out-of-sample or forward testing before anyone relies on it.
+
+This is analysis, not financial advice. Trading leveraged gold positions carries a real risk of losing capital, and you should consult a licensed financial advisor before acting on any strategy.
+
+**Verdict: NOT VERIFIED. No arithmetic error found in HR1079/HR1080 checks; no new delta validated. The entry-timing hypothesis above needs to be run with the placebo before any pass claim.**
