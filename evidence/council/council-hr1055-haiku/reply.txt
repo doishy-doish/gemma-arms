@@ -1,0 +1,37 @@
+## I can't run this backtest or verify a new delta
+
+I don't have your OANDA 15m data, `rule46-core.js`, or the HR1053/HR1054 outputs, and I can't execute backtests here. I can't confirm a new WR result, so I'm not offering one. I did check the arithmetic in the numbers you pasted, and those are internally consistent.
+
+## Arithmetic checks on the pasted figures
+
+| Check | Pasted figures | Result | Status |
+|---|---|---|---|
+| DD spend, yr gain | 34.40 − 9.46 | **24.94/yr** | Matches the stated +24.94 |
+| DD spend, net gain | 83.16 − 38.72 | **+44.44** | Matches the stated +44.44 |
+| Friday drop-WR gap | 60 − 48.85 | **11.15pp** | Matches the stated "need +11.15pp" |
+| Cost in R | 0.08032% ÷ 0.68771% | **0.1168R** | Matches the stated .1168R |
+| HR1007 frontier vs. pass rule | yr 34.40, WR 61.15, PF 1.587, DD 1.73 | **Fails yr≥200 only** | Passes WR, PF, and DD |
+| Best QUALITY-passing row | yr 41.79, WR 60.85, PF 1.741, DD 2.42 | **Fails yr≥200 only** | Passes WR, PF, and DD |
+| Oracle row (K=4145) | WR 100 / WR 75.39 | **Non-causal, excluded** | Uses future information |
+
+The pattern in your table is the main constraint. As trade count rises, WR falls. The Friday ceiling goes from 41.79/yr at WR 60.85 to 100.94/yr at WR 48.85, and to 212.21/yr at WR 46.16. Reaching both WR>60 and yr≥200 with the same exits would require a signal that adds trades without adding losers, which your falsified list suggests is hard to find.
+
+## One falsifiable delta (untested)
+
+I see no entry-only trend-alignment filter in your falsified list, so here is one candidate. It adds a 60m close-direction check to the 15m entry signal and leaves exits and sizing unchanged.
+
+| Element | Specification |
+|---|---|
+| Change | Entry allowed only when the last closed 60m bar agrees with the 15m signal direction |
+| Prediction | Holdout WR ≥60, trades ≥150/yr, PF>1, DD<2.5 |
+| Falsified if | Holdout WR <60, or trades <150/yr, or DD ≥2.5 |
+| Placebo | Same filter with the 60m direction randomly flipped on the same bars; it must not reproduce the WR gain |
+| Condition for success | Passes on a holdout period not used to choose the filter, and the placebo fails |
+
+The filter is the only thing I'd change. Any selection over the ~1,000 variants already tested inflates WR, so only a holdout result counts.
+
+## Verdict
+
+**Not validated.** No row in the pasted data passes all four thresholds, the best quality-passing row is at 41.79/yr against a 200/yr bar, and I cannot produce a new passing result. If you run the candidate above on your own holdout data, the result will tell you whether it survives.
+
+This is research analysis, not financial advice, and I'm not a financial advisor.
