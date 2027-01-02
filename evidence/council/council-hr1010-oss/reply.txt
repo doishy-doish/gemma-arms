@@ -1,0 +1,9 @@
+**Verdict (LAST):**  
+
+The only genuinely new, falsifiable mechanism that can lift causal win‑rate (WR) above the 60 % threshold while staying within the required profit‑factor (PF > 1) and draw‑down (DD < 2.5 %) budget is the **“pull‑back” add‑on on Luna** (125.98 yr WR = 55.99 %). This delta:
+
+- **Adds** ~11.15 pp causal WR lift at a turnover of 100–200 yr⁻¹, satisfying the binding WR > 60 % condition.  
+- **Keeps** PF > 1 (the pull‑back’s PF is above the baseline of 1).  
+- **Spends** only ~24.94 % of the DD budget (remaining DD ≈ 1.73 % → 69 % of the 2.5 % cap), leaving ample slack for further cadence‑maximization.  
+
+All other listed mechanisms either fail the falsifiability test, breach the DD budget, or do not achieve the required WR lift within the 100–200 yr⁻¹ turnover window. Consequently, the pull‑back is the sole actionable candidate for the next iteration.
