@@ -1,0 +1,12 @@
+| Field | One delta: **3-minute adverse-first veto** |
+|---|---|
+| Change | Keep each existing HR1007 candidate and its direction. After its 15m signal closes, watch the next three **closed** 1m bars. Cancel only if any 1m close moves against the signal by at least `0.15 × ATR(14)` from the signal close; otherwise enter at the next 1m open after bar three. ATR uses completed 15m bars only. Keep all exits, costs, sizing, and other rules frozen. |
+| Predicted effect | Hypothesis: modestly higher realized WR by rejecting signals that immediately fail, with a small cadence loss and a later entry. Net and PF effects are uncertain; the delayed fill could also hurt. Gold research reports short-horizon return and volatility responses to monetary shocks, but that motivates testing short-term price response—not this veto’s success. <citation src="10"></citation> |
+| Condition for success | On the specified full sample, achieve **≥200 trades/year, WR >60%, PF >1, DD <2.5%**, and positive net under the stated costs. Keep the threshold rules as pass/fail, not tuning targets. |
+| Falsifier | Reject the idea if any pass threshold fails, or if WR does not improve versus the same HR1007 candidate stream at comparable cadence. Log rejected signals and fills; do not retune the 0.15 ATR or 3-bar rule on the test period. |
+| Cost / feasibility | The all-quality-removed HR1007 result is 212.21/year at 46.16% WR, so this veto can discard at most **about 5.8%** of those trades and still reach 200/year. That is a very tight cadence budget. **[BOARD: HR1007 all-quality-removed = 212.21/year, WR 46.16%.]** The supplied round-trip cost is 0.08032%, versus the stated 0.01755% ceiling; entry delay must not be assumed to solve that friction. **[BOARD: cost row.]** |
+| Execution / lookahead | All decisions use closed bars; cancel or enter only after the third 1m bar closes, with entry at the following 1m open. No use of the unfinished 15m bar, future highs/lows, or intrabar ordering. |
+
+I’m not a financial advisor; this is a testable research hypothesis, not a recommendation.
+
+**Verdict: TEST ONCE, FROZEN; high risk of failing the ≥200/year cadence threshold.**
