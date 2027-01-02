@@ -1,0 +1,32 @@
+## Audit result: no arithmetic error found in the reconciling figures
+
+I can't run the backtest. The OANDA data, the rule46-core.js harness, and the board cites aren't available to me here, so I can't measure a new delta or confirm any new WR figure. I can recompute the derived numbers in your table from the values given, and they reconcile.
+
+| Check | Stated | Recomputed | Result |
+|---|---|---|---|
+| Round-trip cost in R | .08032% / R .68771% = .1168R | 0.08032 / 0.68771 = 0.1168 | **Matches** |
+| Shipped DD share | .91% is 36% of 2.5% | 0.91 / 2.5 = 36.4% | **Matches** |
+| HR1007 DD share | 1.73% is 69% of 2.5% | 1.73 / 2.5 = 69.2% | **Matches** |
+| Cadence gained by DD spend | 34.40 − 9.46 | 24.94/yr | **Matches** |
+| Net gained by DD spend | 83.16 − 38.72 | +44.44 | **Matches** |
+| Friday WR gap | 60 − 48.85 | 11.15pp | **Matches** |
+
+The table is internally consistent. The one figure I can't check is the "balanced ceiling .33124%", since its derivation isn't in the spec.
+
+## Proposed delta (untested)
+
+I have not run this, so treat it as a hypothesis with a kill condition. It keeps the frozen Rule 46 exits and sizing and changes only entry selection.
+
+| Element | Specification |
+|---|---|
+| Hypothesis | Entries taken only when the signal bar closes in the top or bottom quartile of the prior 4 bars' range (direction-matched) will lift WR above 60% |
+| Constraint | Exits and sizing unchanged from Rule 46 |
+| Success | WR > 60%, PF > 1, DD < 2.5%, and at least 150 trades/yr on the 20.72-year span |
+| Falsified if | WR ≤ 60% or cadence < 150/yr under the frozen exits |
+| Main risk | The Friday analysis suggests the filter must remove mostly losers while keeping cadence, which is a tight requirement. Expect cadence to fall below 150/yr unless the filter is loose |
+
+## Limits on this review
+
+The board cites (at least two) aren't something I can supply, and I don't have a counter for "Count 1020", so I can't confirm that number. If you run the filter in rule46-core.js, I can audit the output for arithmetic errors, in the same way as above.
+
+**Verdict: no arithmetic error found in HR1018/HR1019 reconciling figures; one untested delta proposed, not verified.** This is research output, not financial advice, and leveraged gold trading carries substantial risk of loss. I'm not a financial advisor.
