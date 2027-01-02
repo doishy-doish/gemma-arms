@@ -1,0 +1,35 @@
+## Verdict: no new delta can be validated in this turn
+
+I can't run the backtest. I have no access to `rule46-core.js`, the OANDA feed, or the FF calendar, so I can't confirm any WR, PF, or DD figure, including the ones in the spec. Any delta I described with a result would be invented, so I'll give a pre-registered hypothesis and the arithmetic I can check.
+
+### Arithmetic checks on the spec
+
+I rechecked the figures that can be verified from the numbers given. These are internal consistency checks only, not evidence that the backtest is correct.
+
+| Check | Spec value | Recomputed | Result |
+|---|---|---|---|
+| DD spend yr gain (34.40 − 9.46) | +24.94/yr | 24.94 | Consistent |
+| DD spend net gain (83.16 − 38.72) | +44.44 | 44.44 | Consistent |
+| Cost per round trip in R (0.08032 ÷ 0.68771) | 0.1168R | 0.1168R | Consistent |
+| WR gap to 60 after dropping WR>60 | +11.15pp | 60 − 48.85 = 11.15 | Consistent |
+| WR gap to 60 after all-drop | +13.84pp | 60 − 46.16 = 13.84 | Consistent |
+| Oracle vs. causal | K=4145 WR 75.39 | Non-causal by label | Not usable as a pass signal |
+
+None of the listed errors are arithmetic, so I can't claim to have caught one in HR1071 or HR1072.
+
+### One pre-registered hypothesis (not run)
+
+The spec's exhausted list covers confirmations, EMA/ATR/session/vol gates, and cross-asset checks, so I tested a different axis: **same-bar rejection**. A 15m signal is taken only if the trigger bar closes back inside the prior bar's range, so the bar has rejected its own extreme. This is not a wick metric, though the wick axis is also listed as exhausted, so it may overlap.
+
+- **Falsifiable claim:** on a holdout period not used for selection, this filter raises WR above 60% while keeping at least 150 trades/yr, PF above 1, and DD below 2.5%, with exits and sizing unchanged.
+- **Kill criterion:** falsified if holdout WR is at or below 60%, trades fall below 150/yr, or the result disappears under the placebo.
+- **Placebo:** keep the same entry timestamps and randomize the direction of each trade. If the placebo reaches similar WR, the filter is capturing noise.
+- **Condition for success:** all four thresholds must hold on the holdout, not only in-sample, and the gain must exceed the placebo distribution.
+
+### What would need to happen before any pass claim
+
+- Run the hypothesis on the OANDA 15m data with the frozen exits, 5% sizing, and the cost model.
+- Split the 20.72 years into selection and holdout periods, and report both.
+- Report trade count per year alongside WR, since a filter that lifts WR by cutting trades may not meet the cadence target.
+
+The Oracle result (K=4145, WR 75.39) uses future information and should be excluded from any pass decision.
