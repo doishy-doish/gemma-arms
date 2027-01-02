@@ -12,11 +12,11 @@ RULE 52: WR>60/PF>1/DD<2.5/>=200yr are THRESHOLDS, not minimax goals. SPEND slac
 | Best QUALITY-passing | 41.79/yr WR60.85 PF1.741 DD2.42 +125.70 (maxLegs8) |
 | Friday ceiling | 25.04/yr (maxLegs<=4); 41.79/yr (maxLegs8); drop WR>60 -> 100.94/yr WR48.85; all drop -> 212.21/yr WR46.16; need +11.15pp |
 | Cross | 14 60m 0/14; XAG 15m 0/72 |
-| Luna falsified | 5m semivariance wf 196.05/yr WR47.23; 5m follow-through 176.12/yr WR45.34; 1m semivariance 23.16/yr WR43.75; news shallow-retrace 2.32/yr WR54.17; walk-fwd UTC TOD 4.20/yr WR45.65; overnight carry z 290.86/yr WR47.16; overnight fade 228.95/yr; event impulse 143.07/yr |
-| Other falsified | 15m bar-decomp 46.66@205.89 + sign-flips 0/28; calendar-cycle 0/238 + bar-range 0/70; streak/sesspos best 47.66@202.99; adaptive WR regime 0/168; dense 1h-label GBDT AUC .5194 0>=200/yr; enriched GBDT AUC .5323 0 rows>=200/yr; causal gate combos 0/84; prior-day break r324 166.66/yr WR44.24 (real placebo lift); 13 signals 0/195; cooldown 0/144; variance-ratio 0/144; GBDT .524 |
+| Luna falsified | 5m failed 4x15m-range break 256.41/yr WR43.96; 5m semivariance wf 196.05/yr WR47.23; 5m follow-through 176.12/yr WR45.34; 1m semivariance 23.16/yr WR43.75; news shallow-retrace 2.32/yr; overnight carry z 290.86/yr WR47.16; overnight fade 228.95/yr; event impulse 143.07/yr |
+| Other falsified | volume-profile 0/35 + round-levels 0/84; bar-decomp 0/126 + sign-flips 0/28; calendar-cycle 0/238 + bar-range 0/70; streak/sesspos 47.66@202.99; adaptive WR regime 0/168; dense 1h-label GBDT AUC .5194; enriched GBDT AUC .5323; causal gate combos 0/84; prior-day break r324 166.66/yr WR44.24; 13 signals 0/195; cooldown 0/144; variance-ratio 0/144; 1m liquidity 0/91; compression-break 0 trades |
 | Oracle (NON-CAUSAL) | K=4145: 324 WR75.39 PF23.07 DD0.03; 1082 WR100 |
 | Haiku | +2 label catches; audits clean |
 | Cost | .08032% rt=.1168R (R=.68771%); E_324 zero-cost WR53.09<60 |
 Local: OANDA 15m/5m/1m, cross, FF cal.
-SEAT: haiku (AUDITOR/AGGREGATION). Either catch ONE real arithmetic error in HR1034/1035 (NOT settled 0.0321R, 20.7284y span, re-arm, E324 ceiling, 0.002 abs slip, zero-cost WR, all-four vs quality-only label, or old WR of r212 rows) OR ONE new delta lifting WR>60 at >=150/yr inside PF>1/DD<2.5 without changing frozen Rule46 exits/sizing. Placebo needed. Same format. Tables>=40%. Verdict LAST.
-Count 1033.
+SEAT: haiku (AUDITOR/AGGREGATION). Either catch ONE real arithmetic error in HR1036/1037 (NOT settled 0.0321R, 20.7284y span, re-arm, E324 ceiling, 0.002 abs slip, zero-cost WR, all-four vs quality-only label, or old WR of r212 rows) OR ONE new delta lifting WR>60 at >=150/yr inside PF>1/DD<2.5 without changing frozen Rule46 exits/sizing. Placebo needed. Same format. Tables>=40%. Verdict LAST.
+Count 1038.
