@@ -1,0 +1,26 @@
+## Arithmetic audit of the supplied figures
+
+I can't run this backtest. I don't have `rule46-core.js`, the OANDA 15m/5m/1m data, or the calendar, so I can't produce a new falsifiable delta with real WR, PF, or DD results. Anything I gave you as a result would be invented.
+
+I can check the arithmetic in the figures you pasted. Most of it reconciles:
+
+| Check | Stated | Recomputed | Result |
+|---|---|---|---|
+| DD spend: yr gain (.91% to 1.73%) | +24.94/yr | 34.40 − 9.46 = **24.94** | Matches |
+| DD spend: net gain | +44.44 | 83.16 − 38.72 = **44.44** | Matches |
+| Friday ceiling, WR gap (48.85%) | +11.15pp | 60 − 48.85 = **11.15** | Matches |
+| Friday ceiling, WR gap (46.16%) | +13.84pp | 60 − 46.16 = **13.84** | Matches |
+| Cost in R | .1168R | .08032 / .68771 = **0.11680** | Matches |
+| Cost per round trip | .08032% | 2 × 0.04% = 0.08%, plus 0.00032% from slippage | Needs a check |
+
+The only line I can't confirm is the slippage term. A 0.002 absolute slip is about 0.0001% of price per side at gold prices near $2,000, and about 0.0002% for a round trip. The 0.00032% residual therefore implies a different price level or a different slip convention. Checking that against the code and the price series used is the one audit step that would change the cost figure.
+
+---
+
+## What I'd need to go further
+
+If you paste the relevant parts of `rule46-core.js`, the cost and slippage function, and a sample of the trade log, I can check the cost convention, the WR and PF aggregation, and the drawdown calculation. I can also help you frame a candidate filter as a testable hypothesis with a placebo and a pre-registered pass condition. I won't be able to tell you whether it works without running it on your data.
+
+Any strategy built on these numbers carries real risk of loss, and the backtest figures above don't establish that a live strategy would perform the same way. This isn't financial advice, and you should consult a licensed financial advisor before trading with real capital.
+
+**Verdict: the supplied arithmetic checks out except for the slippage term, which needs the code to resolve. I can't supply a new delta with real results without the backtest engine and data.**
