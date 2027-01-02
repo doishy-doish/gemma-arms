@@ -1,0 +1,31 @@
+I can't run this backtest, so I can't certify a new delta or a WR>60 lift at >=150/yr. I don't have the OANDA series, `rule46-core.js`, the HR1064–1067 outputs, or the BOARD citations, and I won't fill those gaps from memory. What I can do is recompute the arithmetic you supplied, which is where the audit can be checked.
+
+## Arithmetic Audit of the Supplied Figures
+
+Most of the stated differences reconcile. One cost term doesn't. The table shows each check against the numbers you gave.
+
+| Check | Stated | Recomputed from your inputs | Status |
+|---|---|---|---|
+| DD spend, annual gain | 9.46 to 34.40/yr | 34.40 − 9.46 = 24.94/yr | **Matches** |
+| DD spend, net gain | +38.72 to +83.16 | 83.16 − 38.72 = 44.44 | **Matches** |
+| Friday ceiling WR gap (drop WR>60) | WR 48.85, +11.15pp | 60 − 48.85 = 11.15pp | **Matches** |
+| Friday ceiling WR gap (all drop) | WR 46.16, +13.84pp | 60 − 46.16 = 13.84pp | **Matches** |
+| HR1064 ±30m vs placebo | 46.75 vs p95 46.67 | 46.75 − 46.67 = 0.08pp | **Matches** |
+| Cost in R | .1168R at R=.68771% | .08032 / .68771 = 0.1168R | **Matches** |
+| Cost decomposition | .08032% round trip | .04%×2 = .08%, leaving .00032% for the slip term | **Does not reconcile cleanly** |
+
+The last row is the one that needs a check. A fixed **.00032%** slip term implies a $0.002 absolute slip per side (.004 round trip) divided by a reference price of about **$1,250**. Across a 20.7-year span, gold's price level changes a lot, so an absolute-price slip converts to a very different percentage in different years. If the cost model is meant to be absolute, the per-trade cost is understated in years far from $1,250 and overstated in others. This doesn't change the frozen exits or sizing, but it does affect the cost-sensitive figures such as the zero-cost WR and net values. Please confirm how the slip was applied in `rule46-core.js`.
+
+## The New Delta I Can Offer (Untested)
+
+Here is a hypothesis you can test, not a result:
+
+- **Delta:** Add an entry gate based on the ATR percentile of the prior 96 fifteen-minute bars, admitting only entries in the middle band (for example 20th to 80th percentile). Extreme volatility regimes are where a 2.5% stop is most often hit by noise.
+- **Falsifiable prediction:** WR rises by at least 3pp against baseline with PF>1 and DD<2.5, and the same gate applied to random entry times matched for hour of day falls at or below that placebo's p95.
+- **Condition for success:** WR>60 and cadence of at least 150/yr, both, with frozen exits and sizing unchanged. A gate that lifts WR but drops cadence below 150/yr fails the condition regardless of its WR.
+
+The risk is real. Most WR filters cut trade count sharply, so this idea could easily fail the cadence condition.
+
+## Verdict
+
+**Not verified.** The arithmetic that can be checked from your numbers mostly reconciles, but the cost slip term doesn't, and I have no data to test either HR1066/1067 or the proposed gate. Nothing here establishes a new delta that lifts WR above 60 at 150 or more trades per year.
