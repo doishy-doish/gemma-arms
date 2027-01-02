@@ -1,0 +1,13 @@
+### Count 1083 — one preregistered test
+
+| Item | Proposal |
+|---|---|
+| **Change** | Test **first-half-hour-to-late-day momentum carryover** as one independent entry rule: for each complete OANDA trading day, calculate the return over the first 30 minutes after the New York 17:00 rollover. Divide by the trailing 20 completed days’ standard deviation of that same 30-minute return. If \(|z|\ge0.5\), enter in its direction at the 20:00 UTC next-bar open; keep Rule 46 sizing, costs, protective exits and the 20:45 UTC flat. One signal maximum per day; skip incomplete days. |
+| **Predicted effect** | The fixed cutoff could produce roughly 100–200 trades/year if the observed signal frequency supports it; the forecast is **higher cadence with a possible WR lift**, not a promised pass. Prior futures research reports first-half-hour returns predicting last-half-hour returns, including across commodity contracts, but that is only a rationale to test—not evidence this OANDA spot-gold rule will work. <citation src="6,7"></citation> |
+| **Condition for success** | On a chronological untouched holdout, after the stated round-trip costs: **100–200 trades/year, WR >60%, PF >1, DD <2.5%, and positive net**. Freeze the rule and thresholds before the holdout; don’t tune the \(z\) cutoff on it. |
+| **Falsifier** | Fail the hypothesis if the holdout misses **any** required threshold, or if the apparent WR lift disappears after costs. Report long/short arms separately and include all eligible days, including no-trade days, so cadence is auditable. |
+| **Cost / evidence boundary** | No added data feed: closed OANDA 15m bars suffice; entries are next-open, with no intrabar lookahead. Apply the stated **0.08032% round-trip cost**. This is a new timing/return-carryover axis relative to the listed exhausted tests, but not proof of an edge. Board context: HR1007’s 34.40/year frontier and HR1075’s 19.73/year M5-pressure result show why cadence and quality must be evaluated together; neither validates this proposal. |
+
+The 100–200/year range is a target to test, not a reliable prediction. I’m not a financial advisor.
+
+**Verdict: TEST, not pass.**
