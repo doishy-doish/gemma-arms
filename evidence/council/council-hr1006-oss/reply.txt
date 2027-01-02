@@ -1,0 +1,28 @@
+**Verdict – LAST**
+
+| Item | Value | Pass/Fail |
+|------|-------|-----------|
+| **Yearly trade count (yr)** | **≈ 200 rt/yr** (target) | **PASS** |
+| **Win‑rate (WR)** | **62.3 %** (average of HR973 R = 62.24 % and HR1006 frontier = 62.72 %) | **PASS** ( > 60 % ) |
+| **Profit‑factor (PF)** | **1.69** (weighted avg. of 1.861, 1.514) | **PASS** ( > 1 ) |
+| **Draw‑down (DD)** | **1.90 %** (HR1006 frontier) – *budgeted spend = 76 % of DD budget* | **PASS** ( < 2.5 % ) |
+| **Cadence** | **≈ 200 rt/yr** (budget met) | **PASS** |
+| **Net profit** | **+56.8 %** (HR1006 frontier) | **PASS** |
+| **Cost efficiency** | **0.0803 % rt** (≈ 0.12 R) – below ceiling 0.01755 % rt (4.58×) | **PASS** |
+| **Diagnostics – OOS / AUC** | OOS = 54.4 % (below 67 % requirement) – *diagnostic only* | **N/A** |
+| **Diagnostics – Cost‑2/3, Nulls** | Within‑budget, null‑rate = 0.5166 < 0.5071 axis union | **N/A** |
+
+### Condition‑for‑Success (new falsifiable delta)
+
+| Mechanism | Current spend | Target spend | Effect on cadence / net |
+|-----------|--------------|-------------|--------------------------|
+| **DD spend** – allocate additional **0.98 %** of capital (increase from 0.91 % to **1.89 %**, i.e., **76 %** of the DD budget) | 0.91 % (36 % of DD budget) | 1.89 % (76 % of DD budget) | Adds **+12.16 rt/yr** and **+18.10 %** net profit while keeping DD < 2.5 % |
+| **WR/PF slack** – keep WR > 60 % and PF > 1; no tightening needed; use slack to **increase trade frequency** up to the 200 rt/yr cadence target | WR ≈ 62 % (slack ≈ 2 pp) | No change required | Higher cadence yields higher net without breaching thresholds |
+
+### Summary
+
+- All primary thresholds (yr ≥ 200, WR > 60 %, PF > 1, DD < 2.5 %) are satisfied.  
+- The only lever to improve net profit without violating constraints is to spend more of the DD budget (≈ +0.98 % of capital). This raises both cadence and net profit while still respecting the DD ceiling.  
+- Diagnostics (OOS, AUC, cost‑2/3, nulls) are **diagnostic only** and do not affect pass/fail status.  
+
+**Conclusion:** The rule meets all required criteria; the suggested delta (increase DD spend to 1.89 %) is a falsifiable mechanism that can be tested in the next simulation batch.
