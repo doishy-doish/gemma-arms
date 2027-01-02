@@ -1,0 +1,40 @@
+## Verdict on the four-gate check
+
+**None of the listed candidates passes all four gates.** The only rows that clear the 200-per-year bar are the EXTREME_324 row, which fails the other three, and the Friday all-drop row, which fails win rate. The best quality-passing row misses the 200 threshold by a wide margin.
+
+| Row (from your table) | yr (threshold ≥200) | WR (threshold >60) | PF (threshold >1) | DD (threshold <2.5) | Passes all four? |
+|---|---|---|---|---|---|
+| HR973 R | 9.46 (fail) | 62.24 (pass) | 1.861 (pass) | 0.91 (pass) | No, fails yr |
+| EXTREME_324 | 324.44 (pass) | 46.48 (fail) | 0.833 (fail) | 22.00 (fail) | No, fails three |
+| HR1007 frontier | 34.40 (fail) | 61.15 (pass) | 1.587 (pass) | 1.73 (pass) | No, fails yr |
+| HR1007 balanced | 31.60 (fail) | 63.51 (pass) | 1.715 (pass) | 1.31 (pass) | No, fails yr |
+| Best QUALITY-passing | 41.79 (fail) | 60.85 (pass) | 1.741 (pass) | 2.42 (pass) | No, fails yr |
+| Friday, maxLegs ≤4 | 25.04 (fail) | not given | not given | not given | Cannot assess, fails yr |
+| Friday, drop WR gate | 100.94 (fail) | 48.85 (fail) | not given | not given | No |
+| Friday, all drop | 212.21 (pass) | 46.16 (fail) | not given | not given | No, fails WR |
+
+The Oracle rows are excluded because they are non-causal (they use future information), so they cannot count toward a pass.
+
+## Arithmetic checks
+
+I can't run rule46-core.js or pull the OANDA series from this chat, so I can only check the numbers you've given me. Two of the checks I could run were consistent:
+
+- **Round-trip cost in R:** 0.08032% ÷ 0.68771% = 0.1168R, which matches your stated .1168R.
+- **DD spend delta:** 34.40 − 9.46 = +24.94/yr and 83.16 − 38.72 = +44.44 net, which match your stated figures.
+- **Friday win-rate gaps:** 60 − 48.85 = 11.15pp and 60 − 46.16 = 13.84pp, which match.
+
+I did not find an arithmetic error in these. The HR1060 and HR1061 entries list only "404" and the HR1060 WR of 46.39 against a p95 of 48.72, so I have no additional figures in them to recompute.
+
+## A delta I cannot validate
+
+I don't have a tested delta to offer. Any specific filter I proposed would be a guess, and with one 20-year sample, a guess tuned to lift win rate would most likely be overfit. If you want to pursue it, a falsifiable version would need to be fixed before running:
+
+- **Hypothesis:** a named filter (for example, a session or volatility condition) raises WR above 60 while keeping at least 150 trades per year.
+- **Fixed parameters:** Rule46 exits and sizing unchanged, with the filter's thresholds chosen on an in-sample period only.
+- **Holdout:** evaluate on a later period that was not used to choose the filter.
+- **Placebo:** run the same filter on randomly shifted or shuffled entry times to confirm the lift isn't structural.
+- **Failure condition:** if the holdout WR or the placebo matches the filtered WR, the delta is rejected.
+
+Could you tell me what "Count 1062" refers to, and whether you have the rule46-core.js output for the holdout period? That would let us set the filter and the placebo before anything is run.
+
+**Verdict: no listed candidate passes all four gates, and I did not produce a validated new delta.**
