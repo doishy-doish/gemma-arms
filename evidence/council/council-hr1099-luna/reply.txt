@@ -1,0 +1,7 @@
+| One delta: earlier profit-lock | Predicted effect | Condition for success / falsifier | Cost and board evidence |
+|---|---|---|---|
+| On the existing entries, arm the trailing stop when the **closed-bar peak reaches +2.5%**, then trail peak by **1.0 percentage point**. Keep all entry rules, sizing, hard stop, costs, and other exits unchanged. | Hypothesis: fewer trades that first move in favor and then reverse finish as losses; faster exits may free capacity. **No supported estimate** that this reaches 100–200 trades/year, and if cadence counts signals rather than completed trades, this exit change cannot increase it. | Test chronologically out-of-sample on the same OANDA data, with closed bars only and conservative handling of bars that touch both stop and exit. Pass only if **all four thresholds** hold, cadence is 100–200/year, and net improves versus the matched baseline. Falsified if any condition fails—or if the apparent WR gain disappears out-of-sample. | No extra data or indicator needed; potentially more turnover, so preserve the specified costs. HR973 R already clears WR/PF/DD but is only 9.46/year; HR1007’s 34.40/year frontier shows more cadence without reaching the target. HR1094 also cautions against assuming a new pullback variant supplies the missing edge. |
+
+This is a falsifiable experiment, not evidence that the requested outcome is attainable. I’m not a financial advisor.
+
+**Verdict: EXPERIMENT ONLY — not pass-qualified; the supplied board results do not justify predicting 100–200/year with WR >60%.**
