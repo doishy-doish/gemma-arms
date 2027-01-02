@@ -1,0 +1,45 @@
+I can't produce a validated new delta here. I don't have the OANDA bars or a backtest engine, so I checked the numbers you gave for internal arithmetic only and did not re-run anything. The spec's own rows show that **no listed configuration passes all four thresholds**.
+
+## Threshold check on the listed baselines
+
+| Configuration | yr >= 200 | WR > 60 | PF > 1 | DD < 2.5 | Passes all four |
+|---|---|---|---|---|---|
+| HR973 R | 9.46 (fail) | 62.24 (pass) | 1.861 (pass) | 0.91 (pass) | **No** |
+| EXTREME_324 | 324.44 (pass) | 46.48 (fail) | 0.833 (fail) | 22.00 (fail) | **No** |
+| HR1007 frontier | 34.40 (fail) | 61.15 (pass) | 1.587 (pass) | 1.73 (pass) | **No** |
+| HR1007 balanced | 31.60 (fail) | 63.51 (pass) | 1.715 (pass) | 1.31 (pass) | **No** |
+| Best QUALITY-passing (maxLegs8) | 41.79 (fail) | 60.85 (pass) | 1.741 (pass) | 2.42 (pass) | **No** |
+| Friday, drop WR constraint | 100.94 (fail) | 48.85 (fail) | not given | not given | **No** |
+| Friday, all drops | 212.21 (pass) | 46.16 (fail) | not given | not given | **No** |
+
+The binding conflict is cadence against win rate. The only row that clears yr >= 200 is the all-drop configuration, and it sits 13.84pp below the WR threshold. Every row that clears WR > 60 and PF > 1 runs at 10 to 42 trades per year.
+
+## Arithmetic audit
+
+| Check | Spec value | Recomputed | Result |
+|---|---|---|---|
+| Cost in R: 0.08032 / 0.68771 | 0.1168R | 0.1168R | Matches |
+| DD spend, yr delta: 34.40 - 9.46 | +24.94/yr | +24.94/yr | Matches |
+| DD spend, net delta: 83.16 - 38.72 | +44.44 | +44.44 | Matches |
+| Friday drop-WR gap: 60 - 48.85 | +11.15pp | +11.15pp | Matches |
+| All-drop gap: 60 - 46.16 | +13.84pp | +13.84pp | Matches |
+| HR1095 / HR1096 | Not in the spec | Not auditable | Cannot verify |
+
+I found no arithmetic error in the cells I could check. I can't audit HR1095 or HR1096 because their figures aren't in the spec you provided. I also can't confirm the count of 1097 against any ledger.
+
+## One proposed delta (untested)
+
+| Element | Statement |
+|---|---|
+| Delta | Take only signals whose trigger bar closes between 15:00 and 15:30 London time, which is around the London PM gold fix. Exits and sizing stay frozen. |
+| Prediction | Cadence falls below the 150/yr floor. A 30-minute window holds only two 15m bars per day, so the signal count is far lower than the frozen baseline. |
+| Falsified if | Cadence is below 150/yr, or WR is at or below 60, or PF is at or below 1, or DD is at or above 2.5 on the holdout. |
+| Placebo | The same filter shifted to 17:00 to 17:30 London. The delta must beat the placebo's WR by a margin fixed before testing. |
+| Holdout | A split fixed before any run, with the most recent years untouched during discovery. |
+| Condition for success | On the untouched holdout: WR > 60, PF > 1, DD < 2.5, at least 150 trades per year, and a WR edge over the placebo set in advance. |
+
+Because 1097 hypotheses have already been counted, a single positive result on the same sample would carry a high false-discovery risk. Only the holdout result counts.
+
+I'm not a financial advisor, and nothing here is a recommendation to trade.
+
+**Verdict: FAIL.** No listed configuration passes all four thresholds. I found no arithmetic error in the checkable cells, and I have no validated new delta. The fix-window idea is a falsifiable hypothesis that I expect to fail the cadence floor.
