@@ -1,0 +1,33 @@
+**I could not catch a real arithmetic error in HR1080/1081, and I have not tested a new delta.** I don't have access to OANDA data, the rule46-core.js harness, or the Luna/HR result files, so I can only recheck the numbers you pasted. Those checks all pass. The one new delta below is a proposal I have not run.
+
+## Arithmetic recheck on the pasted table
+
+| Check | Stated | Recomputed | Result |
+|---|---|---|---|
+| HR973 to HR1007 yr gain | 9.46 to 34.40 = +24.94 | 34.40 - 9.46 = 24.94 | Match |
+| HR973 to HR1007 net gain | 38.72 to 83.16 = +44.44 | 83.16 - 38.72 = 44.44 | Match |
+| Gap to WR 60, drop-WR>60 case | WR 48.85, +11.15pp | 60 - 48.85 = 11.15 | Match |
+| Gap to WR 60, all-drop case | WR 46.16, +13.84pp | 60 - 46.16 = 13.84 | Match |
+| Cost ratio | .08032% / R .68771% | 0.08032 / 0.68771 = 0.1168 | Match (.1168R) |
+| Cost per side | .04% x 2 + .002 abs slip | Abs slip is in price units, not %, so it needs the price level | Cannot check from the table |
+| Span | Frozen spec 20.724703y | Excluded list says 20.7284y, which differs in the fourth decimal | Flagged only, outside the catch scope |
+
+The pass-all-four result also holds in the table. No causal row has yr>=200, WR>60, PF>1 and DD<2.5 together. The all-drop row reaches 212.21/yr but fails WR. The Oracle row (K=4145, WR 75.39) is non-causal and should not count.
+
+## One proposed delta (untested)
+
+| Element | Proposal |
+|---|---|
+| Change | Entry fill only: limit at the midpoint of the signal 15m bar, unfilled after one bar |
+| Frozen items kept | Exits, 2.5% stop, +4% arm, peak-2pp trail, 20:45 flat, 5% equity sizing, L+S, costs |
+| Hypothesis | Midpoint fills select better entries, lifting WR above 60 |
+| Falsified if | WR is 60 or below, or cadence is below 150/yr, or a matched placebo (same fill rule on time-shifted signal bars) is within 2pp of real WR |
+| Main risk | Unfilled orders will likely cut cadence below 150/yr, so this probably fails the cadence condition |
+
+**Condition for success:** WR above 60 at 150 or more trades per year, with PF above 1 and DD below 2.5, against a placebo WR at least 5pp lower, holding on an out-of-sample split, and with exits and sizing unchanged from Rule46. My prior is low, because the exhausted gate list already covers most entry-selection ideas.
+
+Count: 1082, as you gave it. I have not verified it.
+
+**Verdict: HOLD. No real arithmetic error found in HR1080/1081, and the proposed delta is unvalidated and has not been run.**
+
+I am not a financial advisor. Nothing here is a trading recommendation.
