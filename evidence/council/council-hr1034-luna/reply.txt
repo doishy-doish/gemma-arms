@@ -1,0 +1,13 @@
+The cadence requirements conflict: **PASS requires ≥200 trades/year**, while the requested range is ~100–200. Both can hold only at exactly 200/year. I’d treat ≥200 as the gate and report 100–200 as the desired range only if that gate is relaxed.
+
+| Field | Proposal |
+|---|---|
+| **One new delta** | **Post-signal 5m follow-through test.** After a frozen 15m signal closes, wait for three *subsequent* completed 5m bars. For direction \(d\in\{+1,-1\}\), enter at the next 1m open only if at least 2 of the 3 close-to-close moves are positive in direction \(d\), and \(d(C_3-C_0)\ge0.25\times ATR_{14,5m}\). Measure ATR using bars available at the signal close. No confirmation within 15 minutes = skip. Keep all Rule46 exits, costs, sizing, and time-flat unchanged. |
+| **Predicted effect** | Hypothesis: fewer entries, higher WR from requiring short-horizon directional persistence; entry delay may also reduce PF or net. **I can’t responsibly predict** that it reaches 100–200/year or WR>60 without running the frozen data. This is distinct from the reported 4h EMA and break-retest tests, which did not pass. [BOARD: 4h EMA50 r212; break-retest r210.28/WR44.91] |
+| **Condition-for-success** | On the untouched chronological final 20.0% of the 20.724703-year sample, after the stated costs: **≥200/year** to satisfy Rule52, WR>60%, PF>1, DD<2.5%, and positive net. Report full-period results too; don’t retune the 0.25 ATR or three-bar rule on the holdout. The exact 200/year boundary is the only overlap with the requested cadence range. |
+| **Falsifier** | Reject if holdout WR≤60%, PF≤1, DD≥2.5%, annualized cadence<200, or net≤0. Also reject if the apparent WR gain disappears under the same costs or comes only from the development period. |
+| **Cost / rationale** | Implementation needs only closed OANDA 15m/5m/1m bars; the main cost is a 15-minute delayed entry and missed signals. Intraday precious-metals research documents 5-minute periodicity, but does **not** establish this rule as profitable. <citation src="6"></citation> Your board’s higher-WR, lower-cadence frontier and failed higher-cadence trials are a reason to test this as a single fixed hypothesis, not assume it solves the trade-off. [BOARD: HR1007 frontier; Friday ceiling] |
+
+I’m not a financial advisor; this is a backtest hypothesis, not a trading recommendation.
+
+**VERDICT: TEST ONCE AS A PREREGISTERED EXPERIMENT; no evidence yet that it meets the requested gates.**
