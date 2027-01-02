@@ -1,0 +1,45 @@
+## Arithmetic audit: no catch in HR1061/1062
+
+**None of the checked figures contain an arithmetic error.** The cost ratio, the DD-spend deltas, and the WR gaps all reproduce from the values you listed. I also can't run a new delta: I don't have the rule46-core.js code, the OANDA data, or the backtest engine, so any WR or cadence figure I gave you would be invented.
+
+| Item | Stated | Recomputed | Result |
+|---|---|---|---|
+| Round-trip cost in R | .08032% / R .68771% | 0.08032 / 0.68771 = 0.1168 | **Matches .1168R** |
+| DD-spend cadence gain | 9.46 → 34.40/yr | 34.40 − 9.46 = 24.94 | **Matches +24.94/yr** |
+| DD-spend net gain | $38.72 → $83.16 | 83.16 − 38.72 = 44.44 | **Matches +44.44** |
+| Friday drop-WR gap | WR 48.85 to 60 | 60 − 48.85 = 11.15 | **Matches +11.15pp** |
+| All-drop WR gap | WR 46.16 to 60 | 60 − 46.16 = 13.84 | **Matches +13.84pp** |
+| Data span | 20.724703y frozen | Excluded list says 20.7284y | **Differs by 0.0037y (~1.35 days)** |
+
+The span mismatch is the only real discrepancy I found. It is on your excluded list, so I am noting it rather than counting it as the catch. If the frozen value is correct, the excluded figure in the HR1061/1062 notes should be corrected.
+
+## Why a ≥150/yr, WR>60 delta looks hard
+
+**In the frozen table, no configuration with cadence ≥150/yr reaches WR>60.** The rows at or above 150/yr all sit near 46% WR, and the rows that clear 60% WR run at roughly 25–42/yr.
+
+| Configuration | yr | WR | PF | DD | Cadence ≥150? | WR>60? |
+|---|---|---|---|---|---|---|
+| Best QUALITY-passing | 41.79 | 60.85 | 1.741 | 2.42 | No | Yes |
+| HR1007 frontier | 34.40 | 61.15 | 1.587 | 1.73 | No | Yes |
+| Friday drop-WR>60 | 100.94 | 48.85 | n/a | n/a | No | No |
+| All-drop | 212.21 | 46.16 | n/a | n/a | Yes | No |
+| Luna HR1059 | 210.86 | 45.84 | n/a | n/a | Yes | No |
+| EXTREME_324 | 324.44 | 46.48 | 0.833 | 22.00 | Yes | No |
+
+This pattern is why the challenge is hard. Any new delta has to break a trade-off that the existing frozen variants all sit on. A delta that only adds trades will most likely pull WR toward the ~46% the high-cadence rows show.
+
+## A delta to test, not a result
+
+Here is one pre-registered hypothesis. It is a proposal only, and I have not run it.
+
+- **Delta:** Enter only when the 15m signal coincides with a 1h close in the same direction, keeping all Rule46 exits and 5% sizing unchanged.
+- **Prediction:** WR rises above 60 while cadence stays at or above 150/yr.
+- **Falsifier:** WR stays at or below 60, or cadence falls below 150/yr. Either outcome kills the hypothesis.
+- **Placebo:** Shift each signal by ±1 bar or randomize the 1h-confirmation timestamp within the same day. If the placebo also reaches WR>60 at ≥150/yr, the delta is a sampling artifact.
+- **Condition for success:** WR>60 at ≥150/yr, PF>1, DD<2.5, and the placebo fails to reproduce the WR lift.
+
+## Verdict
+
+**FAIL. No new delta was verified, no arithmetic error was confirmed in HR1061/1062, and no configuration in the frozen data passes all four thresholds.** The only discrepancy I found is the span value, which is excluded from the challenge. Running the proposed delta requires the backtest code and OANDA data, and I cannot execute either.
+
+This is research analysis, not financial advice. I'm not a financial advisor, and backtest results rarely carry over to live trading.
