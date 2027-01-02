@@ -1,0 +1,50 @@
+| Check | Supplied figure | Passes yr>=200 | Passes WR>60 | Passes PF>1 | Passes DD<2.5 |
+|---|---|---|---|---|---|
+| HR973 R | 9.46/yr, WR 62.24%, PF 1.861, DD 0.91 | No | Yes | Yes | Yes |
+| HR1007 frontier | 34.40/yr, WR 61.15%, PF 1.587, DD 1.73 | No | Yes | Yes | Yes |
+| Best QUALITY-passing | 41.79/yr, WR 60.85%, PF 1.741, DD 2.42 | No | Yes | Yes | Yes |
+| Friday ceiling, drop WR>60 | 100.94/yr, WR 48.85%, PF not supplied, DD not supplied | No | No | Not supplied | Not supplied |
+| Friday ceiling, all drop | 212.21/yr, WR 46.16%, PF not supplied, DD not supplied | Yes | No | Not supplied | Not supplied |
+| EXTREME_324 | 324.44/yr, WR 46.48%, PF 0.833, DD 22.00 | Yes | No | No | No |
+
+**No supplied row passes all four thresholds.** The nearest row that passes WR, PF and DD is the QUALITY-passing row, which is about **108/yr short** of the 150/yr cadence target and about 158/yr short of the 200/yr threshold.
+
+## Arithmetic check of the supplied figures
+
+I rechecked the figures you listed. The ones I could verify from the table are internally consistent, so I am not claiming an error in them.
+
+| Item | Recalculation | Result |
+|---|---|---|
+| DD spend, annual gain | 34.40 minus 9.46 | 24.94/yr, matches |
+| DD spend, net gain | 83.16 minus 38.72 | 44.44, matches |
+| Friday gap to 60% (drop WR>60) | 60 minus 48.85 | 11.15pp, matches |
+| Friday gap to 60% (all drop) | 60 minus 46.16 | 13.84pp, matches |
+| Round-trip cost in R | 0.08032 divided by 0.68771 | 0.1168R, matches |
+
+I did not audit the items you excluded from the catch list, and I could not recompute the PF or DD values for the Friday rows because they were not supplied.
+
+## The trade-off the data shows
+
+Across the supplied rows, cadence and win rate move in opposite directions. Going from the all-drop row (212.21/yr, WR 46.16) to the QUALITY row (41.79/yr, WR 60.85) buys roughly 14pp of win rate for about 170/yr of trades. Any delta therefore has to break this trade-off at the entry side, not sit on the frontier. Because the exits and sizing are frozen, an entry-only change is the only allowed lever.
+
+## One falsifiable delta (design only, not run)
+
+I cannot access OANDA data or rule46-core.js from here, so the following is a test design with predictions, not a result.
+
+| Element | Specification |
+|---|---|
+| Change | Entry-only filter: admit 15m entries only in the three session-of-day buckets with the highest win rate in the first 10 years of the 20.72-year span |
+| Frozen | +4% arm, peak-2pp trail, 2.5% stop, 20:45 flat, 5% equity sizing, 0.04% per side plus 0.002 absolute slip |
+| Prediction | Out-of-sample (last ~10.7 years): WR above 60%, at least 150 trades/yr, PF above 1, DD below 2.5 |
+| Placebo | 20 random selections of three buckets, same count rule; the win-rate p95 must stay below 60% |
+| Kill condition | Any of: out-of-sample WR at or below 60%, cadence below 150/yr, or placebo p95 at or above 60% |
+
+The in-sample bucket selection carries overfitting risk, which the out-of-sample split and placebo are meant to expose. If the bucket choice is dominated by a few unusually profitable years, the placebo should flag it.
+
+## Condition for success
+
+The delta counts as a pass only if the out-of-sample run clears all four thresholds at the stated cadence, and the placebo p95 stays below 60% win rate. A pass on in-sample data alone does not count.
+
+## Verdict
+
+**Not verified: no supplied configuration passes all four thresholds, and the proposed delta is an untested prediction.** I am not a financial advisor, and this is not financial advice.
