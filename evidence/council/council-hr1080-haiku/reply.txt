@@ -1,0 +1,33 @@
+I can't run this. I don't have access to the OANDA data, the backtest code, or the rule46-core.js harness, so I can't produce a new delta result or confirm any of the figures you've listed. What I can do is check the arithmetic in the summary you provided.
+
+## Arithmetic check on the supplied summary
+
+Every derived figure I recomputed matches the stated values. The one item I couldn't verify is the slippage component of the cost line.
+
+| Check | Stated inputs | Recomputed | Result |
+|---|---|---|---|
+| HR1007 minus HR973, trades/yr | 34.40 − 9.46 | **24.94/yr** | Matches the DD spend line |
+| HR1007 minus HR973, net | 83.16 − 38.72 | **+44.44** | Matches the DD spend line |
+| Friday drop-WR gap to 60% | 60 − 48.85 | **11.15pp** | Matches |
+| All-drop gap to 60% | 60 − 46.16 | **13.84pp** | Matches |
+| Cost in R | 0.08032 / 0.68771 | **0.1168R** | Matches |
+| Base round-trip cost | 2 × 0.04% | **0.08%** | Matches before slippage; the 0.002 abs slip term is not verified |
+| Data span | 20.724703y in the spec vs 20.7284y in the "settled" list | **0.0037y (about 1.4 days) apart** | Labels disagree; worth confirming which span the harness uses |
+
+## Why I wouldn't call a delta a pass
+
+The PASS bar is WR>60, PF>1, DD<2.5, and at least 200 years' worth of sample, and you are searching for a filter that lifts WR above 60% while keeping 150+ trades per year. After roughly 1,080 tests, a filter that clears the bar is more likely a selection artifact than an edge. Any new delta needs a correction for the number of tests, a holdout period that was never used in the search, and a placebo run with the same trade counts. Without those, a passing result can't be distinguished from the best of 1,080 random draws.
+
+## Proposed delta (hypothesis only, not run)
+
+| Element | Specification |
+|---|---|
+| Hypothesis | Long-only or short-only bias on days when a pre-specified external driver (for example, the 10-year real yield direction from the prior session) agrees with the 15m breakout direction |
+| Falsifier | If the win-rate lift over the unfiltered baseline is under 1pp on the holdout, or the lift disappears in the placebo run, the delta is rejected |
+| Placebo | Same trade count, with the driver series randomly shuffled by day, repeated many times to build a null distribution |
+| Constraint | Exits, 5% sizing, and 20:45 flat stay frozen per Rule46 |
+| Data needed | The external driver series, which is not in your local data list |
+
+## Verdict
+
+**No delta is validated, and the frozen baselines stand as supplied.** The arithmetic in the summary is internally consistent, with the slippage term and the span label as the two open items. I can't confirm any WR>60 result at 150+ trades per year, so **the PASS bar is not met by anything I can verify here.**
