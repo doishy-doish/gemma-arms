@@ -1,0 +1,6 @@
+model=tinfoil/gpt-oss-120b
+reasoning=low
+tools=true
+prompt_file=scratch/council-hr1040/prompt-oss.md
+prompt_bytes=2398
+reply_bytes=3670
